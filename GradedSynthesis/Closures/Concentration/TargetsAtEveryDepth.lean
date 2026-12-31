@@ -7,7 +7,7 @@ import GradedSynthesis.Walsh.Lemma41
 The first sentence of Proposition 5.1: for every matrix `A` with `‖A‖ ≤ c = 2^{-10}` the changes
 of basis of Section 5.1, products of Walsh-Hadamard transforms and diagonal matrices of signs, can
 be chosen so that **every** target matrix, at every depth and at the leaves, satisfies both the
-bound on its operator norm (Eq. (99)) and the bound on its normalised Frobenius norm (Eq. (100)).
+bound on its operator norm (Eq. (100)) and the bound on its normalised Frobenius norm (Eq. (101)).
 
 * `BothBounds`: both bounds for all the targets of a tree of bases;
 * `exists_bases`: a tree of seeds of the Walsh-Hadamard construction whose bases satisfy them.
@@ -51,7 +51,7 @@ subdivided, for the changes of basis of Section 5.1. Each seed gives the signs o
 Walsh-Hadamard transforms and diagonal sign matrices (`walshFam l`, which is `walshFamily hl`
 here), and `basesT hl _ T` is the resulting tree of bases. These bases are unitary, they have the
 colouring of the construction, and every target matrix, at every depth and at the leaves, satisfies
-both bounds, Eqs. (99) and (100), at its depth. -/
+both bounds, Eqs. (100) and (101), at its depth. -/
 theorem exists_bases {l : ℕ} (hl : 4095 ≤ l) (A : Mat (shp l) (kk l + 1))
     (hA : ‖A‖ ≤ 2⁻¹ ^ 10) :
     ∃ T : STree (walshFam l) (kk l + 1), Uni (kk l + 1) (basesT hl (kk l + 1) T) ∧

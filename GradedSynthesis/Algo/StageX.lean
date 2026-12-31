@@ -2,7 +2,7 @@ import GradedSynthesis.Algo.CompileX
 import GradedSynthesis.Algo.XRoot
 
 /-!
-# The executed stage of the compiler (Section 8, Eq. (249))
+# The executed stage of the compiler (Section 8, Eq. (250))
 
 The executed stage of the compiler of Theorem 2.2 at the layout `l ≥ 4095` and the common
 exponent `E ≥ eB l (kk l + 1)` of the targets: the executed basis search `searchOps`

@@ -5,7 +5,7 @@ import Mathlib.Algebra.Order.Chebyshev
 /-!
 # The selected family from a structured template (Section 7.5)
 
-The coherently selected root resources are prepared by Bell pairs and one grid (Eq. (219)) per
+The coherently selected root resources are prepared by Bell pairs and one grid (Eq. (220)) per
 root event, acting on the
 output halves; the consumption circuit then executes the selected program. With
 `Σ_e w_e ≤ √H (Σ_e w_e²)^{1/2} = O(d)`, the cost is `O(d √m + m)`.

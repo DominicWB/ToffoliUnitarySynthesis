@@ -4,7 +4,7 @@ import GradedSynthesis.Gen.InvSize
 # The cost of the supply stage of an invocation (Theorem 2.2)
 
 The cost of the counted supply stage `supR` (Gen/InvSup.lean) of the description of an invocation
-(Section 7, Proposition 6.3 and Eq. (221)), for counted families whose evaluations at arguments
+(Section 7, Proposition 6.3 and Eq. (222)), for counted families whose evaluations at arguments
 below `2^Z` cost at most `cn` (the numbered wire families) or `cD` (the plan data), and a
 correction table of cost at most `cQ`:
 

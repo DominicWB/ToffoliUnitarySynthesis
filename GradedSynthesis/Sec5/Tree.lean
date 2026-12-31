@@ -16,7 +16,7 @@ parameters (`Data`):
   `leafLaw g A` is the product of the coordinate Bernoulli laws.
 * **Trials and pilots**: at a node of height `k + 1` with prescribed target `A`, a *trial* at the
   correction `S` uses the candidate `A' = A + S`, the basis words `D.V k A'`, `D.W k A'` of the
-  balancing lemma for the candidate, the child targets `T_c = (V A' Wᴴ)_c / ς` (as in Eq. (94)) and
+  balancing lemma for the candidate, the child targets `T_c = (V A' Wᴴ)_c / ς` (as in Eq. (95)) and
   one independent child sample per ordered cell. Its *local remainder* is `R = Vᴴ (F(B̂) - B̂) W`
   (`remC`), computed from the children's actual blocks, and clipped by the rule `D.clp` at the
   radius `δ`. The sampler of `Prob/Sampler.lean` runs trials at this node: a discarded trial (a
@@ -28,7 +28,7 @@ parameters (`Data`):
   three-call circuit use the same classical choice).
 * **Actual block**: `blk` follows the one-node decomposition (`blk_sub_eq`): on the original data
   the output block of a node is `Vᴴ F(B̂) W` with `B̂ = ς [C_c]` assembled from the kept children's
-  actual blocks; `D.F k` is the graded polynomial map of Section 4.2 (Eq. (60)), whose properties
+  actual blocks; `D.F k` is the graded polynomial map of Section 4.2 (Eq. (61)), whose properties
   enter the analysis only through the hypotheses collected in `Sec5/Hyp.lean`.
 * **Laws** (`law`): first the pilot data (`wts`, the law `pilLaw` of the sampler), then the kept
   children, independently, from the laws of their targets (`FinLaw.bind`, `FinLaw.pi`). No
@@ -165,7 +165,7 @@ variable {sh} (D : Data sh)
 
 /-! ### One trial -/
 
-/-- The child targets of a candidate `A'`: `T_c = (V A' Wᴴ)_c / ς` (as in Eq. (94)). -/
+/-- The child targets of a candidate `A'`: `T_c = (V A' Wᴴ)_c / ς` (as in Eq. (95)). -/
 noncomputable def tgtC (k : ℕ) (A' : Mat sh (k + 1)) (c : Cell sh k) : Mat sh k :=
   (((D.ς (k + 1))⁻¹ : ℝ) : ℂ) • blkOf (D.V k A' * A' * (D.W k A')ᴴ) c
 
@@ -212,7 +212,7 @@ noncomputable def cand (k : ℕ) (A : Mat sh (k + 1)) (κ : PIx sh k) : Mat sh (
 noncomputable def bmat (k : ℕ) (A : Mat sh (k + 1)) (κ : PIx sh k) : Mat sh (k + 1) :=
   D.V k (cand D k A κ) * cand D k A κ * (D.W k (cand D k A κ))ᴴ
 
-/-- The child targets `T_c = (V A' Wᴴ)_c / ς` of the kept trial (as in Eq. (94)). -/
+/-- The child targets `T_c = (V A' Wᴴ)_c / ς` of the kept trial (as in Eq. (95)). -/
 noncomputable def tgt (k : ℕ) (A : Mat sh (k + 1)) (κ : PIx sh k) (c : Cell sh k) :
     Mat sh k :=
   (((D.ς (k + 1))⁻¹ : ℝ) : ℂ) • blkOf (bmat D k A κ) c

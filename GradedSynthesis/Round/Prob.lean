@@ -8,11 +8,11 @@ Under the hypotheses of `subG_lx`, for a fixed tree of unitary bases, one indepe
 * `subG_lx`: for all vectors `x, y`, the real and imaginary parts of the test `x† X y` of the
   leaf contribution `X` (`lx`) at height `h` are sub-Gaussian with variance proxy
   `λ_h² ‖x‖² ‖y‖² / (4 · 64² z_h)` (`vH`), where `z_h` is the dimension. At a leaf this is the
-  scalar Hoeffding lemma on the grid `0 < g ≤ λ₀ / (64 √b)` (Eq. (132) with `β = 1/64`); at an
+  scalar Hoeffding lemma on the grid `0 < g ≤ λ₀ / (64 √b)` (Eq. (133) with `β = 1/64`); at an
   internal node the cells are independent, the change of bases is an isometry and
-  `α² λ_h² / z_h = λ_{h+1}² / z_{h+1}` (Eq. (98)).
+  `α² λ_h² / z_h = λ_{h+1}² / z_{h+1}` (Eq. (99)).
 
-`Round/Tail.lean` uses these tests for the tail bound at a node (Eq. (144)), the union bound over
+`Round/Tail.lean` uses these tests for the tail bound at a node (Eq. (145)), the union bound over
 the internal nodes and the combined estimate.
 -/
 

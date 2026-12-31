@@ -8,7 +8,7 @@ import GradedSynthesis.Algo.CostXRes
 The executed compiler of Theorem 2.2 charges one attempt (a leaf draw at a searched tree) the
 count of the executed attempt `postX` (`Algo/StageX.lean`) at the canonical explicit tree and the
 canonical numerators of the target (`acO`, `Algo/SimX.lean`): the leaf strings and rounded leaf
-matrices (`postTree`), the actual block of Eq. (104) (`blockX`), its alignment to the exponent
+matrices (`postTree`), the actual block of Eq. (105) (`blockX`), its alignment to the exponent
 `E + 1` (`alignD`) and the exact root test `‖B − A‖ ≤ c/4` (`rootTestC`). The compiler `compile`
 charges `acC`, bounded by `Bac l E = attArith l E + psdBR l E` (`Algo.ac_le`).
 

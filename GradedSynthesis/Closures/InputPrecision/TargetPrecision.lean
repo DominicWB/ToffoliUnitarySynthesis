@@ -4,7 +4,7 @@ import GradedSynthesis.Closures.InputPrecision.WordLayouts
 # Precision of the target matrices (part (i))
 
 At a matrix `A` at height `h + 1` we draw a pair of bases, calculate all the targets
-`T_{ij} = (Q_L A Q_R†)_{ij} / α` of Eq. (239) and, if the pair fails a test, start again
+`T_{ij} = (Q_L A Q_R†)_{ij} / α` of Eq. (240) and, if the pair fails a test, start again
 from the same `A`. A `History` records every pair of bases that was tried at every matrix,
 including the rejected ones, and `targetCalc` is the calculation of all the targets for such a
 history, starting from the numerators of the root over the denominator `2^{p₀}`.
@@ -58,7 +58,7 @@ variable {l : ℕ} {P : ℕ → Type} (W : WordBases l P)
 `2 · 8 n_d log z`. -/
 def growth (l h : ℕ) : ℕ := 8 * tW l * (uB l h + bB l h)
 
-/-- **The recorded calculation of the targets of one pair of bases**, Eq. (239): two
+/-- **The recorded calculation of the targets of one pair of bases**, Eq. (240): two
 changes of basis, then the multiplication by `1/α = 4D/s = 2^{jc + 2}`, and the division into
 blocks. -/
 def targetsC (h : ℕ) (hh : h < kk l + 1) (e : ℕ) (p : P h)
@@ -132,7 +132,7 @@ def targetCalc (p₀ : ℕ) (H : History l P (kk l + 1))
   let A ← emit p₀ M
   descendC W (kk l + 1) le_rfl p₀ H A
 
-/-- **The numbers calculated are the targets of Eq. (239)**: for every rejected pair and
+/-- **The numbers calculated are the targets of Eq. (240)**: for every rejected pair and
 for the accepted pair at every matrix, and so on down to the leaves. -/
 def IsTargets : (h : ℕ) → ℕ → History l P h → Mat (shp l) h → Targets l h → Prop
   | 0, e, _, A, T => val e T = A
@@ -178,7 +178,7 @@ lemma descendC_spec (hl : 4095 ≤ l) : ∀ (h : ℕ) (hh : h ≤ kk l + 1) (e k
         ((Calc.fits_pi fun c => (ih c).2).bind (Calc.fits_pure _ _)))
 
 /-- **Part (i) for any bases that are words in sign layers.** For every history, including all the
-rejected pairs, the numbers calculated are the targets of Eq. (239) and every binary
+rejected pairs, the numbers calculated are the targets of Eq. (240) and every binary
 number formed has at most `p₀ + 36 (k + 1) n_d²` bits. -/
 theorem targetCalc_spec (hl : 4095 ≤ l) (p₀ : ℕ)
     (M : GMat (Ix (shp l) (kk l + 1)) (Ix (shp l) (kk l + 1))) (hM : ‖val p₀ M‖ ≤ 1)

@@ -6,7 +6,7 @@ import GradedSynthesis.Exec.Cnt
 
 A circuit `Circ ι` is a decision tree: it branches at every measurement, so writing it out lists
 every measurement record. The circuits of this construction measure only to consume phase states
-(`Circ.feedWith`, Eq. (159)): the register is XOR-ed with the data, measured and reset, and a
+(`Circ.feedWith`, Eq. (160)): the register is XOR-ed with the data, measured and reset, and a
 correction computed from the observed bits is applied. They are described compactly by
 straight-line programs (`Prg ρ ι`):
 

@@ -7,11 +7,11 @@ import GradedSynthesis.Gen.LvlMode
 # The description of the node wrapper, the basis words and the mode of an invocation (Sections 4.4,
 7.2)
 
-The node wrapper of an invocation (`Level.NodeLay.nodeC`, Eq. (68)) runs the selector Hadamards,
+The node wrapper of an invocation (`Level.NodeLay.nodeC`, Eq. (69)) runs the selector Hadamards,
 the first basis word, the grade step, the timestamped product of the time slots, the grade step,
 the second basis word, the signs and flag flip of the selector branches and the selector
 Hadamards. The basis words are word circuits (`Level.WordLay.wordG`, Lemma 5.2) around a seed
-loader, the read of a seed table under the external label (Eq. (221), `Ext.extRead`). An
+loader, the read of a seed table under the external label (Eq. (222), `Ext.extRead`). An
 invocation runs its body in the mode of its direction and enable (`Level.modeC`): the enable
 gates, the body, the enable gates again.
 

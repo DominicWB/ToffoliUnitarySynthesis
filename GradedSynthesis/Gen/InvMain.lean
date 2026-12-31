@@ -8,7 +8,7 @@ import GradedSynthesis.Gen.InvNode
 The circuit of an invocation at height `h + 1` (`Level.invC`) is, in the mode of its direction
 and enable (`modeC`), the preparation of the indicators of the full child label (`prepI`), the
 supply stage (`supI`: the compact packed supply of its packed phase state, whose consumption is
-one phase-state consumption with the correction of Eq. (160), and the conditional reversal of the
+one phase-state consumption with the correction of Eq. (161), and the conditional reversal of the
 bundles), the node wrapper (`nodeC`) around the two basis words (`wordI`) and the timestamped
 product of the time slots (`coreI`), each time slot running three calls of its child call
 circuit, and the indicators erased.

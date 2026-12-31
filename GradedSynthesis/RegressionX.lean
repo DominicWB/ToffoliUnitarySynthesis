@@ -9,7 +9,7 @@ import GradedSynthesis.Gen.GenXFinC
 /-!
 # Regression tests: correction words and restarts with emission (Theorem 2.2)
 
-* **The correction word of a consumption** (`Ext.corrTab`, Eq. (160) for a block form): for
+* **The correction word of a consumption** (`Ext.corrTab`, Eq. (161) for a block form): for
   the table
   `Q = [[1, 1], [0, 1]]` over `𝔽₂`, the mask `(Q + Qᵀ) s` and the scalar `sᵀ Q s` on the three
   nonzero outcomes and on the zero outcome. The scalar is `1` on every nonzero outcome

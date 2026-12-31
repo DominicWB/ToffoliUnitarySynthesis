@@ -2,12 +2,12 @@ import GradedSynthesis.Level.AsymReal
 import GradedSynthesis.Level.RtFin
 
 /-!
-# The resource bounds of Eqs. (42)–(43) for the plans of the schedule
+# The resource bounds of Eqs. (43)–(44) for the plans of the schedule
 
 For `d = 2^n` with `n ≥ 4095`, the plan `Pub.plan n`, the root height `k + 1` (`k = kk n`) and a
 label of `L` bits split into the row (`L_r = L - ⌊L/2⌋` bits) and the column (`L_c = ⌊L/2⌋`
 bits), `m = 2^L`, the bounds of the cost recursion of the root call (`Tn`, `Wn`, `On`) with the
-additive overheads of the root (`RtSel.ovT`, `ovW`, `ovO`) satisfy Eqs. (42)–(43):
+additive overheads of the root (`RtSel.ovT`, `ovW`, `ovO`) satisfy Eqs. (43)–(44):
 
 * `Tof_main`: Toffoli gates `O(d √m)`;
 * `Wid_main`: wires `O(d √m)`;
@@ -64,7 +64,7 @@ lemma ov_le (Lr Lc w Cw d : ℕ) (hw : w ≤ Cw * d) (hd : 1 ≤ d) :
   · unfold RtSel.ovW; rw [eB]; omega
   · unfold RtSel.ovW; rw [eC, p1, p2]; omega
 
-/-- **The Toffoli gates of the root call with the root's overheads are `O(d √m)`** (Eq. (42)). -/
+/-- **The Toffoli gates of the root call with the root's overheads are `O(d √m)`** (Eq. (43)). -/
 theorem Tof_main : ∃ C : ℝ, ∀ n L : ℕ, 4095 ≤ n →
     (Tn (plan n) (kk n + 1) (L - L / 2) (L / 2) 0 : ℝ) +
         RtSel.ovT (L - L / 2) (L / 2) ((plan n).wid (kk n + 1)) ≤
@@ -90,7 +90,7 @@ theorem Tof_main : ∃ C : ℝ, ∀ n L : ℕ, 4095 ≤ n →
         mul_le_mul_of_nonneg_left h5 hc
     _ = _ := by ring
 
-/-- **The wires of the root call with the root's overheads are `O(d √m)`** (Eq. (42)). -/
+/-- **The wires of the root call with the root's overheads are `O(d √m)`** (Eq. (43)). -/
 theorem Wid_main : ∃ C : ℝ, ∀ n L : ℕ, 4095 ≤ n →
     (Wn (plan n) (kk n + 1) (L - L / 2) (L / 2) 0 : ℝ) +
         RtSel.ovW (L - L / 2) (L / 2) ((plan n).wid (kk n + 1)) ≤
@@ -116,7 +116,7 @@ theorem Wid_main : ∃ C : ℝ, ∀ n L : ℕ, 4095 ≤ n →
         mul_le_mul_of_nonneg_left h5 hc
     _ = _ := by ring
 
-/-- **The root map of the root preparation** (Eqs. (219) and (232)): with `w = w_root ≤ C_w d` and
+/-- **The root map of the root preparation** (Eqs. (220) and (233)): with `w = w_root ≤ C_w d` and
 `w ≥ 2^{⌊n/5⌋}`, `(2^{L_r} w)(2^{L_c} w) / log₂(2 + 2^{L_c} w) ≤ C_w² m d² / (L_c + ⌊n/5⌋)`. -/
 lemma rootMap_le (n L w Cw : ℕ) (hn : 5 ≤ n) (hw : w ≤ Cw * 2 ^ n) (hw' : 2 ^ (n / 5) ≤ w) :
     ((2 ^ (L - L / 2) * w : ℕ) : ℝ) * ((2 ^ (L / 2) * w : ℕ) : ℝ) /
@@ -159,7 +159,7 @@ lemma rootMap_le (n L w Cw : ℕ) (hn : 5 ≤ n) (hw : w ≤ Cw * 2 ^ n) (hw' : 
         div_le_div_of_nonneg_left hnum0 hpos hlog
 
 /-- **The operations of the root call with the root's overheads are
-`O(d² m / log₂(2 + d m))`** (Eq. (43)): three times its wires and operations (legalisation) with
+`O(d² m / log₂(2 + d m))`** (Eq. (44)): three times its wires and operations (legalisation) with
 the overheads of the root. -/
 theorem Ops_main : ∃ C : ℝ, ∀ n L : ℕ, 4095 ≤ n →
     3 * (((Wn (plan n) (kk n + 1) (L - L / 2) (L / 2) 0 +
@@ -274,7 +274,7 @@ theorem Ops_main : ∃ C : ℝ, ∀ n L : ℕ, 4095 ≤ n →
     (by positivity : (0 : ℝ) ≤ 7 + 20 * (Cw : ℝ))
   linarith only [cW, cO, hrd, cA, cB, cBs, cov, cR, m1, m2, m3, m4]
 
-/-- **The bounds of Eqs. (42)–(43) for the plans of the schedule** (Sections 7.3–7.6): one
+/-- **The bounds of Eqs. (43)–(44) for the plans of the schedule** (Sections 7.3–7.6): one
 constant `C` such that for all `n ≥ 4095` and label widths `L`, the Toffoli gates and the wires of
 the root call with the root's overheads are at most `C d √m` and three times its wires and
 operations with the root's overheads at most `C d² m / log₂(2 + d m)`, `d = 2^n`, `m = 2^L`. -/

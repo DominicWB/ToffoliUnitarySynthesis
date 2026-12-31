@@ -8,7 +8,7 @@ the row indicators `R a = [i = a]` are retained, the internal label `y` is decod
 one-hot indicators `e b = [y = b]`, and each internal indicator is combined with each row
 indicator by one Toffoli gate:
 
-`g (a, b) = R a ∧ e b = [i = a][y = b]`  (the bits `g_{ab}` of Eq. (220)).
+`g (a, b) = R a ∧ e b = [i = a][y = b]`  (the bits `g_{ab}` of Eq. (221)).
 
 * `Ext.gLayer`, `Ext.gPrep`: the Toffoli layer, and the decoder followed by it.
 * `Ext.listFn_gPrep`: on clean internal and combined indicators the circuit writes `e` and `g`

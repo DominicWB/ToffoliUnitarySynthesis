@@ -12,11 +12,11 @@ part has separate indicators `ez` (`2^{Lz}` wires). A table bit `f(x)` is loaded
 (one Toffoli), and erase the candidate. On every input whose indicators are correct and whose
 scratch is clean this XORs exactly `f(x)` into `t`. It uses `2^{Lz}` Toffoli gates, one scratch
 wire, and no indicator array of the whole label (as in Section 7.5, the flags
-`g_ab = [i=a][y=b]` of Eq. (220) do not include the column index `j`). Split loads are used by the
+`g_ab = [i=a][y=b]` of Eq. (221) do not include the column index `j`). Split loads are used by the
 construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md).
 
 `selCorrS` is the exact correction of a teleportation through the selected module with all
-correction bits loaded by split loads, and `RecordsAre.teleportSelectedS` is Eq. (159) in this
+correction bits loaded by split loads, and `RecordsAre.teleportSelectedS` is Eq. (160) in this
 form: every record has amplitude `2^{-m}`, independently of the label.
 -/
 

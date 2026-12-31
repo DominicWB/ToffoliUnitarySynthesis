@@ -21,7 +21,7 @@ table of accepted pairs, `Sec4/Words.lean`):
   unitary `progU` of the sampler's tree, provided the unary length of every leaf of the sample is at
   most `2^{mK}` (`MassOK (m := mK)`) and the microleaf program length is
   `K = 2·2^{2 bexp + 1} + 2^{mK}` (`KOf bexp mK`). The concrete tower uses `mK = k2 bexp + 10`, so
-  that `K = O(b²)` (Eq. (135) of the paper; `Prog/Concrete.lean`, `massK_of_adm`).
+  that `K = O(b²)` (Eq. (136) of the paper; `Prog/Concrete.lean`, `massK_of_adm`).
 
 This module belongs to the construction with a cubic amplification step, described in
 docs/CUBIC_CONSTRUCTION.md.

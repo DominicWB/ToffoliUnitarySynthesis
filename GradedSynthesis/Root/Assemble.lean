@@ -6,9 +6,9 @@ import GradedSynthesis.Prog.Compiler
 # Proposition 7.6 for the concrete programs, from the tower bounds
 `TowerBound q C`: a tower of the schedule `Sq q` whose one invocation with a split label of
 `lz + lw` wires costs at most `C · 2^q (2^lz + 2^lw)` non-Clifford gates and temporaries (its
-microleaf programs have length `K = KOf bexp (k2 bexp + 10) = O(b²)`, Eq. (135) of the paper),
-and whose top level has at most `C` events, of total area at most `C · 4^q` (Section 7: Eq. (198),
-Section 7.4, Eqs. (208) and (209) with split labels). `TowerCounts`: such towers exist for all large
+microleaf programs have length `K = KOf bexp (k2 bexp + 10) = O(b²)`, Eq. (136) of the paper),
+and whose top level has at most `C` events, of total area at most `C · 4^q` (Section 7: Eq. (199),
+Section 7.4, Eqs. (209) and (210) with split labels). `TowerCounts`: such towers exist for all large
 `q`, with one constant.
 
 **`sampFamily_of_counts`** (Proposition 7.6, for arbitrary samples), with the corollaries

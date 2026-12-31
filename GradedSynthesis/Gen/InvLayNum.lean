@@ -9,7 +9,7 @@ sizes `IWN.of P h Lr Lc Li Scc` of its wires: the numbers `PlN.of P h` of the pl
 the label widths and the number of scratch wires of the child calls. The generator of the
 description of Theorem 2.2 computes these sizes by counted operations from the public data of the
 recursion, computed once (`Plan.planSetupC l`, Sections 5.3, 6.3, 7.1, 7.3), and from the grid
-exponent `gridExp l` of Eq. (132), also computed once (`Algo.X.gridC`, a given number `gE` here).
+exponent `gridExp l` of Eq. (133), also computed once (`Algo.X.gridC`, a given number `gE` here).
 
 * `cwdC`: the numbers of child work wires and of child data wires of a node (the cardinalities of
   `CWt l h` and `CDt l h`, by recursion on the height); `bBC`: the data bits `bB l h` of the
@@ -31,7 +31,7 @@ exponent `gridExp l` of Eq. (132), also computed once (`Algo.X.gridC`, a given n
   `7 cAt l Z + (110 h + 140) U l Z` when `Zpl ≤ Z` (`U l Z = ((l + 1)^5 + Z) cB Z`);
   `lfScC_cost_le`: the leaf scratch costs at most `cAt l Z + 30 U l Z`;
 * `labGro l h = Σ_{g < h} (Lin (g + 1) + 1)`: the internal label bits added below height `h`, at
-  most `l + 1` for `h ≤ k + 1` (`labGro_le`, from `1 + I_k`, Eq. (214));
+  most `l + 1` for `h ≤ k + 1` (`labGro_le`, from `1 + I_k`, Eq. (215));
 * **`scCardC_cost_le`**: the scratch wires of a call at height `h ≤ H ≤ k + 1` cost at most
   `h (7 cAt l Z + (110 H + 150) U l Z) + cAt l Z + 30 U l Z`, and **`iwnC_cost_le`**: the sizes of
   an invocation at height `h + 1 ≤ k + 1` at most
@@ -721,7 +721,7 @@ private lemma unL_eq_sum (δ : ℕ → ℕ) (K L₀ : ℕ) :
     rw [Finset.sum_range_succ, ← add_assoc, ← unL_eq_sum δ K L₀ j]
     rfl
 
-/-- The label growth from the root is `1 + I_k` (Eq. (214)). -/
+/-- The label growth from the root is `1 + I_k` (Eq. (215)). -/
 lemma labGro_top {l : ℕ} (hl : 4095 ≤ l) :
     labGro l (Depth.kk l + 1) = 1 + Level.Pub.II l (Depth.kk l) := by
   have h1 := unL_plan hl (Depth.kk l) le_rfl

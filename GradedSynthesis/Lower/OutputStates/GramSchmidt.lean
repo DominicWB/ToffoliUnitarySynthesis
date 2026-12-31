@@ -9,9 +9,9 @@ on the unit sphere of their orthogonal complement, of dimension `N - r`.
 
 * `gsStep_cap_le`: given `r` orthonormal columns, the next column has squared overlap at least
   `1 - ε` with a fixed vector of norm at most one with probability at most `ε ^ (N - 1 - r)`,
-  Eq. (295) of the paper with `r - 1` earlier columns written as `r`.
+  Eq. (296) of the paper with `r - 1` earlier columns written as `r`.
 * `gsPrefix_cap_le`: the probability that this holds for each of the first `r` columns is at most
-  the product of these bounds, Eq. (296).
+  the product of these bounds, Eq. (297).
 -/
 
 open MeasureTheory ProbabilityTheory Matrix Filter

@@ -9,7 +9,7 @@ import Mathlib.Probability.Distributions.Gaussian.Multivariate
 
 A uniformly random unit vector of a complex space of dimension `a` is a standard complex Gaussian
 vector divided by its norm. Its squared overlap with a fixed unit vector is at least `1 - ε` with
-probability `ε ^ (a - 1)`, Eq. (294) of the paper.
+probability `ε ^ (a - 1)`, Eq. (295) of the paper.
 
 * `stdGaussian_complex_tail`: `P[c ≤ ‖z‖²] = exp (-c / 2)` for one complex coordinate.
 * `gaussian_cap_coord`: the probability for the first basis vector.
@@ -553,7 +553,7 @@ theorem gaussian_cap_le (d : ℕ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
       exact hg.trans (pow_le_pow_left₀ (norm_nonneg _) hnorm_le 2)
     exact (measureReal_mono hsub).trans (gaussian_cap_eq d hε0 hε1 q hq_norm).le
 
-/-- **Probability of a large overlap for a uniformly random unit vector**, Eq. (294): if `g` is a
+/-- **Probability of a large overlap for a uniformly random unit vector**, Eq. (295): if `g` is a
 standard complex Gaussian vector in dimension `d + 1`, its normalisation `g / ‖g‖` has squared
 overlap at least `1 - ε` with a fixed unit vector with probability exactly `ε ^ d`. -/
 theorem uniform_unit_cap (d : ℕ) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)

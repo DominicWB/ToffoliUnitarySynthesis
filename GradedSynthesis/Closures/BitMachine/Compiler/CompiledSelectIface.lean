@@ -25,7 +25,7 @@ compiler on `CompileV3.finUnitC`:
 * `pubVal` (`pubVal_inj`) and `selInputVal` (`selInputVal_inj`): injective `BitWhile.Val` codecs
   for the selection emitter input.
 * Under the hypotheses of `Graded.CompileV3.CompiledSelect.spec`, one deterministic emitter returns a compact
-  `CircuitDesc` meeting the bounds of Proposition 3.1(ii), Eqs. (42)–(43), for `2^L` programs with global modes and implementing
+  `CircuitDesc` meeting the bounds of Proposition 3.1(ii), Eqs. (43)–(44), for `2^L` programs with global modes and implementing
   `modeSelect (fun y => finUnitC (xs y))`.
 -/
 
@@ -169,7 +169,7 @@ theorem selInputVal_inj (q L : ℕ) :
 family `polyWalshFamC` and `finUnitC`. One finite deterministic `BitWhile.DetProg` `emit`
 quantified before `(q, L, xs, pub)` takes `q ≥ 4095`, valid public data and `none` below the cutoff.
 It returns the encoded temporary count and a `CircuitDesc` satisfying `NoCrossDep` whose elementary circuit implements
-`modeSelect (fun y => finUnitC (xs y))` and meets the bounds of Proposition 3.1(ii), Eqs. (42)–(43), for `2^L` programs with global modes. -/
+`modeSelect (fun y => finUnitC (xs y))` and meets the bounds of Proposition 3.1(ii), Eqs. (43)–(44), for `2^L` programs with global modes. -/
 structure CompiledSelect where
   emit : BitWhile.DetProg
   C_sel : ℝ

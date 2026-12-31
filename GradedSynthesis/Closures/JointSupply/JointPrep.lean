@@ -9,7 +9,7 @@ Under the hypotheses of `Graded.Supply.JointPrep.prop53_joint_preparation`, take
 with `R` vertices on each side carrying `M` edge-disjoint induced matchings `m` of size
 `h = (q^2 + 2 q) L` (`Bank.IsBank m`), and a router `rt : Bank.Router R h` passing `BatchW.Tests`
 with `rt.k * 2 ^ rt.k ≤ c_rt * R` and `2 ^ rt.k ≤ c_rt * R`, this file constructs a standalone
-elementary circuit implementing Eq. (176):
+elementary circuit implementing Eq. (177):
 
   `|ξ⟩ |φ_{F̂}⟩ |0⟩^{⊗ 6 w L} ↦ |ξ⟩ |0⟩^{⊗ 2 R w} ⊗_{τ=1}^L |φ_{F_{ξ,τ}}⟩^{⊗ 3}`
 
@@ -28,7 +28,7 @@ correction words).
 * `prop53_joint_preparation_binRouter`: concrete universal-constant specialisation using
   `BankD.binRouter` (`c_rt = 1`).
 * `prop53_joint_preparation_fixed`: concrete specialisation for a single fixed matrix `F̂`
-  (`Lx = 0`, Eq. (176)) with an explicit `≤ 2 R w + 1`-gate `X`-loader for corrections.
+  (`Lx = 0`, Eq. (177)) with an explicit `≤ 2 R w + 1`-gate `X`-loader for corrections.
 * `prop53_joint_preparation_abstract`: the proposition for any coherent copying and erasing of the
   registers (`CopyEraseSpec`). The two circuits contain no `T` or `T†` gates, and the
   copying circuit uses only the wires `CopyWire`. Beyond this the contract asks only for their
@@ -360,7 +360,7 @@ noncomputable def jpCirc
       (Circ.ofList (ldPar ++ ldRt).reverse))
 
 /-- Clean auxiliary state on `JPW`: all auxiliary and instruction registers are `0` (only `lab`,
-`par`, and `dst` may be nonzero; `par` and `dst` are specified separately in Eq. (176)). -/
+`par`, and `dst` may be nonzero; `par` and `dst` are specified separately in Eq. (177)). -/
 def CleanAux (z : Bits (JPW Lξ q L w R rt.k)) : Prop :=
   (jpW Lξ q L w R rt.k).Clean z ∧
   (∀ p, z ((jpW Lξ q L w R rt.k).pI p) = false) ∧
@@ -944,7 +944,7 @@ lemma listFn_load_spec
       (fun _ _ => by simp [enRW, dstW, jpW, Wires.yW])
 
 /-- The `3 L` prepared phase states on `dstW` for the selected program `ξ`:
-`phOp destPh * H_{dst} = ∏_{τ, d} (D_{F_{ξ,τ}} H_{dst(τ, d)})` (Eq. (176)). -/
+`phOp destPh * H_{dst} = ∏_{τ, d} (D_{F_{ξ,τ}} H_{dst(τ, d)})` (Eq. (177)). -/
 noncomputable def outPhaseStates : Op (JPW Lξ q L w R rt.k) :=
   phOp (fun z => ∑ τ : Fin L, ∑ d : Fin 3,
       zquad (blockQ (selMat outerOf grpOf posOf G (z ∘ labW Lξ q L w R rt.k) τ))
@@ -1568,7 +1568,7 @@ theorem prop53_joint_preparation_binRouter
   exact ⟨hres.1, hres.2.1, hres.2.2.2.1, hres.2.2.2.2.1, hres.2.2.2.2.2.1,
     hres.2.2.2.2.2.2.1, hres.2.2.2.2.2.2.2⟩
 
-/-- Explicit `X`-gate loader for a fixed packed matrix `F̂` (`Lx = 0`, Eq. (176)):
+/-- Explicit `X`-gate loader for a fixed packed matrix `F̂` (`Lx = 0`, Eq. (177)):
 loads the `2 R w + 1` classical correction bits of outcome `s` in `≤ 2 R w + 1` elementary
 `X` gates and `0` Toffoli gates. -/
 noncomputable def fixedCorrLoader
@@ -1680,7 +1680,7 @@ lemma validCorrLoader_fixed
       · simp only [listFn_nil, id, hz₁_b]
         exact (Bool.eq_false_iff.2 hb).symm
 
-/-- This result holds under the hypotheses of `Graded.Supply.JointPrep.prop53_joint_preparation_fixed`. **Proposition 6.3 for a single fixed matrix `F̂`** (`Lx = 0`, Eq. (176)):
+/-- This result holds under the hypotheses of `Graded.Supply.JointPrep.prop53_joint_preparation_fixed`. **Proposition 6.3 for a single fixed matrix `F̂`** (`Lx = 0`, Eq. (177)):
 the correction loader is built in (`≤ 2 R w + 1` elementary `X` gates, `0` Toffoli gates), so
 apart from reading and erasing `O(R)` parity and routing instruction bits (`ldPar`, `ldRt`),
 preparation of the `3 L` phase states uses `O(R w)` elementary operations and auxiliary qubits. -/

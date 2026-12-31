@@ -12,7 +12,7 @@ import GradedSynthesis.Round.FinCore
 * `KL_le_Mk`: for `l ≥ 4095`, at the last internal level each colour has `M_k = D_k²/s_k = 2^{MkExp l}`
   alternatives, and `K = 21 b² ≤ M_k`; also `D_k ≤ M_k` and `√d ≤ b D_k` (`Dk_le_Mk`,
   `sqrt_d_le_b_Dk`).
-* `lookup_split`: **the exact split (186)**. For `M = 2^r` strings of `1 ≤ K ≤ M` bits, the least `a`
+* `lookup_split`: **the exact split (187)**. For `M = 2^r` strings of `1 ≤ K ≤ M` bits, the least `a`
   with `M ≤ 2K·4^a` gives `μ = 2^a` low indices; both widths `M/μ` and `μK` have square at most
   `2MK`, so `w = max (M/μ, μK) ≤ √(2MK)`.
 -/
@@ -94,9 +94,9 @@ theorem KL_le_Mk (hl : 4095 ≤ l) : KL l ≤ 2 ^ MkExp l := by
     _ = 2 ^ (5 + 2 * bexp l) := by rw [pow_add]
     _ ≤ 2 ^ MkExp l := Nat.pow_le_pow_right (by norm_num) (by omega)
 
-/-! ### The exact split (186) -/
+/-! ### The exact split (187) -/
 
-/-- **The exact split (186).** For `M = 2^r` strings of `K` bits with `1 ≤ K ≤ M`, the least `a`
+/-- **The exact split (187).** For `M = 2^r` strings of `K` bits with `1 ≤ K ≤ M`, the least `a`
 with `M ≤ 2K·4^a` (`μ = 2^a` low indices) gives high width `M/μ = 2^{r-a}` and low width `μK`,
 both with square at most `2MK`. -/
 theorem lookup_split (r K : ℕ) (hK : 1 ≤ K) (hKM : K ≤ 2 ^ r) :

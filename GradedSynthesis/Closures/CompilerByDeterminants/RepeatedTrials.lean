@@ -12,7 +12,7 @@ describe such an algorithm by its truncations, in which each loop has at most `m
 * `continues_stagesXL`: this holds for the choice of the bases, the rounding of the leaves and the
   successive corrections.
 * `pairSearch`, `pairs_le`: the expected number of pairs of bases we sample for one program is at
-  most the right-hand side of Eq. (252).
+  most the right-hand side of Eq. (253).
 * `trials`, `trials_le`: for fixed bases we need at most two trials on average to round the leaves.
 -/
 
@@ -336,7 +336,7 @@ lemma nodes_eq_sum (l : ℕ) : ∀ h : ℕ, (nodes l h : ℝ) =
 /-- The dimension `z_ℓ` of the matrices at depth `ℓ`. -/
 def zdim (l ℓ : ℕ) : ℕ := (shp l).dim (kk l + 1 - ℓ)
 
-/-- **Eq. (252)**: for a target `A` with `‖A‖ ≤ c`, the expected number of pairs of bases
+/-- **Eq. (253)**: for a target `A` with `‖A‖ ≤ c`, the expected number of pairs of bases
 we sample for one program is at most `2 ∑_{ℓ=0}^{k} (d/z_ℓ)² ≤ 2 (k + 1) (d/z_k)²`, `d = 2^l`, for
 every number `m` of repetitions we allow. -/
 theorem pairs_le (hP : SeedProb F hl) (m : ℕ) {A : Mat (shp l) (kk l + 1)}

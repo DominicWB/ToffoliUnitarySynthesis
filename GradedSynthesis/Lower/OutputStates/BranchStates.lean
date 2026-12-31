@@ -6,10 +6,10 @@ import GradedSynthesis.Lower.OutputStates.NumberOfStates
 Section 10.1 of the paper for adaptive circuits. For a family of circuits approximating every
 `U ∈ U(N)` to diamond-norm error `ε ≤ 1/2`, apply the circuit for `U` to one half of a maximally
 entangled state. On some branch the normalised output has squared overlap at least `1 - ε/2` with
-`|Φ_U⟩`, Eq. (289), so the normalised branch outputs form a set as in Lemma 10.1.
+`|Φ_U⟩`, Eq. (290), so the normalised branch outputs form a set as in Lemma 10.1.
 
 * `normState`, `overlap_normState`: the normalised output state of a branch and its overlaps.
-* `exists_branch_state`: the branch of Eq. (289).
+* `exists_branch_state`: the branch of Eq. (290).
 * `serving_card_log`: a finite set of matrices whose normalised states serve every unitary has at least
   `2^{N² log₂(1/ε)/4 - N}` elements.
 * `number_of_branch_states`: the same bound for the normalised branch states, up to phase, of the family.
@@ -67,7 +67,7 @@ end Norm
 
 variable {N : ℕ} {ε : ℝ}
 
-/-- **A good branch for the maximally entangled input**, Eq. (289): if a circuit approximates `U` to
+/-- **A good branch for the maximally entangled input**, Eq. (290): if a circuit approximates `U` to
 diamond-norm error `ε`, the normalised output of some branch of nonzero probability has squared
 overlap at least `1 - ε/2` with the ideal output. -/
 theorem exists_branch_state (hN : 0 < N) (a : AdaptiveCircuit N) {U : Matrix (Fin N) (Fin N) ℂ}

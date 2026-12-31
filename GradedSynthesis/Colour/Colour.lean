@@ -4,7 +4,7 @@ import GradedSynthesis.Colour.Refl
 # One complete colour operation of the last internal level
 
 `colT Uf t`: the four-scale colour operation `execOp (pieceW4 U t σ) a k` of Section 4.3,
-Eq. (64), selected over the label (the child family `Uf λ`), the four selector wires (the scale
+Eq. (65), selected over the label (the child family `Uf λ`), the four selector wires (the scale
 `σOf s`) and the two mode wires (direction `a`, enable `k`), on the colour wires.
 
 * `colT_eq`: for unitary children it is the enabled sign, three executions of the average in the

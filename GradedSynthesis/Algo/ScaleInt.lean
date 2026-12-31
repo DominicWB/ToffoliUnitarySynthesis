@@ -9,7 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 The compiler of Theorem 2.2 (Section 9) starts from the dyadic scale
 `c̃ = ⌊2s · 2^{p+17}⌋ / 2^{p+17}` (`Algo.ctil`) with `s = sin(π/6434)` (`Precision.sAmp`,
-Eq. (259)). This file computes the numerator of `c̃` exactly, with integer arithmetic only, and
+Eq. (260)). This file computes the numerator of `c̃` exactly, with integer arithmetic only, and
 charges the computation in bit operations.
 
 **The polynomial.** Put `y* = 2s = 2 sin(π/(2·3217))`. The recurrence `r₀ = 1`, `r₁ = y`,

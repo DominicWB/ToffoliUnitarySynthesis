@@ -26,7 +26,7 @@ the compiler of Theorem 2.2 (`InMat`, `DyC`): every entry has dyadic real and im
   (`Algo/ListX.lean`) with at most `r` trials.
 * **`prop72X`** (Proposition 8.2(i)). Assume `l ≥ 4095`, `P ≥ 1` and a raw complex dyadic
   matrix `M` with `‖M.val‖ ≤ 2⁻¹⁰`. Every returned list consists of `P` programs with the
-  exact numerators of their clean blocks and of the targets `R_1, …, R_P` satisfying Eq. (249)
+  exact numerators of their clean blocks and of the targets `R_1, …, R_P` satisfying Eq. (250)
   along the residual chain from the input target (`CorrW`); the procedure fails within `r`
   trials with probability at most `2^{−r}`; its expected bit cost, the alignment and the cap
   included, is at most `1204 ((2^l)^5 (P + |M| + 2))^{190} ≤ 1204 (2^l + P + |M| + 2)^{1140}`,
@@ -300,7 +300,7 @@ polynomial time.** Let `l ≥ 4095`, `d = 2^l` the root dimension, and `M` a com
 `d × d` matrix with `‖M‖ ≤ c = 2^{−10}`, given entrywise with input size `|M|`. For every number
 `P ≥ 1` of programs, the procedure `corrIn` (alignment at `E = Er l 0 |M|`, then the
 successive corrections with at most `r` trials):
-* returns only lists of `P` entries `(x_j, B_j, Y_j)` satisfying Eq. (249) along the residual
+* returns only lists of `P` entries `(x_j, B_j, Y_j)` satisfying Eq. (250) along the residual
   chain from the input target `R_0 = tgtIn M` (`CorrW`): `‖decBlock x_j − R_j‖ ≤ c/4`,
   `R_{j+1} = 2 (R_j − decBlock x_j)`, with the exact numerators `B_j` of the clean blocks at
   `E + 1` and `Y_j` of the targets `R_{j+1}` at `E`;

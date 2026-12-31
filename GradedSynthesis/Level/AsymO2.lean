@@ -1,7 +1,7 @@
 import GradedSynthesis.Level.AsymO1
 
 /-!
-# The operations of the root call: the sums (Eqs. (207)–(209))
+# The operations of the root call: the sums (Eqs. (208)–(210))
 
 The estimates of the operation bound of the root call, with all constants packaged
 existentially (`ex_sums`):
@@ -22,7 +22,7 @@ namespace Level
 
 open Prog Round Depth Pub Supply Bank
 
-/-- **The sums over the invocations, with one constant** (Eqs. (207)–(209)): the indicators, the
+/-- **The sums over the invocations, with one constant** (Eqs. (208)–(210)): the indicators, the
 decoders, the widths of the invocations and of the leaf-level calls, the polynomial terms of
 the time slots, and the routers. -/
 theorem ex_sums : ∃ A : ℕ, ∀ l, 4095 ≤ l →

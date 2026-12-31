@@ -3,7 +3,7 @@ import GradedSynthesis.Compile.Cost
 /-!
 # Theorem 2.2: certified sizes of the root targets that the compiler visits
 
-Sections 8.2 and 8.3 (bit lengths of the targets and residuals, Eqs. (248) and (249)). The compiler
+Sections 8.2 and 8.3 (bit lengths of the targets and residuals, Eqs. (249) and (250)). The compiler
 works on root targets `A_q = c X_q` over `ℛ = ℤ[ζ, 1/2]`: the input `A₀` and the residuals
 `A_{q+1} = 2 A_q − 2 B_q` of the accepted actual blocks `B_q`. The bit costs of
 `Exact.expected_bits` and `Compile.compiler_stages` are stated for root targets of given sizes

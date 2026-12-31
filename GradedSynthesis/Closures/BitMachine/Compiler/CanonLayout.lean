@@ -1063,7 +1063,7 @@ theorem decBlockC_within {F : Round.SeedFamily l} (hl : 4095 ≤ l)
 
 /-! ### Canonical balancing probability `absLocalProbC_polyWalshFamC` -/
 
-/-- Canonical relative tests (Eqs. (91)–(92)) on the node wires using `toIxC`. -/
+/-- Canonical relative tests (Eqs. (92)–(93)) on the node wires using `toIxC`. -/
 def RelOKC (hl : 4095 ≤ l) {h : ℕ}
     (V W : Op (Prog.DW (Depth.bexp l) (Round.hcL l) (Round.jcL l) (h + 1)))
     (A : Sec5.Mat (Round.shp l) (h + 1)) : Prop :=

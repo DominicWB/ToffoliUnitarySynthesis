@@ -7,7 +7,7 @@ For one terminal colour the supply runs with two triples (`H = 2`) that carry th
 `F x p c = f x p` (`twin f`). The selection label is the outer label together with the entry
 indicators (`labS`, on `L + q²` wires), and the selected matrix is
 `QS f (x, P) = Σ_p P_p · blockQ (f x p)`; on one-hot indicators of the entry `s` it is the matrix
-of the phase state (157) of `f x s`.
+of the phase state (158) of `f x s`.
 
 * `zquad_QS`, `destPh_twin`: the destination phase is the sum of the six phases `Q_{QS f}(y_{c,d})`.
 * `twin_slots`: **the supply's output is six pending phase states** of the same label-selected
@@ -226,7 +226,7 @@ lemma listOp_hY_twin : Circ.listOp W.hY = (slots.map W.slotH).prod := by
   refine List.Pairwise.map _ (fun a b hab => W.comm_slotH hab) ?_
   exact slots_nodup.imp id
 
-/-- **Six pending phase states** (Eq. (170) for two triples of identical data): the destination
+/-- **Six pending phase states** (Eq. (171) for two triples of identical data): the destination
 phase after the Hadamards is the nested product of the six pending phase states of the selected
 matrix, one on each slot; call `d` uses the pair `(0, d), (1, d)`. -/
 theorem twin_slots {Kc : Type*} (E : Matrix (Bits ι) Kc ℂ) :

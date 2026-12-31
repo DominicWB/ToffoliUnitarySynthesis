@@ -5,7 +5,7 @@ import GradedSynthesis.Analysis.TracePower
 
 The root test of Section 8 compares `‖B − A‖² ≤ c²/16` exactly. As a norm test it is sound and
 complete at the same radius `c/4`: `rootAcc_gapTest` gives `GapTest (c/4) (c/4)`, so it accepts
-every error up to the bound `c/4` of Eq. (41), including the boundary (`root_accepts_boundary`)
+every error up to the bound `c/4` of Eq. (42), including the boundary (`root_accepts_boundary`)
 and every error strictly between `7c/40` and `c/4` (`root_accepts_between`,
 `exists_between_accepted`). The trace-power test of `TPTest.gapTest_root` is complete only up to
 `7c/40`.

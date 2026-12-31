@@ -6,7 +6,7 @@ import GradedSynthesis.Round.Seeds
 The search tests both absolute child envelopes. The success proofs use `Fixed` (unitary bases
 and the operator envelope at internal nodes) and `LeafTau` (leaf Frobenius bound `2λ₀`).
 Here `λ₀` is the leaf scale in height notation. For `l ≥ 4095`, `Uni` and root norm at most
-`c = 2⁻¹⁰`, (91)–(92) imply this evidence by `fixed_leafTau_of_bal`.
+`c = 2⁻¹⁰`, (92)–(93) imply this evidence by `fixed_leafTau_of_bal`.
 
 * `tot_le_est`: `Σ_q |n_q| ≤ √(2b²) ‖A‖_F / g + 2b²` for `g > 0` and every draw;
 * `tot_le_384`, `lenOK_of_leafTau`: for `l ≥ 4095`, on the grid of the schedule (`g > λ/(128 √b)`) and with
@@ -40,7 +40,7 @@ def LeafTau (al : ℕ → ℝ) (t0 : ℝ) : (h : ℕ) → Bases sh cb h → Mat 
 
 /-! ### The leaf estimates -/
 
-/-- For `g > 0`, **the intermediate estimate of Eq. (135)**: `Σ_q |n_q| ≤ √(2b²) ‖A‖_F / g + 2b²` for every
+/-- For `g > 0`, **the intermediate estimate of Eq. (136)**: `Σ_q |n_q| ≤ √(2b²) ‖A‖_F / g + 2b²` for every
 rounding outcome. -/
 lemma tot_le_est {bexp : ℕ} (enc0 : Bits (Fin bexp) ≃ Fin sh.b) {g : ℝ} (hg : 0 < g)
     (A : Mat sh 0) (ω : LQ sh → Bool) :
@@ -173,7 +173,7 @@ lemma LeafTau.mono {al : ℕ → ℝ} {t0 t1 : ℝ} (ht : t0 ≤ t1) :
 /-! ### The success bound under the compiler's tests -/
 
 /-- For `l ≥ 4095` and `g = 2^{-m} ≤ lamS l 0 / (64√b)`, for a fixed tree with unitary bases,
-`‖A‖ ≤ a` at every internal node (`Fixed`, the absolute operator envelopes (99)), `τ_b ≤ 2λ` at
+`‖A‖ ≤ a` at every internal node (`Fixed`, the absolute operator envelopes (100)), `τ_b ≤ 2λ` at
 the leaves and the public colouring `ColL`, a fresh leaf draw gives an actual program with clean block within `c/4` of
 the target with probability at least `1/2`. -/
 theorem progBlock_within_abs {l : ℕ} (hl : 4095 ≤ l) {m : ℕ} {g : ℝ} (hg : g = (1 / 2 : ℝ) ^ m)
@@ -218,7 +218,7 @@ noncomputable def decBlock (hl : 4095 ≤ l) (x : FDesc F (kk l + 1)) : Mat (shp
   toIx (enc0L l) (encBL hl) (kk l + 1)
     ((Jw (WWL l) (DWL l))ᴴ * decU hl (kk l + 1) x * Jw (WWL l) (DWL l))
 
-/-- For `l ≥ 4095` on the scheduled grid, **the decoded root block of a generated description is the actual block of Eq. (104)**, for
+/-- For `l ≥ 4095` on the scheduled grid, **the decoded root block of a generated description is the actual block of Eq. (105)**, for
 every draw, when the tree satisfies the leaf Frobenius envelope. -/
 theorem decBlock_genD (hl : 4095 ≤ l) (S : STree F (kk l + 1)) (A : Mat (shp l) (kk l + 1))
     (hτ : LeafTau (alS l) (2 * lamS l 0) (kk l + 1) (basesT hl _ S) A)
@@ -255,7 +255,7 @@ end Decoded
 
 /-! ### The relative tests imply the compiler's tests -/
 
-/-- For `l ≥ 4095` and `h ≤ kk l + 1`, (92) and the parent envelope at `h` give `LeafTau` at `tauS l 0`. -/
+/-- For `l ≥ 4095` and `h ≤ kk l + 1`, (93) and the parent envelope at `h` give `LeafTau` at `tauS l 0`. -/
 theorem leafTau_of_balF {l : ℕ} (hl : 4095 ≤ l) :
     ∀ h ≤ kk l + 1, ∀ (B : Bases (shp l) (cbS l) h) (A : Mat (shp l) h),
       BalF (alS l) ((l + 1 : ℕ) : ℝ) h B A → tau ((shp l).dim h) A ≤ tauS l h →

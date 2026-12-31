@@ -327,7 +327,7 @@ section Cells
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
-/-- **The norm bounds of Lemma 5.2 for arbitrary signs** (Eqs. (91) and (92)). Let
+/-- **The norm bounds of Lemma 5.2 for arbitrary signs** (Eqs. (92) and (93)). Let
 `d = 2^l ≥ 2^4095`, `n_d = l + 1` and `z = 2^{u+β}`, `D = 2^u` with `√d ≤ z ≤ d` and
 `z/D = 2^β ≥ n_d^5`. Let `Q_L` and `Q_R` be the changes of basis of Eq. (A4) with `t = 2 n_d`, for
 two families of signs on any probability space which are independent of each other, each with

@@ -8,7 +8,7 @@ A program of the family of Proposition 3.1 is given by a pair of bases for every
 subdivide and by the rounded coefficients of every leaf. The coefficients of a leaf must fit into
 the leaf circuit: `Algo.X.WFDesc` states this for every leaf of a finite description. For the
 layout used by our compiler we show that the clean block of such a program is exactly the matrix
-obtained from its rounded leaves by Eq. (240) and the recursion of Lemma 4.2.
+obtained from its rounded leaves by Eq. (241) and the recursion of Lemma 4.2.
 
 * `asmTgtC`: the matrix whose recursive subdivision with the bases of the program gives its leaves;
 * `genDC_asmTgtC`: the program is recovered from its bases and this matrix;

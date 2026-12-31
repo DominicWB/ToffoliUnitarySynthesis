@@ -8,11 +8,11 @@ For `d = 2^l` with `l ≥ 4095` and the qubit layout of the schedule (`hcL`, `jc
 index):
 
 * `alS_eq`: `α_j = s_j/(4D_j) = 2^{-(jc + 2)}`;
-* `massOK_schedule`: for a tree passing the Frobenius test (92) and a root target with
+* `massOK_schedule`: for a tree passing the Frobenius test (93) and a root target with
   `‖A‖ ≤ c`, **every** draw on a grid `g = 2^{-m} ≤ λ/(64 √b)` fits its leaf intervals;
 * `progBlock_eq` assumes `Uni`, `ColL`, `BalF`, `‖A‖ ≤ c` and `g = 2^{-m} ≤ lamS l 0 / (64√b)`.
   For every draw the transported clean block of `progU4` equals the actual block
-  `Round.blk` of Eq. (104).
+  `Round.blk` of Eq. (105).
 * `progBlock_within` adds `Bal` to those hypotheses. For each fixed tree and target
   satisfying them, a fresh leaf draw gives clean-block error at most `c/4` with probability
   at least `1/2`, where `c = 2^{-10}`.
@@ -166,7 +166,7 @@ noncomputable def progBlock {l : ℕ} (hl : 4095 ≤ l) (m : ℕ) (g : ℝ)
       Jw (WW4 m (hcL l) (jcL l) (kk l + 1)) (DW (bexp l) (hcL l) (jcL l) (kk l + 1)))
 
 /-- For `l ≥ 4095`, `g = 2^{-m} ≤ lamS l 0 / (64√b)`, `Uni`, `ColL`, `BalF` and `‖A‖ ≤ 2⁻¹⁰`,
-the transported clean block equals the actual block of Eq. (104) on every draw. -/
+the transported clean block equals the actual block of Eq. (105) on every draw. -/
 theorem progBlock_eq {l : ℕ} (hl : 4095 ≤ l) {m : ℕ} {g : ℝ} (hg : g = (1 / 2 : ℝ) ^ m)
     (hgl : g ≤ lamS l 0 / (64 * Real.sqrt (shp l).b))
     (B : Bases (shp l) (cbS l) (kk l + 1)) (A : Mat (shp l) (kk l + 1))
@@ -179,7 +179,7 @@ theorem progBlock_eq {l : ℕ} (hl : 4095 ≤ l) {m : ℕ} {g : ℝ} (hg : g = (
     (massOK_schedule hl hg hgl B A hbalF hA ω)
 
 /-- For `l ≥ 4095`, for every fixed tree of unitary bases passing both balancing tests
-(91)–(92), whose colourings read the group bits, and every root target with `‖A‖ ≤ c = 2^{-10}`, a
+(92)–(93), whose colourings read the group bits, and every root target with `‖A‖ ≤ c = 2^{-10}`, a
 fresh independent leaf draw on a grid `g = 2^{-m} ≤ lamS l 0/(64 √b)` gives an actual program
 whose clean block is within `c/4` of the target with probability at least `1/2`. -/
 theorem progBlock_within {l : ℕ} (hl : 4095 ≤ l) {m : ℕ} {g : ℝ} (hg : g = (1 / 2 : ℝ) ^ m)

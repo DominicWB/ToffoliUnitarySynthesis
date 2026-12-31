@@ -6,7 +6,7 @@ import GradedSynthesis.Algo.XArith
 
 The compiler of Theorem 2.2 uses public scalars that depend only on `N`, `p`, the input size `S`
 and the number `l = q(N)` of data qubits: the dimensions and splits of the recursion
-(Section 5.3), the exponents and widths of Eq. (246), the grid exponent of Eq. (132) and the root
+(Section 5.3), the exponents and widths of Eq. (247), the grid exponent of Eq. (133) and the root
 exponent. Each is computed here in the counted monad `Exec.Cnt` by counted operations on natural
 numbers (`Gen/Core.lean`), with a value lemma identifying it with its definition and a cost
 lemma.
@@ -18,10 +18,10 @@ lemma.
   `k`, the split prefixes, `u_j`, `f(u)` and the group and intra-group bits `hcL = cbS` and
   `jcL` of the layout.
 * `EWC`, `EtC`, `dimEC`, `tgtWC`, `wTC`, `eStepC`, `wStepC`: the exponents and widths of
-  Eq. (246). The dimensions are powers of two, `dim h = 2^{dimE l h}` (`dim_shp_pow`), so that
+  Eq. (247). The dimensions are powers of two, `dim h = 2^{dimE l h}` (`dim_shp_pow`), so that
   `⌈log₂ dim h⌉ = dimE l h` (`clog_dim`).
 * **`gridC`**, **`gridC_val`**: the grid exponent `gridExp l`, defined by choice in the window
-  `X/2 < 2^{−g} ≤ X`, `X = λ_{k+1}/(64 √b)` (Eq. (132)). The window satisfies `X² = 2^{−y}` with
+  `X/2 < 2^{−g} ≤ X`, `X = λ_{k+1}/(64 √b)` (Eq. (133)). The window satisfies `X² = 2^{−y}` with
   `y = log₂ b + 32 + 2 ∑_{j ≤ k} f(u_j) − ∑_{j ≤ k} u_j − 4 (k + 1)` (`gridX_sq`); comparing
   squares, `g = ⌈y/2⌉` lies in the window (`gG_spec`), and at most one power of two does
   (`grid_unique`), so `gridExp l = ⌈y/2⌉` (`gridExp_eq`).
@@ -245,7 +245,7 @@ def jcC (l h : ℕ) : Cnt ℕ := do
 /-- **The counted intra-group bits are `jcL l h`.** -/
 @[simp] lemma jcC_val (l h : ℕ) : (jcC l h).val = jcL l h := by simp [jcC, jcL]
 
-/-! ### Exponents and widths of the compiler (Eq. (246)) -/
+/-! ### Exponents and widths of the compiler (Eq. (247)) -/
 
 /-- **The counted word exponent** `EW = 8 (l + 1)²`. -/
 def EWC (l : ℕ) : Cnt ℕ := do
@@ -330,7 +330,7 @@ def wTC (l Er h : ℕ) : Cnt ℕ := do
 /-- **The counted width of the targets is `wT l E_r h`.** -/
 @[simp] lemma wTC_val (l Er h : ℕ) : (wTC l Er h).val = wT l Er h := by simp [wTC, wT]
 
-/-- **The counted exponent step of the actual blocks** (Eq. (246)). -/
+/-- **The counted exponent step of the actual blocks** (Eq. (247)). -/
 def eStepC (l h e : ℕ) : Cnt ℕ := do
   let W ← EWC l
   let cb ← cbC l h
@@ -389,7 +389,7 @@ lemma wTailC_val (W cb jc z e w : ℕ) : (wTailC W cb jc z e w).val =
     2 * W + (2 ^ cb * (3 * max w (e + (jc + 1)) + 3 * (z + 1) + 17) + 11) + 4 + 2 * z := by
   simp [wTailC, Gen.pow2C_val]
 
-/-- **The counted width step of the actual blocks** (Eq. (246)). -/
+/-- **The counted width step of the actual blocks** (Eq. (247)). -/
 def wStepC (l h e w : ℕ) : Cnt ℕ := do
   let W ← EWC l
   let cb ← cbC l h
@@ -403,7 +403,7 @@ def wStepC (l h e w : ℕ) : Cnt ℕ := do
   simp only [wStepC, val_bind, EWC_val, cbC_val, jcC_val, addN_val, dimEC_val, wTailC_val, wStep,
     clog_dim, clog_two_dim]
 
-/-! ### The grid exponent (Eq. (132)) -/
+/-! ### The grid exponent (Eq. (133)) -/
 
 /-- `(∑_{j<n} u_j, ∑_{j<n} f(u_j))`, counted. -/
 def sumUFC (l : ℕ) : ℕ → Cnt (ℕ × ℕ)
@@ -427,7 +427,7 @@ def gY (l : ℕ) : ℕ := bexp l + 32 + 2 * sumF l (kk l + 1) - (sumU l (kk l + 
 /-- The grid exponent `⌈y/2⌉`. -/
 def gG (l : ℕ) : ℕ := (gY l + 1) / 2
 
-/-- **The counted grid exponent** (Eq. (132)): `⌈y/2⌉` with
+/-- **The counted grid exponent** (Eq. (133)): `⌈y/2⌉` with
 `y = log₂ b + 32 + 2 ∑ f(u_j) − ∑ u_j − 4 (k + 1)`. -/
 def gridC (l : ℕ) : Cnt ℕ := do
   let k ← kkC l
@@ -504,7 +504,7 @@ lemma gridX_sq (l : ℕ) : gridX l ^ 2 * 2 ^ gY l = 1 := by
 lemma gG_bounds (l : ℕ) : gY l ≤ 2 * gG l ∧ 2 * gG l < gY l + 2 := by
   unfold gG; omega
 
-/-- **The computed grid exponent lies in the window** `X/2 < 2^{−g} ≤ X` of Eq. (132). -/
+/-- **The computed grid exponent lies in the window** `X/2 < 2^{−g} ≤ X` of Eq. (133). -/
 lemma gG_spec (l : ℕ) :
     gridX l / 2 < (2⁻¹ : ℝ) ^ gG l ∧ (2⁻¹ : ℝ) ^ gG l ≤ gridX l := by
   have hX := gridX_pos l
@@ -547,7 +547,7 @@ lemma grid_unique {X : ℝ} {g g' : ℕ} (h1 : X / 2 < (2⁻¹ : ℝ) ^ g)
 theorem gridExp_eq (l : ℕ) : gridExp l = gG l :=
   grid_unique (grid_spec l).1 (grid_spec l).2 (gG_spec l).1 (gG_spec l).2
 
-/-- **The counted grid exponent is the grid exponent** `gridExp l` of Eq. (132). -/
+/-- **The counted grid exponent is the grid exponent** `gridExp l` of Eq. (133). -/
 @[simp] theorem gridC_val (l : ℕ) : (gridC l).val = gridExp l := by
   rw [gridC_val', gridExp_eq]
 
@@ -1284,7 +1284,7 @@ lemma gridC_cost_le (l : ℕ) : (gridC l).cost ≤ 80 * vS l := by
   rw [e]
   omega
 
-/-- **The bit growth of one step of the exponents** (Eq. (246)): `eStep < 2^{Z + l + 14}` for
+/-- **The bit growth of one step of the exponents** (Eq. (247)): `eStep < 2^{Z + l + 14}` for
 `e < 2^Z`. -/
 lemma eStep_lt {l h e Z : ℕ} (he : e < 2 ^ Z) (hZ : zS l ≤ Z) :
     eStep l h e < 2 ^ (Z + l + 14) := by

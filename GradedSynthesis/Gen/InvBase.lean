@@ -8,7 +8,7 @@ import GradedSynthesis.Gen.BasicReg
 The description (`Gen.Prg CRule ℕ`) of an invocation at height `h + 1` mirrors its circuit
 `Level.invC` (Sections 7.2–7.5): every gate list of the circuit becomes a gate block, every
 sequence a sequence, the chain of the time slots (`Colour.chainX`) a chain of sequences, and the
-consumption of the packed phase state (Eq. (159)) one consumption node `Prg.feed` whose correction
+consumption of the packed phase state (Eq. (160)) one consumption node `Prg.feed` whose correction
 rule is `CRule.ofAbs` (Gen/CRule.lean). This file collects the generic pieces:
 
 * `circ_seq`, `circ_gates`, `circ_gates_map`: the expansion of sequences and gate blocks;
@@ -306,7 +306,7 @@ lemma feedR_val_eq (hr : ∀ i : Fin m, (rN i).val = f (r i))
 
 /-- **The counted consumption node expands to the consumption relabelled**: the consumption of
 the phase state on the register `r` for the data register `o'` with the word-register correction
-of the loader of `Q` (Eq. (160) with the reads of Eq. (221)). -/
+of the loader of `Q` (Eq. (161) with the reads of Eq. (222)). -/
 theorem feedR_val (hr : ∀ i : Fin m, (rN i).val = f (r i))
     (ho' : ∀ i : Fin m, (oN i).val = f (o' i))
     (hx : xR.val = CRule.ofAbs f Lr Lc Li m Q g C wd aux c c₀ o) :

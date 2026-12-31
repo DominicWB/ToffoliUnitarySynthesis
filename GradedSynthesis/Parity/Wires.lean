@@ -5,7 +5,7 @@ import GradedSynthesis.Parity.Code
 /-!
 # Wires, registers and gate lists of the selected triple decoder
 
-The decoder of Eq. (170) is stated for a *triple template*: `H` triples `c` with widths `w c`;
+The decoder of Eq. (171) is stated for a *triple template*: `H` triples `c` with widths `w c`;
 for each `c` and each member `(i, j)` of a square group (`i, j : Fin q`) a matrix
 `F x (i, j) c ∈ 𝔽₂^{w_c × w_c}` that may depend on an outer preserved label `x`.
 

@@ -320,7 +320,7 @@ theorem noToffoli_expandTof (c : Circ ι) : (expandTof c).NoToffoli := by
 /-- **The expansion implements the same logical operator**: for any finite wire set `ι` and
 finite logical index type `K` with decidable equality, any embedding `E` and logical matrix `V`,
 if `c` implements `V` on `E` (`Implements`: every complete record acts as `γ_h V`, `γ_h ≥ 0`,
-`∑ γ_h² = 1`; Theorem 2.1's record criterion in Eq. (38)), then so does `expandTof c`.
+`∑ γ_h² = 1`; Theorem 2.1's record criterion in Eq. (39)), then so does `expandTof c`.
 (The same amplitudes witness it, since the record maps agree by `recs_expandTof`.) -/
 theorem implements_expandTof [Fintype ι] {K : Type*} [Fintype K] [DecidableEq K] {c : Circ ι}
     {E : Matrix (Bits ι) K ℂ} {V : Matrix K K ℂ} (h : Implements c E V) :

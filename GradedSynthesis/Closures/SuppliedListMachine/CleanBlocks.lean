@@ -5,7 +5,7 @@ import GradedSynthesis.Closures.SuppliedListMachine.Unpack
 
 For a program of the family of Proposition 3.1 we calculate its clean block exactly. We read the
 bases and the leaves of the program, then combine the blocks from the leaves to the root with
-Eq. (240). All entries are complex dyadic numbers.
+Eq. (241). All entries are complex dyadic numbers.
 
 * `leafMat_eq`: the matrices of the leaves are the blocks at the leaves;
 * `cleanBlock`, `cleanBlock_toOpFin`: the clean block as a matrix of dyadic numbers;

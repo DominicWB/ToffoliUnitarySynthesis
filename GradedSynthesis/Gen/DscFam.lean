@@ -15,7 +15,7 @@ computed from **counted families** of annotated programs on the ranks of the lab
   programs on the external label: it computes `RtSel.rootDesc (RtSel.labRt L xs)` (row part of
   `L − ⌊L/2⌋` bits, column part of `⌊L/2⌋` bits);
 * `childF`, **`rep_childF`**: the family of the child calls of a time slot of an invocation: it
-  computes `IChild.childDesc` (Eq. (221)), the child being selected by the counted compact table
+  computes `IChild.childDesc` (Eq. (222)), the child being selected by the counted compact table
   `kidC` of the colour of the slot or of the reversed slot;
 * `leafDR`, **`leafDR_val`**: the bits of the leaf strings of a family at height zero, the data
   of the leaf-level call in the form required by `PrgLeaf.leafCR_val_leafC`.

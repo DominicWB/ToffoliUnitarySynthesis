@@ -384,7 +384,7 @@ open Walsh
 
 variable {l u β : ℕ}
 
-/-- **Lemma 5.2, the norm bounds** (Eqs. (91) and (92)): for every complex matrix `A`, two
+/-- **Lemma 5.2, the norm bounds** (Eqs. (92) and (93)): for every complex matrix `A`, two
 independent changes of basis give a block array in which every block satisfies
 `‖Ã_ij‖ ≤ (16/√D) ‖A‖` and `τ(Ã_ij) ≤ ((1 + 1/n_d)/√D) τ(A)` with probability at least `11/16`,
 where `τ` is the Frobenius norm divided by the square root of the dimension. -/

@@ -89,7 +89,7 @@ def childB (Li Ln hc n c cb : ℕ) : ℕ :=
 
 variable {R : PlanR} {P : Plan l}
 
-/-- **The cost of the child family of a time slot** (Eq. (221)): the cost of the parent family at
+/-- **The cost of the child family of a time slot** (Eq. (222)): the cost of the parent family at
 the parts of the child label (at most `cd`) **plus the overhead** `childB`. -/
 theorem childF_cost_le (hR : R.OK P) {Z c cd : ℕ} (h Lr Lc Li : ℕ) (d : Fam F (h + 1))
     (i : Fin (2 ^ hcL l h)) (r cc y v : ℕ) (hC : R.CostAt P c h)

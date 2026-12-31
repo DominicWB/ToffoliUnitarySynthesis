@@ -8,8 +8,8 @@ state `|τ_{s_j}⟩` with the sign of this gate. `branch_injection_signs` proves
 choice of the signs, in particular for this one: since `T† = S† T`, a change of the sign of one
 state is a Clifford gate on the corresponding input of `L`.
 
-* `tauT_eq`: `|τ_±⟩ = T_± |+⟩` (Eq. (300)).
-* `branch_injection_signs`: Lemma 10.2, Eqs. (302) and (303), for any signs.
+* `tauT_eq`: `|τ_±⟩ = T_± |+⟩` (Eq. (301)).
+* `branch_injection_signs`: Lemma 10.2, Eqs. (303) and (304), for any signs.
 -/
 
 open Matrix
@@ -19,7 +19,7 @@ namespace Graded.Paper.Stabiliser
 open Lower hiding Gate24
 open GenModel DynCircGen Branch
 
-/-- **The magic states** (Eq. (300)): `|τ_±⟩ = T_± |+⟩`, with `T₊ = T` for the sign `false` and
+/-- **The magic states** (Eq. (301)): `|τ_±⟩ = T_± |+⟩`, with `T₊ = T` for the sign `false` and
 `T₋ = T†` for the sign `true`. -/
 theorem tauT_eq (σ : Bool) :
     tauT σ = (tGate σ ()).op *ᵥ fun _ : Bits Unit => (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) := by
@@ -94,7 +94,7 @@ and `T` circuit with `a` input qubits, `b` output qubits and `t` gates `T` or `T
 unnormalised linear map `K` is not zero. For all signs `σ`, in particular when `σ j` is the sign of
 the `j`th of these gates, there is a linear map `L` from `q = a + t` qubits to `b` qubits, chosen
 before the input, such that `L (|φ⟩ ⊗ |τ_{σ 1}⟩ ⊗ ⋯ ⊗ |τ_{σ t}⟩) = 2^{-t/2} K |φ⟩` for every input
-`|φ⟩` (Eq. (302)), and the Choi vector of `L` (Eq. (303)) is proportional to a stabiliser state on
+`|φ⟩` (Eq. (303)), and the Choi vector of `L` (Eq. (304)) is proportional to a stabiliser state on
 `b + q` qubits. -/
 theorem branch_injection_signs (p : PortionT a b) (ht : p.tCount = t) (hp : p.map ≠ 0)
     (σ : Fin t → Bool) :

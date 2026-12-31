@@ -4,14 +4,14 @@ import GradedSynthesis.Closures.BitMachine.Select.ExtRead
 /-!
 # The mode lookup of the binary selection as a list of gates that a program can write
 
-The selection of Eq. (40) looks up the mode for a label and a setting of the control register. The
+The selection of Eq. (41) looks up the mode for a label and a setting of the control register. The
 circuit reads the lookup table with the external table read of Section 7.5. We describe this lookup
 with lists of gates that our machine programs write: one decoder for the row of the label together
 with the setting, then the table read for the column.
 
 * `lookup`: the list of gates; `listFn_lookup`: it adds the mode to the two mode wires;
 * `implements_around`: the lookup before and after a selection with modes gives the selection of
-  Eq. (40);
+  Eq. (41);
 * `tof_lookup_le`, `length_lookup_le`: the costs of the lookup.
 -/
 
@@ -25,7 +25,7 @@ namespace Graded.Paper.SuppliedListMachine
 
 open Precision Precision.Bin
 
-/-- **The wires of the selection of Eq. (40)**: first the control register, the label and the target
+/-- **The wires of the selection of Eq. (41)**: first the control register, the label and the target
 wires, then the two mode wires, the temporaries of the lookup and those of the selection. -/
 abbrev SelWires (k L : ℕ) (R : Type) (t : ℕ) : Type := Precision.Bin.BW k L R t
 

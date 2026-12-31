@@ -258,7 +258,7 @@ end Lower
 
 /-! ### Headline statements with direct `Wb * Tb` product and uncoupled width -/
 
-/-- **Static five-generator version of Proposition 10.4 with simultaneous count, operation and width caps (Eqs. 316–318)**
+/-- **Static five-generator version of Proposition 10.4 with simultaneous count, operation and width caps (Eqs. 317–319)**
 for elementary adaptive circuits, directly asserting the pure product `c * (N² * ℓ) ≤ Wb * Tb`. -/
 def LowerStatementProduct : Prop :=
   ∃ c L₀ : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N → ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 →
@@ -284,7 +284,7 @@ def LowerStatementPaperModelProduct : Prop :=
       c * ((N : ℝ) ^ 2 * ell ε / Real.logb 2 (2 + N * ell ε) + ell ε) ≤ Gb ∧
       c * ((N : ℝ) ^ 2 * ell ε) ≤ Wb * Tb
 
-/-- **The lower bounds of Proposition 10.4 for Clifford+`T` circuits, with Eq. (318),** for fixed wires with `NoToffoli` and all three caps, directly
+/-- **The lower bounds of Proposition 10.4 for Clifford+`T` circuits, with Eq. (319),** for fixed wires with `NoToffoli` and all three caps, directly
 asserting the pure product `c * (N² * ℓ) ≤ Wb * Tb`. -/
 def LowerStatementCliffordTProduct : Prop :=
   ∃ c L₀ : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N → ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 →

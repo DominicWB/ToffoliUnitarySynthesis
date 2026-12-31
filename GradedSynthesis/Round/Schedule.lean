@@ -10,17 +10,17 @@ For `d = 2^l` with `l ≥ 4095` (`n = 1 + l ≥ 4096`):
   `R_h = D_{k-h} = 2^{u_{k-h}}` at height `h + 1`, so that a node at height `h + 1` sits at depth
   `j = k - h` and the root at height `k + 1` (`dim_shp`: `z = 2^{zexp}`, and `d` at the root).
 * `cbS`, `alS`, `lamS`, `aS`, `tS`: the colour bits `log s_j`, `α_j`, `λ`, `a` and `t` of
-  Eqs. (93), (97)–(98), (112) and (126) in height form; `scales`: they satisfy `Scales`
+  Eqs. (94), (98)–(99), (113) and (127) in height form; `scales`: they satisfy `Scales`
   (Sections 5.1–5.3).
-* `Bal`: the operator part (91) of the balancing test at every internal node; `fixed_of_bal`:
-  the operator envelopes (99) follow for unitary bases from it and `‖A‖ ≤ c` at the root.
+* `Bal`: the operator part (92) of the balancing test at every internal node; `fixed_of_bal`:
+  the operator envelopes (100) follow for unitary bases from it and `‖A‖ ≤ c` at the root.
 * `fl_schedule`: the union bound over all internal nodes is at most `1/2`
   (`(k+1) d² e^{-d^{51/100}} ≤ 1/2`).
 * `round_root`: **for every fixed tree of unitary bases passing the operator balancing test and
   every root target with `‖A‖ ≤ c = 2^{-10}`, a fresh independent leaf draw on a grid
   `0 < g ≤ lamS l 0 / (64 √b)` gives an actual root block within `c/4` of the target with
   probability at least `1/2`.**
-* `exists_grid`: for `0 < X ≤ 1`, a power-of-two step in the window `(X/2, X]` of Eq. (132).
+* `exists_grid`: for `0 < X ≤ 1`, a power-of-two step in the window `(X/2, X]` of Eq. (133).
 -/
 
 open Matrix
@@ -133,7 +133,7 @@ lemma dim_shp {l : ℕ} (hl : 4095 ≤ l) :
 
 variable {sh : Shape} {cb : ℕ → ℕ}
 
-/-- The operator part (91) of the balancing test at every internal node:
+/-- The operator part (92) of the balancing test at every internal node:
 `‖(V A W†)_c‖ ≤ 16 ‖A‖ / √R` for all cells `c`. -/
 def Bal (al : ℕ → ℝ) : (h : ℕ) → Bases sh cb h → Mat sh h → Prop
   | 0, _, _ => True
@@ -142,7 +142,7 @@ def Bal (al : ℕ → ℝ) : (h : ℕ) → Bases sh cb h → Mat sh h → Prop
 
 /-- Under the hypotheses of `fixed_of_bal`, assume positive `α` and `α √R a_h = 16 a_{h+1}`
 below `K`. For a subtree of height at most `K`, `Uni`, `Bal` and the operator bound at its
-root imply `Fixed`, including (99) at every internal node. -/
+root imply `Fixed`, including (100) at every internal node. -/
 theorem fixed_of_bal {al aH : ℕ → ℝ} {K : ℕ} (hal : ∀ h < K, 0 < al h)
     (hrel : ∀ h < K, al h * Real.sqrt (sh.R h) * aH h = 16 * aH (h + 1)) :
     ∀ h ≤ K, ∀ (B : Bases sh cb h) (A : Mat sh h), Uni h B → Bal al h B A → ‖A‖ ≤ aH h →
@@ -261,7 +261,7 @@ theorem round_root {l : ℕ} (hl : 4095 ≤ l) {g : ℝ} (hg : 0 < g)
   rw [lamS_root] at h1
   linarith
 
-/-- For `0 < X ≤ 1`, a power-of-two step in the window `(X/2, X]` (Eq. (132)). -/
+/-- For `0 < X ≤ 1`, a power-of-two step in the window `(X/2, X]` (Eq. (133)). -/
 lemma exists_grid {X : ℝ} (hX : 0 < X) (hX1 : X ≤ 1) : ∃ m : ℕ, X / 2 < 2⁻¹ ^ m ∧ 2⁻¹ ^ m ≤ X := by
   classical
   have hex : ∃ m : ℕ, (2⁻¹ : ℝ) ^ m ≤ X := by

@@ -21,7 +21,7 @@ any candidate of the sampler is admissible). Leaves (Section 5.4): `leaf_contr`,
 admissible leaf target is a contraction (it is the exact block of the leaf circuit).
 
 Schedule (the scales, the grid `g`, `min λ ≥ n^{-C₃}` and a sufficiently large `d`): `g_le`
-(`g p_{wL} ≤ βλ_w/√z_w`, as in Eq. (143)), `early_sum` and `late_sum` (the two sums of the error
+(`g p_{wL} ≤ βλ_w/√z_w`, as in Eq. (144)), `early_sum` and `late_sum` (the two sums of the error
 budget of that construction's schedule, in units of `βλ_w`), `pil_small` (at a late height the pilot
 allowance `H` satisfies `2^{-H} ≤ e^{-2n²}`: the last allowed trial is kept with negligible
 probability), `pf_small` (`p_h ≤ e^{-n²}`), and the root budget `root_budget` (`5δ₀ + C₇βλ₀ ≤ 7c/40`
@@ -48,7 +48,7 @@ variable (sh : Shape)
 /-- Public parameters of the fixed-error analysis: root height `L`, `n = 1 + log₂ d`, the operator
 and Frobenius scales `a`, `λ` (indexed by height), the rounding constant `β`, the height `hE` from
 which on the levels belong to the prefix (depths `j ≤ J`), the root amplitude `c`, and the
-admissibility predicate (`‖A‖ ≤ a` and `τ(A) ≤ μλ`, as in Eqs. (99) and (100)). -/
+admissibility predicate (`‖A‖ ≤ a` and `τ(A) ≤ μλ`, as in Eqs. (100) and (101)). -/
 structure Par where
   L : ℕ
   n : ℕ
@@ -61,7 +61,7 @@ structure Par where
 
 variable {sh}
 
-/-- The path scalar from height `H` down to height `h`: `∏_{h < i ≤ H} ς_i` (Eq. (142)). -/
+/-- The path scalar from height `H` down to height `h`: `∏_{h < i ≤ H} ς_i` (Eq. (143)). -/
 noncomputable def scal (D : Data sh) (H h : ℕ) : ℝ := ∏ i ∈ Finset.Ioc h H, D.ς i
 
 variable (sh) in

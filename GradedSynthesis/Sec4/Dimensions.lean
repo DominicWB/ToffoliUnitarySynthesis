@@ -15,13 +15,13 @@ dimension `d = 2^l` with `l ≥ 4095`, put `n = l + 1`. The depth increases from
 `0`, to the last internal level, at depth `k`; the leaves have depth `k + 1`.
 
 * `Depth.bexp l`: the leaf dimension is `b = 2^{⌈5 log₂ n⌉} = 2^{bexp l}`.
-* `Depth.LL l = ⌊49 l / 100⌋`, `Depth.kk l = ⌊log₂ (1 + L / 36)⌋` (Eqs. (121) and (122)).
+* `Depth.LL l = ⌊49 l / 100⌋`, `Depth.kk l = ⌊log₂ (1 + L / 36)⌋` (Eqs. (122) and (123)).
 * `Depth.pre l j = ⌊L (2^j - 1) / (2^k - 1)⌋`: the bits split off above depth `j ≤ k`.
 * `Depth.uu l j = log₂ D_j`: `pre (j + 1) - pre j` for `j < k`, and `l - L - bexp` at depth `k`.
-* `Depth.ff u = 8 + ⌈9 u / 14⌉`: the colour exponent for a split of `u` bits (Eq. (126)).
+* `Depth.ff u = 8 + ⌈9 u / 14⌉`: the colour exponent for a split of `u` bits (Eq. (127)).
 
 `Depth.Ratios k u` collects the numerical properties used by the error and resource estimates:
-`36 ≤ u₀ < 108` and `1.9 ≤ u_{j+1} / u_j ≤ 2.09` for `j < k` (Lemma 5.3, Eq. (130)).
+`36 ≤ u₀ < 108` and `1.9 ≤ u_{j+1} / u_j ≤ 2.09` for `j < k` (Lemma 5.3, Eq. (131)).
 `Depth.ratios` proves them for `uu l`, including the final split. `Depth.sum_uu`: the exponents
 telescope exactly to `l - bexp l`. `Depth.gap`: the integer form
 `1400 (f_j + f_{j+1}) ≤ 2781 u_j + 25200` of the gap used by the packing and work estimates.
@@ -103,7 +103,7 @@ lemma ff_lt (u : ℕ) : 14 * ff u ≤ 9 * u + 125 := by unfold ff; omega
 lemma ff_mono {u v : ℕ} (h : u ≤ v) : ff u ≤ ff v := by unfold ff; omega
 
 /-- **The gap between two consecutive colour exponents and the split**, used in Eqs. (C16) and
-(213): `1400 (f_j + f_{j+1}) ≤ 2781 u_j + 25200`. -/
+(214): `1400 (f_j + f_{j+1}) ≤ 2781 u_j + 25200`. -/
 theorem gap {u v : ℕ} (h : 100 * v ≤ 209 * u) :
     1400 * (ff u + ff v) ≤ 2781 * u + 25200 := by
   have h1 := ff_lt u
@@ -346,7 +346,7 @@ lemma uu_zero (hl : 4095 ≤ l) : 36 ≤ uu l 0 ∧ uu l 0 < 108 := by
     push Not at hc
     nlinarith
 
-/-- **The ratio bounds of Eq. (130)**, including the final split, for every `l ≥ 4095`. -/
+/-- **The ratio bounds of Eq. (131)**, including the final split, for every `l ≥ 4095`. -/
 theorem ratios (hl : 4095 ≤ l) : Ratios (kk l) (uu l) := by
   obtain ⟨h0, h1⟩ := uu_zero hl
   have hk := five_le_kk hl

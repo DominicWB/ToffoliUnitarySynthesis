@@ -6,7 +6,7 @@ import GradedSynthesis.Gen.InvCost
 Cost bounds of the parts of the description of an invocation outside the supply stage and the
 time slots, for counted families whose evaluations on the ranks used cost at most `cn`:
 
-* `readC`, `wordC`, `wordR_cost_le`: a basis word around its seed load (Eq. (221));
+* `readC`, `wordC`, `wordR_cost_le`: a basis word around its seed load (Eq. (222));
 * `gPreGR_cost_le'`, `gPostGR_cost_le'`, `nodeLocC`, `nodeR_cost_le`: the node wrapper without
   its words and its core;
 * `modeR_cost_le`, `prepC`, `gPrepR_cost_le'`: the enable gates and the label preparation.

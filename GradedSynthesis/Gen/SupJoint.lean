@@ -2,7 +2,7 @@ import GradedSynthesis.Gen.BasicCode
 import GradedSynthesis.Supply.Joint
 
 /-!
-# Counted generation of the supply of three phase states (Section 6.3, Eqs. (169), (170))
+# Counted generation of the supply of three phase states (Section 6.3, Eqs. (170), (171))
 
 The registers of the supply are placed by an injective map `W.e : Reg L q H w → ι`
 (`Supply.Wires`); a numbering `f` of the wires is computed on the ranks (`Rk`) of the registers

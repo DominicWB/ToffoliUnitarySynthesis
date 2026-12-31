@@ -11,10 +11,10 @@ register), the circuit of Section 9 is determined by the `P = 2^{k+1}` program d
 * `ampOf K N p xs`: its logical unitary, the amplified word of Lemma 9.2 (`r = 3217`) around the
   two-coin selection of the programs `xs j`, on the data `Fin (qOf N)` and the persistent work
   `AncW K N p` (program work, index and coins, mode bits, failure flag);
-* `initT p c̃ M`: the initial target `A₀ = c̃ (1 − ρ) M̄` of Eq. (261), `ρ = 2^{−p−6}`, with `M̄`
+* `initT p c̃ M`: the initial target `A₀ = c̃ (1 − ρ) M̄` of Eq. (262), `ρ = 2^{−p−6}`, with `M̄`
   the identity padding of `M`;
 * `Accepted K N p A₀ xs`: program `j` has its actual block within `c/4` of the residual target
-  `A_j` of Eq. (30), the targets being computed from the **actual** blocks of the earlier
+  `A_j` of Eq. (31), the targets being computed from the **actual** blocks of the earlier
   programs;
 * `Sound K C p M U₀ xs`: some selection circuit `cs` gives, through the amplified word `cAmp cs`,
   a circuit witness (`witOf`) whose logical unitary **is** `ampOf K N p xs`, which satisfies the
@@ -56,13 +56,13 @@ noncomputable def ampOf (N p : ℕ) (xs : ℕ → K.Desc (Fin (qOf N))) :
     (Vop (D := Fin (qOf N)) (w := wN K N) (k := kOf p) fun y => K.unit (xs (progIdx y)))
     (Jt (D := Fin (qOf N)) (w := wN K N) (tz (k := kOf p)))
 
-/-- **The initial target** `A₀ = c̃ (1 − ρ) M̄` of Eq. (261), `ρ = 2^{−p−6}`. -/
+/-- **The initial target** `A₀ = c̃ (1 − ρ) M̄` of Eq. (262), `ρ = 2^{−p−6}`. -/
 noncomputable def initT {N : ℕ} (p : ℕ) (ct : ℝ) (M : Matrix (Fin N) (Fin N) ℂ) :
     Op (Fin (qOf N)) :=
   ((ct * (1 - (2⁻¹ : ℝ) ^ (p + 6)) : ℝ) : ℂ) • padUnit (qOf N) M
 
 /-- **Accepted programs**: program `j < 2^{k+1}` has its actual block within `c/4` of the
-residual target `A_j` (Eq. (30)) computed from the actual blocks of the earlier programs. -/
+residual target `A_j` (Eq. (31)) computed from the actual blocks of the earlier programs. -/
 def Accepted (N p : ℕ) (A₀ : Op (Fin (qOf N))) (xs : ℕ → K.Desc (Fin (qOf N))) : Prop :=
   ∀ j < 2 ^ (kOf p + 1), ‖progBlock (K.unit (xs j)) -
     resid A₀ (fun i => progBlock (K.unit (xs i))) j‖ ≤ cRad / 4
@@ -146,7 +146,7 @@ theorem sound_of_soundAt {C : ℝ} {N p : ℕ} {M U₀ : Matrix (Fin N) (Fin N) 
 /-- **Soundness for a specified selection circuit** (Section 9, Theorem 2.2). Assume `N ≥ 2`, `p ≥ 1` and `M` within `ρ = 2^{−p−6}` of a unitary. Let `cs` be any
 elementary circuit on the wires of the selection and `t` temporaries that implements the coherent
 selection with modes of the programs `xs (progIdx y)` and meets the selection bounds of `K`
-(Eqs. (42)–(43) with the constant `K.C`). For a scale `c̃ ∈ [(1 − ρ) 2s, 2s]` and programs
+(Eqs. (43)–(44) with the constant `K.C`). For a scale `c̃ ∈ [(1 − ρ) 2s, 2s]` and programs
 accepted along the residual chain started at `initT p c̃ M`, its amplified word `cAmp cs` is sound
 at `cs` (`SoundAt`) with the constant `Upper.Kup`. The selection `hsel` enters only through that
 constant. -/

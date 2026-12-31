@@ -5,10 +5,10 @@ import GradedSynthesis.Algo.CompileK
 import GradedSynthesis.Algo.ScaleInt
 
 /-!
-# The initial target, executed (Section 9, Eq. (261))
+# The initial target, executed (Section 9, Eq. (262))
 
 The compiler of Theorem 2.2 starts from the initial target `A₀ = c̃ (1 − 2^{−p−6}) Pad(M)` of
-Eq. (261), relabelled to the data index `I = Ix (shp l) (k + 1)` of the layout at `l = q(N)`
+Eq. (262), relabelled to the data index `I = Ix (shp l) (k + 1)` of the layout at `l = q(N)`
 through the explicit interface (`Algo.trX`: the numbering `eDataX = σXF` of the data wires by
 their ranks, `Round.eDataX_fin`). This file computes its numerators at any exponent
 `E ≥ E₀ = 2p + 23 + S` in the order of the ranks of `I`.

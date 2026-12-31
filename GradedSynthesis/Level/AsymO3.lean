@@ -1,14 +1,14 @@
 import GradedSynthesis.Level.AsymO2
 
 /-!
-# The operations of the root call: the reads (Eqs. (208), (209), (227))
+# The operations of the root call: the reads (Eqs. (209), (210), (228))
 
 * `n_anSum_le`: the reads of the routing settings, `n · anSum ≤ C d²`: at depth `j` there are
   `N_a = O(w')` routing ancillas and `M ≤ 2^{I_j}` groups, and `n 2^{I_j} ≤ d`.
 * `n_abSum_le`: the table reads have `a = 2^{L_r} 2^{L_i}` inputs with `n 2^{L_i} ≤ 2d` and
   `b = 2^{L_c} K` outputs with `Σ E K = O(d)`, so `n Σ a b ≤ C 2^{L_r} 2^{L_c} d²`.
 * `bSum_le`: their outputs, `Σ b ≤ C 2^{L_c} d`.
-* `RB_le_real`, `rdSum_le_real`: **the Gray-code bound (227)** for every read,
+* `RB_le_real`, `rdSum_le_real`: **the Gray-code bound (228)** for every read,
   `RB a b ≤ 9 (a b / log₂(2 + b) + b)` with `log₂(2 + b) ≥ max(1, L_c)` since `b ≥ 2^{L_c}`.
 -/
 
@@ -223,7 +223,7 @@ theorem bSum_le : ∃ C : ℕ, ∀ l, 4095 ≤ l → ∀ Lc : ℕ, bSum l Lc ≤
 
 /-! ### The Gray-code bound of the reads -/
 
-/-- **The Gray-code bound (227) for a read with `b = 2^{L_c} K` outputs**:
+/-- **The Gray-code bound (228) for a read with `b = 2^{L_c} K` outputs**:
 `RB a b ≤ 9 (a b / max(1, L_c) + b)`, since `log₂(2 + b) ≥ max(1, L_c)`. -/
 lemma RB_le_real (a Lc K : ℕ) :
     (RB a (2 ^ Lc * K) : ℝ) ≤
@@ -261,7 +261,7 @@ lemma sum_rearr (s : Finset ℕ) (x y : ℕ → ℝ) (x' y' Λ : ℝ) :
   simp only [mul_add, add_div, Finset.sum_add_distrib, Finset.sum_div, Finset.mul_sum]
   ring
 
-/-- **All table reads with the Gray-code bound (227)**:
+/-- **All table reads with the Gray-code bound (228)**:
 `rdSum ≤ 9 (abSum / max(1, L_c) + bSum)`. -/
 theorem rdSum_le_real (l Lr Lc : ℕ) :
     (rdSum l Lr Lc : ℝ) ≤ 9 * ((abSum l Lr Lc : ℝ) / max 1 (Lc : ℝ) + bSum l Lc) := by

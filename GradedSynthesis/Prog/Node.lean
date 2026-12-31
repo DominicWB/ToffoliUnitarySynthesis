@@ -9,7 +9,7 @@ Wires of a node: `NW = Fin (h+1) ⊕ (WN ⊕ DQ)`, the timestamp, the piece sign
 `WN = Fin 2 ⊕ (Unit ⊕ (FW ⊕ CW))` (two branch qubits, the flag, the second address register and
 the child work) and the graded data `DQ = Unit ⊕ (FW ⊕ CD)` (grade, block index, child data).
 
-* `pieceW U t`: Eq. (58) applied to `Q_t` (four-branch average of `I, I, iQ_t, X_f`, then
+* `pieceW U t`: Eq. (59) applied to `Q_t` (four-branch average of `I, I, iQ_t, X_f`, then
   `-V S Vᴴ S V`), relabelled to signal ⊕ graded data. Its clean block is `P(Y_t)`,
   `Y_t = Ygr U t = H(B̂)_t` (`pieceW_block`).
 * `tsOp U`: Section 4.4, the timestamped product of the pieces in increasing colour order
@@ -135,7 +135,7 @@ lemma Ygr_hermitian (hU : ∀ p r, U p r ∈ Matrix.unitaryGroup (Bits (CW ⊕ C
   rw [hs] at h2
   exact smul_right_injective _ (two_ne_zero : (2 : ℂ) ≠ 0) h2
 
-/-- **Eq. (58) at a node**: the clean block of the piece is `P(Y_t)`. -/
+/-- **Eq. (59) at a node**: the clean block of the piece is `P(Y_t)`. -/
 theorem pieceW_block (hU : ∀ p r, U p r ∈ Matrix.unitaryGroup (Bits (CW ⊕ CD)) ℂ)
     (t : Fin h → Bool) :
     (Jw (WN h j CW) (DQ h j CD))ᴴ * pieceW U t * Jw (WN h j CW) (DQ h j CD) =

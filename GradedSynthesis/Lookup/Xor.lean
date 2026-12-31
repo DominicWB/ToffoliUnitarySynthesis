@@ -8,7 +8,7 @@ import GradedSynthesis.LeafCall.Table
 
 A preserved outer label `x` (`L` bits) selects a table `f x` of `2^ah · 2^al` words of `K` bits,
 addressed by a high index `i` (`ah` bits) and a low index `j` (`al` bits). With
-`w = max(2^ah, 2^al K)` (Eq. (186)) the lookup XORs `f x i j` into a destination register of `K`
+`w = max(2^ah, 2^al K)` (Eq. (187)) the lookup XORs `f x i j` into a destination register of `K`
 qubits:
 
 * Hadamards on the destination turn its value `z` into the Fourier variable `y`;
@@ -372,7 +372,7 @@ variable (W : Wires ι L ah al K)
 def tabZ (f : Bits (Fin L) → Bits (Fin ah) → Bits (Fin al) → Bits (Fin K)) (x : Bits (Fin L)) :
     Bits (Fin ah) → Bits (Fin al) → Fin K → ZMod 2 := fun h β k => bv (f x h β k)
 
-/-- **The padded matrix `F_x`** of (186): row `a` is the concatenation of the words `f x a l`,
+/-- **The padded matrix `F_x`** of (187): row `a` is the concatenation of the words `f x a l`,
 zero-padded to the width `w = max(2^ah, 2^al K)` on both sides. -/
 noncomputable def lkF (f : Bits (Fin L) → Bits (Fin ah) → Bits (Fin al) → Bits (Fin K))
     (x : Bits (Fin L)) : Matrix (Fin (wd ah al K)) (Fin (wd ah al K)) (ZMod 2) :=

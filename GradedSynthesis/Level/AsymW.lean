@@ -1,14 +1,14 @@
 import GradedSynthesis.Level.AsymT
 
 /-!
-# The wires of the root call (Eq. (42), second bound)
+# The wires of the root call (Eq. (43), second bound)
 
 The child calls of an invocation share their scratch, so the wires of the root call are those of
 one invocation at every depth `j ≤ k` and of one leaf-level call (`Wn_unroll`). An invocation at
 depth `j` has (`locW_le`)
 
 * its outer label, its indicators and those of its full child label, `O((1 + 2^{L_r}) 2^{I_j})`
-  (Eq. (220));
+  (Eq. (221));
 * its read scratch, phase registers and the supply's registers, `O((1 + 2^{L_c}) (w' + w))`,
   with the routing ancillas `O(w')` and the decoder registers `O(M + q²)`;
 * polynomial registers (persistent wires, words, timestamps, slot registers), `O((1 + 2^{L_c}) n³)`;

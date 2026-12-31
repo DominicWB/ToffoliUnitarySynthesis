@@ -13,7 +13,7 @@ Generators on wire numbers (`Gen/Reg.lean`) for
   compares wires, so the generator compares wire numbers (`eqN`), and its value lemma needs an
   injective numbering;
 * `wordApplyR`, `wordCorrR`: the application `Circ.wordApply` of a loaded correction word and the
-  word-register correction `Circ.wordCorr` of a consumed phase state (Eq. (160)). The loader is
+  word-register correction `Circ.wordCorr` of a consumed phase state (Eq. (161)). The loader is
   any counted loader `ldR` that computes the loader `ld` at the observed outcome.
 -/
 

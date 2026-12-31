@@ -4,14 +4,14 @@ import GradedSynthesis.Sec2.Node
 /-!
 # The recorded calculation of the four-scale map
 
-For the clean block at a subdivision (Section 8, Eq. (240)) we evaluate the four-scale
-map `𝒢` of Eq. (68) from the numerators of its argument over a common denominator `2^e`:
+For the clean block at a subdivision (Section 8, Eq. (241)) we evaluate the four-scale
+map `𝒢` of Eq. (69) from the numerators of its argument over a common denominator `2^e`:
 
-* `cubicC`: the cubic polynomial `P(Y) = (I + iY)(I - Y²/2)` of Eq. (58) (denominator
+* `cubicC`: the cubic polynomial `P(Y) = (I + iY)(I - Y²/2)` of Eq. (59) (denominator
   `2^{3e+1}`);
 * `prodC`: the ordered product over the colours, one factor at a time (denominator
   `2^{t(3e+1)}` after `t` colours); every partial product is a contraction;
-* `gradedC`: `-i` times the `01` block of the product, Eq. (60);
+* `gradedC`: `-i` times the `01` block of the product, Eq. (61);
 * `fourScaleC`: the linear combination of the four scales (four more fractional bits).
 
 `fourScaleC_spec` gives the exact value `𝒢(B)`, the bound `‖𝒢(B)‖ ≤ 1`, and the bound
@@ -215,7 +215,7 @@ lemma val_dilNum (e : ℕ) (γ : β → Col h) (B : GMat β β) (t : Col h) :
     · simp [Hd]
   · simp
 
-/-- **The recorded graded map** `-i [∏ P(H(B)_t)]₀₁` of Eq. (60). -/
+/-- **The recorded graded map** `-i [∏ P(H(B)_t)]₀₁` of Eq. (61). -/
 def gradedC (e : ℕ) (γ : β → Col h) (B : GMat β β) : Calc (GMat β β) := do
   let Q ← prodC e (dilNum γ B) (colList h)
   emit (2 ^ h * (3 * e + 1)) ((⟨0, -1⟩ : ℤ[i]) • Q.toBlocks₁₂)
@@ -252,7 +252,7 @@ theorem gradedC_spec {e m : ℕ} (γ : β → Col h) {B : GMat β β}
   exact ⟨hval, hbd, hf.bind (emit_fits (by omega) (hbd.mono
     (pow_le_pow_right₀ (by norm_num) (by omega))))⟩
 
-/-- **The recorded four-scale map** of Eq. (68): the scales `1, 2, 1+i, 1-i`, the graded map at
+/-- **The recorded four-scale map** of Eq. (69): the scales `1, 2, 1+i, 1-i`, the graded map at
 each of them, and the combination `(12 F₁ - F₂ - F_{1+i} - F_{1-i})/16`. -/
 def fourScaleC (e : ℕ) (γ : β → Col h) (B : GMat β β) : Calc (GMat β β) := do
   let B₁ ← combC e ![(⟨1, 0⟩ : ℤ[i])] ![B]

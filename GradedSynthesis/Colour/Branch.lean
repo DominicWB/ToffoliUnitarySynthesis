@@ -3,7 +3,7 @@ import GradedSynthesis.Colour.Child
 /-!
 # The branch controls of one execution and the middle of the execution
 
-The branch controls of one execution of the four-scale average (Section 4.3, Eq. (64)) are
+The branch controls of one execution of the four-scale average (Section 4.3, Eq. (65)) are
 computed by one Boolean program from the direction, the enable, the two coins and the four
 selector wires: the common enable of the call of `Q_t`, the enables of the sector sign before
 and after the call, the enable of the flag flip, and two phase bits (`i` and `-1`) that give the

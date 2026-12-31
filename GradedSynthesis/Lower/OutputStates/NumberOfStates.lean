@@ -8,10 +8,10 @@ Lemma 10.1 of the paper, with its constant and on its whole domain, by the volum
 Section 10.1. Write `|Φ_U⟩ = N^{-1/2} ∑_{ij} U_ij |i⟩|j⟩` for the output of `U` on one half of a
 maximally entangled state (`Graded.Lower.outVec U`).
 
-* `exists_columns`: a state `χ` of two registers splits into columns `√q_j |v_j⟩|j⟩`, Eq. (291).
-* `overlap_le_columns`: `|⟨Φ_U|χ⟩|² ≤ (1/N) ∑_j |⟨u_j|v_j⟩|²`, Eq. (292), by Cauchy-Schwarz.
+* `exists_columns`: a state `χ` of two registers splits into columns `√q_j |v_j⟩|j⟩`, Eq. (292).
+* `overlap_le_columns`: `|⟨Φ_U|χ⟩|² ≤ (1/N) ∑_j |⟨u_j|v_j⟩|²`, Eq. (293), by Cauchy-Schwarz.
 * `haar_state_le_choose`, `haar_state_le`: a fixed `χ` has squared overlap at least `1 - ε/2` with
-  `|Φ_U⟩` for a Haar random `U` with probability at most `2^N ε^{N²/4}`, Eq. (297). At least half of
+  `|Φ_U⟩` for a Haar random `U` with probability at most `2^N ε^{N²/4}`, Eq. (298). At least half of
   the columns have squared overlap at least `1 - ε`, and `haar_columns_le` bounds the probability
   for each choice of half of the columns.
 * `number_of_output_states`: **Lemma 10.1**. For `N = 2^n`, `n ≥ 1` and `0 < ε ≤ 1/2`, if a finite set
@@ -69,7 +69,7 @@ lemma PureState.overlap_mk {ι : Type*} [Fintype ι] (φ χ : ι → ℂ) (h : n
 
 variable {N : ℕ}
 
-/-- **The columns of a state**, Eq. (291): `χ = ∑_j √q_j |v_j⟩|j⟩` with probabilities `q_j` and unit
+/-- **The columns of a state**, Eq. (292): `χ = ∑_j √q_j |v_j⟩|j⟩` with probabilities `q_j` and unit
 vectors `v_j`, arbitrary where `q_j = 0`. -/
 lemma exists_columns (hN : 0 < N) {χ : Fin N × Fin N → ℂ} (hχ : nsq χ = 1) :
     ∃ (q : Fin N → ℝ) (v : Fin N → EuclideanSpace ℂ (Fin N)), (∀ j, 0 ≤ q j) ∧ ∑ j, q j = 1 ∧
@@ -96,7 +96,7 @@ lemma exists_columns (hN : 0 < N) {χ : Fin N × Fin N → ℂ} (hχ : nsq χ = 
       rw [← mul_assoc, ← Complex.ofReal_mul, mul_inv_cancel₀ (norm_pos_iff.mpr h).ne']
       simp
 
-/-- **Cauchy-Schwarz over the columns**, Eq. (292): for `χ = ∑_j √q_j |v_j⟩|j⟩`,
+/-- **Cauchy-Schwarz over the columns**, Eq. (293): for `χ = ∑_j √q_j |v_j⟩|j⟩`,
 `|⟨Φ_U|χ⟩|² ≤ (1/N) ∑_j |⟨u_j|v_j⟩|²` where `u_j` is column `j` of `U`. -/
 lemma overlap_le_columns {χ : Fin N × Fin N → ℂ} {q : Fin N → ℝ}
     {v : Fin N → EuclideanSpace ℂ (Fin N)} (hq : ∀ j, 0 ≤ q j) (hq1 : ∑ j, q j = 1)
@@ -163,7 +163,7 @@ lemma quarter_sq_le_sum (hN : 2 ≤ N) :
     push_cast at h2 ⊢
     nlinarith
 
-/-- **The Haar probability for a fixed state**, first bound of Eq. (297): summing over the choices of
+/-- **The Haar probability for a fixed state**, first bound of Eq. (298): summing over the choices of
 half of the columns, `Pr(|⟨Φ_U|χ⟩|² ≥ 1 - ε/2) ≤ (N choose ⌈N/2⌉) ε^{N²/4}`. -/
 theorem haar_state_le_choose (hN : 2 ≤ N) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
     (μ : Measure (UGrp (Fin N))) (hμ : IsHaarProb μ) {χ : Fin N × Fin N → ℂ} (hχ : nsq χ = 1) :
@@ -217,7 +217,7 @@ theorem haar_state_le_choose (hN : 2 ≤ N) {ε : ℝ} (hε0 : 0 < ε) (hε1 : �
         rw [Finset.sum_const, Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin,
           nsmul_eq_mul]
 
-/-- **The Haar probability for a fixed state**, Eq. (297):
+/-- **The Haar probability for a fixed state**, Eq. (298):
 `Pr(|⟨Φ_U|χ⟩|² ≥ 1 - ε/2) ≤ 2^N ε^{N²/4}`. -/
 theorem haar_state_le (hN : 2 ≤ N) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
     (μ : Measure (UGrp (Fin N))) (hμ : IsHaarProb μ) {χ : Fin N × Fin N → ℂ} (hχ : nsq χ = 1) :
@@ -270,7 +270,7 @@ theorem number_of_output_states_general (hN : 2 ≤ N) {ε : ℝ} (hε0 : 0 < ε
 
 /-- **Lemma 10.1, number of output states.** Let `N = 2^n` with `n ≥ 1` and `0 < ε ≤ 1/2`. Suppose
 that for every `U ∈ U(N)` a finite set `S` of states, counted up to a global phase, contains some
-`|χ⟩` with `|⟨Φ_U|χ⟩|² ≥ 1 - ε/2`. Then `log₂ |S| ≥ (N²/4) log₂(1/ε) - N`, Eq. (290). -/
+`|χ⟩` with `|⟨Φ_U|χ⟩|² ≥ 1 - ε/2`. Then `log₂ |S| ≥ (N²/4) log₂(1/ε) - N`, Eq. (291). -/
 theorem number_of_output_states {n : ℕ} (hn : 1 ≤ n) (hN : N = 2 ^ n) {ε : ℝ} (hε0 : 0 < ε)
     (hε1 : ε ≤ 1 / 2) (S : Finset (PureState (Fin N × Fin N)))
     (hS : ∀ U ∈ Matrix.unitaryGroup (Fin N) ℂ, ∃ s ∈ S, 1 - ε / 2 ≤ s.overlap (outVec U)) :

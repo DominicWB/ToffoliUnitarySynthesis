@@ -10,16 +10,16 @@ matrix at height `h` (`Sec5.Shape`, `Sec5.Ix`, `Sec5.Mat`), and height `0` is th
 
 * `Bases sh cb h`: the fixed data of a subtree of height `h`. An internal node at height `h + 1`
   carries its output and input bases `V`, `W` (the manuscript's `Q_L` and `Q_R`), the colouring
-  `γ` of its index by `cb h` colour bits used in the four-scale map `Sec2.Gmap` of Eq. (68), and
+  `γ` of its index by `cb h` colour bits used in the four-scale map `Sec2.Gmap` of Eq. (69), and
   one subtree per cell.
-* `tgt al nd A c = α⁻¹ (V A W†)_c`: the prescribed target of cell `c` (Eq. (94)), `α = al h`.
+* `tgt al nd A c = α⁻¹ (V A W†)_c`: the prescribed target of cell `c` (Eq. (95)), `α = al h`.
 * `Om sh h`: the leaf draws of a subtree (rounding directions of every real coordinate of every
   leaf); `law g al h B A`: the independent rounding law on the grid `g` (the product over the
   leaves of `Sec5.leafLaw`).
-* `blk g al h B A ω`: **the actual block** of Eq. (104): a leaf block is the rounded target, and an
+* `blk g al h B A ω`: **the actual block** of Eq. (105): a leaf block is the rounded target, and an
   internal block is `V† 𝒢(2Â) W` with `Â = α [C_c]` assembled from the actual blocks of the
   cells.
-* `lx g al h B A ω`: the leaf contribution `X` (Eq. (109)): `C - A` at a leaf and
+* `lx g al h B A ω`: the leaf contribution `X` (Eq. (110)): `C - A` at a leaf and
   `V† α [X_c] W` at an internal node.
 * `Uni h B`: unitary bases at every internal node;
 * `Fixed al aH h B A`: unitary bases and the operator envelope `‖A‖ ≤ a` at every internal node;
@@ -65,7 +65,7 @@ instance (h : ℕ) : Fintype (Om sh h) := Om.instFintype sh h
 
 variable {sh cb}
 
-/-- The prescribed target of cell `c`: `α⁻¹ (V A W†)_c` (Eq. (94)). -/
+/-- The prescribed target of cell `c`: `α⁻¹ (V A W†)_c` (Eq. (95)). -/
 noncomputable def tgt (al : ℕ → ℝ) {h : ℕ} (nd : Node sh cb h) (A : Mat sh (h + 1))
     (c : Cell sh h) : Mat sh h :=
   ((al h : ℂ)⁻¹) • blkOf (nd.V * A * nd.Wᴴ) c
@@ -75,7 +75,7 @@ noncomputable def law (g : ℝ) (al : ℕ → ℝ) : (h : ℕ) → Bases sh cb h
   | 0, _, A => leafLaw g A
   | h + 1, B, A => FinLaw.pi fun c : Cell sh h => law g al h (B.2 c) (tgt al B.1 A c)
 
-/-- **The actual block** (Eq. (104)): the rounded target at a leaf, and `V† 𝒢(2Â) W` with
+/-- **The actual block** (Eq. (105)): the rounded target at a leaf, and `V† 𝒢(2Â) W` with
 `Â = α [C_c]` at an internal node. -/
 noncomputable def blk (g : ℝ) (al : ℕ → ℝ) :
     (h : ℕ) → Bases sh cb h → Mat sh h → Om sh h → Mat sh h
@@ -84,7 +84,7 @@ noncomputable def blk (g : ℝ) (al : ℕ → ℝ) :
     (B.1.V)ᴴ * Sec2.Gmap B.1.γ
       ((2 : ℂ) • ((al h : ℂ) • asm fun c => blk g al h (B.2 c) (tgt al B.1 A c) (ω c))) * B.1.W
 
-/-- The leaf contribution (Eq. (109)): `C - A` at a leaf and `V† α [X_c] W` at an internal
+/-- The leaf contribution (Eq. (110)): `C - A` at a leaf and `V† α [X_c] W` at an internal
 node. -/
 noncomputable def lx (g : ℝ) (al : ℕ → ℝ) :
     (h : ℕ) → Bases sh cb h → Mat sh h → Om sh h → Mat sh h

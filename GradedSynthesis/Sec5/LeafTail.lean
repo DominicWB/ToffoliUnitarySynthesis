@@ -4,7 +4,7 @@ import GradedSynthesis.Sec5.Local
 # The leaf contribution: scalar Hoeffding with all internal pilot data fixed
 
 This is the leaf estimate of the construction with a cubic amplification step
-(docs/CUBIC_CONSTRUCTION.md); the corresponding estimate of Section 5.5 is Eq. (144).
+(docs/CUBIC_CONSTRUCTION.md); the corresponding estimate of Section 5.5 is Eq. (145).
 
 Fix a node of height `k + 1` and the pilot data of **all** internal nodes of its subtree (the top
 part at gap `k`). The conditional law of the leaf roundings is the product of the entry laws on the

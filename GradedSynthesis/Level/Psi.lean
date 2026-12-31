@@ -16,13 +16,13 @@ program of every value of the call's inner label).
 * `SupPub g k H`: the packed supply of an invocation whose inner label has `g + k` bits (group and
   entry of Section 6.4): `M` groups, squares of side `q`, a bank of `M` induced matchings with
   `nEv q H` events on `Rb` vertices (Lemma 6.2) and routing data passing the bank's tests.
-* `Plan l`: the leaf address split `ah + al` (Eq. (186)), the top height, the inner label split
+* `Plan l`: the leaf address split `ah + al` (Eq. (187)), the top height, the inner label split
   of every node level, the supplies, and the identification of the inner labels with the compact
   addresses of the caller below the top height (`eA`, `eL`).
 * `Plan.wid`: the widths: `wid 0 = wd ah al K` (the lookup width), `wid (h + 1) = Rb · wid h`
-  (Eq. (190)).
+  (Eq. (191)).
 * `Plan.childFam`: the compact table of the children of one colour of a node.
-* `Plan.Ψ`: the matrices; at the leaves the lookup matrix of Eq. (186) (both lookups of a call
+* `Plan.Ψ`: the matrices; at the leaves the lookup matrix of Eq. (187) (both lookups of a call
   use it), at a node the dense bank matrix of Lemma 6.2 whose triple `(i, b)` of alternative
   `(group, entry)` is the matrix of slot `i`, bundle `b` of that alternative (Proposition 6.3).
 -/
@@ -79,7 +79,7 @@ internal level (the two lookups of a leaf call). -/
 def Hn (l h : ℕ) : ℕ := nbOf h * 2 ^ hcL l h
 
 /-- **The public data of the recursion** for the layout at `l`. The leaf calls' inner label is the
-compact address of a node at height `1`, split as `ah + al` for the lookup of Eq. (186); the
+compact address of a node at height `1`, split as `ah + al` for the lookup of Eq. (187); the
 invocation at height `h + 1` has an inner label of `gI h + kI h` bits, read as group and entry by
 the supply `sp h`. Below the top height `top` this inner label is the compact address of the
 caller at height `h + 2` (`eA`); the invocation at the top height has no caller, and its inner
@@ -189,7 +189,7 @@ lemma wid_pos : ∀ h, 0 < P.wid h
   | h + 1 => Nat.mul_pos (P.Rb_pos h) (wid_pos h)
 
 /-- **The matrices of the phase states** consumed by a call at height `h` whose selected
-programs form the local family `D`: the lookup matrix of Eq. (186) at the leaves (for both
+programs form the local family `D`: the lookup matrix of Eq. (187) at the leaves (for both
 lookups); at a node, the dense bank matrix whose triple `c` of alternative `(a, s)` is the matrix
 of the child calls of time slot `slotOf c` (colour `colF`), bundle `bunOf c`, of the program
 `D (a, s)`. -/

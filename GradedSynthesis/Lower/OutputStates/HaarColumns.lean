@@ -14,7 +14,7 @@ particular under permutations of the columns, so any fixed choice of columns can
 * `isHaarProb_gramSchmidt`: the law of the Gram-Schmidt columns is the Haar probability measure.
 * `haar_columns_le`: for a Haar random unitary `U` and any `m` distinct columns, the probability that
   column `j_r` has squared overlap at least `1 - ε` with a fixed vector `v_r` for every `r < m` is at
-  most `∏_{r < m} ε ^ (N - 1 - r)`, Eq. (296) of the paper.
+  most `∏_{r < m} ε ^ (N - 1 - r)`, Eq. (297) of the paper.
 -/
 
 open MeasureTheory ProbabilityTheory Matrix
@@ -326,7 +326,7 @@ lemma ginibreMeasure_take_map {N m : ℕ} (hm : m ≤ N) :
   simp only [Fin.castLEEmb_apply, t, dif_pos (show (Fin.castLE hm k).1 < m from k.2)]
   rfl
 
-/-- **Overlaps of chosen columns of a Haar random unitary**, Eq. (296). For distinct columns
+/-- **Overlaps of chosen columns of a Haar random unitary**, Eq. (297). For distinct columns
 `j_0, …, j_{m-1}` and fixed vectors `v_r` of norm at most one, the events
 `|⟨u_{j_r} | v_r⟩|² ≥ 1 - ε` hold simultaneously with probability at most
 `ε ^ ∑_{r < m} (N - 1 - r)`. The columns `j_0, …, j_{m-1}` are generated first, one at a time. -/

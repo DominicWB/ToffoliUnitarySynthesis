@@ -27,13 +27,13 @@ unitary `Round.decU`, with clean block `Round.decBlock hl x` on the data index.
   its cell targets are the assembled targets of the cells (`tgt_asmTgt`). So `x` is the
   description generated from its seeds, `asmTgt` and the all-down draw (`genD_asmTgt`), and
   **`decBlock_eq_blk`**: the decoded block of a well-formed description is the actual block
-  `Round.blk` of Eq. (104) of these data.
+  `Round.blk` of Eq. (105) of these data.
 * **The counted data.** `leafMatC` (the numerators of a leaf from the decoded table,
   `repX_leafMatC`; `leafBlock_csemLB`: the coefficient matrix is the clean block of the decoded
   leaf operator), `repX_wordX` (the seeded words, `toC_nodeWordC`), and **`decTreeC l h x`**:
   the explicit tree `XTr` of a description (`trRepL_decTreeC`, `trBnd_decTreeC`).
 * **Main results.** `decBlkC l x`: the counted tree and the counted recursion `blockX` of
-  Eq. (104). **`repX_decBlkC`**: for every well-formed `x` it represents `decBlock hl x` exactly at
+  Eq. (105). **`repX_decBlkC`**: for every well-formed `x` it represents `decBlock hl x` exactly at
   the exponent `eB l (kk l + 1)`; `decBlkC_val`: its value is the numerators `canonBX x`.
   **`decBlkC_cost_le`**: for every description its cost is at most `(2^l)^{296}`.
   **`decListC l xs`**: the counted map over a supplied list; **`decListC_val`**: it returns
@@ -235,7 +235,7 @@ def omF (l : ℕ) : (h : ℕ) → Om (shp l) h
 
 /-- **The target assembled from a description**: at a leaf the coefficient matrix of the decoded
 coefficients of its string, at an internal node `V† α [T_c] W` with the bases of its seeds and
-the assembled targets `T_c` of the cells (the inverse of the cell targets of Eq. (94),
+the assembled targets `T_c` of the cells (the inverse of the cell targets of Eq. (95),
 `tgt_asmTgt`). -/
 noncomputable def asmTgt (hl : 4095 ≤ l) {F : SeedFamily l} :
     (h : ℕ) → FDesc F h → Mat (shp l) h
@@ -308,7 +308,7 @@ theorem massOK_asmTgt (hl : 4095 ≤ l) {F : SeedFamily l} : ∀ (h : ℕ) (x : 
     rw [tgt_asmTgt]
     exact massOK_asmTgt hl h (x.2 c) (hx c)
 
-/-- **The decoded block of a well-formed description is an actual block** (Eq. (104)): the actual
+/-- **The decoded block of a well-formed description is an actual block** (Eq. (105)): the actual
 block `Round.blk` of its seeded bases, the assembled target and the all-down draw. -/
 theorem decBlock_eq_blk (hl : 4095 ≤ l) {F : SeedFamily l} (x : FDesc F (kk l + 1))
     (hx : WFDesc (kk l + 1) x) :
@@ -424,7 +424,7 @@ theorem trBnd_decTreeC {wL : ℕ} (hw : KL l + 7 ≤ wL) : ∀ (h : ℕ) (x : FD
 
 /-! ### The decoded block -/
 
-/-- **The counted decoded block of a description** (Eq. (104)): the counted explicit data and the
+/-- **The counted decoded block of a description** (Eq. (105)): the counted explicit data and the
 counted recursion `blockX` of the compiler, at the exponent `eB l (kk l + 1)`. -/
 noncomputable def decBlkC (l : ℕ) (x : FDesc (walshFam l) (kk l + 1)) :
     Cnt (DM (Rk.card (Ix (shp l) (kk l + 1))) (Rk.card (Ix (shp l) (kk l + 1)))) := do
@@ -441,7 +441,7 @@ lemma decBlkC_cost_eq (x : FDesc (walshFam l) (kk l + 1)) :
         (decTreeC l (kk l + 1) x).val).cost := rfl
 
 /-- **The counted block represents the decoded block exactly** (Proposition 3.1(iii)): for every
-well-formed description, at the exponent `eB l (kk l + 1)` of Eq. (246). -/
+well-formed description, at the exponent `eB l (kk l + 1)` of Eq. (247). -/
 theorem repX_decBlkC (hl : 4095 ≤ l) (x : FDesc (walshFam l) (kk l + 1))
     (hx : WFDesc (kk l + 1) x) :
     RepX (eB l (kk l + 1)) (decBlkC l x).val (decBlock hl x) := by
@@ -517,7 +517,7 @@ theorem decTreeC_cost_le (hl : 4095 ≤ l) (E NB : ℕ)
     omega
 
 /-- The decoded leaf numerators (below `2^{KL + 7}`) are within the leaf width `wB l E 0` of
-Eq. (246) at the exponent `E = Er l 0 (KL l)`. -/
+Eq. (247) at the exponent `E = Er l 0 (KL l)`. -/
 lemma KL_le_wB (l : ℕ) : KL l + 7 ≤ wB l (Er l 0 (KL l)) 0 := by
   have h1 : E0 0 (KL l) ≤ Er l 0 (KL l) := le_max_left _ _
   show KL l + 7 ≤ wT l (Er l 0 (KL l)) 0 + gridExp l + 1

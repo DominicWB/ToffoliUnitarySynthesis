@@ -7,7 +7,7 @@ import Mathlib.Tactic.Zify
 # The compact description of the root circuit (Section 7.5; Theorem 2.2)
 
 The root circuit `Level.RtSel.rootCirc` of Section 7.5 is the indicator circuit of the external
-label and the root phase preparation of Eq. (219) (one gate list), then the root call placed on the
+label and the root phase preparation of Eq. (220) (one gate list), then the root call placed on the
 root's wires, then the indicator circuit reversed. Its compact description (`Gen.Prg CRule ℕ`) is
 
   `gates (decs ++ prep) ; cP ; gates decs.reverse`
@@ -18,7 +18,7 @@ for a description `cP` of the root call. This file generates it on numbered wire
   decoders of the row and column parts (`decoderR`) and the combined indicators as CNOT copies
   of the row indicators, over all pairs in the order of `Ext.univL` (`Ext.pairTofR`);
 * `prepR`, **`prepR_val`**: the root phase preparation (`RtSel.prep`, `Ext.rootPrepR`), the
-  matrices `rootFm` of Eq. (219) entering as a counted data family `fmR`
+  matrices `rootFm` of Eq. (220) entering as a counted data family `fmR`
   (`fmR (rk a) (rk b) i j` computes `decide (rootFm … a b i j = 1)`); `prepR_val_gen`: the same
   for any matrices computed by `fmR`;
 * **`rootPrgR`**, **`rootPrgR_val`**: the description of the root circuit relabelled by a
@@ -71,7 +71,7 @@ def decsR (N : RtN) (O : RtO) (gR : ℕ → Cnt ℕ) : Cnt (List (Gate ℕ)) := 
   let d ← appendC d₁ d₂
   appendC d d₃
 
-/-- **The counted root phase preparation** (`RtSel.prep`, Eq. (219)): `Ext.rootPrepR` with the row
+/-- **The counted root phase preparation** (`RtSel.prep`, Eq. (220)): `Ext.rootPrepR` with the row
 and column indicators, the first resource register (ranks `oRes + k`), the row and column copies
 (ranks `oA + rk p`, `oB + rk q`) and the auxiliary wire (rank `oAux`) numbered by `gR`, and the
 matrices given by the counted family `fmR`. -/

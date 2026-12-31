@@ -13,10 +13,10 @@ acts on the wires
 * a read-only region `Ro` (it contains the outer label of `Lo` bits, at `labO`),
 * the inner label `Fin Li` (the cell chosen by the caller),
 * two mode wires `μ = (md 0, md 1)`: `(1, 0)` the forward mode, `(0, 1)` the adjoint mode,
-  the other two values disabled (`modeOp`, Eq. (40)),
+  the other two values disabled (`modeOp`, Eq. (41)),
 * the persistent wires `CX` on which the called operator acts,
 * `nb` resource registers of `2w` qubits, register `b` holding the pending phase state of
-  `F b x` for the outer label `x` (`pendOf`, Eq. (157)); `nb = 1` for a call of a node
+  `F b x` for the outer label `x` (`pendOf`, Eq. (158)); `nb = 1` for a call of a node
   (one packed phase) and `nb = 2` for a leaf call (the two lookups),
 * clean scratch `Sc`.
 
@@ -70,7 +70,7 @@ end CallW
 variable {Ro : Type} [Fintype Ro] [DecidableEq Ro] {Li : ℕ} {CX : Type} [Fintype CX]
   [DecidableEq CX]
 
-/-- **The pending input of a call**: the phase state of `F x` (Eq. (157)) on the resource
+/-- **The pending input of a call**: the phase state of `F x` (Eq. (158)) on the resource
 register, selected by the outer label `x` read at `labO`. -/
 noncomputable def pendOf {ι : Type} [Fintype ι] [DecidableEq ι] {Lo w : ℕ} (labO : Fin Lo → ι)
     (res : Fin (w + w) → ι) (F : Bits (Fin Lo) → Matrix (Fin w) (Fin w) (ZMod 2)) : Op ι :=

@@ -1,20 +1,20 @@
 import GradedSynthesis.Level.AsymSum
 
 /-!
-# The Toffoli count of the root call (Eq. (42), first bound)
+# The Toffoli count of the root call (Eq. (43), first bound)
 
 For `l ≥ 4095` and the plan of the schedule, the unrolled recursion (`Tn_unroll`) bounds the
 Toffoli gates of the root call by the local costs of the `E_j` invocations at every depth `j ≤ k`
 and of the `E_{k+1}` leaf-level calls. Each invocation at depth `j` costs (`AT_le`)
 
-* its indicators, `4 (1 + 2^{L_r}) 2^{I_j}` (the full child label has `1 + I_j` bits, Eq. (220));
+* its indicators, `4 (1 + 2^{L_r}) 2^{I_j}` (the full child label has `1 + I_j` bits, Eq. (221));
 * its decoders, `2 (M + q²)`;
 * its copies, flags, scatters, router and reversal, `O(w')`, and the corrections of its phase
   state, `6 · 2^{L_c} w'`;
 * polynomial terms per time slot (words, timestamps, shifts, colour gates), `O((1 + 2^{L_c}) s n⁴)`;
 
 and each leaf-level call `12 (1 + 2^{L_c}) w_0` and the `O(n^{11})` gates of the leaf circuit.
-With Eqs. (207)–(209) (`sum_EE_II_le`, `sum_EE_dec_le`, `sum_EE_wid_le`, `sum_slots_poly_le`,
+With Eqs. (208)–(210) (`sum_EE_II_le`, `sum_EE_dec_le`, `sum_EE_wid_le`, `sum_slots_poly_le`,
 `EE_leaf_wid_le`) the total is `O((1 + 2^{L_r} + 2^{L_c}) d)` (`Tn_root_le`).
 -/
 

@@ -1725,7 +1725,7 @@ theorem padDyadic_toOpFin_eq_padUnit {N q : ℕ} (hNq : N ≤ 2 ^ q) (M : Dyadic
     · have hab' : a ≠ b := mt hab.mp hij
       simp [hi, hij, hab']
 
-/-- Exact dyadic initial target `A₀ = α₀(p) · padDyadic N (qOf N) M` (Eq. (261)). -/
+/-- Exact dyadic initial target `A₀ = α₀(p) · padDyadic N (qOf N) M` (Eq. (262)). -/
 def initTargetD (N p : ℕ) (M : DyadicMat N) : DyadicMat (2 ^ Upper.qOf N) :=
   fun i j => mulD (alpha0 p) (padDyadic N (Upper.qOf N) M i j)
 
@@ -6665,7 +6665,7 @@ private lemma simBounds_arith_of_sel {C_sel aC : ℝ} (hC1 : 1 ≤ C_sel) (ha1 :
   · dsimp only [K]; rw [hgR, hocR]; linarith
 
 /-- Simultaneous resource bounds `SimBounds (K_theorem12 CS) p` directly from `CS.spec`'s
-three selector (42)–(43) counts, mirroring `Upper.simBounds_of_costs`. -/
+three selector (43)–(44) counts, mirroring `Upper.simBounds_of_costs`. -/
 private theorem simBounds_of_sel_counts (CS : CompiledSelect) {N p q w k t : ℕ}
     (hN : 2 ≤ N) (hp : 1 ≤ p) (hNq : N ≤ 2 ^ q) (hq1 : 1 ≤ q)
     (hdN : (2 : ℝ) ^ q ≤ Upper.aConst * N)

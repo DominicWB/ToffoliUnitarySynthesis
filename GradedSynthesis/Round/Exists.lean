@@ -4,7 +4,7 @@ import GradedSynthesis.Round.Final
 # Existence of an accepted program from a supply of passing bases
 
 `BasesSupply l`: at each internal height `h + 1 ≤ kk l + 1` and for every target, some pair of unitary bases
-passes both balancing tests (91)–(92). This is the deterministic consequence of Lemma 5.2 used by
+passes both balancing tests (92)–(93). This is the deterministic consequence of Lemma 5.2 used by
 Proposition 3.1 (positive probability gives a passing pair); `Round/Lemma41.lean` derives it from
 `BalancingStatement` (`supply_of_balancing`).
 
@@ -14,7 +14,7 @@ Proposition 3.1 (positive probability gives a passing pair); `Round/Lemma41.lean
   actual program whose clean block is within `c/4` of `A`** (the `exists_desc` field of
   Proposition 3.1 on the data index, conditional on `BasesSupply`).
 * `gridExp`, `grid_spec`: the grid exponent of the schedule, `g = 2^{-m}` in the window
-  `(X/2, X]` with `X = lamS l 0/(64 √b)` (Eq. (132)).
+  `(X/2, X]` with `X = lamS l 0/(64 √b)` (Eq. (133)).
 -/
 
 open Matrix
@@ -29,7 +29,7 @@ namespace Round
 open Prog Logical Sec5 Depth
 
 /-- **A supply of passing bases**: at every internal height `h + 1 ≤ k + 1` and for every
-target, a pair of unitary bases passing both balancing tests (91)–(92). -/
+target, a pair of unitary bases passing both balancing tests (92)–(93). -/
 def BasesSupply (l : ℕ) : Prop :=
   ∀ h < kk l + 1, ∀ A : Mat (shp l) (h + 1), ∃ V W : Mat (shp l) (h + 1),
     V ∈ unitaryGroup (Ix (shp l) (h + 1)) ℂ ∧ W ∈ unitaryGroup (Ix (shp l) (h + 1)) ℂ ∧
@@ -75,7 +75,7 @@ lemma gridX_le_one (l : ℕ) : gridX l ≤ 1 := by
   have : (2⁻¹ : ℝ) ^ 10 ≤ 1 := by norm_num
   nlinarith
 
-/-- The grid exponent of the schedule (Eq. (132)). -/
+/-- The grid exponent of the schedule (Eq. (133)). -/
 noncomputable def gridExp (l : ℕ) : ℕ :=
   Classical.choose (exists_grid (gridX_pos l) (gridX_le_one l))
 

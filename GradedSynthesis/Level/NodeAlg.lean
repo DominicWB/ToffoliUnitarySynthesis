@@ -4,7 +4,7 @@ import GradedSynthesis.Colour.NF
 /-!
 # The four-scale node in mode `(a, e)` as register-local operators
 
-The node program `Prog.nodeG4` (Section 4.4, Eq. (68)) in mode `(a, e)` (direction `a`, enable
+The node program `Prog.nodeG4` (Section 4.4, Eq. (69)) in mode `(a, e)` (direction `a`, enable
 `e`) is, for **arbitrary** basis words `Vb`, `Wb`:
 
 * `execOp_nodeOpG4_eq`: the scale-`σ` node operator in mode `(a, e)` is the step after the

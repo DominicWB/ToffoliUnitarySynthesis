@@ -2,7 +2,7 @@ import GradedSynthesis.Parity.Wires
 import GradedSynthesis.Semantics.Elementary
 
 /-!
-# Three phase states from one joint phase (Section 6.3, Eqs. (169) and (170))
+# Three phase states from one joint phase (Section 6.3, Eqs. (170) and (171))
 
 There are `H` triples of common width `w`. The matrix of triple `c` at the outer label `x` and the
 inner entry `p = (a, b)` is `F x p c`; the stored matrices of triple `c` are the `q² + 2q` encoded
@@ -17,15 +17,15 @@ one-hot indicators `P_{ab} = [(a, b) = s]` of the selected entry `s = (i, j)`, t
 3. applies the **joint phase** `(-1)^{Σ_{c,k} Q_{A_{c,k}(x)}(r_{c,k})}` (`jointPh`) once;
 4. undoes the copies and the flags.
 
-`sum_stored` is the parity recovery of Eq. (169). `conj_jointPh` gives the exact action: on every
+`sum_stored` is the parity recovery of Eq. (170). `conj_jointPh` gives the exact action: on every
 input with clean routing work and stored registers and one-hot indicators, the circuit applies
 `(-1)^{Σ_c Σ_d Q_{F_{x,s,c}}(y_{c,d})}` to the destination pairs (`destPh`), for arbitrary
 coherent outer labels, entries, destination pairs and spectators, and restores everything else.
 `records` accepts any measured implementation of the joint phase with record weights `γ`;
 `records_fixed` uses controlled-`Z` gates for a fixed table. With Hadamards on the destination
 pairs first (`records_states`), and if these pairs are zero before the Hadamards, the output
-carries the phase state (157) of the selected matrix on each of the three pairs of every triple,
-as in Eq. (170). `records_change` and
+carries the phase state (158) of the selected matrix on each of the three pairs of every triple,
+as in Eq. (171). `records_change` and
 `records_states_change` allow the joint phase to change the rest of the input (one embedding
 before and one after the phase), for instance by consuming a parent resource
 (`Supply/Feed.lean`); `records` is the case of one embedding. `counts`, `counts_legal` and
@@ -163,7 +163,7 @@ and the inner entry `p`. -/
 abbrev Data (L q H w : ℕ) : Type :=
   Bits (Fin L) → Fin q × Fin q → Fin H → Matrix (Fin w) (Fin w) (ZMod 2)
 
-/-- **The parity recovery for one triple** (Eqs. (169), (170)): the phases of the stored matrices
+/-- **The parity recovery for one triple** (Eqs. (170), (171)): the phases of the stored matrices
 on their copies add up to the phase of the selected matrix on each of the three pairs. -/
 theorem sum_stored {w : ℕ} (g : Fin q × Fin q → Matrix (Fin w) (Fin w) (ZMod 2))
     (s : Fin q × Fin q) (y : Fin 3 → Bits (Fin (w + w))) :
@@ -640,7 +640,7 @@ theorem jointPh_fwd (F : Data L q H w) (s : Fin q × Fin q) (z : Bits ι) (hc : 
   simp only [hs, bv, decide_eq_true_eq, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
     Finset.mem_univ, ↓reduceIte]
 
-/-- **The supply as an operator** (Eqs. (169), (170)). On inputs with clean routing work and
+/-- **The supply as an operator** (Eqs. (170), (171)). On inputs with clean routing work and
 stored registers and one-hot indicators of an entry `s`, with arbitrary coherent outer labels,
 entries, destination pairs and spectators, copying, applying the joint phase once and uncopying
 applies the phase `Σ_c Σ_d Q_{F_{x,s,c}}(y_{c,d})` to the destination pairs and restores
@@ -747,9 +747,9 @@ lemma indep_good : Parity.Indep (fun v => ∃ c d β, W.yW c d β = v)
     hz _ (by rintro ⟨c, d, β, h⟩; exact W.ne_of (by simp) h)
   simp only [Clean, hr, hc, h1, h2, hs, hp]
 
-/-- **The three phase states** (Eq. (170)): Hadamards on the destination pairs, then the supply.
+/-- **The three phase states** (Eq. (171)): Hadamards on the destination pairs, then the supply.
 On inputs whose destination pairs are zero this prepares, for every coherent outer label `x` and
-entry `s`, the phase state (157) of `F_{x,s,c}` on each of the three pairs of every triple `c`. -/
+entry `s`, the phase state (158) of `F_{x,s,c}` on each of the three pairs of every triple `c`. -/
 theorem records_states (F : Data L q H w) {Kc : Type*} [Fintype Kc] [DecidableEq Kc]
     {E : Matrix (Bits ι) Kc ℂ}
     (hE : ∀ z k, E z k ≠ 0 → W.Clean z ∧ ∃ s, ∀ p, z (W.pI p) = decide (p = s))
@@ -792,7 +792,7 @@ theorem records_change (F : Data L q H w) {Kc : Type*} [Fintype Kc] [DecidableEq
     simp only [Matrix.mul_assoc]
   rwa [e] at h
 
-/-- **The three phase states with a joint phase that changes the rest of the input** (Eq. (170)):
+/-- **The three phase states with a joint phase that changes the rest of the input** (Eq. (171)):
 Hadamards on the destination pairs, then the supply. `records_states` is the case
 `E_in = E_out`. -/
 theorem records_states_change (F : Data L q H w) {Kc : Type*} [Fintype Kc] [DecidableEq Kc]

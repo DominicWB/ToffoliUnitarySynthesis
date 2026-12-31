@@ -11,13 +11,13 @@ and the `a = ⌈log₂ u²⌉` bits of the packed parent's index:
 * `Depth.group_gap_clog`: for `u ≥ 2^16` the group exponent `g = 2u - ff u - 2a` is at least `u`
   and the next level's exponent `2a + ff v + 2` is at most `999/1001` of `g`, an integer
   sufficient condition for the exponent `1/1000` of the group size condition;
-* `Depth.work_tail_int`: past the cutoff after Eq. (213), `36 · 2^{ff u + ff v} ≤ 2^{2u}`, so
+* `Depth.work_tail_int`: past the cutoff after Eq. (214), `36 · 2^{ff u + ff v} ≤ 2^{2u}`, so
   squaring the desired ratio removes the radical.
 
 The general forms take any `t` with `2^t ≤ u` and `a ≤ 2(t + 1)`; the `clog` forms take
 `t = ⌊log₂ u⌋`.
 
-For Eqs. (201)–(203): `Depth.prod_extra_le`, the extra factors `1 + 2/q_j` with
+For Eqs. (202)–(204): `Depth.prod_extra_le`, the extra factors `1 + 2/q_j` with
 `q_j ≥ u_j²` have product at most `2` along the schedule (`Depth.Ratios`), since
 `Σ_j 2/u_j² ≤ 1/324` (`Depth.sum_two_div_sq_le`); on the schedule of the layout `l` with
 `q_j = 2^{⌈log₂ u_j²⌉}` (`Depth.prod_extra_schedule`).
@@ -54,7 +54,7 @@ lemma group_gap_int {u v a t : ℕ} (hu : 65536 ≤ u) (ht : 16 ≤ t)
   have h₃ := ff_lt u
   omega
 
-/-- Past the cutoff after Eq. (213), squaring the desired ratio removes the radical. -/
+/-- Past the cutoff after Eq. (214), squaring the desired ratio removes the radical. -/
 lemma work_tail_int {u v : ℕ} (hu : 1708 ≤ u) (hv : 100 * v ≤ 209 * u) :
     36 * 2 ^ (ff u + ff v) ≤ (2 : ℕ) ^ (2 * u) := by
   have hg := gap hv
@@ -88,7 +88,7 @@ theorem group_gap_clog {u v : ℕ} (hu : 65536 ≤ u) (hv : 100 * v ≤ 209 * u)
   exact group_gap_int hu (Nat.le_log_of_pow_le (by norm_num) (by norm_num; omega))
     (Nat.pow_log_le_self 2 hu0) (clog_sq_le u) hv
 
-/-! ### The extra factors of Eq. (201) -/
+/-! ### The extra factors of Eq. (202) -/
 
 /-- `2/u_j² ≤ 2^{-j}/648` along the schedule. -/
 lemma two_div_sq_le {k : ℕ} {u : ℕ → ℕ} (h : Ratios k u) :
@@ -124,7 +124,7 @@ lemma sum_two_div_sq_le {k : ℕ} {u : ℕ → ℕ} (h : Ratios k u) :
     _ ≤ 1 / 648 * 2 := by gcongr
     _ = 1 / 324 := by norm_num
 
-/-- **The extra factors of Eq. (201) have a bounded product**: for `q_j ≥ u_j²` along the
+/-- **The extra factors of Eq. (202) have a bounded product**: for `q_j ≥ u_j²` along the
 schedule, `∏_{j<k} (1 + 2/q_j) ≤ 2`. -/
 theorem prod_extra_le {k : ℕ} {u q : ℕ → ℕ} (h : Ratios k u) (hq : ∀ j < k, u j ^ 2 ≤ q j) :
     ∏ j ∈ Finset.range k, (1 + (2 : ℝ) / (q j : ℝ)) ≤ 2 := by
@@ -148,7 +148,7 @@ theorem prod_extra_le {k : ℕ} {u q : ℕ → ℕ} (h : Ratios k u) (hq : ∀ j
         have h2 := (abs_le.1 h1).2
         nlinarith
 
-/-- **The extra factors on the schedule**: with `q_j = 2^{⌈log₂ u_j²⌉}` (Eq. (194)), the least
+/-- **The extra factors on the schedule**: with `q_j = 2^{⌈log₂ u_j²⌉}` (Eq. (195)), the least
 power of two at least `u_j²`, `∏_{j<k} (1 + 2/q_j) ≤ 2`. -/
 theorem prod_extra_schedule {l : ℕ} (hl : 4095 ≤ l) :
     ∏ j ∈ Finset.range (kk l), (1 + (2 : ℝ) / ((2 ^ Nat.clog 2 (uu l j ^ 2) : ℕ) : ℝ)) ≤ 2 :=

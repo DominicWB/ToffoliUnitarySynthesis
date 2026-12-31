@@ -19,13 +19,13 @@ that construction justifies this order of choices: `k` is chosen large enough th
 meets the smallness conditions of the schedule (`cAmp_le`: `cAmp k ≤ π/3^k → 0`), and then `d₀`.
 
 The interface also records the coherent selection of any finite family of these programs,
-forward and actual adjoint, with cost `O(d√m)` (as in Proposition 3.1, Eq. (42)).
+forward and actual adjoint, with cost `O(d√m)` (as in Proposition 3.1, Eq. (43)).
 
 Proved here (independently of the construction):
 * `sin_iter`, `cubic_iter_cAmp`: `k` rounds of `f(x) = 3x - 4x³` take `c/2` to `1` exactly, and
   `k - 1` rounds take it to `1/2` (`f(sin θ) = sin 3θ`);
 * `cubic_unitary`: `f(sin θ · U) = sin 3θ · U` for unitary `U` (`f(B) = 3B - 4BBᴴB`);
-* `residual_telescope` (Eqs. (30) and (32) with `R_q = c X_q`): the dyadic residuals of the *actual*
+* `residual_telescope` (Eqs. (31) and (33) with `R_q = c X_q`): the dyadic residuals of the *actual*
   blocks telescope, `∑_{q<P} 2^{-q-1} B_q = (c/2)(U - 2^{-P} X_P)` with `‖X_P‖ ≤ 1/2`.
 -/
 
@@ -109,7 +109,7 @@ theorem cubic_unitary {n : Type*} [Fintype n] [DecidableEq n] {U : Matrix n n �
   rw [hB, smul_smul, smul_smul, ← sub_smul]
   congr 1; push_cast; ring
 
-/-! ### Eqs. (30) and (32): dyadic residuals of actual blocks -/
+/-! ### Eqs. (31) and (33): dyadic residuals of actual blocks -/
 
 /-- The residual sequence `X₀ = U`, `X_{q+1} = 2 (X_q - B_q / c)` of actual blocks
 `B_q = blkOf X_q`. -/
@@ -118,7 +118,7 @@ noncomputable def resid {n : Type*} [Fintype n] (c : ℝ) (blkOf : Matrix n n �
   | 0 => U
   | q + 1 => (2 : ℂ) • (resid c blkOf U q - ((c⁻¹ : ℝ) : ℂ) • blkOf (resid c blkOf U q))
 
-/-- **Eqs. (30) and (32)** (with `R_q = c X_q`): if every contraction `X` has a program whose
+/-- **Eqs. (31) and (33)** (with `R_q = c X_q`): if every contraction `X` has a program whose
 actual block is within `c/4` of `cX`, the residuals stay contractions and the actual blocks
 telescope. -/
 theorem residual_telescope {n : Type*} [Fintype n] [DecidableEq n] {c : ℝ} (hc : 0 < c)
@@ -171,7 +171,7 @@ Proposition 3.1). There are a fixed `k ≥ 1` and a dyadic threshold `d₀ = 2^{
 * for every data wire set `D` (dimension `d = 2^{|D|} ≥ d₀`) there is one public template of
   persistent work `work |D|` (fixed before any target is chosen), and for every contraction `X`
   a phase-specified program with logical unitary `prog D X`, whose actual clean block satisfies
-  `‖Jᴴ (prog D X) J - cX‖ ≤ c/4` (`prog_close`, as in Eq. (41));
+  `‖Jᴴ (prog D X) J - cX‖ ≤ c/4` (`prog_close`, as in Eq. (42));
 * (the coherent selection) for every label width `L` and every family of contraction targets,
   forward and actual-adjoint circuits implement the coherent selection `∑ₓ |x⟩⟨x| ⊗ prog D X_x`
   in the phase-specified sense, with worst-record non-Clifford count and total width at most

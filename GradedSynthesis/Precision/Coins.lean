@@ -5,7 +5,7 @@ import GradedSynthesis.Semantics.Control
 /-!
 # The two-coin preparation (Section 9.2, Lemma 9.1)
 
-The weights `2^{−j−1}` of Eq. (257) are prepared with a register of `k` index bits and two coins,
+The weights `2^{−j−1}` of Eq. (258) are prepared with a register of `k` index bits and two coins,
 where `P = 2^{k+1}` is the number of programs. The circuit is a binary tree of height `k` whose
 `2^k` leaves are the pair indices in order.
 
@@ -1336,7 +1336,7 @@ theorem prep_mul_Ec : Circ.listOp (prep k) * Ec k = Ec k * Rlog k := by
     · simpa [xFun, Function.update_of_ne ht, yx, ht] using h
 
 /-- **The two-coin preparation is a circuit** implementing `Rlog` with clean temporaries on
-arbitrary persistent inputs (Eq. (38) with a single record). -/
+arbitrary persistent inputs (Eq. (39) with a single record). -/
 theorem prep_implements : Implements (Circ.ofList (prep k)) (Ec k) (Rlog k) :=
   implements_of_recs (Circ.recs_ofList _) prep_mul_Ec
 
@@ -1369,7 +1369,7 @@ lemma yx_eq_emb_iff (x : Bits (Pers k)) (J : ℕ) (c : Bool × Bool) :
     · fin_cases j <;> simp [enc]
     · simp [yx]
 
-/-- **The column of the preparation at zero** (Eq. (267)): each pair index `J < 2^k` with coins
+/-- **The column of the preparation at zero** (Eq. (268)): each pair index `J < 2^k` with coins
 `c ≠ 00` has amplitude `2^{−J−1}`, and the all-zero string has amplitude `2^{−2^k}`. -/
 theorem Rlog_col (x : Bits (Pers k)) :
     Rlog k x (fun _ => false) =

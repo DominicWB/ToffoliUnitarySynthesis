@@ -8,7 +8,7 @@ The compiler compiles the programs of the root targets `X₀, X₁, …, X_{P−
 other: for the target `X_q` it runs independent root attempts (a table of accepted pairs of basis
 words, then a sample of the program sampler) until the root test accepts one, at most `m` of
 them, and continues with the residual `X_{q+1} = 2 (X_q − B_q / c)` of the accepted actual block
-`B_q` (as in Eq. (249) for `R_q = c X_q`). These are dependent stages (`stageLaw`): the state
+`B_q` (as in Eq. (250) for `R_q = c X_q`). These are dependent stages (`stageLaw`): the state
 is the current target.
 
 * `accBlk`, `accR`: the actual block of an attempt and its root test; `nextTgt`: the residual of

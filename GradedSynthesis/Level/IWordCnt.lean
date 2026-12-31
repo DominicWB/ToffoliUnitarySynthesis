@@ -17,7 +17,7 @@ import GradedSynthesis.Level.IWord
   `opCount_wordI_le`: with the bound of the reads uniform in the table (`Ext.length_extRead_le`)
   and the operation count `Walsh.WG.opW` of the coherent circuit (`Walsh.WG.length_fullW`);
   `opCount_wordI_le'`: with `opW ≤ 1366 n⁴`; `opCount_wordI_le_logb`: with the asymptotic bound
-  of the linear maps of the reads (Eq. (227)).
+  of the linear maps of the reads (Eq. (228)).
 -/
 
 open Matrix
@@ -184,7 +184,7 @@ theorem tofCount_wordI_le' (desc : P.DescF (F := walshFam l) (h + 1) Lr Lc Li) (
   omega
 
 /-- **The operation count of a word circuit, uniform in the table**: the two seed loads (each two
-linear maps of Eq. (227) with `a = 2^{L_r} 2^{L_i'}` inputs, `L_i'` the bits of the full child
+linear maps of Eq. (228) with `a = 2^{L_r} 2^{L_i'}` inputs, `L_i'` the bits of the full child
 label, and `b = 2^{L_c} r` outputs, and `b` Toffoli gates), the two copies of the enable and the
 coherent circuit of the word (A4) (`Walsh.WG.length_fullW`). -/
 theorem opCount_wordI_le (desc : P.DescF (F := walshFam l) (h + 1) Lr Lc Li) (i : Fin 2) :
@@ -213,7 +213,7 @@ theorem opCount_wordI_le' (desc : P.DescF (F := walshFam l) (h + 1) Lr Lc Li) (i
   omega
 
 /-- **The operation count of a word circuit** with the asymptotic bound of the linear maps
-(Eq. (227)): at most `2 (2 · 9 (a b / log₂(2 + b) + b) + b) + 2 + opW`, with
+(Eq. (228)): at most `2 (2 · 9 (a b / log₂(2 + b) + b) + b) + 2 + opW`, with
 `a = 2^{L_r} 2^{L_i'}` and `b = 2^{L_c} r`. -/
 theorem opCount_wordI_le_logb (desc : P.DescF (F := walshFam l) (h + 1) Lr Lc Li) (i : Fin 2) :
     ((wordI P hl h hh Lr Lc Li Scc desc i).opCount : ℝ) ≤

@@ -15,7 +15,7 @@ for the inner dimension), conjugation, dyadic scaling, blocks, and lists of prod
 ordered product over the `s = 2^h` colours (`oProd_gd`), the graded map `𝓕` (`Fmap_gd`) and the
 four-scale map `𝒢` (`Gmap_gd`): for an input at exponent `e` and width `w ≥ e`, `𝒢(B)` has
 exponent `s(3e + 1) + 4` and width `s(3w + 3⌈log₂ 2z⌉ + 13) + 8` — **the degree bound `3s` of
-Eq. (246)**; **Section 5**: cells and assembled arrays (`blkOf_gd`, `asm_gd`).
+Eq. (247)**; **Section 5**: cells and assembled arrays (`blkOf_gd`, `asm_gd`).
 -/
 
 set_option linter.unusedSectionVars false
@@ -301,7 +301,7 @@ lemma Fmap_gd {h : ℕ} (γ : α → Col h) {B : Matrix α α ℂ} (hB : MGD e w
   convert h2 using 1
   ring
 
-/-- **The four-scale map `𝒢`** of Eq. (68): exponent `s(3e + 1) + 4`. -/
+/-- **The four-scale map `𝒢`** of Eq. (69): exponent `s(3e + 1) + 4`. -/
 lemma Gmap_gd {h : ℕ} (γ : α → Col h) {B : Matrix α α ℂ} (hB : MGD e w B) (hew : e ≤ w) :
     MGD (2 ^ h * (3 * e + 1) + 4)
       (2 ^ h * (3 * w + 3 * Nat.clog 2 (2 * Fintype.card α) + 17) + 11) (Gmap γ B) := by

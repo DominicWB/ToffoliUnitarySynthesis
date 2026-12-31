@@ -10,7 +10,7 @@ its caller (Sections 7.4 and 7.5). The canonical read-only region `RoC Lr Lc Li 
   external label, and the internal part `yi` (`Li` bits: the cells chosen by the ancestors and
   their directions);
 * the row indicators `iR a = [row = a]`, the column indicators `iC c = [column = c]` and the
-  combined indicators `iG (a, b) = [row = a][internal = b]` of Eq. (220);
+  combined indicators `iG (a, b) = [row = a][internal = b]` of Eq. (221);
 * a read scratch: one `Kr`-bit word per column value (`wd`), a `Kr`-bit target word (`tw`) and an
   auxiliary wire (`ax`), used by the table reads of the call (the corrections of its phase states)
   and restored by them.

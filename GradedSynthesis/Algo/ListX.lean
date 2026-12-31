@@ -6,7 +6,7 @@ import GradedSynthesis.Algo.CostXFinal
 Proposition 8.2(i): *for `l ≥ 4095` and `m ≥ 1`, given a complex dyadic target `R₀` with `‖R₀‖ ≤ c = 2^{−10}`, the classical
 algorithm returns `m` programs `ω_j`, their exact clean blocks `B_j` and the targets
 `R_1, …, R_m` with `‖R_j − B_j‖ ≤ c/4` and `R_{j+1} = 2 (R_j − B_j)` for `0 ≤ j < m`
-(Eq. (249)); all `B_j` and `R_j` are complex dyadic, and the expected number of bit operations is
+(Eq. (250)); all `B_j` and `R_j` are complex dyadic, and the expected number of bit operations is
 polynomial in `d`, `m` and the bit length of the input.* The procedure is the executed stages of
 `Algo/SimX.lean`, each followed by the executed residual update, returning besides the
 programs their explicit blocks and the explicit residual targets, and restarted with fresh
@@ -37,7 +37,7 @@ exponent `E ≥ eB (k + 1)` and a target `A` with `Inv E A` given by its numerat
 
 * `capL l P = ⌈log₂ P⌉ + 3 l + 2`: the cap of every loop; `capL_spec`: with it the `P` stages fail
   with probability at most `1/2` (`nodes ≤ (2^l)³`);
-* `corrX hl hE P X r`: the successive corrections; `CorrW hl E A zs`: Eq. (249) with the exact
+* `corrX hl hE P X r`: the successive corrections; `CorrW hl E A zs`: Eq. (250) with the exact
   numerators of the clean blocks at `E + 1` and of the targets at `E`; `corrW_resid`: the same in
   indexed form, with the targets `R_j = Precision.resid A B j`;
 * **`prop72X_list`** (Proposition 8.2(i)): every returned list has `P` entries and satisfies
@@ -107,7 +107,7 @@ lemma ecost_stagesXL (m P : ℕ) (X : O.T (kk l + 1)) :
 /-- **The successive corrections along the residual chain** started at `A`: for every entry
 `(x, B, Y)` at the target `A_j`, the decoded block of `x` is within `c/4` of `A_j`, `B` is the
 canonical explicit block of `x`, `Y` represents the next target `A_{j+1} = 2 (A_j − decBlock x)`
-(`nextT`, Eq. (249)) and `A_{j+1}` satisfies the invariant of `G`. -/
+(`nextT`, Eq. (250)) and `A_{j+1}` satisfies the invariant of `G`. -/
 def ChainX : Mat (shp l) (kk l + 1) → List (FDesc F (kk l + 1) × G.BX × O.T (kk l + 1)) → Prop
   | _, [] => True
   | A, z :: zs => ‖decBlock hl z.1 - A‖ ≤ 2⁻¹ ^ 10 / 4 ∧ z.2.1 = G.canonB z.1 ∧
@@ -288,7 +288,7 @@ noncomputable def corrX (hl : 4095 ≤ l) {E : ℕ} (hE : eB l (kk l + 1) ≤ E)
     Rnd (Option (List (FDesc (walshFam l) (kk l + 1) × BXX l × TX l (kk l + 1)))) :=
   listX (stageOps (hl := hl) hE) (capL l P) P X r
 
-/-- **The successive corrections along the residual chain (Eq. (249))** started at the target
+/-- **The successive corrections along the residual chain (Eq. (250))** started at the target
 `R`: for every entry `(x, B, Y)` at the target `R_j`, the clean block `decBlock x` of the
 program `x` is within `c/4` of `R_j`, `B` are the numerators `canonBE x` of the clean block at
 the exponent `E + 1`, which represent it exactly, `Y` are the numerators at `E` of the next target
@@ -302,7 +302,7 @@ def CorrW (hl : 4095 ≤ l) (E : ℕ) : Mat (shp l) (kk l + 1) →
       (searchOps hl E).rep (kk l + 1) z.2.2 ((2 : ℂ) • (R - decBlock hl z.1)) ∧
       Inv E ((2 : ℂ) • (R - decBlock hl z.1)) ∧ CorrW hl E ((2 : ℂ) • (R - decBlock hl z.1)) zs
 
-/-- The successive corrections of the executed stages of the compiler give Eq. (249) with the
+/-- The successive corrections of the executed stages of the compiler give Eq. (250) with the
 exact numerators of the clean blocks. -/
 lemma corrW_of_chainX {hl : 4095 ≤ l} {E : ℕ} (hE : eB l (kk l + 1) ≤ E) :
     ∀ (zs : List (FDesc (walshFam l) (kk l + 1) × BXX l × TX l (kk l + 1)))
@@ -316,7 +316,7 @@ lemma corrW_of_chainX {hl : 4095 ≤ l} {E : ℕ} (hE : eB l (kk l + 1) ≤ E) :
       exact repX_canonBE hY h4
     exact ⟨h1, h2, hB, h3, h4, corrW_of_chainX hE zs _ z.2.2 h3 h5⟩
 
-/-- **Eq. (249) in indexed form**: for the targets `R_0 = A`, `R_{j+1} = 2 (R_j − B_j)` of the
+/-- **Eq. (250) in indexed form**: for the targets `R_0 = A`, `R_{j+1} = 2 (R_j − B_j)` of the
 clean blocks `B_j = decBlock x_j` of the listed programs (`Precision.resid`), every entry `j`
 of a list satisfying `CorrW` has `‖B_j − R_j‖ ≤ c/4`, the exact numerators of `B_j` at `E + 1`,
 the numerators of `R_{j+1}` at `E`, and `Inv E R_{j+1}`. -/
@@ -361,7 +361,7 @@ lemma pow_le_379 (l P E : ℕ) :
 entries lie in `2^{−E} ℤ[i]` with numerators below `2^{E + 1}` (`Inv E A`), given by its
 numerators `X` at `E`. For every number `P ≥ 1` of programs, the successive corrections
 `corrX` (at most `r` trials):
-* return only lists of `P` entries `(x_j, B_j, Y_j)` satisfying Eq. (249) along the residual
+* return only lists of `P` entries `(x_j, B_j, Y_j)` satisfying Eq. (250) along the residual
   chain from `R_0 = A` (`CorrW`): `‖decBlock x_j − R_j‖ ≤ c/4`, `R_{j+1} = 2 (R_j − decBlock x_j)`,
   with the exact numerators `B_j` of the clean blocks at `E + 1` and `Y_j` of the targets
   `R_{j+1}` at `E` (`corrW_resid`: indexed form);

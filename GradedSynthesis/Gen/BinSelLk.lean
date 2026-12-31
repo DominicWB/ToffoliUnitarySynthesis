@@ -6,12 +6,12 @@ import Mathlib.Tactic.Zify
 /-!
 # Counted generation of the mode lookup of the binary selection (Proposition 8.2(ii))
 
-The binary selection circuit of Proposition 3.1(ii) (Eq. (40), `Precision.Bin.binCirc`) is the
+The binary selection circuit of Proposition 3.1(ii) (Eq. (41), `Precision.Bin.binCirc`) is the
 mode lookup `Bin.lkGates tab`, one coherent selector with modes, and the mode lookup again. The
 mode lookup splits the label `y` of `L` bits into a row of `⌈L/2⌉` bits and a column of `⌊L/2⌋`
 bits, decodes both into one-hot indicators, combines the setting `a` of the `k` control qubits
 with the row indicators (`Ext.gPrep`), reads the two bits of the mode `tab y a` into the two mode
-wires by the row and column instruction read of Eqs. (221)–(222) (`Ext.extRead`), and erases the
+wires by the row and column instruction read of Eqs. (222)–(223) (`Ext.extRead`), and erases the
 indicators. This file generates it on numbered wires:
 
 * `rk_joinRC`: the label with row `r` and column `c` has rank `rk r + 2^{⌈L/2⌉} rk c`;
@@ -175,7 +175,7 @@ def lkPreR (Lr Lc k : ℕ) (O : LkO) (setR labR tmpR : ℕ → Cnt ℕ) : Cnt (L
   appendC d d₃
 
 /-- **The counted mode lookup** (`Bin.lkGates`): the indicator preparation, the instruction read of
-Eqs. (221)–(222) of the counted table `TR` (on the ranks of the row, the column and the setting, and
+Eqs. (222)–(223) of the counted table `TR` (on the ranks of the row, the column and the setting, and
 the bit) into the mode wires (`mdR`), and the indicator preparation reversed. -/
 def lkGatesR (Lr Lc k : ℕ) (TR : ℕ → ℕ → ℕ → ℕ → Cnt Bool) (setR labR mdR tmpR : ℕ → Cnt ℕ) :
     Cnt (List (Gate ℕ)) := do

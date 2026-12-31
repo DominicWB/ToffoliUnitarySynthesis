@@ -8,9 +8,9 @@ import GradedSynthesis.Algo.Poly
 Let `d = 2^l` with `l ≥ 4095` and `n_d = l + 1`. The matrices at the leaves act on `bexp l` data
 qubits, so they have dimension `b = 2^{bexp l}`. Let `λ = λ_{k+1}`.
 
-* `IsGrid l m`: the choice of the grid spacing `g = 2^{-m}` in Eq. (132) with `β = 1/64`. For
+* `IsGrid l m`: the choice of the grid spacing `g = 2^{-m}` in Eq. (133) with `β = 1/64`. For
   every `l` exactly one `m` satisfies it (`isGrid_iff`), so `m` depends only on `d`.
-* `RoundsTo`, `IsRounding`: the possible outcomes of the rounding of Eq. (134), for a real number
+* `RoundsTo`, `IsRounding`: the possible outcomes of the rounding of Eq. (135), for a real number
   and for the real and imaginary parts of the entries of a matrix.
 * `rounded_leaf`: **Lemma 5.4.** One circuit, chosen before the matrices, block encodes every
   rounded matrix `C` exactly when it is given a description of `C` by `21 b²` bits.
@@ -26,13 +26,13 @@ variable {l m : ℕ}
 
 /-! ### The grid -/
 
-/-- **Eq. (132)** with `β = 1/64`: the spacing `g = 2^{-m}` satisfies
+/-- **Eq. (133)** with `β = 1/64`: the spacing `g = 2^{-m}` satisfies
 `β λ / (2 √b) < g ≤ β λ / √b`, where `λ = λ_{k+1}` and `b = 2^{bexp l}`. -/
 def IsGrid (l m : ℕ) : Prop :=
   1 / 64 * lam (uu l) (kk l + 1) / (2 * Real.sqrt (2 ^ bexp l)) < (1 / 2 : ℝ) ^ m ∧
     (1 / 2 : ℝ) ^ m ≤ 1 / 64 * lam (uu l) (kk l + 1) / Real.sqrt (2 ^ bexp l)
 
-/-- Eq. (132) determines `m`: it holds for the grid exponent of the schedule and for no other
+/-- Eq. (133) determines `m`: it holds for the grid exponent of the schedule and for no other
 natural number. -/
 theorem isGrid_iff : IsGrid l m ↔ m = gridExp l := by
   have hb : ((shp l).b : ℝ) = 2 ^ bexp l := by simp [shp]
@@ -59,14 +59,14 @@ theorem isGrid_iff : IsGrid l m ↔ m = gridExp l := by
 
 /-! ### The outcomes of the rounding -/
 
-/-- **Eq. (134)**: for `x = (ξ + ν) g` with an integer `ξ` and `0 ≤ ν < 1`, `y` is one of the two
+/-- **Eq. (135)**: for `x = (ξ + ν) g` with an integer `ξ` and `0 ≤ ν < 1`, `y` is one of the two
 neighbouring multiples `(ξ + 1) g` and `ξ g` of `g`. Both are admitted also for `ν = 0`, where the
 rounding of the paper always gives `ξ g`; results for all such `y` cover those of the paper. -/
 def RoundsTo (g x y : ℝ) : Prop :=
   ∃ (ξ : ℤ) (ν : ℝ), 0 ≤ ν ∧ ν < 1 ∧ x = (ξ + ν) * g ∧ (y = (ξ + 1) * g ∨ y = ξ * g)
 
 /-- `C` is obtained from `A` by rounding the real and imaginary parts of every entry as in
-Eq. (134). -/
+Eq. (135). -/
 def IsRounding {β : ℕ} (g : ℝ) (A C : Op (Fin β)) : Prop :=
   ∀ i j, RoundsTo g (A i j).re (C i j).re ∧ RoundsTo g (A i j).im (C i j).im
 
@@ -147,7 +147,7 @@ lemma leafCircB_ofList (b m K : ℕ) : ∃ gs, Micro.leafCircB b m K = Circ.ofLi
   exact ⟨hs.map (Gate.map Micro.outX), by rw [← Circ.map_ofList]; exact congrArg _ h⟩
 
 /-- **Lemma 5.4 (block encoding a rounded leaf matrix).** Let `d = 2^l` with `l ≥ 4095`, let
-`b = 2^{bexp l}` and `λ = λ_{k+1}`, and fix `g = 2^{-m}` as in Eq. (132). There are a number `T` of
+`b = 2^{bexp l}` and `λ = λ_{k+1}`, and fix `g = 2^{-m}` as in Eq. (133). There are a number `T` of
 temporary qubits, **one list `gs` of elementary gates**, without measurements, and unitaries `U x`,
 one for each string `x` of `K = 21 b²` bits, all chosen before the matrices, such that:
 
@@ -157,7 +157,7 @@ one for each string `x` of `K = 21 b²` bits, all chosen before the matrices, su
   disabled modes, where `x` is the content of the register; it leaves `x` unchanged and returns all
   `T` temporary qubits to `|0⟩`;
 * for every `b × b` matrix `A` with `‖A‖_F ≤ 2 √b λ`, every matrix `C` obtained by rounding `A` as
-  in Eq. (134) has a description `x` of `K` bits for which the clean block of `U x` is
+  in Eq. (135) has a description `x` of `K` bits for which the clean block of `U x` is
   **exactly** `C`;
 * `gs` has at most `2^{16} n_d^{11}` elementary gates and acts on at most `2^{11} n_d^{11}` qubits,
   with `n_d = l + 1`. -/

@@ -5,17 +5,17 @@ import GradedSynthesis.Lower.Model
 /-!
 # The product of the width and the non-Clifford count (Proposition 10.4)
 
-The width bound of Section 10, `W² + W T ≥ c N² ℓ` (Eq. (320)), together with the Toffoli-count
-bound `T ≥ c (N √ℓ + ℓ)` (Eq. (316)) gives the product bound `W T ≥ c' N² ℓ` (Eq. (318)): if
+The width bound of Section 10, `W² + W T ≥ c N² ℓ` (Eq. (321)), together with the Toffoli-count
+bound `T ≥ c (N √ℓ + ℓ)` (Eq. (317)) gives the product bound `W T ≥ c' N² ℓ` (Eq. (319)): if
 `W ≤ T`, then `W² ≤ W T`, so `2 W T ≥ c N² ℓ`; if `W > T`, then `W T ≥ T² ≥ c² N² ℓ`. Hence
 `c' = min (c/2) c²` (`product_of_sum`, a statement about real numbers).
 
-* `LowerProductStatement`, **`lowerProductStatement`** (Eq. (318) for the Toffoli count): for `N ≥ 2` and `0 < ε ≤ 1/2`, static five-generator elementary
+* `LowerProductStatement`, **`lowerProductStatement`** (Eq. (319) for the Toffoli count): for `N ≥ 2` and `0 < ε ≤ 1/2`, static five-generator elementary
   circuits approximating every unitary of dimension `N` to diamond error `ε ≤ 1/2`, with common
   bounds `T` on the Toffoli count and `W` on the width, `W T ≥ c N² ℓ` for `N² ℓ ≥ L₀`, with
   `c = 2^{−56}` and `L₀ = 2^{100}`. No bound on the number of operations is needed: the proof
   uses `tofLower` and `width_main` only.
-* `LowerProductStatementCliffordT`, **`lowerProductStatementCliffordT`** (Eq. (318) of the paper, for the `T` count): the same
+* `LowerProductStatementCliffordT`, **`lowerProductStatementCliffordT`** (Eq. (319) of the paper, for the `T` count): the same
   for adaptive circuits without Toffoli gates, with the worst-record number of `T` and `T†` gates
   in place of the Toffoli count (`tLower_cliffordT`, `width_main_cliffordT`).
 * **The fixed-output dynamic model with five one-qubit Cliffords** (preparation, discard, reset and reuse of work qubits,
@@ -24,8 +24,8 @@ bound `T ≥ c (N √ℓ + ℓ)` (Eq. (316)) gives the product bound `W T ≥ c'
   keeps both (`noToffoli_alloc`, `tcount_alloc`, the counterparts of `elem_alloc` and
   `tofCount_alloc`; `compile_noToffoli`, `compile_tcount`). Hence
   `lowerStatementCliffordTPaperModel` (the joint bounds with all three uniform caps for Clifford+`T`
-  programs with the peak width), `lowerProductStatementPaperModel` (Eq. (318) for the Toffoli count with the
-  peak width) and `lowerProductStatementCliffordTPaperModel` (Eq. (318) for the `T` count with the peak width).
+  programs with the peak width), `lowerProductStatementPaperModel` (Eq. (319) for the Toffoli count with the
+  peak width) and `lowerProductStatementCliffordTPaperModel` (Eq. (319) for the `T` count with the peak width).
 -/
 
 open Matrix
@@ -125,9 +125,9 @@ lemma sum_of_floor {X Tb Wb : ℝ} {T W : ℕ} (hX : 0 ≤ X) (hTT : (T : ℝ) �
 
 end Lower
 
-/-! ### Elementary adaptive circuits (Eq. (318)) -/
+/-! ### Elementary adaptive circuits (Eq. (319)) -/
 
-/-- **The product of the width and the Toffoli count (Eq. (318) for circuits of Clifford and Toffoli gates).** Under the hypotheses of `Graded.LowerProductStatement`, if static elementary
+/-- **The product of the width and the Toffoli count (Eq. (319) for circuits of Clifford and Toffoli gates).** Under the hypotheses of `Graded.LowerProductStatement`, if static elementary
 circuits approximate every unitary of dimension `N` to diamond error `ε ≤ 1/2`, with common bounds
 `T` on the Toffoli count and `W` on the width, then `W T ≥ c N² ℓ` for `N² ℓ ≥ L₀`. -/
 def LowerProductStatement : Prop :=
@@ -139,7 +139,7 @@ def LowerProductStatement : Prop :=
         ((F U).tofCount : ℝ) ≤ Tb ∧ ((F U).width : ℝ) ≤ Wb) →
       c * ((N : ℝ) ^ 2 * ell ε) ≤ Wb * Tb
 
-/-- **The product of the width and the `T` count for Clifford+`T` circuits (Eq. (318)).** Under the hypotheses of `Graded.LowerProductStatementCliffordT`, if
+/-- **The product of the width and the `T` count for Clifford+`T` circuits (Eq. (319)).** Under the hypotheses of `Graded.LowerProductStatementCliffordT`, if
 static circuits without Toffoli gates approximate every unitary of dimension `N` to diamond
 error `ε ≤ 1/2`, with common bounds `t` on the worst-record number of `T` and `T†` gates and `W`
 on the width, then `W t ≥ c N² ℓ` for `N² ℓ ≥ L₀`. -/
@@ -171,7 +171,7 @@ def LowerStatementCliffordTPaperModel : Prop :=
       c * ((N : ℝ) ^ 2 * ell ε / Real.logb 2 (2 + N * ell ε) + ell ε) ≤ Gb ∧
       c * ((N : ℝ) ^ 2 * ell ε) ≤ Wb ^ 2 + Wb * Tb
 
-/-- **Eq. (318) for the Toffoli count in the fixed-output dynamic model with five one-qubit Cliffords**: elementary families under the hypotheses of `Graded.LowerProductStatementPaperModel` respecting the live discipline,
+/-- **Eq. (319) for the Toffoli count in the fixed-output dynamic model with five one-qubit Cliffords**: elementary families under the hypotheses of `Graded.LowerProductStatementPaperModel` respecting the live discipline,
 with common bounds `T` on the Toffoli count and `W` on the peak width: `W T ≥ c N² ℓ` for
 `N² ℓ ≥ L₀`. -/
 def LowerProductStatementPaperModel : Prop :=
@@ -183,7 +183,7 @@ def LowerProductStatementPaperModel : Prop :=
         ((F U).tofCount : ℝ) ≤ Tb ∧ ((F U).peakWidth : ℝ) ≤ Wb) →
       c * ((N : ℝ) ^ 2 * ell ε) ≤ Wb * Tb
 
-/-- **Eq. (318) for the `T` count in the fixed-output dynamic model with five one-qubit Cliffords**: `NoToffoli` families under the hypotheses of `Graded.LowerProductStatementCliffordTPaperModel` respecting the live
+/-- **Eq. (319) for the `T` count in the fixed-output dynamic model with five one-qubit Cliffords**: `NoToffoli` families under the hypotheses of `Graded.LowerProductStatementCliffordTPaperModel` respecting the live
 discipline, with common bounds `t` on the worst-record number of `T` and `T†` gates and `W` on
 the peak width: `W t ≥ c N² ℓ` for `N² ℓ ≥ L₀`. -/
 def LowerProductStatementCliffordTPaperModel : Prop :=
@@ -202,7 +202,7 @@ open DynCirc
 
 /-! ### Proofs for adaptive circuits -/
 
-/-- **Eq. (318) for the Toffoli count** (`LowerProductStatement`), with `c = 2^{−56}` and `L₀ = 2^{100}`: the
+/-- **Eq. (319) for the Toffoli count** (`LowerProductStatement`), with `c = 2^{−56}` and `L₀ = 2^{100}`: the
 Toffoli-count bound `tofLower` and the width bound `width_main`, combined by `product_of_sum`. -/
 theorem lowerProductStatement : LowerProductStatement := by
   refine ⟨1 / 2 ^ 56, 2 ^ 100, by positivity, ?_⟩
@@ -230,7 +230,7 @@ theorem lowerProductStatement : LowerProductStatement := by
   exact (mul_le_mul_of_nonneg_right productConst_le hX0).trans
     (product_of_sum (by positivity) (Nat.cast_nonneg N) (by linarith) hWb0 htof hsum)
 
-/-- **Eq. (318) for the `T` count** (`LowerProductStatementCliffordT`), with `c = 2^{−56}` and `L₀ = 2^{100}`:
+/-- **Eq. (319) for the `T` count** (`LowerProductStatementCliffordT`), with `c = 2^{−56}` and `L₀ = 2^{100}`:
 `tLower_cliffordT` and `width_main_cliffordT`, combined by `product_of_sum`. -/
 theorem lowerProductStatementCliffordT : LowerProductStatementCliffordT := by
   refine ⟨1 / 2 ^ 56, 2 ^ 100, by positivity, ?_⟩
@@ -413,7 +413,7 @@ theorem lowerStatementCliffordTPaperModel : LowerStatementCliffordTPaperModel :=
   · nlinarith [mul_nonneg hc.le hX2]
   · nlinarith [mul_nonneg hc.le hX3]
 
-/-- **Eq. (318) for the Toffoli count with the peak width** (`LowerProductStatementPaperModel`), from
+/-- **Eq. (319) for the Toffoli count with the peak width** (`LowerProductStatementPaperModel`), from
 `lowerProductStatement` through the compilation onto reused temporaries, with the same
 constants. -/
 theorem lowerProductStatementPaperModel : LowerProductStatementPaperModel := by
@@ -425,7 +425,7 @@ theorem lowerProductStatementPaperModel : LowerProductStatementPaperModel := by
     Tb Wb (fun U hU => ⟨by rw [compile_tofCount _ (hF U hU).1]; exact (hB U hU).1,
       by rw [compile_width]; exact (hB U hU).2⟩)
 
-/-- **Eq. (318) for the `T` count with the peak width** (`LowerProductStatementCliffordTPaperModel`), from
+/-- **Eq. (319) for the `T` count with the peak width** (`LowerProductStatementCliffordTPaperModel`), from
 `lowerProductStatementCliffordT` through the compilation onto reused temporaries, with the same
 constants. -/
 theorem lowerProductStatementCliffordTPaperModel : LowerProductStatementCliffordTPaperModel := by

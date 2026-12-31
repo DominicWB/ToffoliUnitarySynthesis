@@ -40,7 +40,7 @@ lemma tausT_eq (σ : Fin t → Bool) (m : Bits (Fin t)) :
   push_cast
   rfl
 
-/-- **The output amplitudes of a branch with `T` gates** (Eq. (311)): for the input `|0ⁿ⟩` they are
+/-- **The output amplitudes of a branch with `T` gates** (Eq. (312)): for the input `|0ⁿ⟩` they are
 a common factor times sums of at most `2^t` eighth roots of unity. -/
 theorem exists_eighth_amplitudes (p : PortionT a b) (ht : p.tCount = t) :
     ∃ (c : ℂ) (es : Bits (Fin b) → List ℕ),

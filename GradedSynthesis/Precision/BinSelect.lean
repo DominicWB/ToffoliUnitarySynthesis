@@ -5,12 +5,12 @@ import GradedSynthesis.Level.AsymReal
 import GradedSynthesis.Phys.CallCore
 
 /-!
-# Binary selection with a control register (Proposition 3.1(ii), Eq. (40))
+# Binary selection with a control register (Proposition 3.1(ii), Eq. (41))
 
 The coherent selection of Proposition 3.1(ii) acts on the binary label `j` of a list of
 `m ≥ 1` programs (repetitions allowed) and on a control register of `k` qubits holding a
 setting `a`. For every label and setting it applies the selected unitary, its adjoint or the
-identity, the identity on padded labels `j ≥ m` and on unused settings (Eq. (40)):
+identity, the identity on padded labels `j ≥ m` and on unused settings (Eq. (41)):
 
 `SEL_bin = ∑_{j, a} |j, a⟩⟨j, a| ⊗ V_j^{(a)}`,  `V_j^{(a)} ∈ {V_j, V_j†, I}`.
 
@@ -18,13 +18,13 @@ The operation of label `j` and setting `a` is given by a **mode table**
 `μ : Fin m → Bits (Fin k) → Bits (Fin 2)` in the two-wire encoding of `modeOp`: `(1, 0)` forward,
 `(0, 1)` adjoint, any other value (an unused setting) the identity.
 
-* `binOp`, `binSel` (Eq. (40)); `selOp2_mul_ctlSec`, `binSel_mul_ctlSec`: on the sector of setting
+* `binOp`, `binSel` (Eq. (41)); `selOp2_mul_ctlSec`, `binSel_mul_ctlSec`: on the sector of setting
   `a` and label `y`, `binSel` acts as `binOp W μ a y`.
 * **The mode lookup** (`Bin.lkGates`, Section 7.5): the label is split into a row of `⌈L/2⌉` bits
   and a column of `⌊L/2⌋` bits, both decoded into one-hot indicators (`Circ.decoder`); the setting
   is decoded and combined with the row indicators (`Ext.gPrep`); the two bits of the effective mode
   `modeTab μ y a` (the disabled mode for a padded label) are read into two clean mode wires by the
-  row and column instruction read of Eqs. (221)–(222) (`Ext.extRead`, two rectangular binary linear
+  row and column instruction read of Eqs. (222)–(223) (`Ext.extRead`, two rectangular binary linear
   maps with the logarithmic saving of Lemma 7.5); the indicators are erased again.
   `Bin.listFn_lkGates`: on clean lookup temporaries the lookup XORs the effective mode into the mode
   wires and changes nothing else.
@@ -96,14 +96,14 @@ lemma ext_ctlSec {L k : ℕ} {α : Type*} {A B : Matrix α (Bits (Fin k ⊕ (Fin
   rw [hx] at h1
   exact h1
 
-/-- **The operation of label `y` and setting `a`** (Eq. (40)): for a label of value `j < m`, the
+/-- **The operation of label `y` and setting `a`** (Eq. (41)): for a label of value `j < m`, the
 program `W j` in the mode `μ j a` (forward, adjoint or the identity); for a padded label, the
 identity. -/
 noncomputable def binOp {m L k : ℕ} (W : Fin m → Op R) (μ : Fin m → Bits (Fin k) → Bits (Fin 2))
     (a : Bits (Fin k)) (y : Bits (Fin L)) : Op R :=
   if h : bitsVal y < m then modeOp (W ⟨bitsVal y, h⟩) (μ ⟨bitsVal y, h⟩ a) else 1
 
-/-- **The binary selection with a control register** (Eq. (40)) of the programs `W` with the
+/-- **The binary selection with a control register** (Eq. (41)) of the programs `W` with the
 mode table `μ`, on `k` control wires, `L` label wires and the target wires. -/
 noncomputable def binSel {m L k : ℕ} (W : Fin m → Op R) (μ : Fin m → Bits (Fin k) → Bits (Fin 2)) :
     Op (Fin k ⊕ (Fin L ⊕ R)) :=
@@ -383,7 +383,7 @@ noncomputable def lkPre : List (Gate (BW k L R t)) :=
     Ext.gPrep setB rowW setW cmbW
 
 /-- **The mode lookup**: prepare the indicators, read the two bits of the effective mode into the
-mode wires (Eqs. (221)–(222)), erase the indicators. -/
+mode wires (Eqs. (222)–(223)), erase the indicators. -/
 noncomputable def lkGates (tab : Bits (Fin L) → Bits (Fin k) → Bits (Fin 2)) :
     List (Gate (BW k L R t)) :=
   lkPre ++ Ext.extRead (tabRC tab) cmbW colW wrdW auxW mdW ++ lkPre.reverse
@@ -893,7 +893,7 @@ noncomputable def Cbin : ℝ := 2 * (S.C + 2000)
 lemma Cbin_pos : 0 < S.Cbin := by unfold Cbin; have := S.C_pos; positivity
 
 /-- **Coherent selection of any list of programs with a control register** (Proposition
-3.1(ii), Eq. (40)). For at least 4095 data wires, `m ≥ 1` descriptions `xs` (repetitions allowed) and a mode table `μ` on
+3.1(ii), Eq. (41)). For at least 4095 data wires, `m ≥ 1` descriptions `xs` (repetitions allowed) and a mode table `μ` on
 `k` control qubits, one elementary circuit on the control register, `⌈log₂ m⌉` label wires, the
 data and the persistent work implements `binSel` of the actual unitaries on the clean embedding of
 its temporaries: on arbitrary inputs on these wires every record applies the same nonnegative
@@ -1129,19 +1129,19 @@ end ProgScheme
 
 /-! ### The statement -/
 
-/-- **Proposition 3.1 with the binary selection of Eq. (40).** There are a constant `C`, a
+/-- **Proposition 3.1 with the binary selection of Eq. (41).** There are a constant `C`, a
 persistent work size `work q ≤ C 2^q` for `q` data qubits, and a program `prog D A` (a unitary
 on the data wires `D` and the work) for every target, such that for `d = 2^{|D|} ≥ 2^{4095}`:
 
-* every target with `‖A‖ ≤ c = 2^{−10}` has actual clean block within `c/4` (Eq. (41));
+* every target with `‖A‖ ≤ c = 2^{−10}` has actual clean block within `c/4` (Eq. (42));
 * for every list of `m ≥ 1` targets of norm at most `c` (repetitions allowed) and every mode table
   `μ` on a control register of `k` qubits, one elementary circuit on the control register,
   `⌈log₂ m⌉` label wires, the data and the persistent work implements the binary selection
-  `binSel` of their programs (Eq. (40)) on the clean embedding of its temporaries, i.e. with
-  the record property of Eq. (38) on arbitrary inputs on these wires; on every record it has at
+  `binSel` of their programs (Eq. (41)) on the clean embedding of its temporaries, i.e. with
+  the record property of Eq. (39) on arbitrary inputs on these wires; on every record it has at
   most `C 2^k d √m` Toffoli gates and at most `C 2^k d √m` qubits, and at most
   `C 2^k d² m / log₂ (2 + d m)` operations, counting the preparation of its temporaries
-  (Eqs. (42)–(43)). -/
+  (Eqs. (43)–(44)). -/
 def BinSelectStatement : Prop :=
   ∃ (C : ℝ) (work : ℕ → ℕ)
     (prog : ∀ (D : Type) [Fintype D] [DecidableEq D],
@@ -1210,7 +1210,7 @@ section Records
 
 variable {R : Type*} [Fintype R] [DecidableEq R]
 
-/-- **Common record scalars on every sector** (Eq. (38) for Eq. (40)). If a circuit implements
+/-- **Common record scalars on every sector** (Eq. (39) for Eq. (41)). If a circuit implements
 the binary selection, every measurement record acts on the sector of every setting `a` and every
 label `y` as the same scalar `γ_h ≥ 0` times `binOp W μ a y`: the program of the label, its
 adjoint or the identity according to the table, and the identity on a padded label. -/

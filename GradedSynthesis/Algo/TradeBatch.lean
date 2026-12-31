@@ -10,7 +10,7 @@ circuit, built from the selection circuits of the compiler (`Level.RtSel.selS` w
 interface, as in `selX`) on the label width `b`:
 
 * `RX N`, `t0X N L`, **`selL N L F`**, `selL_spec`: the selection circuit of the family `F` on `L`
-  label bits and its bounds (Eqs. (42)–(43) at the label width `L`); `selX N p xs` is
+  label bits and its bounds (Eqs. (43)–(44) at the label width `L`); `selX N p xs` is
   `selL N (kOf p + 1)` of the programs `xs (progIdx y)` (`selX_eq_selL`);
 * `jOf N p = kOf p + 1 − b`, `tBat N p`, **`batX N p xs`**: the batch tree (`Batch.bsel`) of
   depth `jOf N p` over the label width `kOf p + 1` with the leaves `selL N b`, for the
@@ -62,7 +62,7 @@ lemma selX_eq_selL (N p : ℕ) (xs : ℕ → KX.Desc (Fin (qOf N))) :
     selX N p xs = selL N (kOf p + 1) fun y => xs (Block.progIdx y) := rfl
 
 /-- **The selection circuit on `L` label bits**: elementary, implementing the coherent selection
-with modes of the family, with the bounds of Eqs. (42)–(43) at the label width `L` and the
+with modes of the family, with the bounds of Eqs. (43)–(44) at the label width `L` and the
 constant of `KX`. -/
 theorem selL_spec (N L : ℕ) (F : Bits (Fin L) → KX.Desc (Fin (qOf N))) :
     (selL N L F).Elem ∧

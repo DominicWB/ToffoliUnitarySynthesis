@@ -14,7 +14,7 @@ With every construction premise discharged:
 
 * `selectWith_walsh` proves coherent selection for `2^L` programs with global modes
   on at least 4095 data wires for the finite core of the family in Eq. (A4), using
-  `Level.root_plan` with the resource bounds of Eqs. (42)–(43) (`Paper.SelectionCost.select_bounds`),
+  `Level.root_plan` with the resource bounds of Eqs. (43)–(44) (`Paper.SelectionCost.select_bounds`),
   through `Level.RtSel.selectWith_of_root`;
 * `fixedAccuracyStatement`: **Approximation and global selection in Proposition 3.1** on at least 4095 data wires for targets of norm at most `2⁻¹⁰` for `m = 2^L` programs with global
   modes (`Round.fixedAccuracy_of_walsh`);
@@ -32,7 +32,7 @@ With every construction premise discharged:
 * Under the hypotheses of `LowerStatement`, `lowerStatement` gives the joint static `Circ.Elem` bounds with five one-qubit Cliffords and simultaneous count, operation and width caps.
 * `volumeStatement` gives a consequence of Lemma 10.1 for the branch states of static adaptive circuits, for `N² ℓ` above a constant.
 
-Theorem 2.2 for the implemented algorithm, Proposition 3.1(iii), the selection of Eq. (40),
+Theorem 2.2 for the implemented algorithm, Proposition 3.1(iii), the selection of Eq. (41),
 Proposition 8.2, Proposition E.1 for every compatible unitary and for the implemented compiler at
 every precision, and the further statements of the lower bounds are collected in
 `Endpoint/Implemented.lean`.

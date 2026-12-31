@@ -124,7 +124,7 @@ lemma listOp_hY_all {l : List (Fin H × Fin 3)} (hl : l.Perm (allSlots H)) :
   refine List.Pairwise.map _ (fun a b hab => W.comm_slotHG hab) ?_
   exact ((allSlots_nodup H).reverse).imp Ne.symm
 
-/-- **All `3H` pending phase states** (Eq. (170) for any `H` triples): the destination phase after
+/-- **All `3H` pending phase states** (Eq. (171) for any `H` triples): the destination phase after
 the Hadamards is the product of the pending states of all slots, along any order of the slots;
 the state on slot `(c, d)` carries the matrix of triple `c`. -/
 theorem slots_all (F : Data L q H w) {l : List (Fin H × Fin 3)} (hl : l.Perm (allSlots H))

@@ -1,14 +1,14 @@
 import GradedSynthesis.Level.EPrep
 
 /-!
-# Table reads under an external label split into rows and columns (Section 7.5, Eqs. (221)–(222))
+# Table reads under an external label split into rows and columns (Section 7.5, Eqs. (222)–(223))
 
 The external label is split into a row `i` (`L_r` bits) and a column `j` (`L_c` bits); the
 internal label `y` has `L_i` bits. During an interval the combined indicators
 `g (a, b) = [i = a][y = b]` are retained (`Ext.gPrep`), together with the column indicators
 `C l = [j = l]`. A read of an instruction table `T a l b ∈ 𝔽₂^n` into a target register:
 
-1. XORs, for every column `l`, the word `⊕_{a,b} g(a,b) T a l b = T i l y` (Eq. (221)) into a
+1. XORs, for every column `l`, the word `⊕_{a,b} g(a,b) T a l b = T i l y` (Eq. (222)) into a
    clean word register `wd (l, ·)`: one rectangular binary linear map (`Gray.xorMap`) from the
    `2^{L_r} 2^{L_i}` combined indicators into the `2^{L_c} n` word bits, with one clean auxiliary
    wire;
@@ -21,7 +21,7 @@ internal label `y` has `L_i` bits. During an interval the combined indicators
   indicators at a given label).
 * `Ext.extRead_classical`, `Ext.elem_extRead`, `Ext.frame_extRead`.
 * `Ext.tofCount_extRead`: exactly `2^{L_c} n` Toffoli gates.
-* `Ext.length_extRead`, `Ext.opCount_extRead_le`: two linear maps (Eq. (227), each at most
+* `Ext.length_extRead`, `Ext.opCount_extRead_le`: two linear maps (Eq. (228), each at most
   `9 (a b / log₂(2 + b) + b)` CNOT gates with `a = 2^{L_r} 2^{L_i}` and `b = 2^{L_c} n`) and the
   `2^{L_c} n` Toffoli gates; `Ext.length_readMap_le`, `Ext.length_extRead_le`: the same with the
   bound `⌈a / r⌉ · 3 b` uniform in the table, and `Ext.blockBound_le_logb` comparing the two.
@@ -50,7 +50,7 @@ noncomputable def readMat (T : Bits (Fin Lr) → Bits (Fin Lc) → Bits (Fin Li)
     Fin (2 ^ Lc * n) → Fin (2 ^ Lr * 2 ^ Li) → Bool := fun i j =>
   T (pairIdx Lr Li j).1 (LeafCall.rIdx Lc n i).1 (pairIdx Lr Li j).2 (LeafCall.rIdx Lc n i).2
 
-/-- **The column words** (Eq. (222)): the linear map XOR-ing `⊕_{a,b} g(a,b) T a l b` into the word
+/-- **The column words** (Eq. (223)): the linear map XOR-ing `⊕_{a,b} g(a,b) T a l b` into the word
 `wd (l, ·)` of every column `l`, with block length `max 1 ⌊log₂ b⌋` for `b = 2^{L_c} n`. -/
 noncomputable def readMap (T : Bits (Fin Lr) → Bits (Fin Lc) → Bits (Fin Li) → Bits (Fin n))
     (g : Bits (Fin Lr) × Bits (Fin Li) → ι) (wd : Bits (Fin Lc) × Fin n → ι) (aux : ι) :
@@ -118,7 +118,7 @@ lemma readMap_of_not (h : ReadOK g C wd aux tg) (z : Bits ι) (ha : z aux = fals
     (fun _ => h.wd_aux _) z ha v fun _ => hv _
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- **The column words of one-hot indicators** (Eq. (221)): if only `g x₀` is set, word bit
+/-- **The column words of one-hot indicators** (Eq. (222)): if only `g x₀` is set, word bit
 `(l, k)` is bit `k` of `T x₀.1 l x₀.2`. -/
 lemma matVec_readMat_onehot (T : Bits (Fin Lr) → Bits (Fin Lc) → Bits (Fin Li) → Bits (Fin n))
     (x₀ : Bits (Fin Lr) × Bits (Fin Li)) (i : Fin (2 ^ Lc * n)) :
@@ -212,7 +212,7 @@ def ReadGood (yr : Fin Lr → ι) (yc : Fin Lc → ι) (yi : Fin Li → ι) (R :
     (∀ a b, z (g (a, b)) = (z (R a) && decide (z ∘ yi = b))) ∧ (∀ q, z (wd q) = false) ∧
     z aux = false
 
-/-- **A table read under an external label** (Eq. (221)). On every input with correct row and
+/-- **A table read under an external label** (Eq. (222)). On every input with correct row and
 column indicators, combined indicators `g (a, b) = R a ∧ [y = b]`, clean words and a clean
 auxiliary wire, the read XORs `T i j y` into the target, for the row `i`, the column `j` and the
 internal label `y`, and changes no other wire. -/
@@ -366,7 +366,7 @@ lemma length_readMap_le : (readMap T g wd aux).length ≤
       (3 * (2 ^ Lc * n)) :=
   Gray.length_xorMap_blockLen_le (readMat T) (g ∘ pairIdx Lr Li) (wd ∘ LeafCall.rIdx Lc n) aux
 
-/-- The uniform bound of the linear map is at most `9 (a b / log₂(2 + b) + b)` (Eq. (227)). -/
+/-- The uniform bound of the linear map is at most `9 (a b / log₂(2 + b) + b)` (Eq. (228)). -/
 lemma blockBound_le_logb (a b : ℕ) :
     (((a + Gray.blockLen b - 1) / Gray.blockLen b * (3 * b) : ℕ) : ℝ) ≤
       9 * ((a : ℝ) * b / Real.logb 2 (2 + b) + b) := by
@@ -387,7 +387,7 @@ lemma length_extRead_le : (extRead T g C wd aux tg).length ≤
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- **Operation count of a read**: two rectangular linear maps with `a = 2^{L_r} 2^{L_i}` inputs
-and `b = 2^{L_c} n` outputs (Eq. (227)) and `b` Toffoli gates. -/
+and `b = 2^{L_c} n` outputs (Eq. (228)) and `b` Toffoli gates. -/
 lemma opCount_extRead_le :
     ((Circ.ofList (extRead T g C wd aux tg)).opCount : ℝ) ≤
       2 * (9 * (((2 ^ Lr * 2 ^ Li : ℕ) : ℝ) * ((2 ^ Lc * n : ℕ) : ℝ) /

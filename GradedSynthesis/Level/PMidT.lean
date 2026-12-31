@@ -7,7 +7,7 @@ Between its coin Hadamards and the conjugation by the preparation of `Q_t`, one 
 four-scale average in direction `a ⊕ df` (`df` marks the middle execution) with enable `k`, at the
 scale of the selector wires, for the child family of the read-only value and the modes, is the
 selection over coins and controls of the implemented branch operations
-`brImpl (selT …) ZQ σ m k b` (Section 4.4, Eq. (64)). On the wires `CWg` it is the normal form
+`brImpl (selT …) ZQ σ m k b` (Section 4.4, Eq. (65)). On the wires `CWg` it is the normal form
 `midT_nf`: the flag flip and the grade flip at the colour-`t` cells as the permutation, the branch
 phase and the sector sign as the phase, and the selected child operator on the child wires `qL`.
 -/

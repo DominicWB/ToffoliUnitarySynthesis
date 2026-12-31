@@ -5,19 +5,19 @@ import Mathlib.Analysis.Real.Pi.Bounds
 # From fixed accuracy to arbitrary precision: the analytic chain (Section 9)
 
 * `sAmp = sin(π/(2r))` with `r = 3217`, and `amp_choice`: `c/2 < 2s ≤ c` for `c = 2^{−10}`
-  (Eqs. (259)–(260)).
+  (Eqs. (260)–(261)).
 * `init_target`: for `s > 0`, unitary `U` and `0 ≤ ρ ≤ 1`, the initial target `A₀ = c̃ (1 − ρ) M` for a dyadic `c̃ ∈ [(1−ρ)2s, 2s]` and a
   matrix `M` with `‖M − U‖ ≤ ρ` has norm at most `2s`, and `‖A₀ − 2sU‖ ≤ 2s · 4ρ`
-  (Eqs. (261)–(262), the latter with `4ρ` for `3ρ`).
-* `resid A₀ B`: the residuals `A_{j+1} = 2 (A_j − B_j)` of the actual blocks (Eq. (30)).
-  `resid_sum`: `∑_{j<P} 2^{−j−1} B_j = (A₀ − 2^{−P} A_P)/2` (Eq. (257)); `resid_norm_le`: if
+  (Eqs. (262)–(263), the latter with `4ρ` for `3ρ`).
+* `resid A₀ B`: the residuals `A_{j+1} = 2 (A_j − B_j)` of the actual blocks (Eq. (31)).
+  `resid_sum`: `∑_{j<P} 2^{−j−1} B_j = (A₀ − 2^{−P} A_P)/2` (Eq. (258)); `resid_norm_le`: if
   `‖B_j − A_j‖ ≤ c/4` for `j < P`, each target at `1 ≤ j ≤ P` has norm at most `c/2`;
-  `telescope_close`: under the hypotheses of `telescope_close`, `‖F − sU‖ ≤ s (4ρ + 2^{−P})` (Eq. (263) with `4ρ` for `3ρ`).
+  `telescope_close`: under the hypotheses of `telescope_close`, `‖F − sU‖ ≤ s (4ρ + 2^{−P})` (Eq. (264) with `4ρ` for `3ρ`).
 * `budget`: `4 (4ρ + 2^{−P}) ≤ (3/4) 2^{−p}` for `ρ = 2^{−p−6}` and `P ≥ p + 3`.
 * `DiamondLE.mul_right`: composing both channels with a contraction on the input keeps the
   diamond bound (restriction to the first `N` data coordinates).
-* **`precision_diamond`**: under the hypotheses of `precision_diamond`, if a unitary `W` with clean block `F` satisfies Eq. (257) for blocks
-  meeting Eq. (41), the amplified word of Lemma 9.2 with `r = 3217` has full-output diamond error
+* **`precision_diamond`**: under the hypotheses of `precision_diamond`, if a unitary `W` with clean block `F` satisfies Eq. (258) for blocks
+  meeting Eq. (42), the amplified word of Lemma 9.2 with `r = 3217` has full-output diamond error
   at most `(3/4) 2^{−p}`.
 -/
 
@@ -34,7 +34,7 @@ noncomputable def cRad : ℝ := 2⁻¹ ^ 10
 /-- `s = sin(π/(2r))` with `r = 3217 = 2 · 1608 + 1`. -/
 noncomputable def sAmp : ℝ := Real.sin (Real.pi / (2 * (2 * (1608 : ℕ) + 1)))
 
-/-- **Eq. (260)**: `c/2 < 2s ≤ c`. -/
+/-- **Eq. (261)**: `c/2 < 2s ≤ c`. -/
 theorem amp_choice : cRad / 2 < 2 * sAmp ∧ 2 * sAmp ≤ cRad := by
   set x := Real.pi / (2 * (2 * ((1608 : ℕ) : ℝ) + 1)) with hx
   have hpi1 := Real.pi_gt_three
@@ -73,9 +73,9 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ### The initial target -/
 
-/-- **The initial target** (Eqs. (261)–(262)). For `s > 0`, `0 ≤ ρ ≤ 1`, a scale `c̃ ∈ [(1 − ρ) 2s, 2s]`
+/-- **The initial target** (Eqs. (262)–(263)). For `s > 0`, `0 ≤ ρ ≤ 1`, a scale `c̃ ∈ [(1 − ρ) 2s, 2s]`
 and `‖M − U‖ ≤ ρ` with `U` unitary, `A₀ = c̃ (1 − ρ) M` satisfies `‖A₀‖ ≤ 2s` and
-`‖A₀ − 2sU‖ ≤ 2s · 4ρ` (Eq. (262) gives `3ρ`). -/
+`‖A₀ − 2sU‖ ≤ 2s · 4ρ` (Eq. (263) gives `3ρ`). -/
 theorem init_target {M U : Matrix n n ℂ} (hU : Uᴴ * U = 1) {ρ s ct : ℝ} (hρ0 : 0 ≤ ρ)
     (hρ1 : ρ ≤ 1) (hs : 0 < s) (hct1 : (1 - ρ) * (2 * s) ≤ ct) (hct2 : ct ≤ 2 * s)
     (hM : ‖M - U‖ ≤ ρ) :
@@ -120,13 +120,13 @@ theorem init_target {M U : Matrix n n ℂ} (hU : Uᴴ * U = 1) {ρ s ct : ℝ} (
 
 /-! ### Residuals of the actual blocks -/
 
-/-- The residual targets `A₀` and `A_{j+1} = 2 (A_j − B_j)` (Eq. (30)). -/
+/-- The residual targets `A₀` and `A_{j+1} = 2 (A_j − B_j)` (Eq. (31)). -/
 def resid (A₀ : Matrix n n ℂ) (B : ℕ → Matrix n n ℂ) : ℕ → Matrix n n ℂ
   | 0 => A₀
   | j + 1 => (2 : ℂ) • (resid A₀ B j - B j)
 
 omit [Fintype n] [DecidableEq n] in
-/-- **Eq. (257)**: `∑_{j<P} 2^{−j−1} B_j = (A₀ − 2^{−P} A_P)/2`. -/
+/-- **Eq. (258)**: `∑_{j<P} 2^{−j−1} B_j = (A₀ − 2^{−P} A_P)/2`. -/
 theorem resid_sum (A₀ : Matrix n n ℂ) (B : ℕ → Matrix n n ℂ) (P : ℕ) :
     ∑ j ∈ Finset.range P, ((2⁻¹ : ℂ) ^ (j + 1)) • B j =
       (2⁻¹ : ℂ) • (A₀ - (2⁻¹ : ℂ) ^ P • resid A₀ B P) := by
@@ -140,7 +140,7 @@ theorem resid_sum (A₀ : Matrix n n ℂ) (B : ℕ → Matrix n n ℂ) (P : ℕ)
     rw [show (2⁻¹ : ℂ) * (2⁻¹ : ℂ) ^ P = (2⁻¹ : ℂ) ^ P * 2⁻¹ by ring]
     abel
 
-/-- For `1 ≤ j ≤ P` the targets stay in the ball of radius `c/2` once the accuracy of Eq. (41) holds. -/
+/-- For `1 ≤ j ≤ P` the targets stay in the ball of radius `c/2` once the accuracy of Eq. (42) holds. -/
 theorem resid_norm_le {A₀ : Matrix n n ℂ} {B : ℕ → Matrix n n ℂ} {c : ℝ} {P : ℕ}
     (hB : ∀ j < P, ‖B j - resid A₀ B j‖ ≤ c / 4) : ∀ j, 1 ≤ j → j ≤ P → ‖resid A₀ B j‖ ≤ c / 2 := by
   intro j hj1 hjP
@@ -150,7 +150,7 @@ theorem resid_norm_le {A₀ : Matrix n n ℂ} {B : ℕ → Matrix n n ℂ} {c : 
   rw [show ‖(2 : ℂ)‖ = 2 by norm_num]
   linarith
 
-/-- Under the hypotheses of `telescope_close`, **The weighted sum of the actual blocks is close to `sU`** (Eq. (263) with `4ρ` for `3ρ`,
+/-- Under the hypotheses of `telescope_close`, **The weighted sum of the actual blocks is close to `sU`** (Eq. (264) with `4ρ` for `3ρ`,
 using `c/2 < 2s`). -/
 theorem telescope_close {A₀ U : Matrix n n ℂ} {B : ℕ → Matrix n n ℂ} {s ρ : ℝ} {P : ℕ}
     (hA₀ : ‖A₀ - ((2 * s : ℝ) : ℂ) • U‖ ≤ 2 * s * (4 * ρ))
@@ -223,7 +223,7 @@ theorem DiamondLE.mul_right {m k l : Type*} [Fintype m] [Fintype k] [Fintype l] 
 
 /-- **From fixed accuracy to precision `2^{−p}` (Section 9).** Assume `U` unitary and `J` isometric. Let `W` be a unitary on the full
 space with clean block `JᴴWJ = ∑_{j<P} 2^{−j−1} B_j` for actual blocks `B_j` meeting the
-accuracy of Eq. (41) for their residual targets, starting from a target `A₀` with
+accuracy of Eq. (42) for their residual targets, starting from a target `A₀` with
 `‖A₀ − 2sU‖ ≤ 2s · 4ρ`, `ρ = 2^{−p−6}` and `P ≥ p + 3`. Then the amplified word of Lemma 9.2 with
 `r = 3217` is within full-output diamond distance `(3/4) 2^{−p}` of `JU`. -/
 theorem precision_diamond {m : Type*} [Fintype m] [DecidableEq m] {W : Matrix m m ℂ}

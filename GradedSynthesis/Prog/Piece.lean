@@ -4,7 +4,7 @@ import GradedSynthesis.Analysis.Dilation
 import GradedSynthesis.Semantics.Hadamard
 
 /-!
-# Three calls for one colour (Eq. (58))
+# Three calls for one colour (Eq. (59))
 
 `Λ` is the four-branch average of `I, I, iQ, X_f` (two branch qubits in uniform superposition,
 `X_f` flips a separate clean flag). If `Jᴴ Q J = 2Y` with `Y` Hermitian then the clean block of
@@ -235,7 +235,7 @@ lemma avgEmb_isometry (J : Matrix (Bits X) K ℂ) (hJ : Jᴴ * J = 1) :
     ← Matrix.mul_assoc (fEmb X)ᴴ, show (fEmb X)ᴴ * fEmb X = 1 from
     conjTranspose_bemb_mul_bemb (zeroExt_injective Sum.inr_injective), Matrix.one_mul, hJ]
 
-/-- **Eq. (58).** If `Jᴴ Q J = 2Y` with `Y` Hermitian and `Q` unitary, the cubic word on the
+/-- **Eq. (59).** If `Jᴴ Q J = 2Y` with `Y` Hermitian and `Q` unitary, the cubic word on the
 four-branch average has clean block `(I + iY)(I - Y²/2)`. -/
 theorem piece_block (Q : Op X) (hQ : Q ∈ Matrix.unitaryGroup (Bits X) ℂ)
     (J : Matrix (Bits X) K ℂ) (hJ : Jᴴ * J = 1) (Y : Matrix K K ℂ) (hY : Yᴴ = Y)

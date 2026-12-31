@@ -3,7 +3,7 @@ import GradedSynthesis.Sec2.Graded
 /-!
 # Four scales and the fifth-order remainder (Sections 4.3 and 4.5, Lemma 4.1)
 
-`Fmap γ B = −i [P(H(B_{s−1})) ⋯ P(H(B_0))]₀₁` is the map of Eq. (60) (`Sec2/Graded.lean`). Its
+`Fmap γ B = −i [P(H(B_{s−1})) ⋯ P(H(B_0))]₀₁` is the map of Eq. (61) (`Sec2/Graded.lean`). Its
 degree-`p` part is `Φ_p(B) = blk01 (ML p (H(B), …, H(B)))`, and the parts of even degree do not
 contribute to the `01` block (`odd_blk01`).
 
@@ -11,10 +11,10 @@ contribute to the `01` block (`odd_blk01`).
   Conjugating `H(B)` by `diag(u, 1)` with `|u| = 1` gives `H(u B)`, so a degree-`p` part scales
   under `B ↦ λB` by `λ |λ|^{p−1}` (`Phi_smul`): the factors alternate between `B` and `Bᴴ`.
 * `Gmap γ B = (12 𝓕(B) − 𝓕(2B) − 𝓕((1+i)B) − 𝓕((1−i)B)) / 16` is the four-scale combination
-  `𝒢(B)` of Eq. (68). Its degree-`(2h+1)` multiplier is `(12 − 2·4^h − 2·2^h)/16`
+  `𝒢(B)` of Eq. (69). Its degree-`(2h+1)` multiplier is `(12 − 2·4^h − 2·2^h)/16`
   (`Gmap_eq_sum`): `1/2` for `h = 0`, zero for `h = 1` and negative for `h ≥ 2`.
 * **Lemma 4.1** (`norm_Gmap_sub_le`): with `r = 1 + log₂ s` and `2 r ‖B‖ ≤ 1/2`,
-  `‖𝒢(B) − B/2‖ ≤ (256/105) r⁴ ‖B‖⁵` (Eq. (75)). The series of absolute multipliers at
+  `‖𝒢(B) − B/2‖ ≤ (256/105) r⁴ ‖B‖⁵` (Eq. (76)). The series of absolute multipliers at
   `x = r²‖B‖² ≤ 1/16` sums to at most `256/105` (`coef_sum_le`).
 -/
 
@@ -149,7 +149,7 @@ theorem Phi_smul {h : ℕ} (γ : β → Col h) {p : ℕ} (hp : 1 ≤ p) (z : ℂ
 
 /-! ### The four-scale combination -/
 
-/-- **The four-scale combination** `𝒢(B)` of Eq. (68). -/
+/-- **The four-scale combination** `𝒢(B)` of Eq. (69). -/
 noncomputable def Gmap {h : ℕ} (γ : β → Col h) (B : Matrix β β ℂ) : Matrix β β ℂ :=
   (1 / 16 : ℂ) • ((12 : ℂ) • Fmap γ B - Fmap γ ((2 : ℂ) • B) -
     Fmap γ ((1 + Complex.I) • B) - Fmap γ ((1 - Complex.I) • B))
@@ -282,7 +282,7 @@ lemma norm_gcoef (i : ℕ) :
 
 /-! ### Lemma 4.1 -/
 
-/-- **Lemma 4.1** (Eq. (75)). With `r = 1 + log₂ s` and `2 r ‖B‖ ≤ 1/2`,
+/-- **Lemma 4.1** (Eq. (76)). With `r = 1 + log₂ s` and `2 r ‖B‖ ≤ 1/2`,
 `‖𝒢(B) − B/2‖ ≤ (256/105) r⁴ ‖B‖⁵`. -/
 theorem norm_Gmap_sub_le {h : ℕ} (γ : β → Col h) (B : Matrix β β ℂ)
     (hB : 2 * ((h : ℝ) + 1) * ‖B‖ ≤ 1 / 2) :

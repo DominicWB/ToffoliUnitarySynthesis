@@ -14,7 +14,7 @@ directory, following that construction's proof of Theorem 1.1 (the graded endgam
   identity on the extra basis states (`padU`);
 * coins: `P = ⌈ℓ⌉ + q_*` with `q_* = 4k`, so that `16 · 15^{k-1} (c/2) 2^{-q_*} ≤ 1`;
 * labels: `L = ⌈log₂ (P + 1)⌉` bits; label `q < P` selects the program for the residual
-  `X_q` of the actual blocks (as in Eq. (30)), the other labels select a **terminal program**. The
+  `X_q` of the actual blocks (as in Eq. (31)), the other labels select a **terminal program**. The
   endgame is proved once, for every terminal choice `T : Layout.Terminal` (a label-to-target
   map, its contraction proof and its block-error estimate `(c/2) 2^{−P}`):
   `uniform_construction_of T`. The construction `uniform_construction` takes the zero

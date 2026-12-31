@@ -1,9 +1,9 @@
 import GradedSynthesis.Parity.TripleDecoder
 
 /-!
-# Eq. (170) (selected triple decoder): the decoder computes its own indicators
+# Eq. (171) (selected triple decoder): the decoder computes its own indicators
 
-`tripleDecoder_records` (`Parity/TripleDecoder.lean`) gives the map (170) when the caller
+`tripleDecoder_records` (`Parity/TripleDecoder.lean`) gives the map (171) when the caller
 supplies the one-hot indicators of the selection label and of both parts of the outer label
 (`Clean`). This file gives the map when the decoder computes and erases these indicators itself,
 by binary prefix trees (`Circ.decoder`, `2^k − 1` Toffoli gates for a `k`-bit label) and their
@@ -287,7 +287,7 @@ private lemma clean_listFn_selInd (hf : Function.Injective f) {z : Bits ι} (hz 
   · have hx' : ¬isLabX x := by cases x <;> simp_all [isTmp, isLabX]
     rw [hu x (fun a h => by subst h; exact hx), hz.2 x hx']
 
-/-- **Eq. (170), selection indicators computed by the decoder.** Let `E₀` be supported on
+/-- **Eq. (171), selection indicators computed by the decoder.** Let `E₀` be supported on
 inputs whose outer-label indicators are good and on which the selection indicators and every
 gadget wire other than the two labels and the outer-label indicators are zero. Then every
 record of `tripleDecoderSel` maps the encoded
@@ -370,7 +370,7 @@ private lemma cleanX_listFn_outInd (hf : Function.Injective f) {z : Bits ι} (hz
     rw [h4 _ hxX, h2 _ hxZ]
     exact hz x (fun h => hx (by cases x <;> simp_all [isLab, isLabX]))
 
-/-- **Eq. (170), all indicators computed by the decoder.** Let `E₀` be supported on inputs
+/-- **Eq. (171), all indicators computed by the decoder.** Let `E₀` be supported on inputs
 whose gadget wires other than the two labels are zero. Then every record of `tripleDecoderSelf`
 maps the encoded resources and identity destination pairs to the same multiple of the decoded
 resources, with the record weights `decWeights q w` of `tripleDecoder`; all indicators are
@@ -388,7 +388,7 @@ theorem tripleDecoderSelf_records (hf : Function.Injective f) (F : TData (Lz + L
     exact cleanX_listFn_outInd hf (hE₀ y j hy)
   exact records_wrap hA hA' (tripleDecoderSel_records hf F sel _ hE₁)
 
-/-- **Eq. (170), all indicators computed, weighted form**: for `E₀` supported on `Bare` inputs,
+/-- **Eq. (171), all indicators computed, weighted form**: for `E₀` supported on `Bare` inputs,
 total weight one. -/
 theorem tripleDecoderSelf_transfers (hf : Function.Injective f) (F : TData (Lz + Lh) q H w)
     (sel : Bits (Fin Ls) → Fin q × Fin q) {K : Type*} [Fintype K] [DecidableEq K]
@@ -406,7 +406,7 @@ section Cost
 
 variable (f : PW Lz Lh Ls q H w → ι)
 
-/-- **Cost of Eq. (170), selection indicators computed**: the bound of
+/-- **Cost of Eq. (171), selection indicators computed**: the bound of
 `tcount_tripleDecoder` and `2 (2^{Ls} − 1)` Toffolis for the selection indicators and their
 erasure. -/
 theorem tcount_tripleDecoderSel (F : TData (Lz + Lh) q H w) (sel : Bits (Fin Ls) → Fin q × Fin q) :
@@ -418,7 +418,7 @@ theorem tcount_tripleDecoderSel (F : TData (Lz + Lh) q H w) (sel : Bits (Fin Ls)
   have := tcount_tripleDecoder (f := f) F sel
   omega
 
-/-- **Cost of Eq. (170), all indicators computed**: the bound of `tcount_tripleDecoder`
+/-- **Cost of Eq. (171), all indicators computed**: the bound of `tcount_tripleDecoder`
 and `2 ((2^{Ls} − 1) + (2^{Lz} − 1) + (2^{Lh} − 1))` Toffolis for the indicators and their
 erasure. -/
 theorem tcount_tripleDecoderSelf (F : TData (Lz + Lh) q H w)
@@ -434,7 +434,7 @@ theorem tcount_tripleDecoderSelf (F : TData (Lz + Lh) q H w)
 
 end Cost
 
-/-- **Eq. (170), fixed matrices**: with no outer label (`Lz = Lh = 0`) and any selection map
+/-- **Eq. (171), fixed matrices**: with no outer label (`Lz = Lh = 0`) and any selection map
 `sel` with `2^{Ls} ≤ 4q²` (for instance the selector `(i, j)` written in binary; bound:
 `binSel_bits`), the decoder that computes all its indicators uses at most
 `(q² + 2q) Σ_c (16 w_c + 2) + 8q²` non-Clifford gates. -/
@@ -450,7 +450,7 @@ theorem tcount_tripleDecoderSelf_fixed (f : PW 0 0 Ls q H w → ι) (F : TData (
   have h8 : 8 * q * q = 8 * (q * q) := by ring
   omega
 
-/-- **Eq. (170), the binary selector**: for `q ≥ 1`, write the selector `s = (i, j)` in binary
+/-- **Eq. (171), the binary selector**: for `q ≥ 1`, write the selector `s = (i, j)` in binary
 with `⌈log₂ q⌉ = Nat.clog 2 q` bits for each index. These bits suffice for an index
 (`q ≤ 2^{⌈log₂ q⌉}`), and the selection label of `l_s = 2⌈log₂ q⌉` bits satisfies
 `2^{l_s} ≤ 4q²`. -/
@@ -470,7 +470,7 @@ theorem binSel_bits (hq : 1 ≤ q) :
   calc 2 ^ Nat.clog 2 q * 2 ^ Nat.clog 2 q ≤ (2 * q) * (2 * q) := Nat.mul_le_mul h2 h2
     _ = 4 * q * q := by ring
 
-/-- **Eq. (170), fixed matrices and the binary selector**: for `q ≥ 1`, with no outer label
+/-- **Eq. (171), fixed matrices and the binary selector**: for `q ≥ 1`, with no outer label
 (`Lz = Lh = 0`) and the selection label of `2⌈log₂ q⌉` bits (`binSel_bits`), for any selection
 map `sel` the decoder that computes all its indicators uses at most
 `(q² + 2q) Σ_c (16 w_c + 2) + 8q²` non-Clifford gates. -/
@@ -479,7 +479,7 @@ theorem tcount_tripleDecoderSelf_binary (hq : 1 ≤ q) (f : PW 0 0 (2 * Nat.clog
     (tripleDecoderSelf f F sel).tcount ≤ (q * q + 2 * q) * ∑ c, (16 * w c + 2) + 8 * q * q :=
   tcount_tripleDecoderSelf_fixed f F sel (binSel_bits hq).2
 
-/-- **Eq. (170), one triple of width `w`**: with no outer label (`Lz = Lh = 0`), one triple
+/-- **Eq. (171), one triple of width `w`**: with no outer label (`Lz = Lh = 0`), one triple
 (`H = 1`) of padded width `w = w₁ 0`, and any selection map `sel` with `2^{Ls} ≤ 4q²`, the
 decoder that computes all its indicators uses at most `16 (q² + 2q) (w + 1)` non-Clifford gates,
 which is `O((q² + 2q)(w + 1))`. -/

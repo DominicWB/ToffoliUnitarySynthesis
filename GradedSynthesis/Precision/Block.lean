@@ -16,7 +16,7 @@ labels whose value `2x + 1 − z₁` is `j` (`progIdx`).
   for `z = 00` it is zero (the failure flag is flipped, for every index).
 * `block_identity`: `J†(R† S R)J = Σ_t |R_{t,0}|² J_t† S J_t` for any `R` on the index and coins.
 * `clean_block`: with the two-coin preparation, `J†(R† S R)J = Σ_{j<P} 2^{−j−1} B_j` with
-  `P = 2^{k+1}` (Eq. (271)).
+  `P = 2^{k+1}` (Eq. (272)).
 -/
 
 open Matrix
@@ -538,7 +538,7 @@ lemma sum_range_two_mul {M : Type*} [AddCommMonoid M] (f : ℕ → M) (n : ℕ) 
     rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ,
       ih, Finset.sum_range_succ, add_assoc]
 
-/-- **The clean block of the full selection (Eq. (271))**: with the two-coin preparation
+/-- **The clean block of the full selection (Eq. (272))**: with the two-coin preparation
 `R` and program `j` selected by the labels of value `j`, `J†(R† S R)J = Σ_{j<P} 2^{−j−1} B_j`
 with `P = 2^{k+1}` and `B_j` the clean block of program `j`. -/
 theorem clean_block (Wp : ℕ → Op (D ⊕ Fin w)) :

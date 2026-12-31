@@ -3,8 +3,8 @@ import GradedSynthesis.Sec4.Scales
 /-!
 # Accumulation of the fifth-order errors (Lemma 5.3)
 
-For `d = 2^l` with `l ≥ 4095` the dimensions of Eqs. (121)–(124) and the numbers of colours of
-Eq. (126) are, at depth `j`,
+For `d = 2^l` with `l ≥ 4095` the dimensions of Eqs. (122)–(125) and the numbers of colours of
+Eq. (127) are, at depth `j`,
 
 * `z_j = 2^{zexp l j}` for `0 ≤ j ≤ k + 1`, with `k = kk l`;
 * `u_j = uu l j = log₂ D_j` with `D_j = z_j / z_{j+1}` for `j ≤ k` (`z_eq_D_mul`);
@@ -28,7 +28,7 @@ theorem z_eq_D_mul (hl : 4095 ≤ l) {j : ℕ} (hj : j ≤ kk l) :
   rw [zexp_succ hl hj, pow_add, Dd]
 
 /-- The nested form of the transported sum is the sum over the levels from `w` to `w + i`, with
-the factor `√(z_w / z_j)` of Eq. (129) at depth `j`. -/
+the factor `√(z_w / z_j)` of Eq. (130) at depth `j`. -/
 theorem tsum_eq_sum (hl : 4095 ≤ l) : ∀ i w : ℕ, w + i ≤ kk l →
     Depth.tsum (uu l) i w = ∑ j ∈ Icc w (w + i),
       Real.sqrt ((2 : ℝ) ^ zexp l w / 2 ^ zexp l j) * tt (uu l) j
@@ -48,8 +48,8 @@ theorem tsum_eq_sum (hl : 4095 ≤ l) : ∀ i w : ℕ, w + i ≤ kk l →
 
 * `36 ≤ u_0 < 108`;
 * for `0 ≤ j ≤ k` the number of colours `s_j` divides `D_j` and `5 r_j a_j ≤ 1/2`;
-* `1.9 ≤ u_{j+1} / u_j ≤ 2.09` for `0 ≤ j < k`, Eq. (130);
-* `∑_{j=w}^{k} √(z_w / z_j) t_j ≤ 2 t_w ≤ 1/8` for `0 ≤ w ≤ k`, Eq. (131). -/
+* `1.9 ≤ u_{j+1} / u_j ≤ 2.09` for `0 ≤ j < k`, Eq. (131);
+* `∑_{j=w}^{k} √(z_w / z_j) t_j ≤ 2 t_w ≤ 1/8` for `0 ≤ w ≤ k`, Eq. (132). -/
 theorem accumulation (hl : 4095 ≤ l) :
     (36 ≤ uu l 0 ∧ uu l 0 < 108) ∧
     (∀ j ≤ kk l, 2 ^ ff (uu l j) ∣ 2 ^ uu l j ∧

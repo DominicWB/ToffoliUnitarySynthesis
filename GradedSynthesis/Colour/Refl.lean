@@ -8,7 +8,7 @@ import GradedSynthesis.Programs.Grid
 
 Between the three executions of a colour operation the clean reflection of the piece is applied
 when the operation is enabled (`if k then cleanRefl (Jw WN DQ) else 1`), and the enabled sign is
-applied at the end (Section 4.2, Eq. (58)). On the colour wires:
+applied at the end (Section 4.2, Eq. (59)). On the colour wires:
 
 * `reflL`: an `AND` chain loads `k ∧ (signal wires clean)` into a fresh wire, `Z` acts on it,
   and the chain is uncomputed; on inputs with a clean register it is the lifted controlled clean

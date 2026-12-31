@@ -16,7 +16,7 @@ intra-group bits; work wires `WW4`):
   bases as its basis words.
 * `progU4_mem_unitaryGroup`: it is unitary for unitary bases, **whatever the draw**.
 * `progU4_block`: under the hypotheses of `progU4_block`, including `k ≤ K`, `Uni` and `g = 2^{-m}`, the transported block equals
-  `Round.blk` of Eq. (104) — `V† 𝒢(2Â) W` with `Â = α [C_c]` and `C_c` the actual blocks of the
+  `Round.blk` of Eq. (105) — `V† 𝒢(2Â) W` with `Â = α [C_c]` and `C_c` the actual blocks of the
   cells — for every draw whose leaves fit their address intervals (`MassOK4`), with
   `α = 2^{-(jc + 2)} = s/(4D)` and the colouring of the group bits.
 -/

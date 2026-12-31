@@ -6,11 +6,11 @@ import GradedSynthesis.Level.ELoad
 # The leaf level of the recursion as a canonical call
 
 A call at height `0` is a selected leaf call (Section 7.1): two XOR lookups of the leaf string
-selected by the outer label and the inner label (the leaf address of Eq. (186)), each from one
-pending phase state of the lookup matrix of Eq. (186), with the interpreter of the leaf code
-between them. Its phase states are consumed with the corrections of Eq. (160), whose correction
+selected by the outer label and the inner label (the leaf address of Eq. (187)), each from one
+pending phase state of the lookup matrix of Eq. (187), with the interpreter of the leaf code
+between them. Its phase states are consumed with the corrections of Eq. (161), whose correction
 words are read from the indicators of the outer label by the table reads of Section 7.5
-(Eq. (221)), in the read scratch of the call's read-only region `RoC` (`Level/Ctx.lean`).
+(Eq. (222)), in the read scratch of the call's read-only region `RoC` (`Level/Ctx.lean`).
 
 * `Lf.RoX`: the workspace of the read-only region (indicators and read scratch), so that
   `RoC Lr Lc Li Kr = (outer label) ⊕ RoX Lr Lc Li Kr`.
@@ -50,7 +50,7 @@ open LeafCall (wd)
 /-! ### The wires of a leaf-level call -/
 
 /-- The width of a read word of a leaf-level call: one correction word (mask of `2w` bits and the
-scalar bit, Eq. (160)) of a phase state of the lookup of width `w = wd ah al K` (Eq. (186)). -/
+scalar bit, Eq. (161)) of a phase state of the lookup of width `w = wd ah al K` (Eq. (187)). -/
 abbrev kw (ah al K : ℕ) : ℕ := wd ah al K + wd ah al K + 1
 
 /-- **The workspace of the read-only region**: the row, column and combined indicators and the
@@ -83,7 +83,7 @@ def yiW (i : Fin Li) : LfW bexp m K Lr Lc Li ah al := labW (Fin.natAdd (Lr + Lc)
 def iRW (a : Bits (Fin Lr)) : LfW bexp m K Lr Lc Li ah al := cW (.inl (.inl a))
 /-- The column indicators `[column = c]`. -/
 def iCW (c : Bits (Fin Lc)) : LfW bexp m K Lr Lc Li ah al := cW (.inl (.inr (.inl c)))
-/-- The combined indicators `[row = a][internal = b]` of Eq. (220). -/
+/-- The combined indicators `[row = a][internal = b]` of Eq. (221). -/
 def iGW (ab : Bits (Fin Lr) × Bits (Fin Li)) : LfW bexp m K Lr Lc Li ah al :=
   cW (.inl (.inr (.inr ab)))
 /-- The words of the read scratch, one per column value. -/
@@ -127,7 +127,7 @@ lemma port_ne (b : Bool) (k : Fin (wd ah al K + wd ah al K)) (k' : Fin (kw ah al
 /-! ### The table and the corrections -/
 
 /-- A selection of leaf strings of `K` bits by the outer label `(row, column, internal)` and the
-inner label (the leaf address of `ah + al` bits, Eq. (186)). -/
+inner label (the leaf address of `ah + al` bits, Eq. (187)). -/
 abbrev DescL (Lr Lc Li ah al K : ℕ) : Type :=
   Bits (Fin Lr) → Bits (Fin Lc) → Bits (Fin Li) → Bits (Fin (ah + al)) → Bits (Fin K)
 
@@ -138,14 +138,14 @@ def tab (D : DescL Lr Lc Li ah al K) (x : Bits (Fin (Lr + Lc + Li))) (a : Bits (
   D (RoC.rowP x) (RoC.colP x) (RoC.intP x) (Fin.append a b)
 
 /-- The matrix of a phase state of the lookups for the outer label `(r, c, i)`: the block form of
-the padded matrix of Eq. (186). -/
+the padded matrix of Eq. (187). -/
 noncomputable def lkQr (D : DescL Lr Lc Li ah al K) (r : Bits (Fin Lr)) (c : Bits (Fin Lc))
     (i : Bits (Fin Li)) :
     Matrix (Fin (wd ah al K + wd ah al K)) (Fin (wd ah al K + wd ah al K)) (ZMod 2) :=
   XorLk.Wires.lkQ (L := 0) (fun _ a b => D r c i (Fin.append a b)) fun j => j.elim0
 
-/-- **The corrections of lookup `b`** (Eq. (160)): the word-register correction whose loader reads
-the correction word of the outer label under the indicators (Eq. (221)) into the target word. -/
+/-- **The corrections of lookup `b`** (Eq. (161)): the word-register correction whose loader reads
+the correction word of the outer label under the indicators (Eq. (222)) into the target word. -/
 noncomputable def corr (D : DescL Lr Lc Li ah al K) (b : Bool) :
     Bits (Fin (wd ah al K + wd ah al K)) → List (Gate (LfW bexp m K Lr Lc Li ah al)) :=
   Circ.wordCorr (Ext.corrLoad (lkQr D) iGW iCW wdW axW cR c0R) cR c0R (W b).port
@@ -345,7 +345,7 @@ abbrev LfSc : Type := LScW (bexp l) (gridExp l) (KL l) P.ah P.al
 
 /-- **The circuit of a leaf-level call** for the selection `desc`: the selected leaf call of
 Section 7.1 with the interpreter of the leaf code (`Micro.decP7`) and the corrections `Lf.corr`
-read under the outer label (Eq. (221)), placed on the canonical wires. -/
+read under the outer label (Eq. (222)), placed on the canonical wires. -/
 noncomputable def leafC {Lr Lc Li : ℕ} (desc : P.DescF (F := F) 0 Lr Lc Li) :
     Circ (P.CW 0 Lr Lc Li P.LfSc) :=
   Lf.circ (bexp := bexp l) (m := gridExp l) (K := KL l) (Lr := Lr) (Lc := Lc) (Li := Li)
@@ -357,7 +357,7 @@ theorem noT_leafC {Lr Lc Li : ℕ} (desc : P.DescF (F := F) 0 Lr Lc Li) : (P.lea
 
 /-- **The records of a leaf-level call** (`CallRec` at height `0`): on every input whose rows
 satisfy the conditions of the read-only region with clean resource registers and scratch, the
-circuit takes the pending phase states of the lookup matrices `callF desc` (Eq. (186)) to the
+circuit takes the pending phase states of the lookup matrices `callF desc` (Eq. (187)) to the
 selected operator `callUd desc`, the decoded leaf operator `Round.decU hl 0` of the selected leaf
 string, in the mode of the mode wires, with the weights `teleWeights (A 0)`. -/
 theorem callRec_leafC {Lr Lc Li : ℕ} (desc : P.DescF (F := F) 0 Lr Lc Li) :

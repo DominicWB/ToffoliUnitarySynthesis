@@ -1,7 +1,7 @@
 import GradedSynthesis.Sec2.Poly
 
 /-!
-# The algebra of Eq. (58) (three calls for one colour)
+# The algebra of Eq. (59) (three calls for one colour)
 
 Let `V` be a unitary on `K` and `J : L → K` an isometry (the clean embedding, including the branch
 qubits and the flag). Put `F = Jᴴ V J` and `S = I − 2JJᴴ`. Then

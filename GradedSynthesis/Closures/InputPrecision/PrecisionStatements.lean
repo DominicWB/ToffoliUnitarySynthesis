@@ -13,7 +13,7 @@ The two parts of Lemma 8.1 (precision of the classical computation), with
   imaginary part throughout, for every history of rejected and accepted pairs of bases.
 * `clean_blocks`: **part (ii)**. For every `d = 2^l` with `l ≥ 4095` there is `b₀ ≤ d^{9/14} poly(n_d)` such that for
   every program (bases of Lemma 5.2, rounded matrices of Lemma 5.4) the entries of the clean block
-  of its circuit are multiples of `2^{-b₀}`, and Eq. (240) is evaluated exactly with at
+  of its circuit are multiples of `2^{-b₀}`, and Eq. (241) is evaluated exactly with at
   most `b₀ + O(1)` bits throughout. No condition is placed on the error of the program, so the
   rejected ones are included.
 * `clean_blocks_canonical`: the same for the bases in the order of the wires used by the bit-level
@@ -40,7 +40,7 @@ open Round Depth Sec5 Prog
 /-- **Lemma 8.1 (i), target matrices.** Let `‖A‖ ≤ c` at the
 root and let the real and imaginary parts of its entries be integer multiples `M` of `2^{-p₀}`. For
 every history of pairs of bases of Lemma 5.2, rejected and accepted, the calculation gives exactly
-the targets of Eq. (239), and every binary number formed has at most
+the targets of Eq. (240), and every binary number formed has at most
 `p₀ + K (k + 1) n_d²` bits. The constant `K` is absolute. -/
 theorem target_matrices : ∃ K : ℕ, ∀ (l : ℕ) (hl : 4095 ≤ l) (p₀ : ℕ)
     (A : Mat (shp l) (kk l + 1)) (M : GMat (Ix (shp l) (kk l + 1)) (Ix (shp l) (kk l + 1))),
@@ -190,7 +190,7 @@ of the leaves, whether it is accepted or rejected. Let `B` be the clean block of
 this program. Then
 
 1. the real and imaginary parts of the entries of `B` are integer multiples of `2^{-b₀}`;
-2. the evaluation of Eq. (240) from the leaves to the root gives `B` exactly;
+2. the evaluation of Eq. (241) from the leaves to the root gives `B` exactly;
 3. every binary number formed in this evaluation has at most `b₀ + 2` bits. -/
 theorem clean_blocks : ∃ C κ : ℕ, ∀ (l : ℕ) (hl : 4095 ≤ l), ∃ b₀ : ℕ,
     (b₀ : ℝ) ≤ C * ((2 : ℝ) ^ l) ^ ((9 : ℝ) / 14) * ((l + 1 : ℕ) : ℝ) ^ κ ∧

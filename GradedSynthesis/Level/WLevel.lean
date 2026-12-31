@@ -4,7 +4,7 @@ import GradedSynthesis.Level.WBank
 # The banks and routers of every level of the schedule (Section 7.3, Lemma 7.2)
 
 For `l ≥ 4095` and a depth `j < k`, one call selects one of `G_j = 2^{g_j}` groups of
-`h_j = (q_j² + 2q_j) H_{j+1}` phases (Eq. (188)). Its public data is `lev l j = levData g_j h_j`:
+`h_j = (q_j² + 2q_j) H_{j+1}` phases (Eq. (189)). Its public data is `lev l j = levData g_j h_j`:
 the bank of Lemma 6.2 (with `θ = 1/1000`) when that lemma's hypotheses hold, and the elementary
 bank otherwise; `RR l j = R_j` is the bank side. The root (`levRoot l`) has a single group of
 `3 H_0` phases and uses the elementary bank, so `R_root = 3 H_0` (`RRroot_eq`).
@@ -17,7 +17,7 @@ bank otherwise; `RR l j = R_j` is the bank side. The root (`levRoot l`) has a si
   an absolute constant (failure is possible only for bounded `u_j`, Appendix C.2).
 * `RR_sq_le`: **the bank side estimate** `u_j R_j² ≤ (u_j + C_side) G_j h_j` at every depth
   `j < k`, i.e. `R_j² ≤ (1 + C_side/u_j) G_j h_j`; this is the factor `1 + O(2^{-γ' u_j})` of
-  Eq. (197) in the weaker form `1 + O(1/u_j)`, which suffices because the `u_j` grow
+  Eq. (198) in the weaker form `1 + O(1/u_j)`, which suffices because the `u_j` grow
   geometrically.
 * `rt_le`: the routing data have `k 2^k ≤ C_rt R_j` (`O(R)` switches and settings).
 * `hv_le_RR`: `h_j ≤ R_j`.
@@ -142,7 +142,7 @@ lemma hv_le_hmax (hl : 4095 ≤ l) {j : ℕ} (hj : j < kk l) (hu : uu l j < U₀
 noncomputable def Cside : ℕ :=
   ⌈2 * (2 * sc.A / sc.γ) + (2 * sc.A / sc.γ) ^ 2⌉₊ + 2 * U₀ * hmax
 
-/-- **The bank side estimate** (Eq. (197)): `u_j R_j² ≤ (u_j + C_side) G_j h_j` for every depth
+/-- **The bank side estimate** (Eq. (198)): `u_j R_j² ≤ (u_j + C_side) G_j h_j` for every depth
 `j < k`, i.e. `R_j² ≤ (1 + C_side/u_j) G_j h_j`. -/
 theorem RR_sq_le (hl : 4095 ≤ l) {j : ℕ} (hj : j < kk l) :
     uu l j * RR l j ^ 2 ≤ (uu l j + Cside) * (2 ^ ge l j * hv l j) := by

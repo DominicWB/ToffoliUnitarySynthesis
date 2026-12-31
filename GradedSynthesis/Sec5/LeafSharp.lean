@@ -25,7 +25,7 @@ package are finite, `FinLaw`), under the premises `hg : 0 < g`, `hp : 0 < p`, `h
   at most `2 exp[-2u² / (g² p²)]`;
 * `leaf_re_tail_sharp`, `leaf_im_tail_sharp`: the tests of Appendix B.2, for the leaf contribution
   and transports of `leaf_tail_generic`: the tail of `Re (x† X y)` and of `Im (x† X y)`, `x, y`
-  unit, at `u` is at most `2 exp[-2u² / (g² s²)]`, `s` the path product `ζ_w` of Eq. (142).
+  unit, at `u` is at most `2 exp[-2u² / (g² s²)]`, `s` the path product `ζ_w` of Eq. (143).
 
 Route: the leaf tail of the construction with a cubic amplification step
 (docs/CUBIC_CONSTRUCTION.md; `leaf_tail_generic`, averaged over the pilot data in `leaf_tail`) does
@@ -148,7 +148,7 @@ open Matrix in
 /-- The tests of Appendix B.2, real part: for the leaf contribution `X = ∑_p s L_p (rnd - A_p) R_pᴴ`
 of independent leaf roundings, with the transports of `leaf_tail_generic` (premises `hg`, `hs`,
 `hfrob`), and unit `x, y`, the two-sided tail of `Re (x† X y)` at `u ≥ 0` is at most
-`2 exp[-2u² / (g² s²)]` (`s` is the path product `ζ_w` of Eq. (142)). -/
+`2 exp[-2u² / (g² s²)]` (`s` is the path product `ζ_w` of Eq. (143)). -/
 theorem leaf_re_tail_sharp {ι N : Type} [Fintype ι] [DecidableEq ι] [Fintype N] [DecidableEq N]
     {g : ℝ} (hg : 0 < g) (A : ι → Mat sh 0)
     (Lp Rp : ι → Matrix N (Ix sh 0) ℂ) {s : ℝ} (hs : 0 < s)

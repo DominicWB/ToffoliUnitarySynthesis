@@ -1,7 +1,7 @@
 import GradedSynthesis.Prog.Four
 
 /-!
-# The node program with four scales (Section 4.4, Eq. (68))
+# The node program with four scales (Section 4.4, Eq. (69))
 
 Four selector qubits are prepared in a uniform superposition and keep their value throughout the
 product. On the selector values with leading bits `11` the last two bits choose one of the
@@ -16,7 +16,7 @@ where `B_λ` is the clean block of the scale-`λ` node. Transported to the data 
 
 `Vᴴ 𝒢(ς [C]) W`, `ς = 2^{-(jc+1)} = s/(2D)`,
 
-the block of Eq. (104) with `2Â = ς [C]`, for **every** family of unitary child programs and
+the block of Eq. (105) with `2Â = ς [C]`, for **every** family of unitary child programs and
 without any small-norm hypothesis. The selector and the separate flag are not touched by the
 inner reflections and failure tests of the pieces; they are tested only in the final
 compression.
@@ -145,7 +145,7 @@ noncomputable def J4 : Matrix (Bits (NW4 h j CW CD)) (Bits (FW h j ⊕ CD)) ℂ 
 
 variable {U : Bits (FW h j) → Bits (FW h j) → Op (CW ⊕ CD)}
 
-/-- **Eq. (68) for the circuit**: the clean block of the node program is `(12 B₁ - B₂ -
+/-- **Eq. (69) for the circuit**: the clean block of the node program is `(12 B₁ - B₂ -
 B_{1+i} - B_{1-i}) / 16`, with `B_λ` the clean block of the scale-`λ` node. -/
 theorem nodeG4_block (Vb Wb : Op (FW h j ⊕ CD)) :
     (J4 : Matrix (Bits (NW4 h j CW CD)) (Bits (FW h j ⊕ CD)) ℂ)ᴴ * nodeG4 U Vb Wb * J4 =
@@ -170,7 +170,7 @@ variable {bexp : ℕ} {hc jc : ℕ → ℕ} {sh : Sec5.Shape}
 variable (enc0 : Bits (Fin bexp) ≃ Fin sh.b) (encB : ∀ k, Bits (FW (hc k) (jc k)) ≃ Fin (sh.R k))
 variable {CW' : Type*} [Fintype CW'] [DecidableEq CW']
 
-/-- **The node bridge (Eqs. (68) and (104))**: the transported clean block of the node program
+/-- **The node bridge (Eqs. (69) and (105))**: the transported clean block of the node program
 is `Vᴴ 𝒢(ς [C]) W` with `ς = 2^{-(jc k + 1)}`, for every family of unitary child programs
 whose clean blocks transport to the cells `C`. -/
 theorem node_bridgeG (k : ℕ) {U : Bits (FW (hc k) (jc k)) → Bits (FW (hc k) (jc k)) →

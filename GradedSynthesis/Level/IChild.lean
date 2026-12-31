@@ -7,7 +7,7 @@ Time slot `i` of an invocation at height `h + 1` calls, three times, the program
 children of colour `colF i` (forward) or `colF i.rev` (adjoint), selected by the child label: the
 invocation's outer label, its inner label and its direction.
 
-* `childDesc desc i`: the selected programs of the child calls of slot `i` (Eq. (221)): at the
+* `childDesc desc i`: the selected programs of the child calls of slot `i` (Eq. (222)): at the
   child label `(row, column, (internal, inner, direction))` and the child's inner label read as a
   compact address `(p, r_intra)`, the child at `(p, nbr t p r_intra)` of the node selected by the
   invocation's label, `t` the colour of the slot in the direction of the child label.

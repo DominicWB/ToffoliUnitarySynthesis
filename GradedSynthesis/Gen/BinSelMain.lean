@@ -5,7 +5,7 @@ import GradedSynthesis.Gen.BinSelPoly
 
 Proposition 8.2(ii): for any list of `m ≥ 1` programs (repetitions allowed) on the common
 layout and any mode table on `k` control qubits, the selection circuit of Proposition 3.1(ii)
-(Eq. (40)) is constructed deterministically in time polynomial in `d` and `m` (and `2^k`), and
+(Eq. (41)) is constructed deterministically in time polynomial in `d` and `m` (and `2^k`), and
 the classical computation during its execution takes time polynomial in `d` and `m` (and `2^k`)
 on every measurement record.
 
@@ -221,7 +221,7 @@ parameter `N ≥ 2` (with `q = qOf N` data qubits), every number `k` of control 
   `binCirc (modeTab μ) (selS …)` of the list padded by repetition, with its wires numbered by the
   injective numbering `numB`;
 * this circuit is elementary and implements the binary selection `Precision.binSel` of the
-  programs' unitaries `KX.unit (xs j)`, `j < m`, with the mode table `μ` (Eq. (40)), on the
+  programs' unitaries `KX.unit (xs j)`, `j < m`, with the mode table `μ` (Eq. (41)), on the
   clean embedding of its temporaries;
 * the bit cost of the generator, the size of the description and the cost of the controller
   (charge `wcBL` per ordinary emission excluding feed corrections) on every record of outcomes are at most

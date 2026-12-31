@@ -9,7 +9,7 @@ height `h` with `L_r` row bits, `L_c` column bits and `L_i` internal label bits,
 the height:
 
 * height `0`: the leaf-level call (`Plan.counts_leafC`, `Plan.card_leafCW`): two XOR lookups of
-  width `w_0` with their corrections and the leaf circuit (Eq. (186));
+  width `w_0` with their corrections and the leaf circuit (Eq. (187));
 * height `h + 1`: an invocation (`invC`, `Level/ICnt.lean`) with the two basis words of
   `Level/IWordCnt.lean` and `s = 2^{hcL l h}` time slots of three child calls each, whose outer
   label has the `L_i' = L_i + Lin (h + 1) + 1` internal bits of the full child label: the local
@@ -87,7 +87,7 @@ noncomputable def Wn (P : Plan l) : ℕ → ℕ → ℕ → ℕ → ℕ
   | h + 1, Lr, Lc, Li => locW P h Lr Lc Li + Wn P h Lr Lc (Lch P h Li)
 
 /-- **The operation bound of a call at height `h`** (as `Tn`, with the reads bounded uniformly in
-their tables by the block forms of the Gray-code linear maps, Eq. (227)). -/
+their tables by the block forms of the Gray-code linear maps, Eq. (228)). -/
 noncomputable def On (P : Plan l) : ℕ → ℕ → ℕ → ℕ → ℕ
   | 0, Lr, Lc, Li => leafOn P Lr Lc Li
   | h + 1, Lr, Lc, Li =>

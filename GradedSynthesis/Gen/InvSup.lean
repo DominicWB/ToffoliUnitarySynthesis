@@ -14,7 +14,7 @@ with the decoders `dec` of the group and entry registers, the Hadamards `H_Y` on
 pairs, the copies `fwd` of the supply (`Supply.Wires.circ`), the bank preparation `pre` placed by
 `ULay.bk` and the consumption `feed` of the packed phase state on the parent register for the
 bank register (`Supply.packedFeed`), whose correction is the word-register correction of
-Eq. (160) with the reads of Eq. (221).
+Eq. (161) with the reads of Eq. (222).
 
 This file gives the description of the stage on an arbitrary layout `L : USup.ULay ι …` with an
 arbitrary correction table `Q`, for a numbering `f` of the wires computed on the ranks of the
@@ -358,7 +358,7 @@ theorem supR_val_eq (hH : N.H = N.B * N.s) :
   rw [hrk, hdec, hhY, hfwd, hpre, hfeed, hOK.cw, hrev]
 
 /-- **The counted supply stage expands to the supply stage relabelled by `f`**: the compact packed
-supply with the correction of the table `Q` (Eq. (160) with the reads of Eq. (221)), then the
+supply with the correction of the table `Q` (Eq. (161) with the reads of Eq. (222)), then the
 conditional reversal of the bundles controlled by `cw`. -/
 theorem supR_val (hH : N.H = N.B * N.s) :
     Prg.circ CRule.sem (supR N F).val =

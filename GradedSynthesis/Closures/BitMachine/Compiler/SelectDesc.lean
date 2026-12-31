@@ -42,7 +42,7 @@ Constructs the canonical, serialization-friendly `CircuitDesc` mirror `rootSelec
 Proposition 3.1 selection circuit on `CompileV3.finUnitC`, eliminating all noncomputable
 enumeration and choice dependencies (`Fintype.equivFinOfCardEq`, `Fintype.equivOfCardEq`,
 `Finset.toList`, `Classical.choose`) from the emitted circuit description and its wire numbering
-`selWireIdx`, while reusing the selection semantics and the global-mode bounds (42)–(43) for `2^L` programs under `Graded.CompileV3.rootSelectDesc_spec`.
+`selWireIdx`, while reusing the selection semantics and the global-mode bounds (43)–(44) for `2^L` programs under `Graded.CompileV3.rootSelectDesc_spec`.
 
 Sections:
 0. Shared public precomputed data types (`PublicLevelData`, `PublicLevelData.Valid`), linear wire
@@ -13232,7 +13232,7 @@ private lemma linExpr_domC {a b c d' e f g h i K x1 x2 x3 x4 x5 x6 x7 x8 x9 : �
 /-- **Headline specification of `rootSelectDesc`**: there is a single universal constant
 `C_sel ≥ 1` such that for all `4095 ≤ q`, `L : ℕ`, `xs`, and valid `pub : PublicLevelData q`,
 `rootSelectDesc q hq L xs pub` produces a non-cross-dependent `CircuitDesc` whose decoded circuit
-is `Elem`, implements `modeSelect (fun y => finUnitC (xs y))`, and meets the three global-mode selector (42)–(43)
+is `Elem`, implements `modeSelect (fun y => finUnitC (xs y))`, and meets the three global-mode selector (43)–(44)
 resource bounds. -/
 theorem rootSelectDesc_spec :
     ∃ C_sel : ℝ, 1 ≤ C_sel ∧

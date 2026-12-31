@@ -6,7 +6,7 @@ import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 # Matrix arithmetic in which every intermediate number is recorded
 
 Section 8.2 bounds the number of bits used per real and imaginary part *throughout* the
-calculation of the targets, Eq. (239), and of the clean blocks, Eq. (240).
+calculation of the targets, Eq. (240), and of the clean blocks, Eq. (241).
 To make this precise we write the calculation so that it returns, together with its value, the
 set of all the binary numbers it forms.
 

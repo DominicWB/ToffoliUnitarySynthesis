@@ -7,7 +7,7 @@ The generator of the description of an invocation at height `h + 1` (`InvG.invR`
 `Gen/InvMain.lean`) takes the numbers `InvG.ISz.of (plan l) h Lr Lc Li Scc` of the invocation
 as a parameter, with the scratch `Scc = ScX (plan l) h Lr Lc (Lch (plan l) h Li)` of the child
 calls (Section 8). They are computed here by counted operations from the public data of the
-recursion computed once (`Plan.planSetupC l`) and the grid exponent `gridExp l` (Eq. (132)):
+recursion computed once (`Plan.planSetupC l`) and the grid exponent `gridExp l` (Eq. (133)):
 
 * **`iszC`**: the sizes of the wires of the invocation (`iwnC`, `Gen/InvLayNum.lean`), their
   offsets (`offC`), the inner label bits `Lin (h + 1)`, `Lin h`, the router levels `rt.k` of the

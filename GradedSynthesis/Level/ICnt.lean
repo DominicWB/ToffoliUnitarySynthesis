@@ -16,12 +16,12 @@ shifts, inside two timestamp transpositions.
 * `noT_invC`: no `T` gates when the child calls and the words have none.
 * `tofCount_invC_le`: at most `locT + T(w₁) + T(w₂) + s (3 T_c + slotT l h)` Toffoli gates on every
   record, when every child call has at most `T_c`; `locT` collects the indicator preparation
-  twice (`prepT`, Eq. (220)), the supply stage (`supT`: decoders, flag reads, bank scatters and
+  twice (`prepT`, Eq. (221)), the supply stage (`supT`: decoders, flag reads, bank scatters and
   the corrections of the consumed phase state), the controlled swaps of the reversal (`revT`) and
   the `21` Toffoli gates of the node wrapper; `slotT` collects, per time slot, the two timestamp
   transpositions, the two grade-one shifts and the `gatesC` gates around the three calls.
 * `opCount_invC_le`: the same for the operations (`locO`, `slotO`), with the reads in the exact
-  form of `Gray.blockLen` (`Lf.corrLen`, Eq. (227) before its asymptotic bound).
+  form of `Gray.blockLen` (`Lf.corrLen`, Eq. (228) before its asymptotic bound).
 * `card_IW`: the wires of an invocation are `locW` plus the scratch shared by its child calls.
 -/
 
@@ -283,7 +283,7 @@ section Defs
 
 variable {l : ℕ} (P : Plan l) (h Lr Lc Li : ℕ)
 
-/-- **The Toffoli gates of the indicator preparation** (Eq. (220)): the decoder of the full child
+/-- **The Toffoli gates of the indicator preparation** (Eq. (221)): the decoder of the full child
 label (`2^{L'} − 1`, `L' = Lch P h Li`) and the combined indicators (`2^{L_r} 2^{L'}`). -/
 def prepT : ℕ := (2 ^ Lch P h Li - 1) + 2 ^ Lr * 2 ^ Lch P h Li
 
@@ -302,7 +302,7 @@ def supT : ℕ :=
 
 /-- **The operations of the supply stage** (`USup.counts_pSupG`), with the correction bounded
 uniformly in the table by `Lf.corrLen` (two reads with `a = 2^{L_r} 2^{L_i}` inputs and
-`b = 2^{L_c} k` outputs, Eq. (227)). -/
+`b = 2^{L_c} k` outputs, Eq. (228)). -/
 def supO : ℕ :=
   2 * ((2 ^ (P.gI h + 1) - 1) + (2 ^ (P.kI h + 1) - 1)) +
     (Hn l h * 3 * (P.wid h + P.wid h) +

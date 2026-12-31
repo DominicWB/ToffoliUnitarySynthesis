@@ -2,7 +2,7 @@ import GradedSynthesis.GNode.Piece
 import GradedSynthesis.Prog.Four
 
 /-!
-# The four-scale colour operation in mode `(a, k)` (Section 4.3, Eq. (64))
+# The four-scale colour operation in mode `(a, k)` (Section 4.3, Eq. (65))
 
 The scale-`σ` piece `Prog.pieceW4 U t σ` is the amplification word of the four-branch average
 `Logical.avgOp4 (QT U t) ZQ σ`. Here it is executed in mode `(a, k)` (direction `a`, enable `k`)

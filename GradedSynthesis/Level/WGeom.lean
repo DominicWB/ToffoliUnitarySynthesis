@@ -5,7 +5,7 @@ import GradedSynthesis.Level.WWidth
 
 * `geom_tail_sum`: if `x_{j+1} ≤ ρ x_j` for `j < k` and `x_{j+1} ≤ x_j/2` for `J ≤ j < k`, then
   `Σ_{j ≤ k} x_j ≤ 2 (2ρ)^J x_0`: a bounded number of initial ratios is absorbed in the constant
-  (the argument after Eq. (213)).
+  (the argument after Eq. (214)).
 * `poly_le_two_pow`: `(m + 1)^p ≤ 2^{p+1} p! 2^m`, so polynomial factors are dominated by any
   exponential.
 * `le_mul_of_pow_le`: `x^n ≤ A y^n` with `n ≥ 1` gives `x ≤ A y`.

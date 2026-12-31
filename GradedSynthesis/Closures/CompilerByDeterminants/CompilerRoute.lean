@@ -33,7 +33,7 @@ infinite sequence of random bits this is `runStream_continues`.
   Section 8.1 on the operator norm and on the Frobenius norm of every target at every depth.
 * `successive_corrections`: Proposition 8.2(i), with programs of the family that the compilation of
   a list in Proposition 8.2(ii) takes as its input.
-* `repetitions`: Eq. (252) and the expected number of trials for the rounding.
+* `repetitions`: Eq. (253) and the expected number of trials for the rounding.
 * `classical_compilation`: the programs for Theorem 2.2.
 -/
 
@@ -201,7 +201,7 @@ end Replaced
 /-- **The bases we return pass both tests of Section 8.1 for every block of every matrix we
 subdivide.**  If the matrix `A` at height `h` satisfies the bounds of its height, then so do all the
 targets below it for the tree of bases we return: at every depth, the leaves included, both the
-operator norm and the normalised Frobenius norm are bounded as in Eqs. (99) and (100). -/
+operator norm and the normalised Frobenius norm are bounded as in Eqs. (100) and (101). -/
 theorem search_bothBounds (hl : 4095 ≤ l) (F : SeedFamily l)
     (tc : ∀ h, Mat (shp l) (h + 1) → SeedPair F h → ℕ) (m : ℕ) :
     ∀ (h : ℕ) (A : Mat (shp l) h) (S : STree F h), ‖A‖ ≤ aS l h →
@@ -216,7 +216,7 @@ theorem search_bothBounds (hl : 4095 ≤ l) (F : SeedFamily l)
 /-- **Every tree of bases we return passes the tests at all the subdivisions.**  Let `‖A‖ ≤ c` at
 the root.  For every matrix we subdivide, all its blocks satisfy both the bound on the operator norm
 and the bound on the normalised Frobenius norm at their depth, the leaves included (`BothBounds`,
-Eqs. (99) and (100)).  In particular the bases are unitary and the operator norm is bounded at every
+Eqs. (100) and (101)).  In particular the bases are unitary and the operator norm is bounded at every
 matrix we subdivide (`Fixed`), and the leaves satisfy the bound `2 λ` on the normalised Frobenius
 norm that we use for the rounding (`LeafTau`). -/
 lemma outs_search_tests (hl : 4095 ≤ l) (F : SeedFamily l)
@@ -338,8 +338,8 @@ lemma succ_mul_le {Z P : ℕ} (hZ : 4096 ≤ Z) (hP : P ≤ Z) : (P + 1) * Z ^ 2
 /-- **The bases calculated with the tests by determinants pass both tests of Section 8.1.**  Let `X`
 be the numerators of a target `A` with `‖A‖ ≤ c`.  For every tree `x` that we return with at most
 `m` pairs of bases for each matrix, every target at every depth, the leaves included, satisfies both
-the bound on the operator norm and the bound on the normalised Frobenius norm, Eqs. (99)
-and (100). -/
+the bound on the operator norm and the bound on the normalised Frobenius norm, Eqs. (100)
+and (101). -/
 theorem outs_searchDet_tests {E : ℕ} (hE : eB l (kk l + 1) ≤ E) (m : ℕ) {X : TX l (kk l + 1)}
     {A : Mat (shp l) (kk l + 1)} (hX : (searchOps hl E).rep (kk l + 1) X A)
     (hA : ‖A‖ ≤ 2⁻¹ ^ 10) {x : XT (searchDet hl E) (kk l + 1)}
@@ -466,7 +466,7 @@ theorem successive_corrections (M : InMat ((shp l).dim (kk l + 1))) (hM : ‖M.v
     rw [Nat.cast_add, Nat.cast_mul P, Nat.cast_add P 1, Nat.cast_one] at h5
     exact (add_le_add_right h2 _).trans h5
 
-/-- **Eq. (252) and the trials of the rounding, for this algorithm.**  Let `A` be a
+/-- **Eq. (253) and the trials of the rounding, for this algorithm.**  Let `A` be a
 target with `‖A‖ ≤ c`, given exactly with the denominator `2^E`, where `2^E` is at least the
 denominator `2^eB` of the clean blocks. A smaller denominator can be enlarged to such a power.
 

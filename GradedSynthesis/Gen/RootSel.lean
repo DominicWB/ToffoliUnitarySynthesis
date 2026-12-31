@@ -29,7 +29,7 @@ ranks in the amplified word.
   (`rootGenR` with the counted numbering `selNumR`, the root call described by a generator `cG`),
   legalised (`Prg.legalPC`), inside the amplified word (`Amp.ampR`, numbering by the ranks);
 * **`selAmpR_val`**: for every `xs`, if `cG` describes the root call (`CallRec.Describes`) and
-  `fmR` computes the matrices `rootFm` of Eq. (219), the description expands to the amplified word
+  `fmR` computes the matrices `rootFm` of Eq. (220), the description expands to the amplified word
   `Amp.cAmp (selX N p xs)` with its wires numbered by their ranks; `selAmpR_val_selS`: the same
   for the selection circuit `RtSel.selS` with any number `q` of data wires;
 * `selAmpP`, `selAmpP_val`: the same from a description `cP` of the root call relabelled by
@@ -431,7 +431,7 @@ local notation "nq" => Fintype.card (Fin q)
 /-- The wires of the amplified word. -/
 local notation "GWq" => Graded.Amp.GW (Fin q) (concWork nq) k (Fintype.card (TWRt nq (k + 1)))
 
-/-- **The matrices of the root phase states** (Eq. (219)) of the selection of the programs
+/-- **The matrices of the root phase states** (Eq. (220)) of the selection of the programs
 `xs`. -/
 noncomputable abbrev rootFmX (xs : Bits (Fin (k + 1)) → FDesc (walshFam nq) (Depth.kk nq + 1)) :
     Bits (Fin ((k + 1) - (k + 1) / 2)) → Bits (Fin ((k + 1) / 2)) →

@@ -21,7 +21,7 @@ passing the compiler's tests a fresh draw is accepted with probability at least 
 
 **The stages.** `stage` runs the basis search and then the root loop on one target and returns
 the generated description of Section 5 (`Round.genD`); `stages` runs `P` stages, the target of
-each being `2 (A − B)` for the **actual** block `B` of the accepted description (Eq. (249)),
+each being `2 (A − B)` for the **actual** block `B` of the accepted description (Eq. (250)),
 charged `rc A x`. `outs_stages`: every returned list of descriptions satisfies the root test
 along the residual chain (`ChainOK`); `stages_fail`, `stages_ecost`: the failure probability and
 the expected cost add up over the stages, conditionally on each target (no independence between
@@ -246,7 +246,7 @@ noncomputable def stage (m : ℕ) (A : Mat (shp l) (Depth.kk l + 1)) :
     | none => Rnd.ret none
     | some ω => Rnd.ret (some (genD hl (gS l) (Depth.kk l + 1) S A ω))
 
-/-- The next residual target `2 (A − B)` (Eq. (249)) for the actual block `B` of `x`. -/
+/-- The next residual target `2 (A − B)` (Eq. (250)) for the actual block `B` of `x`. -/
 noncomputable def nextT (A : Mat (shp l) (Depth.kk l + 1)) (x : FDesc F (Depth.kk l + 1)) :
     Mat (shp l) (Depth.kk l + 1) :=
   (2 : ℂ) • (A - decBlock hl x)

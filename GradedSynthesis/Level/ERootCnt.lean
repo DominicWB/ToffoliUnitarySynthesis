@@ -2,17 +2,17 @@ import GradedSynthesis.Level.ERoot
 import GradedSynthesis.Level.Call
 
 /-!
-# The root phase states: pending input and resources (Section 7.5, Eqs. (219), (227))
+# The root phase states: pending input and resources (Section 7.5, Eqs. (220), (228))
 
 * `Ext.rootPrep_pend`: the root preparation of `Ext.rootPrep_mul` written as the pending input
-  `Level.pendOf` of a call whose outer label is the external label `(yr, yc)` (Eq. (157)), with
+  `Level.pendOf` of a call whose outer label is the external label `(yr, yc)` (Eq. (158)), with
   the matrices `F i j`.
 * `Ext.elem_rootPrep`: the circuit is elementary.
 * `Ext.tofCount_rootPrep`: exactly `2 (2^{L_r} + 2^{L_c}) w` Toffoli gates (the copies and their
   reversal).
 * `Ext.length_rootPrep`, `Ext.opCount_rootPrep_le`: `2w` Hadamards on the resource, the copies
   twice, `2 · 2^{L_c} w` Hadamards on the column copies, and the rectangular linear map with
-  `a = 2^{L_r} w` inputs and `b = 2^{L_c} w` outputs (Eq. (227): at most
+  `a = 2^{L_r} w` inputs and `b = 2^{L_c} w` outputs (Eq. (228): at most
   `9 (a b / log₂(2 + b) + b)` CNOT gates).
 -/
 
@@ -24,7 +24,7 @@ namespace Ext
 
 variable {Lr Lc w : ℕ}
 
-/-- **The root phase states as the pending input of a call** (Eqs. (157), (219)). On every input
+/-- **The root phase states as the pending input of a call** (Eqs. (158), (220)). On every input
 with correct row and column indicators, clean copy registers and a clean auxiliary wire, the root
 preparation acts as the pending phase state of the matrices `F i j` selected by the external label
 `(i, j)` read on the wires `(yr, yc)`. -/
@@ -96,7 +96,7 @@ lemma length_rootPrep :
   simp only [List.length_append, List.length_reverse, length_hReg', length_rootCopies]
   ring
 
-/-- **Operation count of the root preparation** with the asymptotic bound (Eq. (227)) of the
+/-- **Operation count of the root preparation** with the asymptotic bound (Eq. (228)) of the
 linear map with `a = 2^{L_r} w` inputs and `b = 2^{L_c} w` outputs. -/
 lemma opCount_rootPrep_le :
     ((Circ.ofList (rootPrep Fm R C res A B aux)).opCount : ℝ) ≤

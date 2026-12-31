@@ -3,16 +3,16 @@ import GradedSynthesis.Sec2.Fifth
 import GradedSynthesis.Sec2.Multi
 
 /-!
-# Four scales: the alternatives of Eq. (64) and the scale-`λ` node (Section 4.3)
+# Four scales: the alternatives of Eq. (65) and the scale-`λ` node (Section 4.3)
 
 For a colour piece with a Hermitian unitary `Q` (clean block `2Y`) and a sign `Z` acting on the
 data after `Q` (`Z_sec`, commuting with the clean embedding and anticommuting with `Y`):
 
-* `avgOp4 Q Z σ`: the four-branch average of `I, I, iQ` and the fourth operation of Eq. (64) for
+* `avgOp4 Q Z σ`: the four-branch average of `I, I, iQ` and the fourth operation of Eq. (65) for
   the scale `λ_σ ∈ {1, 2, 1+i, 1-i}`: `X_f`, `iQ`, `-Z Q`, `Z Q`. Its clean block is
   `F = (I + i Y_σ)/2` (`avgOp4_block`) with `Y_σ = Ysc Zd Y σ` equal to `Y`, `2Y`, `Y + i Zd Y`,
   `Y - i Zd Y`: for the graded dilation, `H(λ B)` (`Ysc_cpart_Hd`).
-* `piece4_block`: the three-call word `-L S Lᴴ S L` has clean block `P(Y_σ)` (Eq. (58)).
+* `piece4_block`: the three-call word `-L S Lᴴ S L` has clean block `P(Y_σ)` (Eq. (59)).
 * At a node (`pieceW4`, `tsOp4`, `nodeOp4`): the scale-`λ` node program, with the grade as the
   sector, has clean block `Vᴴ (-i [P(Y_{σ,s-1}) ⋯ P(Y_{σ,0})]₀₁) W` (`nodeOp4_block`), which
   transports to `Vᴴ 𝓕(λ_σ ς [C]) W` (`node_bridge4`).
@@ -28,7 +28,7 @@ namespace Logical
 
 variable {X : Type*} [Fintype X] [DecidableEq X] {K : Type*} [Fintype K] [DecidableEq K]
 
-/-- The fourth operation of Eq. (64) for the scale index `σ`: `X_f`, `iQ`, `-Z Q`, `Z Q`. -/
+/-- The fourth operation of Eq. (65) for the scale index `σ`: `X_f`, `iQ`, `-Z Q`, `Z Q`. -/
 noncomputable def fourth (Q Z : Op X) : Fin 4 → Op (Unit ⊕ X)
   | 0 => flagFlip
   | 1 => Complex.I • liftOp Sum.inr Q
@@ -162,7 +162,7 @@ lemma avgOp4_mem_unitaryGroup (Q Z : Op X) (hQ : Q ∈ Matrix.unitaryGroup (Bits
       rw [Complex.star_def, Complex.conj_I]; ring_nf; rw [Complex.I_sq]; ring, one_smul]
   · exact fourth_mem_unitaryGroup Q Z hQ hZu σ
 
-/-- **Eq. (58) at scale `σ`**: the three-call word on the four-branch average has clean block
+/-- **Eq. (59) at scale `σ`**: the three-call word on the four-branch average has clean block
 `P(Y_σ) = (I + i Y_σ)(I - Y_σ²/2)`. -/
 theorem piece4_block (Q Z : Op X) (hQ : Q ∈ Matrix.unitaryGroup (Bits X) ℂ)
     (hZu : Z ∈ Matrix.unitaryGroup (Bits X) ℂ) (σ : Fin 4)
@@ -238,7 +238,7 @@ noncomputable def pieceW4 (U : Bits (FW h j) → Bits (FW h j) → Op (CW ⊕ CD
 
 variable {U : Bits (FW h j) → Bits (FW h j) → Op (CW ⊕ CD)}
 
-/-- **Eq. (58) at a node**: the clean block of the scale-`σ` piece is `P(Y_{σ,t})`. -/
+/-- **Eq. (59) at a node**: the clean block of the scale-`σ` piece is `P(Y_{σ,t})`. -/
 theorem pieceW4_block (hU : ∀ p r, U p r ∈ Matrix.unitaryGroup (Bits (CW ⊕ CD)) ℂ)
     (t : Fin h → Bool) (σ : Fin 4) :
     (Jw (WN h j CW) (DQ h j CD))ᴴ * pieceW4 U t σ * Jw (WN h j CW) (DQ h j CD) =
@@ -362,7 +362,7 @@ open Logical
 
 /-! ### Transport of the scaled pieces -/
 
-/-- The four scales `1, 2, 1+i, 1-i` of Eq. (64). -/
+/-- The four scales `1, 2, 1+i, 1-i` of Eq. (65). -/
 def scl : Fin 4 → ℂ
   | 0 => 1
   | 1 => 2

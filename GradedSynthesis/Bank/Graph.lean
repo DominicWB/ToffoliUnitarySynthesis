@@ -21,7 +21,7 @@ The bank is correct for the coherent-selection construction (Section 6.4) when
 `exists_bank_sharp` is the packing statement of Lemma 6.2: for fixed `0 < θ < 1` and
 `M, h ≥ 1`, under
 `θ ln (M h) ≤ ln (M / h)` (equivalently `h ≤ Q^{1-θ}`) with `Q = √(M h)` above a threshold, there
-is a bank with `Q ≤ R ≤ (1 + A Q^{-γ}) Q` (Eq. (175)) and `R / h ≥ Q^θ`, the threshold, `γ > 0`
+is a bank with `Q ≤ R ≤ (1 + A Q^{-γ}) Q` (Eq. (176)) and `R / h ≥ Q^θ`, the threshold, `γ > 0`
 and `A > 0` depending only on `θ`; `exists_bank_sharp_both` adds, for the same bank, the relative
 error `O(Λ^{-2})`, `Λ = ln Q`, of the bank lemma of the construction with a cubic amplification
 step (docs/CUBIC_CONSTRUCTION.md), and `exists_bank_sharp_sq` states that bound alone. `exists_bank`
@@ -559,10 +559,10 @@ theorem width_sharp (θ : ℝ) (M h R : ℕ) (hM : 0 < M) (hh : 0 < h)
 
 /-- **Lemma 6.2, the packing statement.** Fix `0 < θ < 1`. There are
 a threshold `Q₀`, an exponent `γ > 0` and a constant `A > 0` (the implied constant of the
-`O(Q^{-γ})` of Eq. (175), made explicit), depending only on `θ`, such that for all `M, h ≥ 1` with
+`O(Q^{-γ})` of Eq. (176), made explicit), depending only on `θ`, such that for all `M, h ≥ 1` with
 `Q = √(M h) ≥ Q₀` and `ln (M/h) ≥ θ ln (M h)` (equivalently `h ≤ Q^{1-θ}`) there is a bank of
 `M` edge-disjoint induced matchings of exactly `h` edges on `R` vertices per side with
-`Q ≤ R ≤ (1 + A Q^{-γ}) Q` (Eq. (175)) and `R/h ≥ Q^θ`. -/
+`Q ≤ R ≤ (1 + A Q^{-γ}) Q` (Eq. (176)) and `R/h ≥ Q^θ`. -/
 theorem exists_bank_sharp (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) :
     ∃ Q₀ γ A : ℝ, 0 < γ ∧ 0 < A ∧ ∀ M h : ℕ, 0 < M → 0 < h →
       Q₀ ≤ Real.sqrt ((M : ℝ) * h) →

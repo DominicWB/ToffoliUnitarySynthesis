@@ -2,7 +2,7 @@ import GradedSynthesis.Gen.LvlMode
 import GradedSynthesis.Level.PColour
 
 /-!
-# Counted ranks of the wires of one colour operation (Sections 4.2–4.4, Eqs. (58), (64), (68))
+# Counted ranks of the wires of one colour operation (Sections 4.2–4.4, Eqs. (59), (65), (69))
 
 The wires of one colour operation with an abstract call are the type
 `Level.CWg Ro h j CW CD Sc nb wr n1 n2 n3`, a sum of finite types; with explicit rankings of the

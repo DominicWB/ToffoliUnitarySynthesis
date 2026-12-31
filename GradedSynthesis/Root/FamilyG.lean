@@ -6,7 +6,7 @@ import GradedSynthesis.Phys.CallCore
 
 The construction of `Phys/Family.lean` for a resource layout `ResLayoutG T Ev w` over an arbitrary
 finite event type (the root level of the tower has events `Fin |cs| × (Fin 3 × Ev')`): Bell pairs
-and one grid (Eq. (219) of the paper) per root event, acting on the output halves, prepare the
+and one grid (Eq. (220) of the paper) per root event, acting on the output halves, prepare the
 coherently selected root resources (`prep_spec`); the consumption circuit then executes the selected
 program (`famCirc_implements`). Cost: `Σ_e 2 (2^{⌈L/2⌉} + 2^{⌊L/2⌋}) (1 + w_e)` for the grids
 (`tcount_famCirc`), and their temporaries (`card_GT`).

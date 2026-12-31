@@ -8,26 +8,26 @@ import GradedSynthesis.Round.Seeds
 Depth notation: the root has depth `0`, the last internal level has depth `k = kk l`, and the leaf
 calls have depth `k + 1`. For `d = 2^l` with `l ≥ 4095` (`n = l + 1`) and `j ≤ k` put
 `u_j = uu l j` (so `D_j = 2^{u_j}`) and `f_j = fc l j = ff u_j` (so `s_j = 2^{f_j}` colours,
-Eq. (126)). The leaf dimension is `b = 2^{bexp l}` and a leaf string has `K = KL l = 21 b²` bits.
+Eq. (127)). The leaf dimension is `b = 2^{bexp l}` and a leaf string has `K = KL l = 21 b²` bits.
 
 * `ae l j = a_j = 2 u_j − f_j`: each colour has `M_j = D_j²/s_j = 2^{a_j}` alternatives.
 * `ce l j = ⌈log₂ u_j²⌉` and `qq l j = q_j = 2^{ce l j}`, the least power of two at least `u_j²`;
   `ee l j = e_j = 2 ce l j`, so `q_j² = 2^{e_j}`, and `ge l j = g_j = a_j − e_j`: the `M_j`
-  alternatives form `G_j = M_j/q_j² = 2^{g_j}` groups of `q_j²` (Eq. (187)).
+  alternatives form `G_j = M_j/q_j² = 2^{g_j}` groups of `q_j²` (Eq. (188)).
 * `HH l j = H_j`: the number of identical triples of phase occurrences exposed by one program at
   depth `j`, `H_j = s_j` for `j < k` and `H_k = 2 s_k` (Section 7.1).
-* `hv l j = h_j = (q_j² + 2 q_j) H_{j+1}` for `j < k` (Eq. (188)), and `hroot l = 3 H_0` for the
+* `hv l j = h_j = (q_j² + 2 q_j) H_{j+1}` for `j < k` (Eq. (189)), and `hroot l = 3 H_0` for the
   root, which has a single group with `q = 1`.
 * `alo l`, `ahi l`: the address split `a_k = ahi + alo` of the lookup at the last internal level,
   with `μ = 2^{alo}` a power of two nearest to `√(M_k/K)` on a logarithmic scale;
-  `wk l = w_k = max (M_k/μ, μ K)` (Eq. (186)).
+  `wk l = w_k = max (M_k/μ, μ K)` (Eq. (187)).
 * `EE l j = E_j`: `E_0 = 1`, `E_{j+1} = 3 s_j E_j`, the invocations at depth `j` (Section 7.4).
 * `II l j = I_j = Σ_{i<j} (a_i + 1)`: the internal label bits of an invocation at depth `j`, one
   cell label of `a_i` bits and one direction bit per level above it.
 
 Main facts: `ee_le_ae`, `G_mul_qq_sq` and `qq_sq_dvd` (`G_j q_j² = M_j`), `sGq`
 (`s_j G_j q_j² = D_j²`), `KL_le_M` (`K ≤ M_k`), `alo_spec`, `alo_add_ahi` and `wk_sq_le`
-(`w_k² ≤ 2 M_k K`, Eq. (186)), `EE_eq`, `EE_two_pow_II` (`E_j 2^{I_j} = 6^j ∏_{i<j} D_i²`).
+(`w_k² ≤ 2 M_k K`, Eq. (187)), `EE_eq`, `EE_two_pow_II` (`E_j 2^{I_j} = 6^j ∏_{i<j} D_i²`).
 -/
 
 namespace Graded.Level.Pub
@@ -53,14 +53,14 @@ def qq (l j : ℕ) : ℕ := 2 ^ ce l j
 /-- `e_j = 2 ⌈log₂ u_j²⌉`, so that `q_j² = 2^{e_j}`. -/
 def ee (l j : ℕ) : ℕ := 2 * ce l j
 
-/-- `g_j = a_j − e_j`: the alternatives form `G_j = M_j / q_j² = 2^{g_j}` groups (Eq. (187)). -/
+/-- `g_j = a_j − e_j`: the alternatives form `G_j = M_j / q_j² = 2^{g_j}` groups (Eq. (188)). -/
 def ge (l j : ℕ) : ℕ := ae l j - ee l j
 
 /-- `H_j`: the number of identical triples of phase occurrences exposed by one program at depth
 `j`; `H_j = s_j` for `j < k` and `H_k = 2 s_k` (two lookups per leaf call). -/
 def HH (l j : ℕ) : ℕ := if j < kk l then 2 ^ fc l j else 2 * 2 ^ fc l j
 
-/-- `h_j = (q_j² + 2 q_j) H_{j+1}` (Eq. (188)): the phases needed by the selected group of one call
+/-- `h_j = (q_j² + 2 q_j) H_{j+1}` (Eq. (189)): the phases needed by the selected group of one call
 at depth `j < k`. -/
 def hv (l j : ℕ) : ℕ := Supply.nEv (qq l j) (HH l (j + 1))
 
@@ -167,7 +167,7 @@ lemma hroot_eq (hl : 4095 ≤ l) : hroot l = 3 * 2 ^ fc l 0 := by
   simp only [Supply.nEv]
   ring
 
-/-! ### The lookup at the last internal level (Eq. (186)) -/
+/-! ### The lookup at the last internal level (Eq. (187)) -/
 
 /-- `log₂ μ`: `μ = 2^{alo}` is a power of two nearest to `√(M_k/K)` on a logarithmic scale
 (`alo_spec`: `μ² K ≤ 2 M_k < 4 μ² K`). -/
@@ -176,7 +176,7 @@ def alo (l : ℕ) : ℕ := Nat.log 2 (2 ^ (ae l (kk l) + 1) / Round.KL l) / 2
 /-- The high address bits of the lookup: `a_k = ahi + alo`, `M_k/μ = 2^{ahi}`. -/
 def ahi (l : ℕ) : ℕ := ae l (kk l) - alo l
 
-/-- **The lookup width** `w_k = max (M_k/μ, μ K)` at the last internal level (Eq. (186)). -/
+/-- **The lookup width** `w_k = max (M_k/μ, μ K)` at the last internal level (Eq. (187)). -/
 def wk (l : ℕ) : ℕ := max (2 ^ ahi l) (2 ^ alo l * Round.KL l)
 
 lemma uu_kk (l : ℕ) : uu l (kk l) = l - LL l - bexp l := by
@@ -243,7 +243,7 @@ lemma alo_add_ahi (hl : 4095 ≤ l) : alo l + ahi l = ae l (kk l) := by
   unfold ahi
   omega
 
-/-- **Eq. (186)**: `w_k² ≤ 2 M_k K`. -/
+/-- **Eq. (187)**: `w_k² ≤ 2 M_k K`. -/
 theorem wk_sq_le (hl : 4095 ≤ l) : wk l ^ 2 ≤ 2 * 2 ^ ae l (kk l) * Round.KL l := by
   obtain ⟨h1, h2⟩ := alo_spec hl
   have hsplit := alo_add_ahi hl

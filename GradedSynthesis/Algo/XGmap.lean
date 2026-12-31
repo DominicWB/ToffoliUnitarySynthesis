@@ -2,10 +2,10 @@ import GradedSynthesis.Algo.XRep
 import GradedSynthesis.Sec2.Fifth
 
 /-!
-# The four-scale map `𝒢` executed (Sections 4.2–4.3, Eqs. (60) and (68); Section 8)
+# The four-scale map `𝒢` executed (Sections 4.2–4.3, Eqs. (61) and (69); Section 8)
 
-The graded map `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (60), `Sec2.Fmap`) and the four-scale
-combination `𝒢(B) = (12 𝓕(B) − 𝓕(2B) − 𝓕((1+i)B) − 𝓕((1−i)B))/16` (Eq. (68), `Sec2.Gmap`) are
+The graded map `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (61), `Sec2.Fmap`) and the four-scale
+combination `𝒢(B) = (12 𝓕(B) − 𝓕(2B) − 𝓕((1+i)B) − 𝓕((1−i)B))/16` (Eq. (69), `Sec2.Gmap`) are
 computed on explicit Gaussian dyadic numerators in the counted monad. A matrix `B` on a ranked
 index `β` is kept as numerators `X` at an exponent `e` (`RepX e X B`, `Algo/XRep.lean`).
 
@@ -452,7 +452,7 @@ section Pp
 
 variable {m : ℕ}
 
-/-- **The counted polynomial** `P(Y) = (1 + iY)(1 − Y²/2)` of Eq. (58) for `Y` at exponent `e`,
+/-- **The counted polynomial** `P(Y) = (1 + iY)(1 − Y²/2)` of Eq. (59) for `Y` at exponent `e`,
 with the identity at the exponents `e` and `2e + 1` given (`I₁`, `I₂`): two products; the result is
 at exponent `3e + 1` (`Y²/2` is `Y²` read at exponent `2e + 1`). -/
 def ppC (I₁ I₂ X : DM m m) : Cnt (DM m m) := do
@@ -553,7 +553,7 @@ def oProdL {m h : ℕ} (gt : Fin m → Col h) (I₁ I₂ X : DM m m) : List (Col
     tick 1
     mulD P Q
 
-/-- **The counted ordered product** `P(Y_{s−1}) ⋯ P(Y_0)` (Eq. (60)) of `Y` at exponent `e` over the
+/-- **The counted ordered product** `P(Y_{s−1}) ⋯ P(Y_0)` (Eq. (61)) of `Y` at exponent `e` over the
 `s = 2^h` colours of the table `gt`, in the order of `colList h`. -/
 def oProdC {m h : ℕ} (gt : Fin m → Col h) (e : ℕ) (X : DM m m) : Cnt (DM m m) := do
   let I₁ ← oneAtD m e
@@ -595,7 +595,7 @@ end OProd
 
 section Maps
 
-/-- **The counted graded map** `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (60)) of `B` at
+/-- **The counted graded map** `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (61)) of `B` at
 exponent `e`, colouring table `gt`: the dilation, the table of both grades, the ordered product
 over the colours, the `01` block, the factor `−i`. -/
 def fmapC {n h : ℕ} (gt : Fin n → Col h) (e : ℕ) (X : DM n n) : Cnt (DM n n) := do
@@ -606,7 +606,7 @@ def fmapC {n h : ℕ} (gt : Fin n → Col h) (e : ℕ) (X : DM n n) : Cnt (DM n 
   mulNID B
 
 /-- **The counted four-scale map** `𝒢(B) = (12 𝓕(B) − 𝓕(2B) − 𝓕((1+i)B) − 𝓕((1−i)B))/16`
-(Eq. (68)) of `B` at exponent `e`; the division by `16` is the exponent change `+4`. -/
+(Eq. (69)) of `B` at exponent `e`; the division by `16` is the exponent change `+4`. -/
 def gmapC {n h : ℕ} (gt : Fin n → Col h) (e : ℕ) (X : DM n n) : Cnt (DM n n) := do
   let F₁ ← fmapC gt e X
   let X₂ ← shlD 1 X

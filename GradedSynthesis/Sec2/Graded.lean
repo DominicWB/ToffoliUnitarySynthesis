@@ -3,13 +3,13 @@ import Mathlib.Data.Matrix.Block
 import Mathlib.Algebra.Order.Field.GeomSum
 
 /-!
-# The graded local map `𝓕` and its cubic remainder bound (Section 4.2, Eq. (60))
+# The graded local map `𝓕` and its cubic remainder bound (Section 4.2, Eq. (61))
 
 The doubled space `β ⊕ β` carries the grade (`inl`: grade zero, `inr`: grade one). Both grades use
 the same colour labels (`gcol`), so `H(B)_t = H(B_t)` (`cpart_gcol_Hd`).
 
 * `Hd B = [[0, B], [Bᴴ, 0]]` is the Hermitian matrix `H(B)`. Each occurrence changes the grade.
-* `Fmap γ B = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (60)). Here `[·]₀₁` is the map from grade
+* `Fmap γ B = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (61)). Here `[·]₀₁` is the map from grade
   one to grade zero (`blk01`).
 
 **The cubic remainder bound** (`norm_Fmap_sub_le`). With `r = 1 + h = 1 + log₂ s` and `r‖B‖ < 1`,
@@ -44,7 +44,7 @@ def gcol {h : ℕ} (γ : β → Col h) : β ⊕ β → Col h := Sum.elim γ γ
 /-- `[M]₀₁`: the map from grade one to grade zero. -/
 def blk01 (M : Matrix (β ⊕ β) (β ⊕ β) ℂ) : Matrix β β ℂ := M.toBlocks₁₂
 
-/-- **The graded polynomial map** `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (60)). -/
+/-- **The graded polynomial map** `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (61)). -/
 noncomputable def Fmap {h : ℕ} (γ : β → Col h) (B : Matrix β β ℂ) : Matrix β β ℂ :=
   (-Complex.I) • blk01 (oProd h (gcol γ) (Hd B))
 

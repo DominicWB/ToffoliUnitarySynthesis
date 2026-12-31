@@ -4,8 +4,8 @@ import GradedSynthesis.Level.PColour
 # One colour with an abstract call consumes the pending states of its three calls
 
 The colour circuit `colourG ro ad c t`: three calls, each the gates of `preC t d`, the call circuit
-`c.circ` placed by `callG ro ad d` and the gates of `postC t d` (Sections 4.2–4.4, Eqs. (58), (64)
-and (68)). Call `d` consumes the pending phase states `pendG d` of its resource registers
+`c.circ` placed by `callG ro ad d` and the gates of `postC t d` (Sections 4.2–4.4, Eqs. (59), (65)
+and (69)). Call `d` consumes the pending phase states `pendG d` of its resource registers
 (`Level.pendAll` placed at the slot `d`). From the pending states of the three calls on inputs
 that are otherwise admissible (`AdmG`: clean computed registers and mode wires of the calls,
 `Good` on the value of each call's read-only region read through `ro`, clean resources and clean
@@ -560,7 +560,7 @@ local notation "GWc" => GW (Ro := Ro) (h := h) (j := j) (CW := CW) (CD := CD) (S
 variable (Ro h j CW CD Sc nb wr) in
 /-- **The pending states of call `d`, placed at its slot**: the phase states of `F b x` on the
 resource registers `(d, b)`, selected by the outer label `x` read through `labO` in the calls'
-read-only region, placed by `ro` (`Level.pendAll`, Eq. (157)). -/
+read-only region, placed by `ro` (`Level.pendAll`, Eq. (158)). -/
 noncomputable def pendG {Rc : Type} (ro : Rc ↪ Ro ⊕ Fin 2) {Lo : ℕ} (labO : Fin Lo → Rc)
     (F : Fin nb → Bits (Fin Lo) → Matrix (Fin wr) (Fin wr) (ZMod 2)) (d : Fin 3) :
     Op (CWg Ro h j CW CD Sc nb wr 23 (2 * h) (nWg h j CW)) :=
@@ -821,7 +821,7 @@ variable {Ro : Type} [Fintype Ro] [DecidableEq Ro] {h j : ℕ} {Rc : Type} [Fint
   [DecidableEq Rc] {Li : ℕ} {CW CD : Type} [Fintype CW] [DecidableEq CW] [Rk CW] [Fintype CD]
   [DecidableEq CD] {U : Bits (Rc ⊕ Fin Li) → Op (CW ⊕ CD)}
 
-/-- **The colour circuit with an abstract call** (Sections 4.2–4.4, Eqs. (58), (64) and (68)): its
+/-- **The colour circuit with an abstract call** (Sections 4.2–4.4, Eqs. (59), (65) and (69)): its
 three calls in turn, call `d` being the gates of `preC t d`, the call circuit `c.circ` placed by
 `callG ro ad d` and the gates of `postC t d`. -/
 noncomputable def colourG (ro : Rc ↪ Ro ⊕ Fin 2) (ad : Fin Li ↪ LeafCall.AdG h j)

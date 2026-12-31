@@ -15,7 +15,7 @@ programs `progs x`, with adjoint and enable flags, the circuit (`CodedCall.circ`
 3. runs one parent bank event (`Bank.BatchW.bankCirc`): preparation, teleportation of the banks
    through the parent's resource `D_{F̂(progs x)}`, unpreparation — this applies the encoded
    modules of the selected group to the encoded resources;
-4. runs the selected triple decoder (Eq. (170)) with outer label `(x, y)` and selection
+4. runs the selected triple decoder (Eq. (171)) with outer label `(x, y)` and selection
    `member (alt y)`: the child's resources now carry the modules of `progs x (alt y)`;
 5. uncomputes the indicators;
 6. runs the child's consumption circuit for the label family

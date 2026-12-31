@@ -7,7 +7,7 @@ From a counted family of annotated programs computing the selection `desc` of a 
 (`Dsc.Rep`), the tables that the circuit of the call reads under its outer label:
 
 * `sdTR`, **`sdTR_val`**: the seed tables `IWord.sdT desc i` of the two basis words of an
-  invocation (Eq. (221)), for the seed family (A4) (`Round.walshFam`): the table family read by
+  invocation (Eq. (222)), for the seed family (A4) (`Round.walshFam`): the table family read by
   `Ext.extReadR`;
 * `QIR`, **`QIR_val`**: the entries of the matrices `ISup.QI desc r c i` of the consumed packed
   phase states of an invocation (`Supply.packedQ` of the triple matrices `ISup.supG`,
@@ -15,11 +15,11 @@ From a counted family of annotated programs computing the selection `desc` of a 
   annotations; `QItabR`, **`QItabR_val`**, `QItabR_val_ofAbs`: the full table in the layout of the
   correction rule `CRule.ofAbs` (the loops `QIloopC`);
 * `rootFR`, **`rootFR_val`**: the matrices `RtSel.rootFm desc r c` of the root phase states
-  (Eq. (219)) as the counted family `FR` read by the root preparation `Ext.rootPrepR`; for the
+  (Eq. (220)) as the counted family `FR` read by the root preparation `Ext.rootPrepR`; for the
   root family (`Dsc.rootF`) they are the dense bank matrices of the root program's own stored
   matrices;
 * `callF0R`, **`callF0R_val`**: the lookup matrices `Plan.callF desc` consumed by a leaf-level
-  call (Eq. (186)), from the leaf data `Dsc.leafDR`.
+  call (Eq. (187)), from the leaf data `Dsc.leafDR`.
 
 The costs are in `Gen/DscTabCost.lean`.
 -/
@@ -92,7 +92,7 @@ def QItabR (h Lr Lc Li : ℕ) (d : Fam F (h + 1)) : Cnt (List (List (List (List 
   let pi ← pow2C Li
   QIloopC F R h d M Rb w q H pg pr pc pi m
 
-/-- **An entry of the matrix of the root phase states** (`RtSel.rootFm`, Eq. (219)) of a family
+/-- **An entry of the matrix of the root phase states** (`RtSel.rootFm`, Eq. (220)) of a family
 at height `h + 1` with an empty internal label, at the row and column of ranks `r`, `c`: the dense
 bank matrix of the triple matrices read from the stored matrices of the family's programs
 (for the root family, those of the root program of the label). This is the counted family
@@ -116,7 +116,7 @@ def callF0F (d : Fam F 0) (r c i ph _x hr βr k : ℕ) : Cnt Bool := do
   leafDR F d r c i a k
 
 /-- **An entry of the lookup matrix consumed by a leaf-level call** (`Plan.callF` at height zero,
-Eq. (186)) at the outer label of ranks `(r, c, i)`. -/
+Eq. (187)) at the outer label of ranks `(r, c, i)`. -/
 def callF0R (d : Fam F 0) (r c i p p' : ℕ) : Cnt Bool := do
   let ph ← pow2C R.ah
   let pl ← pow2C R.al
@@ -241,7 +241,7 @@ theorem rootFR_val (hR : R.OK P) (h Lr Lc : ℕ) {F : SeedFamily l} (d : Fam F (
   simp only [RoC.rowP_joinL, RoC.colP_joinL, RoC.intP_joinL]
 
 /-- **The counted entries of the lookup matrix consumed by a leaf-level call** (`Plan.callF` at
-height zero, Eq. (186)). -/
+height zero, Eq. (187)). -/
 theorem callF0R_val (hR : R.OK P) {Lr Lc Li : ℕ} {F : SeedFamily l} (d : Fam F 0)
     (desc : P.DescF (F := F) 0 Lr Lc Li) (hd : Rep F P hl d desc) (r : Bits (Fin Lr))
     (c : Bits (Fin Lc)) (i : Bits (Fin Li)) (b : Fin (nbOf 0)) (p p' : Fin (P.wid 0)) :

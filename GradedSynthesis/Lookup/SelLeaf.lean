@@ -17,7 +17,7 @@ again by a second lookup with a fresh phase state of the same matrix:
   and the program register, the temporaries and the scratch are clean afterwards;
 * `records_ind`: with corrections loaded from the label's indicators;
 * `records_supplied`, `records_fixed`: composition with any supplier of the two pending states,
-  and for a fixed table the Clifford preparation (157);
+  and for a fixed table the Clifford preparation (158);
 * `counts_callE`, `counts_callE_ind`, `card_SW`: Toffoli gates, operations and wires;
 * `Round.selCall_records`, `Round.selCall_counts`: at the layout `l` with the interpreter
   `Round.leafCircL l` and the height-zero decoding `Round.decU hl 0`;
@@ -740,7 +740,7 @@ theorem records_supplied (hP : ∀ p a, P.eval (Micro.decIn m K p a) = Micro.dec
       (γ.flatMap fun g => (teleWeights (wd ah al K + wd ah al K)).map (· * g)) :=
   hs.seq (records_sel hP f hc₁ hc₂ hG hE)
 
-/-- **A fixed table** (`L = 0`): each pending state is the Clifford preparation of (157) for the
+/-- **A fixed table** (`L = 0`): each pending state is the Clifford preparation of (158) for the
 padded matrix of the table. -/
 lemma pend_eq_phasePrep (f : Bits (Fin 0) → Bits (Fin ah) → Bits (Fin al) → Bits (Fin K))
     (b : Bool) :
@@ -1011,7 +1011,7 @@ lemma occ_eq (f : Bits (Fin L) → Bits (Fin ah) → Bits (Fin al) → Bits (Fin
         (XorLk.Wires.lkQ f) * Circ.listOp (Circ.hReg (SelLeaf.W (u = 1)).res) :=
   ⟨rfl, rfl⟩
 
-/-- **The coefficient count at the last internal level** (Section 7.3). With the split (186) of
+/-- **The coefficient count at the last internal level** (Section 7.3). With the split (187) of
 the `M_k = 2^{MkExp l}` strings of `K = 21 b²` bits into `2^{MkExp l - a}` high and `2^a` low
 indices, the `6 s_k` occurrences of the common width `w_k` (two triples per colour, `s_k`
 colours) have `6 s_k w_k² ≤ 12 s_k M_k K = 252 z_k²` coefficients, with `s_k = 2^{f(u_k)}`,

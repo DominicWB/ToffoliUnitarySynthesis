@@ -9,7 +9,7 @@ the sizes `Root.SelN.of q k` of the selection circuit as a parameter: the number
 wires, the label width `k + 1`, the width of the program work register `concWork q`, the number
 of temporaries of the root and the sizes `RtN.of` of the root (Section 7.5) at the height
 `k_q + 1`. They are computed here by counted operations from the public data of the recursion
-computed once (`Plan.planSetupC q`) and the grid exponent `gridExp q` (Eq. (132)):
+computed once (`Plan.planSetupC q`) and the grid exponent `gridExp q` (Eq. (133)):
 
 * **`selNC`**, **`selNC_val`**: the counted sizes are `Root.SelN.of q k` (`q ≥ 4095`);
 * `rtNOf_sz_le`, `rtNOf_sz_lt`: the numbers of the root are at most

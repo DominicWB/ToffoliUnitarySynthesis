@@ -8,7 +8,7 @@ import GradedSynthesis.Semantics.Enum
 
 * `tableMatF tf`: the table matrix `T` of a table function `tf h β j` (high address `h`, low
   address `β`, bit `j`), zero-padded to a square of width `wd ah al K = max (2^ah) (2^al K)`
-  (Eq. (186)'s `w = max(M/μ, μK)`; `T` in the top-left block, `hiIx`, `loIx`);
+  (Eq. (187)'s `w = max(M/μ, μK)`; `T` in the top-left block, `hiIx`, `loIx`);
   for an address register split by `eAd : Ad ≃ Fin ah ⊕ Fin al`, `tableMatI eAd cs` is the table
   of the codes `cs` of all addresses.
 * `hReg_conj_bil` (**the linear-map module**, Section 7.1): Hadamards on the `b`-register conjugate
@@ -41,7 +41,7 @@ in base two (least significant bit first) times `K` plus the bit. -/
 def rIdx (al K : ℕ) : Fin (2 ^ al * K) ≃ Bits (Fin al) × Fin K :=
   (Rk.eqvOfCard (α := Bits (Fin al) × Fin K) rfl).symm
 
-/-- The table width `max (2^ah) (2^al K)` (Eq. (186): `w = max(M/μ, μK)`). -/
+/-- The table width `max (2^ah) (2^al K)` (Eq. (187): `w = max(M/μ, μK)`). -/
 abbrev wd (ah al K : ℕ) : ℕ := max (2 ^ ah) (2 ^ al * K)
 
 /-- The high-indicator indices `Fin (2^ah)` inside the width (the first `2^ah` indices). -/
@@ -682,7 +682,7 @@ theorem exists_splitI_nat_le (n K : ℕ) (hK1 : 1 ≤ K) (hKn : K ≤ 2 ^ n) :
     rw [hwd]
     exact max_le (by linarith) (by linarith)
 
-/-- **Eq. (186), the case `1 ≤ K ≤ M`** (`M = 2^|Ad|`): an address split of `Ad` with
+/-- **Eq. (187), the case `1 ≤ K ≤ M`** (`M = 2^|Ad|`): an address split of `Ad` with
 `M/μ ≤ 2 √(MK)` and `μK ≤ √(MK)` (`μ = 2^al` within a factor of two of `√(M/K)`), hence module
 width `wd ah al K ≤ 2 √(MK)`. Both premises are needed: at `K = 0`, `2^ah ≥ 1 > 0`, and for
 `K > M`, `2^al K ≥ K > √(MK)`. -/

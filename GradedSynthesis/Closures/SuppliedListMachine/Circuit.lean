@@ -6,12 +6,12 @@ import GradedSynthesis.Closures.SuppliedListMachine.Nodes
 # The selection circuit for a given list of programs
 
 Given any `m ≥ 1` programs of Proposition 3.1 and a table that sets the mode of each program for
-each setting of `k` control qubits, `selDesc` describes a circuit for the selection of Eq. (40): the
+each setting of `k` control qubits, `selDesc` describes a circuit for the selection of Eq. (41): the
 mode lookup, the selection circuit written by the selection compiler of Theorem 2.2, and the lookup
 again. The list is padded to `2 ^ ⌈log m⌉` programs.
 
 * `selDesc_spec`: the circuit is elementary and implements the selection for arbitrary inputs;
-* `selDesc_counts`: it satisfies Eqs. (42) and (43), with a factor `2 ^ k` for the control register;
+* `selDesc_counts`: it satisfies Eqs. (43) and (44), with a factor `2 ^ k` for the control register;
 * `wireNum`: the numbers of the wires in the description that our program writes.
 -/
 
@@ -37,7 +37,7 @@ section Description
 variable (CS : CompiledSelect) {q m k : ℕ} (hq : 4095 ≤ q) (hm : 0 < m)
   (xs : Fin m → Program q) (μ : Fin m → Bits (Fin k) → Bits (Fin 2))
 
-/-- **The description of the selection circuit of Eq. (40)** for the programs `xs` and the mode
+/-- **The description of the selection circuit of Eq. (41)** for the programs `xs` and the mode
 table `μ`. -/
 noncomputable def selDesc : CircuitDesc (Wires CS q m k) :=
   .seq (.gates (lookup (modeTab μ)))
@@ -59,7 +59,7 @@ lemma selDesc_circ : (selDesc CS hq hm xs μ).circ = (Circ.ofList (lookup (modeT
 
 /-- **The circuit implements the selection.** It consists of elementary gates. For arbitrary inputs
 to the control register, the label, the data and the persistent work it applies the selection of
-Eq. (40) up to a scalar for every measurement record, with all temporary wires starting and ending
+Eq. (41) up to a scalar for every measurement record, with all temporary wires starting and ending
 in `|0⟩`. -/
 theorem selDesc_spec : (selDesc CS hq hm xs μ).circ.Elem ∧
     Implements (selDesc CS hq hm xs μ).circ
@@ -79,7 +79,7 @@ noncomputable def Clist (CS : CompiledSelect) : ℝ := 2 * (41 * CS.C_sel + 5000
 
 lemma Clist_pos : 0 < Clist CS := by unfold Clist; have := CS.one_le_C_sel; linarith
 
-/-- The bound (43) for the padded list, compared with the terms of the lookup and with the bound
+/-- The bound (44) for the padded list, compared with the terms of the lookup and with the bound
 for the given list. -/
 private lemma padded_le {q m : ℕ} (hq : 1 ≤ q) (hm : 0 < m) :
     0 ≤ ((2 : ℝ) ^ q) ^ 2 * 2 ^ labels m / Real.logb 2 (2 + 2 ^ q * 2 ^ labels m) ∧
@@ -116,7 +116,7 @@ private lemma padded_le {q m : ℕ} (hq : 1 ≤ q) (hm : 0 < m) :
     · have := mul_le_mul_of_nonneg_left hmL (by linarith : 0 ≤ d)
       linarith
 
-/-- **The costs of the selection circuit**, Eqs. (42) and (43): the number of Toffoli gates and the
+/-- **The costs of the selection circuit**, Eqs. (43) and (44): the number of Toffoli gates and the
 number of qubits are `O(2 ^ k d √m)`, and the number of elementary operations together with the
 number of qubits is `O(2 ^ k d ^ 2 m / log (2 + d m))`, for `d = 2 ^ q`. -/
 theorem selDesc_counts :

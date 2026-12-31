@@ -14,7 +14,7 @@ The input of the compiler is an
 `N × N` matrix `M` with `‖M − U₀‖ ≤ ρ₀` for some unitary `U₀`; the compiler never sees a unitary.
 It pads `M` by the identity (`padU`), scales it to the contraction `X₀ = (1 − ρ₀) M̄`, compiles a
 program for `X₀` and for the residuals `X_{q+1} = 2 (X_q − B_q / c)` of the *actual* blocks
-(Eq. (30) for `R_q = c X_q`), and assembles the selection of these `P` programs (Section 9.2)
+(Eq. (31) for `R_q = c X_q`), and assembles the selection of these `P` programs (Section 9.2)
 and the `k` cubic amplification rounds. The circuit is therefore determined by `M` (and by
 the programs); **one circuit serves every unitary `U` with `‖M − U‖ ≤ ρ₀`**:
 

@@ -1,7 +1,7 @@
 import GradedSynthesis.Algo.XLeafCode
 
 /-!
-# The leaf decoder, executed (Section 5, Eqs. (132)–(138); Proposition 3.1(iii))
+# The leaf decoder, executed (Section 5, Eqs. (133)–(139); Proposition 3.1(iii))
 
 A leaf of a finite program description (`Round.FDesc`) is a string of `K` bits. On a valid leaf
 code it is the code `Micro.encLB 7` of integer coefficients `n_q`: one block

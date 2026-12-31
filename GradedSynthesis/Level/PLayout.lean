@@ -3,7 +3,7 @@ import GradedSynthesis.Level.Call
 /-!
 # The wires of one colour operation with an abstract call
 
-One colour operation of a node (Sections 4.2–4.4, Eqs. (58), (64) and (68)) whose three selected
+One colour operation of a node (Sections 4.2–4.4, Eqs. (59), (65) and (69)) whose three selected
 calls are calls of the level below (`Level.Call`), on a single wire set `CWg`:
 
 * persistent wires `PPg`: the read-only region `Ro` of the calls (it contains the label of the

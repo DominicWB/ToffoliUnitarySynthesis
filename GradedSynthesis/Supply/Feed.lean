@@ -17,14 +17,14 @@ register `r` of `2 nS` qubits, and the supply consumes it with `Circ.feedWith r 
   `fwd_comm_pending`: they commute with a pending parent state on any register `r` outside these.
 * `records_feed` (**the supply with an actual parent consumption**): the input carries the
   pending parent state `selQ lab r (jointQ F) · H_r` on `r`; the circuit `W.circ (feedWith r oS
-  corr)` applies the destination phase of Eq. (170) with `2^{2nS}` records of amplitude
+  corr)` applies the destination phase of Eq. (171) with `2^{2nS}` records of amplitude
   `2^{-nS}` from `teleWeights nS`. This is `records_change` with the two embeddings
   `Ein = selQ lab r (jointQ F) · H_r · E` and `Eout = E`.
 * `records_feed_ind`: the same with the corrections loaded from the label's one-hot indicators
   (`Circ.feed`).
 * `records_feed_reset`: **the parent register is reset**: every basis state in the support of
   the output has `r = 0`.
-* `records_states_feed`: the same with the Hadamards on the destination pairs first (Eq. (170)).
+* `records_states_feed`: the same with the Hadamards on the destination pairs first (Eq. (171)).
 
 The remaining hypotheses are the wire conditions of the consumption (`FeedWires`), the parent
 register lying outside the supply's registers (`hrU`), and a correction family valid on a
@@ -221,7 +221,7 @@ lemma indep_outside {m : ℕ} {r : Fin m → ι} (hr : W.Outside r) {U : ι → 
 
 /-! ### The supply with an actual parent consumption -/
 
-/-- **The supply with the joint phase consumed from a parent** (Eq. (170) with Eq. (159)). The input
+/-- **The supply with the joint phase consumed from a parent** (Eq. (171) with Eq. (160)). The input
 carries the pending parent state `selQ lab r (jointQ F) · H_r` on a register `r` outside the
 supply's own registers; otherwise it is clean on the routing work and stored registers, has
 one-hot indicators, a clean parent register and satisfies the condition `G` of the correction.
@@ -280,7 +280,7 @@ theorem records_feed_reset (F : Data L q H w) {r : Fin (nS q H w + nS q H w) →
     ∀ z k, (phOp (W.destPh F) * E) z k ≠ 0 → z ∘ r = bzero :=
   supp_mono_id_mul hE
 
-/-- **The phase states (170) from a parent consumption**: Hadamards on the destination pairs, then
+/-- **The phase states (171) from a parent consumption**: Hadamards on the destination pairs, then
 the supply with the joint phase consumed from the parent. -/
 theorem records_states_feed (F : Data L q H w) {r : Fin (nS q H w + nS q H w) → ι}
     (hW : FeedWires r W.oS W.lab) (hr : W.Outside r)
@@ -309,7 +309,7 @@ theorem records_states_feed (F : Data L q H w) {r : Fin (nS q H w + nS q H w) �
     ((W.Clean z' ∧ ∃ s, ∀ p, z' (W.pI p) = decide (p = s)) ∧ z' ∘ r = bzero ∧ G z')
   rw [h0, h1, h2]
 
-/-- **The phase states (170) with an indicator-loaded parent consumption** (`Circ.feed`). -/
+/-- **The phase states (171) with an indicator-loaded parent consumption** (`Circ.feed`). -/
 theorem records_states_feed_ind (F : Data L q H w) {r : Fin (nS q H w + nS q H w) → ι}
     (hW : FeedWires r W.oS W.lab) (hr : W.Outside r) {e : Bits (Fin L) → ι} {t : ι}
     (hot : ∀ k, W.oS k ≠ t) (het : ∀ a, e a ≠ t) (heO : ∀ a b, e a ≠ W.e (Sum.inr b))

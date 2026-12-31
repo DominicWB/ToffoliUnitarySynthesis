@@ -29,7 +29,7 @@ import GradedSynthesis.Phys.Pad
   basis search likewise redraws a seed pair failing the local test (`node_reject_accept`).
 * **A zero residual.** The residual update of an exact block is zero (`nextT_exact`), the root
   test passes and the chain continues from the zero target (`chainOK_exact`), and the next stage
-  runs on the zero target (`stages_exact`). In the residual chain of Eq. (30) an exact block gives
+  runs on the zero target (`stages_exact`). In the residual chain of Eq. (31) an exact block gives
   a zero residual and the weighted sum of the blocks so far is exactly `A₀ / 2` (`resid_exact`).
 -/
 
@@ -364,8 +364,8 @@ theorem stages_exact (tc : ∀ h, Mat (shp l) (h + 1) → SeedPair F h → ℕ)
 
 end Compiler
 
-/-- **An exact block in the residual chain of Eq. (30)**: the next residual is zero, and the
-weighted sum of the blocks so far is exactly `A₀ / 2` (Eq. (257) with no remainder). -/
+/-- **An exact block in the residual chain of Eq. (31)**: the next residual is zero, and the
+weighted sum of the blocks so far is exactly `A₀ / 2` (Eq. (258) with no remainder). -/
 theorem resid_exact {n : Type*} [Fintype n] [DecidableEq n] (A₀ : Matrix n n ℂ)
     (B : ℕ → Matrix n n ℂ) (j : ℕ) (hj : B j = Precision.resid A₀ B j) :
     Precision.resid A₀ B (j + 1) = 0 ∧

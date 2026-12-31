@@ -301,7 +301,7 @@ lemma tileCount_tileCopies (k : ℕ) {T : ℕ} (w : Fin T → ℕ) (q : ℕ) :
 
 /-- **The slack bounds**: the tiling bounds at slack `η = u⁻²` on the grouped
 template of `k ≥ 1` copies of each of `T ≥ 1` events of widths `w_e ≥ 1`, for `u ≥ 1` (as in
-Eq. (188), `k = q² + 2q`).
+Eq. (189), `k = q² + 2q`).
 With `A = k Σ_e w_e²`, `H = k T`, `q_t = max 1 ⌊u⁻² √(A/H)⌋` and
 `h' = k Σ_e ⌈w_e/q_t⌉²` (`tileCount_tileCopies`):
 `q_t² h' ≤ (1 + u⁻²)² k Σ_e w_e²` and `h' ≤ 4 (1 + u⁻²)² u⁴ k T ≤ 16 u⁴ k T`.

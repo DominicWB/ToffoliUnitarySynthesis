@@ -9,13 +9,13 @@ The generators of the call circuits read their description data from the counted
 annotated programs of the call (`Dsc.Fam`, `Dsc.Rep`):
 
 * `idsOf`, **`idsOf_OK`**: the data of an invocation at height `h + 1` (`InvG.IDs`): the seed
-  tables of the two basis words (`IWord.sdT`, Eq. (221)) and the table of the correction rule of
+  tables of the two basis words (`IWord.sdT`, Eq. (222)) and the table of the correction rule of
   the consumed packed phase state (`InvG.qTab` of `ISup.QI`, Proposition 6.3); with the costs
   `idsOf_sd_cost_le` (one evaluation) and `idsOf_Qt_cost_le` (the whole table);
 * `describes_leafCR_leafDR`, `costLE_leafCR_leafDR`: the leaf-level call (Section 7.1) with the
   leaf data `Dsc.leafDR` of a family at height zero, and its cost with `cd + 1` for a family of
   cost at most `cd` on the ranks;
-* `rootPrepR_rootFR_val`: the root phase preparation (Eq. (219), `Ext.rootPrepR`) with the
+* `rootPrepR_rootFR_val`: the root phase preparation (Eq. (220), `Ext.rootPrepR`) with the
   counted root matrices `Dsc.rootFR` of a family is the preparation `Ext.rootPrep` of the
   matrices `RtSel.rootFm`, relabelled.
 -/
@@ -113,7 +113,7 @@ section Root
 
 variable {l : ℕ} {R : PlanR} {P : Plan l} (hl : 4095 ≤ l)
 
-/-- **The root phase preparation from a family** (Eq. (219)): `Ext.rootPrepR` with the counted
+/-- **The root phase preparation from a family** (Eq. (220)): `Ext.rootPrepR` with the counted
 root matrices `rootFR` is the preparation `Ext.rootPrep` of the matrices `RtSel.rootFm` of the
 selection computed by the family, its wires numbered by `f`. -/
 theorem rootPrepR_rootFR_val (hR : R.OK P) (h Lr Lc : ℕ) {F : SeedFamily l} (d : Fam F (h + 1))

@@ -294,7 +294,7 @@ section Block
 
 variable {hl E}
 
-/-- **The executed actual block** of the explicit data of a tree (Eq. (104)), at the exponent
+/-- **The executed actual block** of the explicit data of a tree (Eq. (105)), at the exponent
 `eB l (kk l + 1)`. -/
 noncomputable def blockX (T : XTr (shp l) (kk l + 1)) : Cnt (DM (Rk.card (Ix (shp l) (kk l + 1)))
     (Rk.card (Ix (shp l) (kk l + 1)))) :=

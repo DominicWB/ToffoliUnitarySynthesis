@@ -2,7 +2,7 @@ import GradedSynthesis.Algo.StageX
 import GradedSynthesis.Algo.CostXNode
 
 /-!
-# The executed residual update within its charge (Section 8, Eq. (249))
+# The executed residual update within its charge (Section 8, Eq. (250))
 
 The executed compiler of Theorem 2.2 charges the residual update `2 (A − B)` of a stage the
 count of the executed residual `residX` (`Algo/StageX.lean`) at the canonical numerators of the

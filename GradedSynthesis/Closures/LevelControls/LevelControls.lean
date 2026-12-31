@@ -215,7 +215,7 @@ lemma comm_enF_fwdPendI (desc : P.DescF (F := F) (h + 1) Lr Lc Li) :
 
 /-! ### Direct product-input record theorem (Lemma 7.1) -/
 
-/-- This result holds under the hypotheses of `Graded.Level.Controls.records_directInvC`. **Records of `directInvC` (Lemma 7.1, Eq. (193))**: taking the ordered product `fwdPendI` of
+/-- This result holds under the hypotheses of `Graded.Level.Controls.records_directInvC`. **Records of `directInvC` (Lemma 7.1, Eq. (194))**: taking the ordered product `fwdPendI` of
 the `3 L_ℓ` forward phase states directly (with NO packed parent consumption), `directInvC`
 implements `callOp (P.callUd hl desc)` on arbitrary data and persistent work inputs with exact
 weights `teleWeights (widthList P h).sum = teleWeights (3 * P.A h * 2 ^ hcL l h)`, restoring all

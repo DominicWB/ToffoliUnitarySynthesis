@@ -145,7 +145,7 @@ lemma dyl_root {E : ℕ} {A : Mat (shp l) (kk l + 1)} (hA : Inv E A)
     DyL (gS l) (tauL l E) (kk l + 1) (basesT hl _ S) A :=
   dyL_of_gd hl _ le_rfl S A E (E + 1) hA.2
 
-/-- **The residual targets stay within the envelope and aligned at `Er`** (Eq. (249) with the
+/-- **The residual targets stay within the envelope and aligned at `Er`** (Eq. (250) with the
 actual blocks), whatever the rejected roundings were. -/
 lemma inv_next {E : ℕ} (hE : eB l (kk l + 1) ≤ E)
     (tc : ∀ h, Mat (shp l) (h + 1) → SeedPair (walshFam l) h → ℕ)

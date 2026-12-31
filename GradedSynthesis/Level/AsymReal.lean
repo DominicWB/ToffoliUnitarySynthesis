@@ -1,7 +1,7 @@
 import GradedSynthesis.Level.AsymO3
 
 /-!
-# Real estimates for the bounds of Eqs. (42)–(43)
+# Real estimates for the bounds of Eqs. (43)–(44)
 
 For a label of `L` bits split into `L_r = L - ⌊L/2⌋` row bits and `L_c = ⌊L/2⌋` column bits, with
 `m = 2^L`, `d = 2^l`, `X = 2^{L_r}`, `Y = 2^{L_c}`:

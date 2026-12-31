@@ -11,7 +11,7 @@ import GradedSynthesis.Algo.AlignX
 * **Linear gate caps** (Proposition 10.4). For suitable `c > 0` and `L₀`, take `N ≥ 2`,
   `0 < ε ≤ 1/2`, `N² ℓ ≥ L₀` and `K > 0`, with `ℓ = ell ε`. A family approximating
   every unitary within `ε` with uniform width cap `Wb` and count cap `K N` satisfies
-  `Wb ≥ c N ℓ / K`. In Eq. (318) the count is that of the `T` and `T†` gates for `NoToffoli` circuits,
+  `Wb ≥ c N ℓ / K`. In Eq. (319) the count is that of the `T` and `T†` gates for `NoToffoli` circuits,
   and that of the Toffoli gates for `Elem` circuits.
 * **One circuit for every compatible unitary** (Proposition E.1) gives the trade-off bounds for
   the input `M = U` (`Batch.trade_of_tradeOutput`).
@@ -37,7 +37,7 @@ example : ∃ (C : ℝ) (k : ℕ), ∀ (N p : ℕ) (M : Algo.InMat N), 2 ≤ N �
   exact ⟨C, k, fun N p M hN hp U₀ hU₀ hM r d hd ω =>
     ((h N p M hN hp U₀ hU₀ hM).2.2.2 r d hd).2.1 ω⟩
 
-/-- Eq. (318) for the Toffoli count. For suitable `c > 0` and `L₀`, assume `N ≥ 2`, `0 < ε ≤ 1/2`,
+/-- Eq. (319) for the Toffoli count. For suitable `c > 0` and `L₀`, assume `N ≥ 2`, `0 < ε ≤ 1/2`,
 `N² ℓ ≥ L₀` with `ℓ = ell ε`, and `K > 0`. If an `Elem` family approximates every
 unitary within `ε` with uniform width cap `Wb` and Toffoli count cap `K N`,
 then `Wb ≥ c N ℓ / K`. -/
@@ -58,7 +58,7 @@ example : ∃ c L₀ : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N → ∀ ε : ℝ, 0 <
   rw [e, e2] at hp
   exact le_of_mul_le_mul_left hp hN0
 
-/-- Eq. (318) for the `T` count. For suitable `c > 0` and `L₀`, assume `N ≥ 2`, `0 < ε ≤ 1/2`,
+/-- Eq. (319) for the `T` count. For suitable `c > 0` and `L₀`, assume `N ≥ 2`, `0 < ε ≤ 1/2`,
 `N² ℓ ≥ L₀` with `ℓ = ell ε`, and `K > 0`. If a `NoToffoli` family approximates every
 unitary within `ε` with uniform width cap `Wb` and combined `T` and `T†` count cap `K N`,
 then `Wb ≥ c N ℓ / K`. -/

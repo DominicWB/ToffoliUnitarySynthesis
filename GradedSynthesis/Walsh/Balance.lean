@@ -14,7 +14,7 @@ taken with `γ = 1/n` and `K = 16`.
   (union bound over the `z D` vector tests).
 * `P_not_VTests_walsh`: for every fixed `W`, the tests for `V` fail with probability at most
   `D z D · 2 (12/n²)^n + D² (2 b (c₀/256)^{2n} + 256^{-2n})`.
-* `walshUB_cells_prob`: two independent words satisfy the cell bounds (91)–(92) for every
+* `walshUB_cells_prob`: two independent words satisfy the cell bounds (92)–(93) for every
   target with probability at least `1/2`, when `n ≥ 20`, `n⁵ ≤ b`, `z ≤ 2^n` and
   `(4 (2n)²)^8 ≤ z`. The bound for `V` is applied conditionally on the second word, which
   determines `W`.
@@ -312,7 +312,7 @@ lemma reindex_prod_conj {I X : Type} [Fintype I] [DecidableEq I] [Fintype X] [De
   rw [Matrix.conjTranspose_reindex, ← Matrix.coe_reindexRingEquiv ℂ σ, map_mul, map_mul]
 
 /-- **The cells of Lemma 5.2 from the tests of Lemma 5.2.** If the relabelled words pass the
-tests for the relabelled target, the cell bounds (91)–(92) hold. -/
+tests for the relabelled target, the cell bounds (92)–(93) hold. -/
 theorem cells_of_tests (hq : u + β ≠ 0) {t n : ℕ} (hn : 1 ≤ n) (A : Op (Fin u ⊕ Fin β))
     (ωV ωW : Bits (Fin (seedLen (8 * t) (2 * t) (u + β))))
     (hW : Sec3.WTests (Matrix.reindex (sigUB u β) (sigUB u β) A)

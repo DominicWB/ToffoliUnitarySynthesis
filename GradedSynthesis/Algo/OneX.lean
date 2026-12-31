@@ -17,7 +17,7 @@ For explicit operations `O`, `G` (`XSearch`, `XStage`) over the seed family of L
 * `oneX G m X r`: **the single-target procedure**, truncated after `r` trials, each trial one
   executed stage with cap `m` on its search loops;
 * `oneX_outs`: every returned pair is a description `x` with `‖B − A‖ ≤ c/4` for its decoded
-  block `B` (Eq. (41)), together with the canonical explicit block of `x`: **the exact block**;
+  block `B` (Eq. (42)), together with the canonical explicit block of `x`: **the exact block**;
 * `oneX_fail`: with `(nodes + 1) 2^{−m} ≤ 1/2`, the procedure fails within `r` trials with
   probability at most `2^{−r}`;
 * `oneX_ecost`: its expected cost is at most twice the expected cost of one stage plus two, for

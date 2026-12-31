@@ -4,7 +4,7 @@ import GradedSynthesis.Closures.CompilerByDeterminants.DeterminantTest
 /-!
 # The norm tests of Section 8 by determinants
 
-The tests of Eqs. (241), (242) and (243), with the operator norms
+The tests of Eqs. (242), (243) and (244), with the operator norms
 tested as in the proof of Proposition 8.2: for `S = a I - Y† Y` we have `‖Y‖² ≤ a` if and only if
 `S` is positive semidefinite, and we decide this from the coefficients of `det (t I + S)`.
 
@@ -229,7 +229,7 @@ section Node
 
 variable {l : ℕ}
 
-/-- **Both tests for one block** at a subdivision, Eqs. (241) and (242), with the
+/-- **Both tests for one block** at a subdivision, Eqs. (242) and (243), with the
 operator norm tested by determinants. -/
 def cellTestD (l h E : ℕ) (T : DM ((shp l).dim h) ((shp l).dim h)) : Cnt Bool := do
   let a ← normTestD T E (aNum l h) (aDen l h)
@@ -296,7 +296,7 @@ theorem nodeTestD_cost_le {h e w W : ℕ} {r : ℕ} (sd : Bits (Fin r) × Bits (
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [Rk ι]
 
 variable (ι) in
-/-- **The test at the root**, Eq. (243): `‖B - A‖ ≤ c/4` for the clean block `B` and the
+/-- **The test at the root**, Eq. (244): `‖B - A‖ ≤ c/4` for the clean block `B` and the
 target `A`, with the operator norm tested by determinants. -/
 def rootTestD (eb E : ℕ) (XB X : DM (Rk.card ι) (Rk.card ι)) : Cnt Bool := do
   let c ← Gen.ltC eb E

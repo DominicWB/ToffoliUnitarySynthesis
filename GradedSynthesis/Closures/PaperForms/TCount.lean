@@ -47,7 +47,7 @@ open Precision Precision.Bin
 
 /-- **Proposition 7.6 for the `T` count.** The statement of `selectBin` for a circuit of elementary
 Clifford+`T` gates: on arbitrary inputs and every measurement record it implements the selection of
-Eq. (40). Its number of `T` and `T†` gates and its number of qubits are at most `C 2^k d √m`, and its
+Eq. (41). Its number of `T` and `T†` gates and its number of qubits are at most `C 2^k d √m`, and its
 number of elementary operations, together with the preparation of its temporary qubits, at most
 `C 2^k d² m / log₂ (2 + d m)`, with `C = 15 Cbin`. -/
 theorem selectBin_cliffordT (S : ProgScheme) (D : Type) [Fintype D] [DecidableEq D]
@@ -90,7 +90,7 @@ such that for every power of two `d = 2^l` with `l ≥ 4095`:
   and applies `γ_h V_ω` on every measurement record `h`, with the scalars common to all programs;
 * for any list of `m ≥ 1` programs of the family, `k` control qubits and any table `μ` of
   operations, the expanded selection circuit consists of elementary Clifford+`T` gates and
-  implements `SEL_bin` (Eq. (40)) on arbitrary inputs. On every record it uses at most `C 2^k d √m`
+  implements `SEL_bin` (Eq. (41)) on arbitrary inputs. On every record it uses at most `C 2^k d √m`
   gates `T` or `T†` and at most `C 2^k d² m / log₂ (2 + d m)` elementary operations, the preparation
   of its temporary qubits included, and it has at most `C 2^k d √m` qubits in all.
 
@@ -249,21 +249,21 @@ namespace SuppliedListMachine
 open Precision Precision.Bin CompileV3 BitWhile HighPrecisionMachine Algo.X
 
 /-- **The selection circuit for a given list, with every Toffoli instruction expanded.** `D` is the
-description that the program writes and `C` is the constant in Eqs. (42) and (43). -/
+description that the program writes and `C` is the constant in Eqs. (43) and (44). -/
 structure ExpandedSelection {q m k T : ℕ} (C : ℝ) (xs : Fin m → Program q)
     (μ : Fin m → Bits (Fin k) → Bits (Fin 2)) (D : CircuitDesc (Registers q m k ⊕ Fin T)) :
     Prop where
   /-- The circuit consists of elementary Clifford+`T` gates. -/
   elementary : D.circ.expandTof.ElemCT
-  /-- The circuit implements the selection of Eq. (40) for arbitrary inputs and every measurement
+  /-- The circuit implements the selection of Eq. (41) for arbitrary inputs and every measurement
   record, with all temporary qubits returned to `|0⟩`. -/
   selects : Implements D.circ.expandTof (cleanEmb (Registers q m k) (Fin T))
     (binSel (fun j => finUnitC (xs j)) μ)
-  /-- Eq. (42) for the number of `T` and `T†` gates. -/
+  /-- Eq. (43) for the number of `T` and `T†` gates. -/
   tcount : (D.circ.expandTof.tcount : ℝ) ≤ C * (2 ^ q * Real.sqrt m)
-  /-- Eq. (42) for the number of qubits. -/
+  /-- Eq. (43) for the number of qubits. -/
   qubits : (Fintype.card (Registers q m k ⊕ Fin T) : ℝ) ≤ C * (2 ^ q * Real.sqrt m)
-  /-- Eq. (43) for the number of elementary operations, even together with the number of qubits. -/
+  /-- Eq. (44) for the number of elementary operations, even together with the number of qubits. -/
   operations : (D.circ.expandTof.opCount : ℝ) + Fintype.card (Registers q m k ⊕ Fin T) ≤
     C * (((2 : ℝ) ^ q) ^ 2 * m / Real.logb 2 (2 + 2 ^ q * m))
 
@@ -285,7 +285,7 @@ theorem Compiles.expandTof {a e : DetProg} {q m k T c : ℕ}
 
 /-- **Proposition 8.2(ii), and the last two sentences of Proposition 3.1(iii), on the bit machine,
 for the `T` count.** The statement is `selection_execution_constant_control` with the bounds of
-Eqs. (42) and (43) for the circuit in which every Toffoli instruction is replaced by its exact
+Eqs. (43) and (44) for the circuit in which every Toffoli instruction is replaced by its exact
 Clifford+`T` circuit (`ExpandedSelection`). -/
 theorem selection_execution_cliffordT : ∃ (a e store step : DetProg) (T : ℕ → ℕ → ℕ → ℕ)
     (ctl : ℕ → ℕ → ℕ) (num : ∀ q m k, Registers q m k ⊕ Fin (T q m k) →

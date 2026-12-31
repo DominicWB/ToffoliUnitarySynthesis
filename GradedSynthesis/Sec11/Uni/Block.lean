@@ -6,7 +6,7 @@ import GradedSynthesis.Sec11.Interface
 
 This is the block of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md).
 Labels are binary encodings of `q ∈ {0, …, P}`. Label `q < P` selects the program compiled for the
-residual target `X_q` of Eq. (30) with `R_q = c X_q` (`X₀ = Ū`, `X_{q+1} = 2(X_q − B_q/c)` with the
+residual target `X_q` of Eq. (31) with `R_q = c X_q` (`X₀ = Ū`, `X_{q+1} = 2(X_q − B_q/c)` with the
 *actual* blocks `B_q`). Every other label, in particular the all-zero coin string `q = P`, selects
 the program compiled for the zero matrix. With the first-one coin weights (Section 9.2) the clean
 block is
@@ -65,7 +65,7 @@ noncomputable def blk (X : Op (Fin k)) : Op (Fin k) := ιQᴴ * prog X * ιQ
 
 variable (c : ℝ) (Ub : Op (Fin k)) (P L : ℕ)
 
-/-- The residual targets `X_q` (Eq. (30) with `R_q = c X_q`). -/
+/-- The residual targets `X_q` (Eq. (31) with `R_q = c X_q`). -/
 noncomputable def Xr (q : ℕ) : Op (Fin k) := resid c (blk prog) Ub q
 
 /-- The target assigned to a label: `X_q` for `q < P`, the zero matrix otherwise. -/

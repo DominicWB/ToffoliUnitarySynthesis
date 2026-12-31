@@ -5,19 +5,19 @@ import GradedSynthesis.Closures.InputPrecision.RecordedBlocks
 # Precision of the clean blocks (part (ii))
 
 Given the bases and the rounded matrices of a program we calculate the clean block at every
-subdivision from those of its blocks by Eq. (240),
+subdivision from those of its blocks by Eq. (241),
 `C = Q_L† 𝒢(2α [C_{ij}]) Q_R`. A `Program` consists of the choice of bases at every subdivision
 and of the numerators of the rounded matrices at the leaves, over the denominator `1/g`.
 
-* `cleanBlock`: the clean block of a program, by Eq. (240); `blockCalc`: its recorded
+* `cleanBlock`: the clean block of a program, by Eq. (241); `blockCalc`: its recorded
   calculation.
 * `denExp`: the number of fractional bits of the entries at every height, which does not depend on
-  the program, and `bitBound C`: the recursion Eq. (246)
+  the program, and `bitBound C`: the recursion Eq. (247)
   `b_ℓ = 3 s_ℓ (b_{ℓ+1} + C n_d) + C n_d²`, `b_{k+1} = log (1/g)`.
 * `blockCalc_spec`: the calculation is exact, every clean block is a contraction, and every binary
   number formed at height `h` has at most `bitBound 80` bits (plus two), for **every** program whose
   rounded matrices are contractions.
-* `bitBound_le`: the bound `d^{9/14} poly(n_d)` of Eq. (247).
+* `bitBound_le`: the bound `d^{9/14} poly(n_d)` of Eq. (248).
 -/
 
 open Matrix Finset
@@ -42,7 +42,7 @@ abbrev Program (l : ℕ) (P : ℕ → Type) : ℕ → Type
   | 0 => GMat (Ix (shp l) 0) (Ix (shp l) 0)
   | h + 1 => P h × (Cell (shp l) h → Program l P h)
 
-/-- **The clean block of a program**, Eq. (240): at a leaf the rounded matrix, and at a
+/-- **The clean block of a program**, Eq. (241): at a leaf the rounded matrix, and at a
 subdivision `Q_L† 𝒢(2α [C_{ij}]) Q_R`. -/
 noncomputable def cleanBlock : (h : ℕ) → Program l P h → Mat (shp l) h
   | 0, x => val (gridExp l) x
@@ -82,7 +82,7 @@ noncomputable def blockCalc : (h : ℕ) → h ≤ kk l + 1 → Program l P h →
       unchangeC (mapExp l h (denExp l h)) (W.layers h hh x.1).enc (8 * tW l)
         (W.layers h hh x.1).left (W.layers h hh x.1).right G
 
-/-- **The recursion Eq. (246)** for the number of bits, `b_ℓ = 3 s_ℓ (b_{ℓ+1} + C n_d) + C n_d²`
+/-- **The recursion Eq. (247)** for the number of bits, `b_ℓ = 3 s_ℓ (b_{ℓ+1} + C n_d) + C n_d²`
 with `b_{k+1} = log (1/g)`, in terms of the height. -/
 noncomputable def bitBound (C l : ℕ) : ℕ → ℕ
   | 0 => gridExp l
@@ -94,7 +94,7 @@ lemma bitBound_mono (C l : ℕ) : Monotone (bitBound C l) := by
   change _ ≤ 3 * 2 ^ hcL l h * (bitBound C l h + C * (l + 1)) + C * (l + 1) ^ 2
   nlinarith [Nat.zero_le (C * (l + 1)), Nat.zero_le (C * (l + 1) ^ 2), Nat.zero_le (bitBound C l h)]
 
-/-- **Eq. (247)**: on iterating Eq. (246), `b₀ ≤ d^{9/14} poly(n_d)`. -/
+/-- **Eq. (248)**: on iterating Eq. (247), `b₀ ≤ d^{9/14} poly(n_d)`. -/
 theorem bitBound_le (C : ℕ) (hl : 4095 ≤ l) :
     (bitBound C l (kk l + 1) : ℝ) ≤
       (1536 * (126 + C + C) : ℝ) * ((2 : ℝ) ^ l) ^ ((9 : ℝ) / 14) * ((l + 1 : ℕ) : ℝ) ^ 16 := by
@@ -153,7 +153,7 @@ lemma step_bits (hl : 4095 ≤ l) {h : ℕ} (hh : h < kk l + 1)
 
 /-- **The recorded calculation of the clean blocks.** For every program whose rounded matrices are
 contractions, the result is exact, the clean block at every height is a contraction, and all the
-binary numbers formed below height `h` fit in `b` bits, `b` the bound of Eq. (246). -/
+binary numbers formed below height `h` fit in `b` bits, `b` the bound of Eq. (247). -/
 theorem blockCalc_spec (hl : 4095 ≤ l) : ∀ (h : ℕ) (hh : h ≤ kk l + 1) (x : Program l P h),
     LeafContractions h x →
       val (denExp l h) (blockCalc W h hh x).out = cleanBlock W h x ∧

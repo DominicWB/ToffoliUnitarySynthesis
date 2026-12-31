@@ -6,7 +6,7 @@ import GradedSynthesis.Colour.Records
 /-!
 # The four-scale node around its timestamped product, as one circuit
 
-The node program (Section 4.4, Eq. (68)) in the mode of its mode wires: the selector
+The node program (Section 4.4, Eq. (69)) in the mode of its mode wires: the selector
 Hadamards, the first basis word (`W` forward, `V` in the adjoint), the grade step (flip forward,
 phase `+i` on grade zero in the adjoint), the timestamped product, the grade step after it
 (phase `-i` forward, flip in the adjoint), the second basis word (`V†` forward, `W†` in the

@@ -189,7 +189,7 @@ def bankN (P : Plan l) (h : ℕ) : ℕ :=
 
 /-- **The size condition of the annotation of a node at height `h + 1`**: the numbers handled
 (the counted children at height `h`, the stored matrices of width `wid h`; at height one the
-lookup tables of Eq. (186), above it the dense bank matrices of the supply at height `h`). -/
+lookup tables of Eq. (187), above it the dense bank matrices of the supply at height `h`). -/
 def sizeN (P : Plan l) : ℕ → ℕ
   | 0 => cellN P 0 + 2 * P.wid 0 + 2 ^ P.al * KL l + KL l
   | h + 1 => cellN P (h + 1) + P.wid (h + 1) + bankN P h

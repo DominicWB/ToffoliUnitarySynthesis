@@ -13,7 +13,7 @@ import GradedSynthesis.Algo.Statement
   the elimination weighted by the bit lengths of the rationals it produces (`Algo/PsdSize.lean`);
 * the remaining arithmetic in the cost model "one arithmetic operation on integers of at most
   `s` bits costs `cQ s = 16 (s + 1)³`", with explicit operation counts and with sizes given by the
-  bounds of Eq. (246) (`Algo/Sizes.lean`): the basis words and the products `V A W†` at a node
+  bounds of Eq. (247) (`Algo/Sizes.lean`): the basis words and the products `V A W†` at a node
   (`nodeArith`), all internal blocks and leaf strings of an attempt (`attArith`), the residual
   update (`resArith`), the initial target (`initC`), the enclosure `c̃` (`ctC`) and the public data
   (`pubC`).

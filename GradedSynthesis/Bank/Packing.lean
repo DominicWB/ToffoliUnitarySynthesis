@@ -4,7 +4,7 @@ import GradedSynthesis.Endpoint.Statements
 /-!
 # Lemma 6.2, the graph, from the bank of induced matchings
 
-`Bank.packingStatement : PackingStatement` derives the graph of Lemma 6.2 (Eq. (175)) from
+`Bank.packingStatement : PackingStatement` derives the graph of Lemma 6.2 (Eq. (176)) from
 `Bank.exists_bank_sharp`. With `Q = √(M h)`, the hypothesis `h ≤ Q^{1-θ}` gives
 `θ ln (M h) ≤ ln (M / h)`, the hypothesis of the bank theorem; a threshold `Q₀ ≥ 1` forces
 `M, h ≥ 1`; and a bank (`Bank.IsBank`) is a family of edge-disjoint induced matchings

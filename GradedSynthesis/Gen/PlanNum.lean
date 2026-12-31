@@ -14,7 +14,7 @@ recursion is computed by counted operations from `l`.
 * `fcC`, `aeC`, `ceC`, `qqC`, `eeC`, `geC`, `HHC`, `nEvC`, `hvC`, `KLC`, `aloC`, `ahiC`: the
   colour exponents `f_j`, the address bits `a_j`, the square sides `q_j = 2^{ce}`, the entry and
   group bits `e_j`, `g_j`, the triples `H_j`, the events `nEv q H`, `h_j`, the leaf string size
-  `K` and the address split `a_k = ahi + alo` of Eqs. (185)–(186);
+  `K` and the address split `a_k = ahi + alo` of Eqs. (186)–(187);
 * `hcLC`, `jcLC`, `HnC`, `planGC`, `planKC`: the group and intra-group bits and the triples at
   height `h + 1`, and the inner label split `g_{k-h-1}`, `e_{k-h-1}` of the plan.
 
@@ -147,7 +147,7 @@ def KLC (l : ℕ) : Cnt ℕ := do
   let s ← mulC b b
   mulC 21 s
 
-/-- `alo = ⌊log₂ (2^{a_k + 1} / K)⌋ / 2` (Eqs. (185)–(186)). -/
+/-- `alo = ⌊log₂ (2^{a_k + 1} / K)⌋ / 2` (Eqs. (186)–(187)). -/
 def aloC (l : ℕ) : Cnt ℕ := do
   let k ← kkC l
   let a ← aeC l k

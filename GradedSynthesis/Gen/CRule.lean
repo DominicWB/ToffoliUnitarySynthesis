@@ -5,12 +5,12 @@ import GradedSynthesis.Gen.LvlExt
 import GradedSynthesis.Gen.BankBase
 
 /-!
-# The correction rules of the phase-state consumptions (Eqs. (160) and (221); Theorem 2.2)
+# The correction rules of the phase-state consumptions (Eqs. (161) and (222); Theorem 2.2)
 
 Every consumption of a phase state in the circuits of Sections 6 and 7 corrects the outcome `s`
-of its measurement by the word-register correction of Eq. (160), whose loader reads the
+of its measurement by the word-register correction of Eq. (161), whose loader reads the
 correction word `((Q + Qᵀ) s, sᵀ Q s)` of the outer label from the table `Q` of quadratic forms
-through the indicators of the label (Eq. (221), `Ext.corrLoad`). A **correction rule** `CRule` is
+through the indicators of the label (Eq. (222), `Ext.corrLoad`). A **correction rule** `CRule` is
 the finite datum of one such correction: the label widths `Lr`, `Lc`, `Li`, the number `m` of
 measured bits, the table `Q` as a list of bits, and the wires of the indicators, of the word
 registers, of the auxiliary wire and of the data register, as natural numbers.

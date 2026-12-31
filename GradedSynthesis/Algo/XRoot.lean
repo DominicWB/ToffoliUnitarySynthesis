@@ -2,11 +2,11 @@ import GradedSynthesis.Algo.XTest
 import GradedSynthesis.Algo.XRep
 
 /-!
-# The root test and the residual update, executed (Section 8, Eq. (249))
+# The root test and the residual update, executed (Section 8, Eq. (250))
 
 At the root of the recursion the compiler of Theorem 2.2 accepts a leaf draw when the actual
 block `B` is within `c/4 = 2^{−12}` of the target `A` (`Algo.RootOK`, equality accepted), and
-the next target is the residual `2 (A − B)` of Eq. (249). Both are executed here on explicit
+the next target is the residual `2 (A − B)` of Eq. (250). Both are executed here on explicit
 matrices over a ranked index `ι` (`RepX`, `Algo/XRep.lean`): the block `XB` at its exponent
 `eb` and the target `X` at its exponent `E`.
 
@@ -132,7 +132,7 @@ section Resid
 
 variable {n : ℕ}
 
-/-- **The executed residual update** `2 (A − B)` (Eq. (249)) at the exponent `E` of the target,
+/-- **The executed residual update** `2 (A − B)` (Eq. (250)) at the exponent `E` of the target,
 for a block at the exponent `eb`: the block aligned to `E`, the difference and a doubling. -/
 def residC (eb E : ℕ) (X XB : DM n n) : Cnt (DM n n) := do
   let XB' ← alignD eb E XB

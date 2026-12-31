@@ -12,7 +12,7 @@ Characters `χ_λ(t) = (-1)^{λ·t}` (`chi`) are multiplicative in `t` and satis
 `∑_λ χ_λ(t) = 2^h [t = 0]` (`sum_chi`). The weighted colour sum with a character is a diagonal
 sign conjugation, `∑_t χ_λ(t) M_t = S_λ M S_λ` (`sum_chi_cpart`), so colour parts are averages of
 unitary conjugates (`cpart_eq_avg`) and `‖M_t‖ ≤ ‖M‖` (`norm_cpart_le`). This is the
-character identity of the proof of Lemma 4.1 (Eq. (80)).
+character identity of the proof of Lemma 4.1 (Eq. (81)).
 -/
 
 open Matrix

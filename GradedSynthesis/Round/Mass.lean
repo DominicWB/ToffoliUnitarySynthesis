@@ -3,14 +3,14 @@ import GradedSynthesis.Round.Schedule
 import GradedSynthesis.Prog.Mass
 
 /-!
-# The Frobenius envelope and the leaf intervals for every draw (Eqs. (100) and (135))
+# The Frobenius envelope and the leaf intervals for every draw (Eqs. (101) and (136))
 
-* `BalF`: the Frobenius part (92) of the balancing test at every internal node,
+* `BalF`: the Frobenius part (93) of the balancing test at every internal node,
   `τ((V A W†)_c) ≤ (1 + 1/n) τ(A) / √R`, with `τ_z(M) = ‖M‖_F / √z` (`tau`).
 * `massOK_of_balF`: under the hypotheses of `massOK_of_balF`, if the scale `τ_h` of the envelope satisfies `α √R τ_h = (1 + 1/n) τ_{h+1}`
-  (Eqs. (98) and (100)) and every leaf target below the envelope has intervals that fit, then a
+  (Eqs. (99) and (101)) and every leaf target below the envelope has intervals that fit, then a
   tree passing the test with its root below the envelope gives **every** draw intervals that fit (`MassOK4`).
-* `tot_le_of_massG`: Eq. (135): on `g = 2^{-m}` a leaf target with `√(2b²) ‖A‖_F + 2b² g ≤ 1` fits for every
+* `tot_le_of_massG`: Eq. (136): on `g = 2^{-m}` a leaf target with `√(2b²) ‖A‖_F + 2b² g ≤ 1` fits for every
   rounding outcome.
 * `massOK_schedule`: for `l ≥ 4095`, `BalF`, `‖A‖ ≤ 2⁻¹⁰` at the root and the grid
   `g = 2^{-m} ≤ λ/(64 √b)`: every draw fits, since `(1 + 1/n)^{k+1} ≤ 2` and
@@ -32,7 +32,7 @@ variable {sh : Shape} {cb : ℕ → ℕ}
 noncomputable def tau {n : Type*} [Fintype n] (z : ℕ) (M : Matrix n n ℂ) : ℝ :=
   fnorm M / Real.sqrt z
 
-/-- The Frobenius part (92) of the balancing test at every internal node:
+/-- The Frobenius part (93) of the balancing test at every internal node:
 `τ((V A W†)_c) ≤ (1 + 1/n) τ(A) / √R` for all cells. -/
 def BalF (al : ℕ → ℝ) (n : ℝ) : (h : ℕ) → Bases sh cb h → Mat sh h → Prop
   | 0, _, _ => True
@@ -86,7 +86,7 @@ theorem massOK_of_balF {bexp m : ℕ} {hc : ℕ → ℕ}
     exact ih (by omega) (B.2 c) _ (hB.2 c)
       (tau_tgt_le (hal h (by omega)) (hrel h (by omega)) hn B.1 A c (hB.1 c) hA) (ω c)
 
-/-- **Eq. (135)** for the grid `g = 2^{-m}`: the intervals of every rounding outcome fit into the `2^m`
+/-- **Eq. (136)** for the grid `g = 2^{-m}`: the intervals of every rounding outcome fit into the `2^m`
 addresses when `√(2b²) ‖A‖_F + 2b² g ≤ 1`. -/
 theorem tot_le_of_massG {bexp m : ℕ} (enc0 : Bits (Fin bexp) ≃ Fin sh.b) {g : ℝ}
     (hg : g = (1 / 2 : ℝ) ^ m) (A : Mat sh 0)

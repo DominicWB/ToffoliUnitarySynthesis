@@ -93,7 +93,7 @@ Each of these declarations depends on exactly the listed axioms, a subset of `pr
 #assert_axioms Graded.cliffordT_of_upperReal [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.upper_of_compilerOutput [propext, Classical.choice, Quot.sound]
 
--- Section 9: Eqs. (256)–(263), the error budget and Lemma 9.2
+-- Section 9: Eqs. (257)–(264), the error budget and Lemma 9.2
 #assert_axioms Graded.Precision.amp_choice [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Precision.init_target [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Precision.resid_sum [propext, Classical.choice, Quot.sound]
@@ -119,7 +119,7 @@ Each of these declarations depends on exactly the listed axioms, a subset of `pr
 #assert_axioms Graded.Sec2.coef_sum_le [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Sec2.norm_Gmap_sub_le [propext, Classical.choice, Quot.sound]
 
--- Sections 5.1–5.4: dimensions and scales, Eqs. (93)–(135); Eq. (B14)
+-- Sections 5.1–5.4: dimensions and scales, Eqs. (94)–(136); Eq. (B14)
 #assert_axioms Graded.Depth.five_le_kk [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Depth.gap [propext, Quot.sound]
 #assert_axioms Graded.Depth.rr_zero [propext, Quot.sound]
@@ -346,7 +346,7 @@ amplified word. The upper bounds are proved as implications from Proposition 3.1
 #assert_axioms Graded.Round.round_root [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Round.exists_grid [propext, Classical.choice, Quot.sound]
 
-/-! ### Sections 4.2–4.4: four scales, Eqs. (58), (64) and (68) for the circuit
+/-! ### Sections 4.2–4.4: four scales, Eqs. (59), (65) and (69) for the circuit
 (`Prog/Four.lean`, `Prog/Node4.lean`) -/
 
 #assert_axioms Graded.Logical.Ysc_hermitian [propext, Classical.choice, Quot.sound]
@@ -520,7 +520,7 @@ amplified word. The upper bounds are proved as implications from Proposition 3.1
 #assert_axioms Graded.Round.lookup_split [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Round.absLocalProb [propext, Classical.choice, Quot.sound]
 
-/-! ### Phase states and the corrected record (159) (`Semantics/PhaseFeed.lean`) -/
+/-! ### Phase states and the corrected record (160) (`Semantics/PhaseFeed.lean`) -/
 
 #assert_axioms Graded.listOp_phasePrep [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.phasePrep_apply [propext, Classical.choice, Quot.sound]
@@ -660,7 +660,7 @@ amplified word. The upper bounds are proved as implications from Proposition 3.1
 #assert_axioms Graded.Round.walsh_numeric [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Round.walsh_A2 [propext, Classical.choice, Quot.sound]
 
-/-! ### Section 6.3: three phase states from one joint phase, Eqs. (169)–(170)
+/-! ### Section 6.3: three phase states from one joint phase, Eqs. (170)–(171)
 (`Supply/Joint.lean`) -/
 
 #assert_axioms Graded.Supply.sum_stored [propext, Classical.choice, Quot.sound]
@@ -1123,7 +1123,7 @@ amplified word. The upper bounds are proved as implications from Proposition 3.1
 #assert_axioms Graded.Node.condOp_colour_core [propext, Classical.choice, Quot.sound]
 
 /-! ### Sections 7.3 and 7.4: integer estimates for the group size and the work tail, the extra
-factors of (200) (`Sec4/DepthBounds.lean`) -/
+factors of (201) (`Sec4/DepthBounds.lean`) -/
 
 #assert_axioms Graded.Depth.log_small_for_entry [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Depth.log_small_for_bank [propext, Classical.choice, Quot.sound]
@@ -14416,9 +14416,9 @@ of the modified modules whose axioms are standard, with its exact axioms, a subs
 #assert_axioms Graded.Walsh.reindex_walshUB [propext, Classical.choice, Quot.sound]
 #assert_axioms Graded.Walsh.sigUB_symm_apply [propext, Classical.choice, Quot.sound]
 
-/-! ## Declarations of the execution bounds of Theorem 2.2, the selection of Eq. (40), the
+/-! ## Declarations of the execution bounds of Theorem 2.2, the selection of Eq. (41), the
 compilation of lists (Propositions 3.1(iii) and 8.2), Proposition E.1, the product lower bounds and
-the controlled phase operation of Eq. (159)
+the controlled phase operation of Eq. (160)
 
 Every theorem of the modules added for these results and their regression cases, and every further
 theorem of the modified modules, with its exact axioms, a subset of `propext`, `Classical.choice`

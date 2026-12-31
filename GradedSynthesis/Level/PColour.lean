@@ -4,7 +4,7 @@ import GradedSynthesis.Level.PRefl
 # One complete colour operation with an abstract call
 
 `colTG Uf t`: the four-scale colour operation `execOp (pieceW4 U t σ) a k` of Section 4.4,
-Eqs. (64) and (71), selected over the read-only region, the four selector wires (the scale
+Eqs. (65) and (72), selected over the read-only region, the four selector wires (the scale
 `σOf s`) and the two mode wires (direction `a`, enable `k`), on the wires `CWg`; the child family
 `Uf x` may depend on the read-only value and on the modes, `x = rmS c`.
 

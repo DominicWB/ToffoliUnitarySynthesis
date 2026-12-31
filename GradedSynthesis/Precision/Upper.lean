@@ -9,13 +9,13 @@ upper bounds of Eqs. (5)–(7), **conditional on** the fixed-accuracy program in
 `Precision.ProgScheme` (equivalently `FixedAccuracyStatement`, `scheme_of_fixedAccuracy`).
 
 * `padIso`, `padUnit`: for `N ≤ 2^q` and unitary inputs, the data embedding of `ℂ^N` into `q` qubits and the padded unitary.
-* `pick`, `chainTgt`, `chainProg`: for at least 4095 data wires and `‖A₀‖ ≤ c`, the residual targets `A_{j+1} = 2(A_j − B_j)` of Eq. (30).
+* `pick`, `chainTgt`, `chainProg`: for at least 4095 data wires and `‖A₀‖ ≤ c`, the residual targets `A_{j+1} = 2(A_j − B_j)` of Eq. (31).
   `chainProg j : S.Realised D` is the realisation of the residual target `A_j` chosen by classical
   choice from `exists_desc` (`pick`); `B_j` is its actual block.
 * `exists_witness_near`: for every `p` and every `N × N` matrix `M` within `ρ = 2^{−p−6}` of a
   unitary, one elementary circuit, for the fixed scheme, precision and input, whose channel on the first `N` inputs is
   within `2^{−p}` of every unitary `U` with `‖M − U‖ ≤ ρ`: `q = max(4095, ⌈log₂ N⌉)` data qubits,
-  the initial target `A₀ = 2s (1 − ρ) M̄` of Eq. (261), `P = 2^{k+1}` the least power of two at
+  the initial target `A₀ = 2s (1 − ρ) M̄` of Eq. (262), `P = 2^{k+1}` the least power of two at
   least `p + 3`, the two-coin preparation, the selection of the `P` realised programs, and the
   amplified word with `3217` selection calls and `3216` reflections, with its exact Toffoli and
   operation counts (`CostData`). `exists_witness` is the case `M = U`.
@@ -141,7 +141,7 @@ lemma next_norm (A : {A : Op D // ‖A‖ ≤ cRad}) :
   have h' : ‖S.block (pick S hD A).desc - A.1‖ ≤ cRad / 4 := h
   linarith
 
-/-- For at least 4095 data wires and `‖A₀‖ ≤ c`, **the residual targets** `A_0 = A₀`, `A_{j+1} = 2(A_j − B_j)` (Eq. (30)), with `B_j` the actual
+/-- For at least 4095 data wires and `‖A₀‖ ≤ c`, **the residual targets** `A_0 = A₀`, `A_{j+1} = 2(A_j − B_j)` (Eq. (31)), with `B_j` the actual
 block of the program realised for `A_j`. -/
 noncomputable def chainTgt (A₀ : Op D) (h₀ : ‖A₀‖ ≤ cRad) : ℕ → {A : Op D // ‖A‖ ≤ cRad}
   | 0 => ⟨A₀, h₀⟩
@@ -229,7 +229,7 @@ lemma norm_padUnit_sub_le {N k : ℕ} (hN : N ≤ 2 ^ k) (M U : Matrix (Fin N) (
 
 /-- **The resource data of the circuit** of `exists_witness_near`: the label width `k + 1` with
 `P = 2^{k+1}` the least power of two at least `p + 3`, the selection circuit `cs` given by the
-interface with its three bounds (Eqs. (42)–(43)), the exact counts of the amplified word built
+interface with its three bounds (Eqs. (43)–(44)), the exact counts of the amplified word built
 on it, and the width of the whole circuit. -/
 def CostData (S : ProgScheme) (N p : ℕ) {U : Matrix (Fin N) (Fin N) ℂ} {ε : ℝ}
     (wit : GradedWitness N U ε) : Prop :=
@@ -354,7 +354,7 @@ theorem exists_witness_sel (S : ProgScheme) {N : ℕ} (p : ℕ)
 
 /-- **One elementary circuit for a matrix `M` at error `2^{−p}`** (the circuit returned in
 Theorem 2.2), from the fixed-accuracy interface, for `M` within `2^{−p−6}` of a unitary `U₀`. The input is padded by the identity to
-`q = max(4095, ⌈log₂ N⌉)` qubits and scaled to `A₀ = 2s (1 − ρ) M̄` with `ρ = 2^{−p−6}` (Eq. (261)).
+`q = max(4095, ⌈log₂ N⌉)` qubits and scaled to `A₀ = 2s (1 − ρ) M̄` with `ρ = 2^{−p−6}` (Eq. (262)).
 Use one circuit for all compatible unitaries. Its channel, restricted to the first `N` inputs, is within
 `2^{−p}` of **every** unitary `U` with `‖M − U‖ ≤ ρ`; the witness is stated for one of them,
 `U₀`. -/

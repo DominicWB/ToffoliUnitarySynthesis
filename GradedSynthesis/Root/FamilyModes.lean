@@ -112,7 +112,7 @@ theorem family_mode_md (D : Type) [Fintype D] [DecidableEq D] (hS : (Sq (Fintype
 
 /-- **Proposition 7.6 in all modes, for arbitrary samples, from the tower bounds**
 (`TowerCounts`): a direction and an enable chosen by the label (Lemma 7.1 and Proposition 7.6:
-the program, its actual adjoint or the identity, as chosen by the label, as in Eq. (40)). For
+the program, its actual adjoint or the identity, as chosen by the label, as in Eq. (41)). For
 some `q₀` and `C₀`, every data register `D` (finite, decidable equality) with `q₀ ≤ |D|` and the
 schedule properties `hS : (Sq |D|).OK`, every choice `τ` of the clip thresholds, every label
 width `L`, every family `tgt` of contractions (`‖tgt x‖ ≤ 1`), every assignment `θ` of admissible

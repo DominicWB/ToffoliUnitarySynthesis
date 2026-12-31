@@ -3,7 +3,7 @@ import GradedSynthesis.Level.Word
 /-!
 # Mode wires and the enable of an invocation
 
-A call reads its mode on the two mode wires `μ` of `modeOp` (Eq. (40)): `(1, 0)` forward,
+A call reads its mode on the two mode wires `μ` of `modeOp` (Eq. (41)): `(1, 0)` forward,
 `(0, 1)` adjoint, the other two values disabled. An invocation runs in the direction `μ 1` with
 the enable `μ 0 ⊕ μ 1` (`modeOp_eq_execOp`), computed into a clean wire by two CNOTs and erased
 afterwards.

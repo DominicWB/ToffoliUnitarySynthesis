@@ -5,7 +5,7 @@ import GradedSynthesis.Gen.GenX
 # The generator of the binary selection circuit (Proposition 8.2(ii))
 
 Proposition 8.2(ii): for any list of `m ≥ 1` programs (repetitions allowed) on the common
-layout, the selection circuit of Proposition 3.1(ii) (Eq. (40)) is constructed deterministically,
+layout, the selection circuit of Proposition 3.1(ii) (Eq. (41)) is constructed deterministically,
 and the classical computation during its execution is a controller on the measurement records.
 The circuit is `Precision.Bin.binCirc (modeTab μ) cs`: the mode lookup of the mode table `μ` on
 the `k` control qubits, one coherent selector `cs` with modes, and the mode lookup again. The
@@ -204,7 +204,7 @@ noncomputable def binCircX (k m : ℕ) (μ : Fin m → Bits (Fin k) → Bits (Fi
 
 /-- **The description of the binary selection circuit expands to the circuit**, with its wires
 numbered by `numB`: if `cG` describes the root call of the programs `xs`, `fmR` computes the
-matrices of the root phase states (Eq. (219)) and `μR` computes the mode table `μ`. -/
+matrices of the root phase states (Eq. (220)) and `μR` computes the mode table `μ`. -/
 theorem binR_val (k m : ℕ) (μ : Fin m → Bits (Fin k) → Bits (Fin 2))
     (μR : ℕ → ℕ → ℕ → Cnt Bool)
     (hμ : ∀ (v : ℕ) (hv : v < m) (b : Bits (Fin k)) (j : Fin 2),
@@ -466,7 +466,7 @@ theorem genBin_val (N l k m : ℕ) (xs : Algo.Out N) (μ : Fin m → Bits (Fin k
   exact binIn_progIdx m xs y
 
 /-- **The binary selection circuit of a list of programs implements the binary selection**
-(Proposition 3.1(ii), Eq. (40)): it is elementary and implements `binSel` of the unitaries
+(Proposition 3.1(ii), Eq. (41)): it is elementary and implements `binSel` of the unitaries
 `KX.unit (xs j)`, `j < m`, with the mode table `μ`, on the clean embedding of the mode wires,
 the lookup temporaries and the selector's temporaries (every record applies the same nonnegative
 scalar times the program of the label in its mode, and the identity on padded labels). -/

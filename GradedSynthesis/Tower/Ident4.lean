@@ -16,7 +16,7 @@ every node, two gate words of length at most `nb` on its data wires):
   (`WordsOK4`) and every leaf of the draw has unary length at most `2^{mK}` (`MassOK4` at `mK`),
   where `K = KOf bexp mK` is the microleaf program length.
 * **`tower4_block`**: hence (by `Round.progU4_block`) its clean block, transported to the data
-  index, is the actual block `Round.blk g al H B A ω` of Eq. (104), for unitary bases whose
+  index, is the actual block `Round.blk g al H B A ω` of Eq. (105), for unitary bases whose
   colourings read the group bits.
 * **`tower4_consume`**: the consumption circuit of the top level of the tower, at a caller label
   `Lz ⊕ Lw` selecting a tree, a target, a draw and the two mode bits, implements the selection of
@@ -113,8 +113,8 @@ theorem tower4_sem_progOf4 : ∀ {H T w : ℕ} (D : TD (KOf bexp mK) hc jc H T w
     rw [hk, hv, hw]
     rfl
 
-/-- **The clean block of the four-scale tower's program is the actual block** (Eqs. (68) and
-(104)): transported to the data index, it is `Round.blk g al H B A ω`, for unitary bases whose
+/-- **The clean block of the four-scale tower's program is the actual block** (Eqs. (69) and
+(105)): transported to the data index, it is `Round.blk g al H B A ω`, for unitary bases whose
 colourings read the group bits, gate words realising the bases, and a draw whose leaves fit both
 their address intervals (`2^m`) and the microleaf length (`2^{mK}`). -/
 theorem tower4_block (Kh : ℕ) (grp : ∀ k, Fin (sh.R k) → Sec2.Col (hc k))

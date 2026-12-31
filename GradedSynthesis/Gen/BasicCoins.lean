@@ -4,7 +4,7 @@ import GradedSynthesis.Precision.Coins
 /-!
 # Counted generation of the two-coin preparation (Section 9.2, Theorem 2.2)
 
-The two-coin preparation `Coins.prep k` (Eq. (267)) is a gate list on the concrete wire type
+The two-coin preparation `Coins.prep k` (Eq. (268)) is a gate list on the concrete wire type
 `Coins.CW k = (Fin k ⊕ Fin 2) ⊕ (Fin k ⊕ Fin 4)` (index bits and coins; enable stack, top enable,
 zero-test qubit and Bell pair). Its generators work on the ranks (`Rk`) of these wires:
 

@@ -17,12 +17,12 @@ the log bound `N² ℓ / 4 − N` for a serving set.
   classical algorithm, its dyadic inputs and its cost are the subject of `Algo.X.ImplSpec` and
   `Algo.X.ImplSpecNP` (`implementedCompilerStatement`, `implementedCompilerStatementNP`).
 * `FixedAccuracyStatement` (**approximation and global modes in Proposition 3.1**): `d₀ = 2^{4095}`, `c = 2^{−10}`, for at least 4095 data wires and targets of norm at most `c`, actual blocks
-  within `c/4` (Eq. (41)), and the coherent selection of `m = 2^L` programs with forward,
-  adjoint and disabled modes (`modeSelect`) satisfying the record property (38) with the counts of
-  Eqs. (42)–(43). For at least 4095 data wires, `Precision.BinSelectStatement`
-  covers `m ≥ 1` targets of norm at most `c` and arbitrary mode tables (Eq. (40)).
+  within `c/4` (Eq. (42)), and the coherent selection of `m = 2^L` programs with forward,
+  adjoint and disabled modes (`modeSelect`) satisfying the record property (39) with the counts of
+  Eqs. (43)–(44). For at least 4095 data wires, `Precision.BinSelectStatement`
+  covers `m ≥ 1` targets of norm at most `c` and arbitrary mode tables (Eq. (41)).
 * For `l ≥ 4095`, `(l+1)^5 ≤ 2^β` and `l ≤ 2(u+β) ≤ 2l`, `BalancingStatement`
-  (Lemma 5.2) gives both cell bounds (91)–(92) jointly with probability at least
+  (Lemma 5.2) gives both cell bounds (92)–(93) jointly with probability at least
   `1/2` for two independent samples. See `Round.balancingStatement`.
 * `PackingStatement` (Lemma 6.2) assumes rational `0 < θ < 1`, sufficiently large `Q = √(Mh)`
   and `h ≤ Q^{1−θ}`. Then `Bank.packingStatement` gives `M` edge-disjoint induced
@@ -81,12 +81,12 @@ noncomputable def modeSelect {L : ℕ} {R : Type*} [Fintype R] [DecidableEq R]
 `q` data qubits, and a program `prog D A` (a unitary on the data wires `D` and the work) for
 every target, such that, for `d = 2^{|D|} ≥ 2^{4095}`:
 
-* every target with `‖A‖ ≤ c = 2^{−10}` has actual block within `c/4` (Eq. (41));
+* every target with `‖A‖ ≤ c = 2^{−10}` has actual block within `c/4` (Eq. (42));
 * for every label width `L` (`m = 2^L` programs) and targets of norm at most `c`, one elementary
   circuit implements the selection with forward, adjoint and disabled modes in the sense of
-  Eq. (38), with at most `C d √m` Toffolis on every record, at most `C d √m` qubits, and at most
+  Eq. (39), with at most `C d √m` Toffolis on every record, at most `C d √m` qubits, and at most
   `C d² m / log₂ (2 + d m)` operations, counting the preparation of its temporary qubits
-  (Eqs. (42)–(43)). -/
+  (Eqs. (43)–(44)). -/
 def FixedAccuracyStatement : Prop :=
   ∃ (C : ℝ) (work : ℕ → ℕ)
     (prog : ∀ (D : Type) [Fintype D] [DecidableEq D],
@@ -141,7 +141,7 @@ def IsDyadicMat {ι : Type*} (M : Matrix ι ι ℂ) : Prop :=
 `b = 2^β ≥ n⁵` and `d^{1/2} ≤ z ≤ d`, there is a random real orthogonal matrix `V ω` with dyadic
 entries, drawn with `r ≤ C n³` random bits and implemented by an elementary circuit with at most
 `C n⁴` operations and at most `n^K` temporary qubits, such that for every complex matrix `A` of
-order `z` two independent samples satisfy the cell bounds of Eqs. (91)–(92) with probability at
+order `z` two independent samples satisfy the cell bounds of Eqs. (92)–(93) with probability at
 least `1/2`. -/
 def BalancingStatement : Prop :=
   ∃ (C : ℝ) (K : ℕ), 0 < C ∧ ∀ l u β : ℕ, 4095 ≤ l → (l + 1) ^ 5 ≤ 2 ^ β →
@@ -176,7 +176,7 @@ structure InducedMatchings (R M h : ℕ) where
 
 /-- **Lemma 6.2, the graph.** For every rational `0 < θ < 1` there are `γ > 0`, `C` and `Q₀` such
 that whenever `Q = √(M h) ≥ Q₀` and `h ≤ Q^{1−θ}`, some `R` with `Q ≤ R ≤ (1 + C Q^{−γ}) Q` carries
-`M` edge-disjoint induced matchings of size `h` (Eq. (175)). -/
+`M` edge-disjoint induced matchings of size `h` (Eq. (176)). -/
 def PackingStatement : Prop :=
   ∀ θ : ℚ, 0 < θ → θ < 1 → ∃ γ C Q₀ : ℝ, 0 < γ ∧ ∀ M h : ℕ,
     Q₀ ≤ Real.sqrt (M * h) → (h : ℝ) ≤ Real.sqrt (M * h) ^ (1 - (θ : ℝ)) →
@@ -271,8 +271,8 @@ def VolumeStatement : Prop :=
 /-- Static five-generator `Circ.Elem` variant for `N ≥ 2` and `0 < ε ≤ 1/2`. If these fixed-wire
 circuits approximate every unitary of dimension `N` to diamond error `ε ≤ 1/2`, with common bounds
 `T, G, W` on the Toffoli count, the number of operations and the width, then `T ≥ c (N √ℓ + ℓ)`
-(Eq. (316)), `G ≥ c (N² ℓ / log₂ (2 + N ℓ) + ℓ)` (Eq. (317)) and `W² + W T ≥ c N² ℓ`
-(Eq. (320)), for `N² ℓ ≥ L₀`. These are the bounds of Proposition 10.4 for circuits of Clifford and
+(Eq. (317)), `G ≥ c (N² ℓ / log₂ (2 + N ℓ) + ℓ)` (Eq. (318)) and `W² + W T ≥ c N² ℓ`
+(Eq. (321)), for `N² ℓ ≥ L₀`. These are the bounds of Proposition 10.4 for circuits of Clifford and
 Toffoli gates; `Graded.LowerStatementCliffordT` has the `T` count of the paper. -/
 def LowerStatement : Prop :=
   ∃ c L₀ : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N → ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 →

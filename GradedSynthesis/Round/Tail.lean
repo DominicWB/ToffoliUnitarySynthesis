@@ -3,7 +3,7 @@ import GradedSynthesis.Round.Prob
 /-!
 # Tails, the union bound and the combined rounding estimate (Section 5.5)
 
-* Under the hypotheses of `node_tail`, including `Uni`, positive node scale, the scale identities and `0 < g ≤ λ₀/(64√b)`, `P{‖X‖ > λ/8} ≤ e^{-z}` at an internal node of dimension `z` (Eq. (144)).
+* Under the hypotheses of `node_tail`, including `Uni`, positive node scale, the scale identities and `0 < g ≤ λ₀/(64√b)`, `P{‖X‖ > λ/8} ≤ e^{-z}` at an internal node of dimension `z` (Eq. (145)).
 * Under the hypotheses of `P_bad_le` with that grid and positive scales, the probability that `‖X‖ ≤ λ/8` fails somewhere below a node is at most `fl h`,
   where `fl 0 = 0` and `fl (h + 1) = e^{-z_{h+1}} + R_h² fl h` (the sum over internal nodes of
   `e^{-z}`).

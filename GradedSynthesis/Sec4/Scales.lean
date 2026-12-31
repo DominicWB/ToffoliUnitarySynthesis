@@ -11,24 +11,24 @@ import Mathlib.Tactic.GCongr
 For split exponents `u_j = log₂ D_j` and colour exponents `f_j = ff (u_j)`:
 
 * `Depth.Dd u j = 2^{u_j}`, `Depth.sg u j = σ_j = s_j / √D_j`, `Depth.al u j = α_j = s_j / (4 D_j)`
-  and `Depth.rr u j = r_j = 1 + log₂ s_j` (Eq. (93) and Sections 5.1–5.2);
-* `Depth.aa u j = a_j` and `Depth.lam u j = λ_j` (Eqs. (97) and (98)): `a₀ = λ₀ = c = 2^{-10}`,
+  and `Depth.rr u j = r_j = 1 + log₂ s_j` (Eq. (94) and Sections 5.1–5.2);
+* `Depth.aa u j = a_j` and `Depth.lam u j = λ_j` (Eqs. (98) and (99)): `a₀ = λ₀ = c = 2^{-10}`,
   `a_{j+1} = (64/σ_j) a_j` and `λ_{j+1} = (4/σ_j) λ_j`; `aa_eq`: `a_j = 16^j λ_j`; `al_mul`:
   `α_j √D_j λ_{j+1} = λ_j`;
 * `Depth.del u j = δ_j = (256/105) (5/2)^5 r_j^4 a_j^5` and `Depth.tt u j = t_j = δ_j / λ_j`
-  (Eq. (112)).
+  (Eq. (113)).
 
 For exponents with the ratio bounds `Depth.Ratios` of Lemma 5.3:
 
 * `sg_lower`, `sg_upper`: `2^8 D_j^{1/7} ≤ σ_j < 2^9 D_j^{1/7}`, stated for seventh powers;
 * `rr_aa_le`: `5 r_j a_j ≤ 1/2`;
-* `tt_succ_le`: `√D_j t_{j+1} ≤ t_j / 2` (Eq. (128)); `tt_le`: `2 t_j ≤ 1/8`;
-* `tsum_le`: `∑_{j=w}^{k} √(z_w/z_j) t_j ≤ 2 t_w ≤ 1/8` (Eq. (131)), the sum in the nested form
+* `tt_succ_le`: `√D_j t_{j+1} ≤ t_j / 2` (Eq. (129)); `tt_le`: `2 t_j ≤ 1/8`;
+* `tsum_le`: `∑_{j=w}^{k} √(z_w/z_j) t_j ≤ 2 t_w ≤ 1/8` (Eq. (132)), the sum in the nested form
   `T_w = t_w + √D_w T_{w+1}`;
 * `envelope_factor_le`: the Frobenius envelope factor `(1 + 1/n)^j ≤ 2` for `j ≤ k + 1`
-  (Eqs. (100) and (125));
+  (Eqs. (101) and (126));
 * `lam_pow_le`, `le_lam_pow`: the size of the leaf scale `λ = λ_{k+1}`;
-* `mass_small`: `(2√2 + 1/32) b^{3/2} λ < 1`, the last inequality of Eq. (135).
+* `mass_small`: `(2√2 + 1/32) b^{3/2} λ < 1`, the last inequality of Eq. (136).
 -/
 
 namespace Graded
@@ -111,7 +111,7 @@ lemma lam_le_aa (j : ℕ) : lam u j ≤ aa u j := by
 lemma sqrtD_mul_self (j : ℕ) : Real.sqrt (Dd u j) * Real.sqrt (Dd u j) = Dd u j :=
   Real.mul_self_sqrt (Dd_pos u j).le
 
-/-- `α_j √D_j λ_{j+1} = λ_j` (by Eq. (98)). -/
+/-- `α_j √D_j λ_{j+1} = λ_j` (by Eq. (99)). -/
 lemma al_mul (j : ℕ) : al u j * Real.sqrt (Dd u j) * lam u (j + 1) = lam u j := by
   have h1 := sqrtD_pos u j
   have h2 := ss_pos u j
@@ -257,7 +257,7 @@ lemma sqrtD_div_le {j : ℕ} (hu : 36 ≤ u j) :
     omega
   exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).1 h2
 
-/-- **Eq. (128)**: transporting the local error one level up costs `√D_j`, and the fifth power in
+/-- **Eq. (129)**: transporting the local error one level up costs `√D_j`, and the fifth power in
 `δ` more than compensates: `√D_j t_{j+1} ≤ t_j / 2` for `j < k`. -/
 theorem tt_succ_le (h : Ratios k u) {j : ℕ} (hj : j < k) :
     Real.sqrt (Dd u j) * tt u (j + 1) ≤ tt u j / 2 := by
@@ -326,7 +326,7 @@ lemma tsum_nonneg (i w : ℕ) : 0 ≤ tsum u i w := by
     simp only [tsum]
     positivity
 
-/-- **Eq. (131)**: the transported local errors add up to at most `2 t_w`. -/
+/-- **Eq. (132)**: the transported local errors add up to at most `2 t_w`. -/
 theorem tsum_le (h : Ratios k u) (i w : ℕ) (hw : w + i = k) : tsum u i w ≤ 2 * tt u w := by
   induction i generalizing w with
   | zero =>
@@ -384,7 +384,7 @@ lemma two_mul_kk_succ_le {l : ℕ} (hl : 4095 ≤ l) : 2 * (kk l + 1) ≤ l + 1 
   rw [show 5 + (kk l - 5) = kk l by omega] at h3
   omega
 
-/-- `(1 + 1/n)^j ≤ 2` at every depth `j ≤ k + 1` (Eqs. (100) and (125)). -/
+/-- `(1 + 1/n)^j ≤ 2` at every depth `j ≤ k + 1` (Eqs. (101) and (126)). -/
 theorem envelope_factor_le {l : ℕ} (hl : 4095 ≤ l) {j : ℕ} (hj : j ≤ kk l + 1) :
     (1 + 1 / ((l + 1 : ℕ) : ℝ)) ^ j ≤ 2 :=
   one_add_inv_pow_le (by omega) (by have := two_mul_kk_succ_le hl; omega)
@@ -441,7 +441,7 @@ lemma le_lam_pow (u : ℕ → ℕ) (j : ℕ) :
             show 63 + u j = (49 + u j) + 14 by ring, pow_add (2 : ℝ) _ 14]
           ring
 
-/-- **The leaf interval condition**, the last inequality of Eq. (135): with `b = 2^{bexp l}` and
+/-- **The leaf interval condition**, the last inequality of Eq. (136): with `b = 2^{bexp l}` and
 the leaf scale `λ = λ_{k+1}`, `(2√2 + 2β) b^{3/2} λ < 1` for `β = 1/64`. -/
 theorem mass_small {l : ℕ} (hl : 4095 ≤ l) :
     (2 * Real.sqrt 2 + 1 / 32) * (2 ^ bexp l * Real.sqrt (2 ^ bexp l)) *

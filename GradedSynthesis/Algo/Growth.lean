@@ -1,7 +1,7 @@
 import GradedSynthesis.Algo.Poly
 
 /-!
-# Growth of the bit lengths (Section 8, Eqs. (246)–(247))
+# Growth of the bit lengths (Section 8, Eqs. (247)–(248))
 
 The size recursions multiply by at most `4 s_j` (exponents) and `8 s_j` (exponents and widths)
 per level, with `s_j = 2^{cb}` the number of colours; since `∏_j 8 s_j ≤ d²`, the sizes of all

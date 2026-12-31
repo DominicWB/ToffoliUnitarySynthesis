@@ -2,35 +2,35 @@ import GradedSynthesis.Semantics.PhaseFeed
 import GradedSynthesis.Semantics.MaskedPort
 
 /-!
-# Coherent application of a controlled phase operation (Lemma 6.1, Eq. (159))
+# Coherent application of a controlled phase operation (Lemma 6.1, Eq. (160))
 
 Let `x` be a preserved label (on the wires `lab`) selecting a binary `w × w` matrix `F_x`, and
-let `|φ_{F_x}⟩ = 2^{-w} Σ_{a,b} (-1)^{aᵀ F_x b} |a, b⟩` (Eq. (157)) be prepared coherently from
-`x` on a resource register `r` of `2w` qubits (Eq. (158)): the pending state
+let `|φ_{F_x}⟩ = 2^{-w} Σ_{a,b} (-1)^{aᵀ F_x b} |a, b⟩` (Eq. (158)) be prepared coherently from
+`x` on a resource register `r` of `2w` qubits (Eq. (159)): the pending state
 `selQ lab r Q * H_r` with `Q_x = blockQ F_x`. **Lemma 6.1** consumes it to apply
 `D_{F_x} : |a, b⟩ ↦ (-1)^{aᵀ F_x b} |a, b⟩` to two registers `a, b`, controlled by a qubit `e`
 (on the wire `en`). For each outcome `(u, v) ∈ F_2^w × F_2^w` the unnormalised map after the
-correction is **Eq. (159)**: `2^{-w} Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e`.
+correction is **Eq. (160)**: `2^{-w} Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e`.
 
 **The circuit** (`Circ.feedCtl`, and `Circ.feedCtlWith` for any correction family). Compute
 `c = e·a` (the AND of `e` with each bit of `a`) into a clean temporary register `c` with the `w`
 Toffoli gates `toffoli en (a i) (c i)` (`Circ.maskGates en a c`, see `Circ.maskGates_eq`);
 consume the phase state for the data register `(c, b)` (`Fin.append c b`: first half `c`, second
 half `b`, as in `blockQ`), i.e. XOR `(c, b)` into the resource, measure and reset it, and correct
-with the masks `F_x v` on `c` and `F_xᵀ u` on `b` and the scalar bit `uᵀ F_x v` (Eq. (160));
+with the masks `F_x v` on `c` and `F_xᵀ u` on `b` and the scalar bit `uᵀ F_x v` (Eq. (161));
 finally uncompute `c` with the same `w` Toffoli gates. For the outcome `(u, v)` the exponent of
-the sign of the record is **Eq. (163)** (`zbil_ctl_outcome`),
+the sign of the record is **Eq. (164)** (`zbil_ctl_outcome`),
 `(ea + u)ᵀ F_x (b + v) = e aᵀ F_x b + ((ea)ᵀ F_x v + bᵀ F_xᵀ u + uᵀ F_x v)`:
 the correction removes the last three terms, the scalar bit included even for `e = 0`, and
 leaves the desired phase `e aᵀ F_x b`.
 
-* `ctlPhase lab en a b F`: the operator `Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e` of Eq. (159), the
+* `ctlPhase lab en a b F`: the operator `Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e` of Eq. (160), the
   phase `(-1)^{e · aᵀ F_x b}` with `x` read from `lab` and `e` from `en`; `ctlPhase_eq_sum`
   writes it as the sum over `x` and `e` of the label and control projectors times `D_{F_x}^e`.
   It is the identity for `e = 0` (`ctlPhase_mul_of_off`) and `D_{F_x}` (`Circ.czReg (F x) a b`)
   for `e = 1` and the label `x` (`ctlPhase_mul_of_on`).
 * `RecordsAre.feedCtlWith` (any valid correction, `CorrValid` for the data register `(c, b)`)
-  and `RecordsAre.feedCtl` (indicator-loaded corrections, `GoodInd`) — **Eq. (159)**: for an
+  and `RecordsAre.feedCtl` (indicator-loaded corrections, `GoodInd`) — **Eq. (160)**: for an
   input supported on a clean resource register and a clean temporary register, each of the
   `2^{2w}` records acts as `2^{-w} Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e` on `(a, b)`, with `c`
   restored to zero and the resource reset. The weights `teleWeights w` depend neither on the
@@ -103,9 +103,9 @@ lemma frame_maskGates (en : ι) (a c : Fin w → ι) :
   · exact Or.inr (Or.inl ⟨i, rfl⟩)
   · exact Or.inr (Or.inr ⟨i, rfl⟩)
 
-/-! ### The controlled phase of Eq. (159) -/
+/-! ### The controlled phase of Eq. (160) -/
 
-/-- **The operator of Eq. (159)** without the factor `2^{-w}`: `Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e`
+/-- **The operator of Eq. (160)** without the factor `2^{-w}`: `Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e`
 on the registers `(a, b)`, i.e. the phase `(-1)^{e · aᵀ F_x b}` with the label `x` read from the
 wires `lab` and the control `e` from the wire `en`. -/
 noncomputable def ctlPhase (lab : Fin L → ι) (en : ι) (a b : Fin w → ι)
@@ -152,7 +152,7 @@ lemma mono_id_sum {α : Type*} (s : Finset α) (θ : α → Bits ι → ℂ) :
   rw [Matrix.sum_apply]
   by_cases h : z = z' <;> simp [mono_apply, h]
 
-/-- **Eq. (159) as a sum over the label and the control**: `ctlPhase` is
+/-- **Eq. (160) as a sum over the label and the control**: `ctlPhase` is
 `Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e`, with the projectors `labProj lab x` onto the label `x` and
 `Circ.proj en e` onto the control value `e`, and `D_{F_x}^e` given by the gates `czReg (F x) a b`
 for `e = 1` and by no gates for `e = 0`. -/
@@ -194,7 +194,7 @@ lemma ctlPhase_eq_sum :
   rw [Finset.sum_eq_single (z ∘ lab) (fun x _ hx => by simp [Ne.symm hx]) (by simp)]
   simp
 
-/-- The output of Eq. (159) is supported where the input is: in particular the temporary register
+/-- The output of Eq. (160) is supported where the input is: in particular the temporary register
 and the resource register are zero on it. -/
 lemma ctlPhase_mul_supp {K : Type*} {E : Matrix (Bits ι) K ℂ} {P : Bits ι → Prop}
     (hE : ∀ z k, E z k ≠ 0 → P z) : ∀ z k, (ctlPhase lab en a b F * E) z k ≠ 0 → P z :=
@@ -202,7 +202,7 @@ lemma ctlPhase_mul_supp {K : Type*} {E : Matrix (Bits ι) K ℂ} {P : Bits ι �
 
 end CtlPhase
 
-/-! ### The exponent of the record, Eq. (163) -/
+/-! ### The exponent of the record, Eq. (164) -/
 
 /-- Masking the left argument of the bilinear form by a bit `e`. -/
 lemma zbil_and_left (M : Matrix (Fin w) (Fin w) (ZMod 2)) (e : Bool) (x y : Bits (Fin w)) :
@@ -211,7 +211,7 @@ lemma zbil_and_left (M : Matrix (Fin w) (Fin w) (ZMod 2)) (e : Bool) (x y : Bits
   · simp [Circ.zbil]
   · simp
 
-/-- **Eq. (163)**: for the controlled input `(e·a, b)` and the outcome `(u, v)`, the exponent
+/-- **Eq. (164)**: for the controlled input `(e·a, b)` and the outcome `(u, v)`, the exponent
 `(ea + u)ᵀ F (b + v)` of the record sign is the desired phase `e aᵀ F b` plus the three terms
 removed by the correction, `(ea)ᵀ F v + bᵀ Fᵀ u + uᵀ F v`. -/
 lemma zbil_ctl_outcome (F : Matrix (Fin w) (Fin w) (ZMod 2)) (e : Bool) (a b u v : Bits (Fin w)) :
@@ -347,13 +347,13 @@ lemma sgn_zquad_ctl (F : Bits (Fin L) → Matrix (Fin w) (Fin w) (ZMod 2)) (z : 
 
 end FeedCtlWires
 
-/-! ### The records of the controlled consumption, Eq. (159) -/
+/-! ### The records of the controlled consumption, Eq. (160) -/
 
 section Record
 
 variable {en : ι} {a b c : Fin w → ι} {r : Fin (w + w) → ι} {lab : Fin L → ι}
 
-/-- **Lemma 6.1, Eq. (159), for any valid correction.** Let the input `E` be supported on a
+/-- **Lemma 6.1, Eq. (160), for any valid correction.** Let the input `E` be supported on a
 clean resource register `r`, a clean temporary register `c` and inputs where the correction of
 the data register `(c, b)` is valid (`CorrValid` with a condition `G` that does not read `c`).
 Then each of the `2^{2w}` records of the controlled consumption maps the pending phase state
@@ -390,7 +390,7 @@ theorem RecordsAre.feedCtlWith (W : FeedCtlWires en a b c r lab)
     intro z k hz
     exact W.sgn_zquad_ctl F z (hE z k hz).2.1
 
-/-- **Lemma 6.1, Eq. (159), with indicator-loaded corrections.** For an input supported on a
+/-- **Lemma 6.1, Eq. (160), with indicator-loaded corrections.** For an input supported on a
 clean resource register, a clean temporary register and correct indicators of the label
 (`GoodInd`), each of the `2^{2w}` records of `Circ.feedCtl` acts as
 `2^{-w} Σ_{x,e} |x, e⟩⟨x, e| ⊗ D_{F_x}^e` on `(a, b)`, with `c` restored to zero and the
@@ -560,7 +560,7 @@ namespace Regression
 /-- The `1 × 1` matrices `F_0 = (0)` and `F_1 = (1)` selected by a one-bit label. -/
 def ctlF : Bits (Fin 1) → Matrix (Fin 1) (Fin 1) (ZMod 2) := fun x => if x 0 then 1 else 0
 
-/-- The phase of Eq. (159) for `F_0 = (0)`, `F_1 = (1)` is `(-1)^{e x a b}` on any wires: the
+/-- The phase of Eq. (160) for `F_0 = (0)`, `F_1 = (1)` is `(-1)^{e x a b}` on any wires: the
 identity for `e = 0` and for the label `0`, and `CZ` on `(a, b)` for `e = 1` and the label `1`. -/
 example (lab : Fin 1 → ι) (en : ι) (a b : Fin 1 → ι) (z : Bits ι) :
     ctlPhase lab en a b ctlF z z =

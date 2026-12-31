@@ -8,12 +8,12 @@ The classical algorithm is given a matrix `M` within `ε` of a unitary `U` and s
 `R₀ = c̃ (1 - ε) M`, where `(1 - ε) 2η ≤ c̃ ≤ 2η`. This file proves the estimates of
 Section 9.1 with the constants of the paper.
 
-* `amplitude_range`: `c/2 < 2/3217 ≤ 2η ≤ π/3217 ≤ c`, Eq. (260), with `η = sin(π/6434)`.
+* `amplitude_range`: `c/2 < 2/3217 ≤ 2η ≤ π/3217 ≤ c`, Eq. (261), with `η = sin(π/6434)`.
 * `initial_norm`: `‖R₀‖ ≤ 2η (1 - ε)(1 + ε) ≤ 2η`.
-* `initial_error`: the chain of Eq. (262), ending in `‖R₀ - 2ηU‖/(2η) ≤ 3ε`.
-* `relative_error`: `‖F_P - ηU‖ ≤ η (3ε + 2^{-P})`, Eq. (263).
+* `initial_error`: the chain of Eq. (263), ending in `‖R₀ - 2ηU‖/(2η) ≤ 3ε`.
+* `relative_error`: `‖F_P - ηU‖ ≤ η (3ε + 2^{-P})`, Eq. (264).
 * `amplified_budget`: `4 (3ε + 2^{-P}) ≤ (3/16 + 1/2) 2^{-p} < 2^{-p}` for `ε = 2^{-p-6}` and
-  `P ≥ p + 3`, Eq. (279).
+  `P ≥ p + 3`, Eq. (280).
 * `amplified_diamond`: the full-output diamond distance after oblivious amplitude amplification is
   at most `4 (3ε + 2^{-P})`.
 * `exists_circuit`, `compiler_output`: the circuit of the classical compilation theorem, for every
@@ -74,7 +74,7 @@ theorem initial_norm {M U : Matrix n n ℂ} (hU : Uᴴ * U = 1) {ε η ct : ℝ}
         have : 0 ≤ 1 + ε := (norm_nonneg M).trans hMn
         gcongr
 
-/-- **Eq. (262).** Let `U` be unitary, `‖M - U‖ ≤ ε ≤ 1`, `(1 - ε) 2η ≤ c̃ ≤ 2η` and
+/-- **Eq. (263).** Let `U` be unitary, `‖M - U‖ ≤ ε ≤ 1`, `(1 - ε) 2η ≤ c̃ ≤ 2η` and
 `R₀ = c̃ (1 - ε) M`. With `a = c̃ (1 - ε)/(2η)`, which lies between `(1 - ε)²` and one,
 `‖R₀ - 2ηU‖/(2η) = ‖a M - U‖ ≤ a ‖M - U‖ + (1 - a) ‖U‖ ≤ ε + 2ε = 3ε`. -/
 theorem initial_error {M U : Matrix n n ℂ} (hU : Uᴴ * U = 1) {ε η ct : ℝ} (hε0 : 0 ≤ ε)
@@ -123,7 +123,7 @@ theorem initial_error {M U : Matrix n n ℂ} (hU : Uᴴ * U = 1) {ε η ct : ℝ
     nlinarith [sq_nonneg ε]
   exact ⟨⟨ha0, ha1⟩, e1, e2, e3, by rw [e1]; linarith⟩
 
-/-- Eq. (262) in the form used for the padded matrices: `‖R₀ - 2ηU‖ ≤ 6ηε`. -/
+/-- Eq. (263) in the form used for the padded matrices: `‖R₀ - 2ηU‖ ≤ 6ηε`. -/
 theorem initial_error_mul {M U : Matrix n n ℂ} (hU : Uᴴ * U = 1) {ε η ct : ℝ} (hε0 : 0 ≤ ε)
     (hε1 : ε ≤ 1) (hη : 0 < η) (hct1 : (1 - ε) * (2 * η) ≤ ct) (hct2 : ct ≤ 2 * η)
     (hM : ‖M - U‖ ≤ ε) :
@@ -132,7 +132,7 @@ theorem initial_error_mul {M U : Matrix n n ℂ} (hU : Uᴴ * U = 1) {ε η ct :
   rw [div_le_iff₀ (by positivity)] at h
   linarith
 
-/-- **Eq. (263).** For the residuals `R_{j+1} = 2 (R_j - B_j)` of an initial target with
+/-- **Eq. (264).** For the residuals `R_{j+1} = 2 (R_j - B_j)` of an initial target with
 `‖R₀ - 2ηU‖ ≤ 6ηε` and `‖R_P‖ ≤ 2η`, the weighted sum `F_P = ∑_{j<P} 2^{-j-1} B_j` satisfies
 `‖F_P - ηU‖ ≤ η (3ε + 2^{-P})`. -/
 theorem relative_error {R₀ U : Matrix n n ℂ} {B : ℕ → Matrix n n ℂ} {η ε : ℝ} {P : ℕ}
@@ -143,7 +143,7 @@ theorem relative_error {R₀ U : Matrix n n ℂ} {B : ℕ → Matrix n n ℂ} {�
     (hR₀.trans (le_of_eq (by ring))) hRP
   exact h.trans (le_of_eq (by ring))
 
-/-- **The error budget of Eq. (279)**: for `ε = 2^{-p-6}` and `P ≥ p + 3`,
+/-- **The error budget of Eq. (280)**: for `ε = 2^{-p-6}` and `P ≥ p + 3`,
 `4 (3ε + 2^{-P}) ≤ (3/16 + 1/2) 2^{-p} < 2^{-p}`. -/
 theorem amplified_budget {p P : ℕ} (hP : p + 3 ≤ P) :
     4 * (3 * (2⁻¹ : ℝ) ^ (p + 6) + (2⁻¹ : ℝ) ^ P) ≤ (3 / 16 + 1 / 2) * (2⁻¹ : ℝ) ^ p ∧

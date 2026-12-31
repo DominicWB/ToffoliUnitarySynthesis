@@ -8,7 +8,7 @@ the explicit scratch `ScX` (Section 8), and the sizes of the root (Section 7.5),
 of `d` with the constant `C₀` of `Gen/Crude.lean`:
 
 * `gro l h`: the internal label bits `Σ_{g < h} (Lin (g + 1) + 1)` added by the calls from height
-  `h` down to the leaves; `gro_le`: at most `l + 1` (it is `1 + I_k` from the root, Eq. (214));
+  `h` down to the leaves; `gro_le`: at most `l + 1` (it is `1 + I_k` from the root, Eq. (215));
 * `locW_le'`, `leafWn_le'`: the local wires of an invocation and the wires of a leaf-level call are
   at most `2^7 C₀² d³ 2^{L_r + L_c + L_i}`; `Wn_le_gro`: the wire bound `Wn` of the cost recursion,
   unrolled, is at most `(h + 1) 2^7 C₀² d³ 2^{L_r + L_c + L_i + gro h}`;

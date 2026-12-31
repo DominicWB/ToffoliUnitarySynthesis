@@ -10,9 +10,9 @@ The operation bound of the root call (`On_unroll`) splits into
   routing ancillas and `M ≤ 2^{I_j}` groups, `n Σ ≤ C d²` (`anSum`, `n_anSum_le`);
 * the **table reads** of the corrections and of the seeds (`rdSum`): each read with `a` inputs
   and `b` outputs is uniformly bounded by the block form `RB a b = ⌈a / r⌉ 3b` of the Gray-code
-  linear maps (Eq. (227)), with `a = 2^{L_r} 2^{L_i}` indicators and `b = 2^{L_c} K` outputs.
+  linear maps (Eq. (228)), with `a = 2^{L_r} 2^{L_i}` indicators and `b = 2^{L_c} K` outputs.
   The products `a b` summed with their multiplicities satisfy `n Σ a b ≤ C 2^{L_r} 2^{L_c} d²`
-  (`abSum`, `n_abSum_le`, Eqs. (208)–(209)), and the outputs `Σ b ≤ C 2^{L_c} d` (`bSum`,
+  (`abSum`, `n_abSum_le`, Eqs. (209)–(210)), and the outputs `Σ b ≤ C 2^{L_c} d` (`bSum`,
   `bSum_le`).
 -/
 
@@ -26,7 +26,7 @@ namespace Level
 
 open Prog Round Depth Pub Supply Bank
 
-/-- **The block form of a Gray-code linear map** with `a` inputs and `b` outputs (Eq. (227)):
+/-- **The block form of a Gray-code linear map** with `a` inputs and `b` outputs (Eq. (228)):
 `⌈a / r⌉ · 3b`, `r = max 1 ⌊log₂ b⌋`. -/
 def RB (a b : ℕ) : ℕ := (a + Gray.blockLen b - 1) / Gray.blockLen b * (3 * b)
 

@@ -1,7 +1,7 @@
 import GradedSynthesis.GNode.FourScale
 
 /-!
-# One circuit for the four-scale average, covering all four scales (Sections 4.3 and 4.4, Eq. (64))
+# One circuit for the four-scale average, covering all four scales (Sections 4.3 and 4.4, Eq. (65))
 
 The four-scale analogue of `Node.qLevelG`, `Node.brLevelG` and `Node.lamLevelG`, with the scale
 read from label wires (`σf (x ∘ sel)`), so that one circuit serves all four scales:

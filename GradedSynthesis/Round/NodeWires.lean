@@ -8,12 +8,12 @@ child bits. Relabelling these qubits as the block wires `FW` and the child data 
 the node at height `h + 1` (`eW`, a relabelling of wires, which costs nothing in a circuit) gives
 words on the actual node wires, whose bases are `toIx` of the relabelled words
 (`toIx_liftOp_eW`). The cells of these bases are the qubit cells of Lemma 5.2 up to the child
-relabelling (`blkOf_reindex_phiW`), so the tests (91)–(92) transport with `normB_reindex` and
+relabelling (`blkOf_reindex_phiW`), so the tests (92)–(93) transport with `normB_reindex` and
 `fnorm_reindex` (`relOK_prob`).
 
 * `balFamily hB`: the seed family of Lemma 5.2 on the node wires (the identity word outside the
   range of heights);
-* `seedProb_balFamily`: independent seed pairs of this family pass (91)–(92) with probability at
+* `seedProb_balFamily`: independent seed pairs of this family pass (92)–(93) with probability at
   least `1/2` for `l ≥ 4095`, each `h < kk l + 1` and each target, hence (`relSupply_of_prob`, `absSupply_of_rel`) the family supplies
   seed pairs passing the compiler's tests (`absSupply_balFamily`);
 * `fixedAccuracy_of_balancing_finite`: Lemma 5.2 and the selection for the finite core of this
@@ -107,7 +107,7 @@ lemma blkOf_reindex_phiW (hl : 4095 ≤ l) {h : ℕ} (hh : h ≤ kk l + 1)
 
 end Wires
 
-/-! ### Transport of (91)–(92) -/
+/-! ### Transport of (92)–(93) -/
 
 section Transport
 
@@ -133,7 +133,7 @@ lemma bal_conds (hl : 4095 ≤ l) {h : ℕ} (hh : h < kk l + 1) :
 
 /-- **Lemma 5.2's tests transport to the node wires**: if words on the qubits pass the qubit
 tests of Lemma 5.2 with probability at least `1/2` for every target, their relabellings pass
-(91)–(92) on the node wires with probability at least `1/2` for every target. -/
+(92)–(93) on the node wires with probability at least `1/2` for every target. -/
 theorem relOK_prob (hl : 4095 ≤ l) {h : ℕ} (hh : h ≤ kk l + 1) {r : ℕ}
     (V : Bits (Fin r) → Op (Fin (uB l h) ⊕ Fin (bB l h)))
     (hP : ∀ A : Op (Fin (uB l h) ⊕ Fin (bB l h)),
@@ -276,7 +276,7 @@ noncomputable def balFamily (l : ℕ) : SeedFamily l where
   V h := (balPick hB l h).2
   V_mem h := balPick_mem hB l h
 
-/-- **Independent seed pairs of the family of Lemma 5.2 pass (91)–(92) with probability at
+/-- **Independent seed pairs of the family of Lemma 5.2 pass (92)–(93) with probability at
 least `1/2`**, for `l ≥ 4095`, each `h < kk l + 1` and each target. -/
 theorem seedProb_balFamily (hl : 4095 ≤ l) : SeedProb (balFamily hB l) hl := by
   intro h hh A

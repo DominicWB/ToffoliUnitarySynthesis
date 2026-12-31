@@ -3,12 +3,12 @@ import GradedSynthesis.Gen.LeafLookupCost
 import GradedSynthesis.Gen.CRule
 
 /-!
-# The correction rule of a leaf-level call (Eqs. (160), (186) and (221); Theorem 2.2)
+# The correction rule of a leaf-level call (Eqs. (161), (187) and (222); Theorem 2.2)
 
 A leaf-level call (`Level.Plan.leafC`, Section 7.1) consumes two phase states of the lookup
-matrices of Eq. (186), each with the corrections `Lf.corr D b` of Eq. (160): the word-register
+matrices of Eq. (187), each with the corrections `Lf.corr D b` of Eq. (161): the word-register
 correction whose loader reads the correction word of the outer label `(row, column, internal)`
-from the table of the matrices `Lf.lkQr D` under the indicators of the label (Eq. (221)). This
+from the table of the matrices `Lf.lkQr D` under the indicators of the label (Eq. (222)). This
 file computes the correction rule of these corrections (`Gen.CRule`) by a counted computation,
 from a counted numbering `sR` of the wires `Lf.LfW` of the selected leaf call on their ranks and
 a counted family `dR` of the bits of the leaf strings of the description `D` on ranks
@@ -514,7 +514,7 @@ local notation "LW" => _root_.Graded.Level.Lf.LfW bexp m K Lr Lc Li ah al
 local notation "rkW" v => ((Rk.rk (v : LW) : Fin (Rk.card LW)) : ℕ)
 
 /-- **The counted rule of the corrections of lookup `b`** is the rule `CRule.ofAbs` of the
-corrections `Lf.corr D b` (Eq. (160) with the reads of Eq. (221)), its wires numbered by `f`: the
+corrections `Lf.corr D b` (Eq. (161) with the reads of Eq. (222)), its wires numbered by `f`: the
 table of the matrices `Lf.lkQr D` of the outer labels in the order of their ranks, the
 indicators, words, auxiliary wire and target word of the read scratch, and the port of lookup
 `b`. -/

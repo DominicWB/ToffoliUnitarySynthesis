@@ -7,7 +7,7 @@ import GradedSynthesis.Colour.ChainX
 # Counted generation of the Boolean programs of a colour operation (Sections 4.2–4.4 and 7.2)
 
 The classical controls of one colour operation are Boolean straight-line programs placed on the
-colour wires (`Colour.ploadC`): the branch controls (`Colour.brQ`, Eq. (64)), the colour test
+colour wires (`Colour.ploadC`): the branch controls (`Colour.brQ`, Eq. (65)), the colour test
 (`Colour.colQ`) and the test of the cleared signal wires before the reflection (`Colour.andQ`).
 Their generators on wire numbers (`Gen/Reg.lean`), in the namespace `Gen.ColourP`:
 

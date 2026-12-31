@@ -16,7 +16,7 @@ the prescribed target `A` at height `k`:
 `progU_block`: the clean block of `progU k A ω`, transported to the data index, is exactly the
 actual block `Sec5.blk D k A ω` of the tree, provided every leaf of `ω` satisfies the interval
 condition `∑ |n_q| ≤ 2^m` (`MassOK`). This is the circuit identity of Section 4.4 at one scale (the
-clean block is `𝓕(B̂)` of Eq. (60) for every choice of realised child programs), iterated over the
+clean block is `𝓕(B̂)` of Eq. (61) for every choice of realised child programs), iterated over the
 tree.
 -/
 

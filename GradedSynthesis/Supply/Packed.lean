@@ -319,7 +319,7 @@ theorem comm_pending_lab {gs : List (Gate ι)} (hgs : Circ.Frame gs W.Own) {Lp m
       hr i a (hi.trans ha.symm)
   rw [← Matrix.mul_assoc, h1, Matrix.mul_assoc, h2, ← Matrix.mul_assoc]
 
-/-- **The supply with the packed parent** (Proposition 6.3: Eqs. (159), (169) and (170) with one
+/-- **The supply with the packed parent** (Proposition 6.3: Eqs. (160), (170) and (171) with one
 packed parent). The `h` events of the bank are the stored matrices of all triples, with ports on
 the halves of the stored registers, and the bank's group indicators are the group indicators of
 the supply's label. On inputs with clean routing work, stored registers and bank scratch, one-hot

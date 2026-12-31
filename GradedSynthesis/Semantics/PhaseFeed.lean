@@ -3,9 +3,9 @@ import GradedSynthesis.Semantics.Elementary
 import GradedSynthesis.Parity.Code
 
 /-!
-# Consuming one phase state: the corrected record (159)
+# Consuming one phase state: the corrected record (160)
 
-**The phase state (157).** For a binary `w × w` matrix `F`, the state
+**The phase state (158).** For a binary `w × w` matrix `F`, the state
 `|φ_F⟩ = 2^{-w} Σ_{a,b} (-1)^{aᵀFb} |a, b⟩` on a resource register `r` of `2w` qubits is prepared
 from `|0⟩` by the Clifford list `Circ.phasePrep r F` (Hadamards, then a controlled `Z` for every
 nonzero entry of `F`): `listOp_phasePrep` writes it as `D_Q H^{⊗2w}` with `Q = blockQ F`, and
@@ -26,12 +26,12 @@ word is separate from the theorem:
   `2w` controlled `Z` gates and one `Z` (`Circ.wordApply`), and the loader is reversed
   (`wordCorr_valid`; the application itself has `2w+1` gates, `length_wordApply`).
 
-**The corrected record (159).** `Circ.feedWith r o corr` XORs the data register `o` into the
+**The corrected record (160).** `Circ.feedWith r o corr` XORs the data register `o` into the
 resource, measures and resets the resource and applies `corr s` for the outcome `s`.
 * `feed_collapse`: outcome `s` keeps the single resource string `y ⊕ s` for data `y`, with
   amplitude `2^{-w}(-1)^{q_{Q_x}(y ⊕ s)}`;
 * `corr_exact`: a valid correction turns this phase into `(-1)^{q_{Q_x}(y)}`;
-* `RecordsAre.feedWith`, `RecordsAre.feed` (**Eq. (159)**): for any input supported on a clean
+* `RecordsAre.feedWith`, `RecordsAre.feed` (**Eq. (160)**): for any input supported on a clean
   resource register (and correct indicators for `feedCorr`), each of the `2^{2w}` records acts as
   `2^{-w} Σ_x |x⟩⟨x| ⊗ D_{Q_x}` on `o`. The weights do not depend on the label. The input is
   otherwise arbitrary, so other pending states that depend on the same label may be present;
@@ -95,7 +95,7 @@ noncomputable def feed (r o : Fin m → ι) (e : Bits (Fin L) → ι) (t : ι)
     (Q : Bits (Fin L) → Matrix (Fin m) (Fin m) (ZMod 2)) : Circ ι :=
   feedWith r o (feedCorr e t o Q)
 
-/-- **Preparation of the phase state (157)** for a fixed `F`: Hadamards on the `2w` resource qubits,
+/-- **Preparation of the phase state (158)** for a fixed `F`: Hadamards on the `2w` resource qubits,
 then a controlled `Z` for every nonzero entry of `F`. -/
 def phasePrep {w : ℕ} (r : Fin (w + w) → ι) (F : Matrix (Fin w) (Fin w) (ZMod 2)) :
     List (Gate ι) :=
@@ -151,7 +151,7 @@ lemma corrBit_blockQ :
 
 end Block
 
-/-! ### The phase state (157) -/
+/-! ### The phase state (158) -/
 
 section Prep
 
@@ -171,7 +171,7 @@ lemma listOp_phasePrep (lab : Fin L → ι) (r : Fin (w + w) → ι)
   rw [Parity.zquad_blockQ]
   rfl
 
-/-- **Eq. (157)**: from a clean resource register, the preparation has amplitude
+/-- **Eq. (158)**: from a clean resource register, the preparation has amplitude
 `2^{-w} (-1)^{aᵀFb}` on `|a, b⟩` and leaves every other wire unchanged. -/
 lemma phasePrep_apply {r : Fin (w + w) → ι} (hr : Function.Injective r)
     (F : Matrix (Fin w) (Fin w) (ZMod 2)) (z z₀ : Bits ι) (hz₀ : z₀ ∘ r = bzero) :
@@ -410,7 +410,7 @@ theorem wordCorr_valid {ld : Bits (Fin m) → List (Gate ι)} {c : Fin m → ι}
 
 end Corr
 
-/-! ### The corrected record (159) -/
+/-! ### The corrected record (160) -/
 
 section Record
 
@@ -438,7 +438,7 @@ lemma feed_weights (w : ℕ) :
       rfl
   rw [h1, h2]
 
-/-- **Eq. (159) for any valid correction.** For an input `E` supported on a clean resource
+/-- **Eq. (160) for any valid correction.** For an input `E` supported on a clean resource
 register and on the inputs where the correction is valid (otherwise arbitrary: it may contain
 other pending states entangled with the label), each of the `2^{2w}` records of the consumption
 acts as `2^{-w} Σ_x |x⟩⟨x| ⊗ D_{Q_x}` on the data register `o`, with the resource register reset.
@@ -461,7 +461,7 @@ theorem RecordsAre.feedWith {w : ℕ} {r o : Fin (w + w) → ι} (W : FeedWires 
   push_cast
   rfl
 
-/-- **Eq. (159) with indicator-loaded corrections.** -/
+/-- **Eq. (160) with indicator-loaded corrections.** -/
 theorem RecordsAre.feed {w : ℕ} {r o : Fin (w + w) → ι} {e : Bits (Fin L) → ι} {t : ι}
     (W : FeedWires r o lab) (hot : ∀ k, o k ≠ t) (het : ∀ a, e a ≠ t)
     (Q : Bits (Fin L) → Matrix (Fin (w + w)) (Fin (w + w)) (ZMod 2)) {K : Type*} [Fintype K]
@@ -737,7 +737,7 @@ lemma counts_feed {w : ℕ} (r o : Fin (w + w) → ι)
   omega
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- The preparation of (157) has `2w` Hadamards and at most `w²` controlled `Z` gates. -/
+/-- The preparation of (158) has `2w` Hadamards and at most `w²` controlled `Z` gates. -/
 lemma length_phasePrep_le {w : ℕ} (r : Fin (w + w) → ι) (F : Matrix (Fin w) (Fin w) (ZMod 2)) :
     (Circ.phasePrep r F).length ≤ (w + w) + w * w := by
   simp only [Circ.phasePrep, Circ.czReg, Circ.hReg, Circ.hLayer, List.length_append,

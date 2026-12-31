@@ -15,7 +15,7 @@ The circuit of a call at height `h` reads, besides the selected programs (the de
 `FDesc F h` of `Round/Seeds.lean`), the matrices `Ψ` of the phase states it consumes
 (`Level/Psi.lean`, Sections 6.2–7.1, Lemma 6.2). The matrix of a colour of a node at height `h + 2`
 is the dense bank matrix (Lemma 6.2) whose triple matrices are matrices of the colours of the
-children of the node; at height `1` it is the lookup matrix of Eq. (186) of the leaf strings of
+children of the node; at height `1` it is the lookup matrix of Eq. (187) of the leaf strings of
 the children. The compiler computes them once, bottom-up, and stores them in the description.
 
 * `ATr F h`: **annotated descriptions**: leaf strings at the leaves; at a node of height `h + 1`
@@ -485,7 +485,7 @@ def ent1F (ch : Cell (shp l) 0 → ATr F 0) (tr ph : ℕ) (_x hr βr k : ℕ) : 
   leafBitC F y k
 
 /-- **An entry of the lookup matrix of a node at height one** (`Ψ 0` of a compact table,
-Eq. (186)): the padded table (`XorLk.lkFR`) of the bits `ent1F`; `ph = 2^{ah}`, `plK = 2^{al} K`. -/
+Eq. (187)): the padded table (`XorLk.lkFR`) of the bits `ent1F`; `ph = 2^{ah}`, `plK = 2^{al} K`. -/
 def ent1C (ch : Cell (shp l) 0 → ATr F 0) (tr ph plK r s : ℕ) : Cnt Bool :=
   XorLk.lkFR ph plK (KL l) (ent1F F R ch tr ph) 0 r s
 

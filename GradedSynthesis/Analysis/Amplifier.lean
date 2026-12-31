@@ -7,7 +7,7 @@ Let `V` be a unitary on the persistent space, `J` an isometric clean embedding, 
 `R = 1 - 2Π` and `F = Jᴴ V J` the projected block. The amplified word is
 `𝒜 = -V R Vᴴ R V`. Then
 
-* `Jᴴ 𝒜 J = 3F - 4 F Fᴴ F` (`ampWord_block`; as in Eq. (58)), and
+* `Jᴴ 𝒜 J = 3F - 4 F Fᴴ F` (`ampWord_block`; as in Eq. (59)), and
 * if `‖F - U/2‖ ≤ δ ≤ 1` for a unitary `U`, then `‖𝒜 J - J U‖ ≤ 8δ` (`ampWord_close`; the
   amplification step of the construction with a cubic amplification step,
   docs/CUBIC_CONSTRUCTION.md).

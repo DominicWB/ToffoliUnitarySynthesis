@@ -607,7 +607,7 @@ lemma leaf_width_eq {bexp K ah al : ℕ} (hKle : K ≤ 2 ^ (2 * bexp + 12))
 
 set_option maxHeartbeats 4000000 in
 /-- **The large leaf has the invariant**: its `2|cs|` triples have the width `max (2^ah) (2^al K)`
-of the split lookup table (`w = max(M/μ, μK)` as in Eq. (186) of the paper), with `2^al K ≤ 2^ah`
+of the split lookup table (`w = max(M/μ, μK)` as in Eq. (187) of the paper), with `2^al K ≤ 2^ah`
 (so the width is `2^ah`, `leaf_width_eq`) and `ah ≈ (log₂ M + κ)/2`, `K ≤ 2^κ`, `κ = 2 bexp + 12`.
 -/
 theorem leaf_inv {bexp m K h j nb ah al : ℕ} (hK1 : 1 ≤ K) (hKle : K ≤ 2 ^ (2 * bexp + 12))

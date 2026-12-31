@@ -12,7 +12,7 @@ four correction rules:
 * `Circ.selCorr` (a module selected by one-hot indicators, Section 6.2),
 * `Circ.selCorrS` (the same with split loads, used by the construction with a cubic amplification
   step, docs/CUBIC_CONSTRUCTION.md),
-* `Circ.modCorr` (a fixed module, Section 6.2 and Eq. (162)),
+* `Circ.modCorr` (a fixed module, Section 6.2 and Eq. (163)),
 * `Circ.bselCorr` (a module bilinear in fed indicators, at the large leaf of that construction).
 
 For each of them this file gives a list of conditional gates (`cselCorr`, `cselCorrS`,

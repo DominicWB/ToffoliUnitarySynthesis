@@ -25,7 +25,7 @@ for every choice of the three numberings:
   of the root call plus the overheads of the root** (as `select_of_root`);
 * **`RtSel.selS_bounds`**: there is a constant `C_sel` such that for every `D` with `|D| ≥ 4095`,
   all numberings, every label width `L` and all families `xs`, the circuit satisfies the bounds of
-  Eqs. (42)–(43) with `C_sel`: at most `C_sel d √m` Toffolis and wires and at most
+  Eqs. (43)–(44) with `C_sel`: at most `C_sel d √m` Toffolis and wires and at most
   `C_sel d² m / log₂ (2 + d m)` temporaries plus operations (`d = 2^{|D|}`, `m = 2^L`).
 -/
 
@@ -168,7 +168,7 @@ lemma rootCall_counts {n : ℕ} (hl : 4095 ≤ n) (L : ℕ)
   · unfold Oroot
     exact_mod_cast Nat.add_le_add hw hc.2
 
-/-- **The bounds of Eqs. (42)–(43) for the selection circuit with given numberings**: one constant
+/-- **The bounds of Eqs. (43)–(44) for the selection circuit with given numberings**: one constant
 `C_sel` for every `D` with `|D| ≥ 4095`, all numberings, every label width and all programs. -/
 theorem selS_bounds : ∃ Csel : ℝ, ∀ (D : Type) [Fintype D] [DecidableEq D]
     (hl : 4095 ≤ Fintype.card D) (σ : DWL (Fintype.card D) ≃ D)

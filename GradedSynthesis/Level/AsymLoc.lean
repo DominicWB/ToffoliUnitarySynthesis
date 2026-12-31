@@ -4,7 +4,7 @@ import GradedSynthesis.Level.AsymUnroll
 # The local costs of one invocation in terms of its widths (Section 7.4)
 
 For any plan, the local costs of an invocation at height `h + 1` are bounded by the indicators of
-its full child label (`2^{L_i'}`, Eq. (220)), the decoders of its supply (`M` groups and `q²`
+its full child label (`2^{L_i'}`, Eq. (221)), the decoders of its supply (`M` groups and `q²`
 entries), its routing network (`k 2^k` switches) and its width `w' = wid (h + 1) = R_b · wid h`:
 the bank has at least `nEv q H ≥ H` vertices per side (`nEv_le_Rb`, `Hn_le_Rb`), so the copies,
 the scatters, the reversal of the bundles and the corrections of the supply are `O(w')`

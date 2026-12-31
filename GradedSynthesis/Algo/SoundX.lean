@@ -11,7 +11,7 @@ explicit interface (`Round.eDataX`, `Round.ωX`) and the temporaries numbered by
 
 * `eTX`, `selX N p xs`: the numbering of the temporaries and the selection circuit;
 * `selX_spec`: it is elementary, implements the coherent selection with modes of the programs
-  of `KX` and satisfies the bounds of Eqs. (42)–(43) with the constant of `KX`;
+  of `KX` and satisfies the bounds of Eqs. (43)–(44) with the constant of `KX`;
 * **`soundAt_selX`**: for `N ≥ 2`, `p ≥ 1` and `M` within `ρ = 2^{−p−6}` of a unitary and a scale `c̃ ∈ [(1 − ρ) 2s, 2s]` and programs accepted along the
   residual chain started at `initT p c̃ M`, the amplified word of `selX N p xs` is sound
   (`SoundAt`): logical unitary `ampOf KX N p xs`, the bounds of Eqs. (5)–(7) at `ℓ = p`, and
@@ -43,7 +43,7 @@ noncomputable def selX (N p : ℕ) (xs : ℕ → KX.Desc (Fin (qOf N))) :
 
 /-- **The selection circuit of the compiler is a selection circuit of `KX`**: elementary,
 implementing the coherent selection with modes of the programs `xs (progIdx y)`, with the
-bounds of Eqs. (42)–(43) and the constant of `KX`. -/
+bounds of Eqs. (43)–(44) and the constant of `KX`. -/
 theorem selX_spec (N p : ℕ) (xs : ℕ → KX.Desc (Fin (qOf N))) :
     (selX N p xs).Elem ∧
     Implements (selX N p xs) (cleanEmb (SelW KX N p)

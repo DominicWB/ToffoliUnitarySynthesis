@@ -6,7 +6,7 @@ import GradedSynthesis.Round.Accept
 For `l ≥ 4095` and a family of seeded basis words (`F l : SeedFamily l`):
 
 * At each `h < kk l + 1` and for each target at height `h + 1`, `SeedProb` gives probability
-  at least `1/2` that independent seeds pass (91)–(92). `RelSupply` requires a passing pair
+  at least `1/2` that independent seeds pass (92)–(93). `RelSupply` requires a passing pair
   for each such target. For each parent satisfying both envelopes, `AbsSupply` requires
   a pair putting every child within both envelopes. The pair can depend on the target.
   See `relSupply_of_prob` and `absSupply_of_rel`. Only `AbsSupply`
@@ -52,7 +52,7 @@ variable {l : ℕ}
 
 section Claims
 
-/-- The relative tests (91)–(92) for the words `V, W` on the node wires (output and input basis
+/-- The relative tests (92)–(93) for the words `V, W` on the node wires (output and input basis
 `toIx V`, `toIx W`) and the target `A`. -/
 def RelOK (hl : 4095 ≤ l) {h : ℕ} (V W : Op (DW (bexp l) (hcL l) (jcL l) (h + 1)))
     (A : Mat (shp l) (h + 1)) : Prop :=
@@ -64,17 +64,17 @@ def RelOK (hl : 4095 ≤ l) {h : ℕ} (V W : Op (DW (bexp l) (hcL l) (jcL l) (h 
 
 variable (F : SeedFamily l) (hl : 4095 ≤ l)
 
-/-- The relative tests (91)–(92) for the seed pair `sd` (the bases of `nodeT hl sd`) and the
+/-- The relative tests (92)–(93) for the seed pair `sd` (the bases of `nodeT hl sd`) and the
 target `A`. -/
 def RelTests {h : ℕ} (sd : SeedPair F h) (A : Mat (shp l) (h + 1)) : Prop :=
   RelOK hl (F.V h sd.1) (F.V h sd.2) A
 
-/-- For `l ≥ 4095`, each `h < kk l + 1` and each target, independent seeds pass (91)–(92) with probability at least `1/2`. -/
+/-- For `l ≥ 4095`, each `h < kk l + 1` and each target, independent seeds pass (92)–(93) with probability at least `1/2`. -/
 def SeedProb : Prop :=
   ∀ h < kk l + 1, ∀ A : Mat (shp l) (h + 1),
     1 / 2 ≤ ((bitsLaw (F.r h)).prod (bitsLaw (F.r h))).P {sd | RelTests F hl sd A}
 
-/-- For `l ≥ 4095`, each `h < kk l + 1` and each target at height `h + 1` admit a pair passing (91)–(92). -/
+/-- For `l ≥ 4095`, each `h < kk l + 1` and each target at height `h + 1` admit a pair passing (92)–(93). -/
 def RelSupply : Prop :=
   ∀ h < kk l + 1, ∀ A : Mat (shp l) (h + 1), ∃ sd : SeedPair F h, RelTests F hl sd A
 

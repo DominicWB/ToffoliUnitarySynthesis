@@ -8,7 +8,7 @@ import GradedSynthesis.Level.AsymPoly
 The bounds `Acall`, `ncall` and `Scall` of the recursive description unroll at the plan of the
 schedule into sums over the depths `j ≤ k` of the local parts at the internal labels `λ_j`,
 weighted by the numbers of invocations `E_j`, plus the leaf term (Gen/CallXBound.lean). With
-`λ_j ≤ 1 + I_j` and `Σ_{j ≤ k} E_j 2^{I_j} ≤ 2d` (Eqs. (214)–(216)):
+`λ_j ≤ 1 + I_j` and `Σ_{j ≤ k} E_j 2^{I_j} ≤ 2d` (Eqs. (215)–(217)):
 
 * `two_pow_unL_le`: `2^{λ_j} ≤ 2 · 2^{I_j}`; `unL_le`: `λ_j ≤ l + 1`;
 * `EE_leaf_le`: the leaf term `E_{k+1} 2^{λ_{k+1}} ≤ 3 · 2^{10} d²`;

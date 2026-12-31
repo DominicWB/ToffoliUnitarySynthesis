@@ -8,7 +8,7 @@ import GradedSynthesis.Algo.Final
 * **`setupXC N p M`**: the counted setup of one input: the layout `q(N)`, the common exponent
   `E_r` of the root targets (`ErC`) and the numerators of the initial target at `E_r`
   (`initXC`), on the indices of the root height. `setupXC_rep`: they represent the initial target
-  `trX N p M` (Eq. (261)); `inv_trX`: under the promise the initial target satisfies the invariant
+  `trX N p M` (Eq. (262)); `inv_trX`: under the promise the initial target satisfies the invariant
   `Inv E_r`.
 * **`capX N p = kOf p + 3 q(N) + 3`**: the cap on every loop of one trial (computed by `capXC`).
   For a dyadic `M` within `2^{−p−6}` of some unitary, `trialX_fail` bounds the failure

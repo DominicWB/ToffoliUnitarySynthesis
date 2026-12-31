@@ -5,7 +5,7 @@ import GradedSynthesis.Micro.FSM
 # The exact leaf circuit (Section 5.4)
 
 A rounded leaf matrix has entries `g (n_{ik} + i n'_{ik})` with integer coefficients `n_q`
-(`q = (i, k, part)`). With `g = 2^{-m}` and `∑_q |n_q| ≤ 2^m` (Eq. (135) divided by `g`):
+(`q = (i, k, part)`). With `g = 2^{-m}` and `∑_q |n_q| ≤ 2^m` (Eq. (136) divided by `g`):
 
 * `m` address qubits are prepared uniformly (`HcG`);
 * in the public order of the coordinates `q` (index `p` with the binary digits of row, column and

@@ -8,7 +8,7 @@ The root circuit `Level.RtSel.rootCirc` of Section 7.5 acts on the wires `AW = P
 root: the persistent wires `PW` (two mode wires, the external label of `L = L_r + L_c` bits, the
 persistent wires `CXh l h` of a program) and the temporaries `TW` (the read-only workspace of the
 root call, its inner label, its resource registers and scratch, the row and column copies and the
-auxiliary wire of the root phase preparation of Eq. (219)). The root call acts on its canonical
+auxiliary wire of the root phase preparation of Eq. (220)). The root call acts on its canonical
 wires `CW` and is placed on the root's wires by `RtSel.place`. With the explicit rankings (`Rk`)
 all these are blocks of consecutive ranks; this file computes their offsets and the placement on
 ranks by counted arithmetic.

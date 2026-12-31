@@ -7,7 +7,7 @@ import GradedSynthesis.Walsh.Lemma41
 The node wrapper of an invocation at height `h + 1` applies two basis words (Section 7.2 and
 Appendix D): the first `W` forward and `V` in the adjoint, the second `V†` forward and `W†` in the
 adjoint. For the seed family (A4) (`Round.walshFam`) both are word circuits (`Level/Word.lean`) on
-the invocation's wires whose seeds are read from tables under the external label (Eq. (221)).
+the invocation's wires whose seeds are read from tables under the external label (Eq. (222)).
 
 * `walshFam_r_eq`, `walshFam_V_eq`: below the root, the seeds of the family (A4) are the seed
   register of the basis words and its words are the seeded words (A4) on the qubits of
@@ -166,7 +166,7 @@ lemma sdT_one (desc : P.DescF (F := walshFam l) (h + 1) Lr Lc Li) (r : Bits (Fin
   unfold sdT
   cases chDir y <;> simp
 
-/-- **The seed loader of word `i`**: the read of the seed table `sdT desc i` (Eq. (221)) through the
+/-- **The seed loader of word `i`**: the read of the seed table `sdT desc i` (Eq. (222)) through the
 combined indicators of the rows and the full child label and the column indicators, with the read
 scratch of the seed loads, into the seed register. -/
 noncomputable def ldI (desc : P.DescF (F := walshFam l) (h + 1) Lr Lc Li) (i : Fin 2) :

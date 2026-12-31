@@ -1,15 +1,15 @@
 import GradedSynthesis.Level.AsymPoly
 
 /-!
-# The sums over the invocations of the plans of the schedule (Eqs. (207)–(209))
+# The sums over the invocations of the plans of the schedule (Eqs. (208)–(210))
 
 For `l ≥ 4095`, the plan `Pub.plan l` and `k = kk l`, an invocation at depth `j ≤ k` has height
 `k - j + 1`, width `w'_j = wid (k - j + 1)` (the root width `w_root` at `j = 0`, `w_{j-1}` below)
 and its supply has the decoders and the router of the caller depth `j - 1`. This file collects the
 sums over the `E_j` invocations at every depth:
 
-* `sum_EE_II_le`: `Σ_{j ≤ k} E_j 2^{I_j} ≤ 2d` (Eq. (209));
-* `sum_EE_wid_le`: `Σ_{j ≤ k} E_j w'_j ≤ (C_W2 + C_root) d` (Eq. (207)), `EE_leaf_wid_le`: the
+* `sum_EE_II_le`: `Σ_{j ≤ k} E_j 2^{I_j} ≤ 2d` (Eq. (210));
+* `sum_EE_wid_le`: `Σ_{j ≤ k} E_j w'_j ≤ (C_W2 + C_root) d` (Eq. (208)), `EE_leaf_wid_le`: the
   leaf-level calls, `E_{k+1} w_0 ≤ C_W2 d`; `sum_wid_le`, `sum_wid_child_le`: without
   multiplicities, `Σ_{j ≤ k} w'_j ≤ (C_W2 + C_root) d` and `Σ_{j ≤ k} wid (k - j) ≤ C_W2 d`;
 * `sum_EE_dec_le`: the decoders of the supplies, `Σ_{j ≤ k} E_j (M + q²) ≤ C_W5 d + 2`;
@@ -54,7 +54,7 @@ lemma wid_rt_le {h : ℕ} (hh : h ≤ kk l) :
     _ = Crt' * (((plan l).sp h).Rb * (plan l).wid h) := by ring
     _ = Crt' * (plan l).wid (h + 1) := rfl
 
-/-- **The indicators of all invocations** (Eq. (209)): `Σ_{j ≤ k} E_j 2^{I_j} ≤ 2d`. -/
+/-- **The indicators of all invocations** (Eq. (210)): `Σ_{j ≤ k} E_j 2^{I_j} ≤ 2d`. -/
 theorem sum_EE_II_le : ∑ j ∈ range (kk l + 1), EE l j * 2 ^ II l j ≤ 2 * 2 ^ l := by
   have h := sum_le_card_nsmul (range (kk l + 1)) (fun j => EE l j * 2 ^ II l j)
     ((l + 1) ^ 3 * 4 ^ LL l) fun j hj => EE_two_pow_II_le hl (by have := mem_range.1 hj; omega)
@@ -80,7 +80,7 @@ lemma two_pow_II_le_d {j : ℕ} (hj : j ≤ kk l) : (l + 1) * 2 ^ II l j ≤ 2 ^
 lemma wid_depth {i : ℕ} (hi : i < kk l) : (plan l).wid (kk l - (i + 1) + 1) = ww l i := by
   rw [plan_wid' hl (j := i) (by omega)]
 
-/-- **The widths of all invocations** (Eq. (207)): `Σ_{j ≤ k} E_j w'_j ≤ (C_W2 + C_root) d`. -/
+/-- **The widths of all invocations** (Eq. (208)): `Σ_{j ≤ k} E_j w'_j ≤ (C_W2 + C_root) d`. -/
 theorem sum_EE_wid_le :
     ∑ j ∈ range (kk l + 1), EE l j * (plan l).wid (kk l - j + 1) ≤ (CW2 + CWroot) * 2 ^ l := by
   rw [sum_range_succ']

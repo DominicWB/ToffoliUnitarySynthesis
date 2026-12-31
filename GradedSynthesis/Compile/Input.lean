@@ -5,7 +5,7 @@ import GradedSynthesis.Exact.Matrix
 /-!
 # Theorem 2.2: the dyadic input of the compiler
 
-Section 9.1, Eq. (261). The input is a matrix `M` with dyadic coordinates
+Section 9.1, Eq. (262). The input is a matrix `M` with dyadic coordinates
 (`MatRE eM wM M`: exponent `eM`, width `wM`). The compiler pads it by the identity (`padU`),
 scales it by `1 − ρ₀` with a **dyadic** radius `ρ₀`, and takes the root target
 `A₀ = c̃ (1 − ρ₀) M̄` with a **dyadic** amplitude `c̃ ∈ [(1 − ρ₀) c, c]`. So `A₀` lies in

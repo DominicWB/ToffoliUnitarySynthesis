@@ -52,7 +52,7 @@ within `2^{−p−6}` of some unitary.
   (`Algo.X.SuppliedListCountsStatement`);
 * For at least 4095 data wires, `binSelectStatement` implements `SEL_bin` on arbitrary
   inputs for `m ≥ 1` targets of norm at most `2⁻¹⁰`, allowing repetitions and any table
-  of modes on `k` control qubits. The three bounds of Eqs. (42)–(43) carry a factor
+  of modes on `k` control qubits. The three bounds of Eqs. (43)–(44) carry a factor
   `2^k`, absorbed in the constant when `k` is fixed as in Proposition 3.1(ii).
 * For `N ≥ 2`, `p ≥ 1` and a complex matrix `M` within `2^{−p−6}` of some unitary,
   `tradeOutputStatement` gives one elementary circuit with the three bounds of
@@ -67,14 +67,14 @@ within `2^{−p−6}` of some unitary.
   On this domain, failure after `r` trials has probability at most `2^{−r}`, the cost
   bounds apply and every output meets Proposition E.1 for every compatible unitary.
 * Under the hypotheses of the cited declarations, `lowerStatementCliffordT` assumes static `NoToffoli` circuits with five primitive one-qubit Cliffords and simultaneous `Tb, Gb, Wb` caps.
-  `lowerWidthStatement` gives (321) for static five-generator `Elem` circuits with the same three caps. `Graded.GenModel.lowerWidthStatementGenModel24` needs only count and width.
+  `lowerWidthStatement` gives (322) for static five-generator `Elem` circuits with the same three caps. `Graded.GenModel.lowerWidthStatementGenModel24` needs only count and width.
   `lowerProductStatement` and `lowerProductStatementCliffordT` use count and width caps only
-  in the corresponding static models, giving (318) for the Toffoli count and for the `T` count.
+  in the corresponding static models, giving (319) for the Toffoli count and for the `T` count.
   `Lower.lowerStatementPaperModel` assumes fixed data outputs, five one-qubit Cliffords and joint `Tb, Gb, Wb` caps
   with reusable work wires and peak width. Under the hypotheses of `Graded.Lower.lowerStatementWitness`,
   the lower bounds also apply to elementary witness families.
 * `RecordsAre.feedCtl` (`Semantics/PhaseFeedCtl.lean`): **Lemma 6.1** with its control qubit,
-  Eq. (159).
+  Eq. (160).
 -/
 
 namespace Graded
@@ -96,15 +96,15 @@ theorem implementedCompilerStatementNP :
 /-- Proposition 3.1(ii) with binary selection on at least 4095 data wires. Given `m ≥ 1`
 targets of norm at most `2⁻¹⁰`, `Precision.BinSelectStatement` permits repetitions and
 any mode table on `k` control qubits. Padded labels and unused settings act as the identity.
-The bounds of Eqs. (42)–(43) include a factor `2^k` when `k` varies. -/
+The bounds of Eqs. (43)–(44) include a factor `2^k` when `k` varies. -/
 theorem binSelectStatement : Precision.BinSelectStatement :=
   Precision.binSelect_of_fixedAccuracy fixedAccuracyStatement
 
-/-- Under the hypotheses of `Graded.LowerProductStatement`, Eq. (318) holds with the Toffoli count for static
+/-- Under the hypotheses of `Graded.LowerProductStatement`, Eq. (319) holds with the Toffoli count for static
 five-generator elementary circuits with uniform Toffoli and width caps. -/
 theorem lowerProductStatement : LowerProductStatement := Lower.lowerProductStatement
 
-/-- Under the hypotheses of `Graded.LowerProductStatementCliffordT`, Eq. (318) holds for static
+/-- Under the hypotheses of `Graded.LowerProductStatementCliffordT`, Eq. (319) holds for static
 `NoToffoli` circuits with uniform `T` and width caps. -/
 theorem lowerProductStatementCliffordT : LowerProductStatementCliffordT :=
   Lower.lowerProductStatementCliffordT
@@ -143,7 +143,7 @@ theorem suppliedListStatement : Algo.X.SuppliedListStatement := Algo.X.suppliedL
 
 /-- Proposition 8.2(ii). The first conjunct is `suppliedListStatement` for `N ≥ 2`,
 including `m = 0`. For `N ≥ 2` and `m ≥ 1`, `Algo.X.SuppliedListCountsStatement` bounds
-the concrete selector `Gen.BinSel.binCircL` of Eqs. (42)–(43). It uses at most
+the concrete selector `Gen.BinSel.binCircL` of Eqs. (43)–(44). It uses at most
 `C 2^k d √m` Toffoli gates on each record and at most `C 2^k d √m` wires. Operations
 and temporaries together are bounded by `C 2^k d² m / log₂ (2 + d m)`. -/
 theorem suppliedListCountsStatement :

@@ -6,7 +6,7 @@ import GradedSynthesis.Gen.BinSelMain
 The generator `genBinL` of `Gen/BinSelMain.lean` produces the binary selection circuit with
 `labB m + 1` label wires: `⌈log₂ m⌉` for `m ≥ 3`, and two for `m ≤ 2`. With the label bits beyond
 `⌈log₂ m⌉` regarded as clean temporaries, the same circuit implements the binary selection
-`Precision.binSel` with `⌈log₂ m⌉` label wires (Proposition 3.1(ii), Eq. (40)), for every
+`Precision.binSel` with `⌈log₂ m⌉` label wires (Proposition 3.1(ii), Eq. (41)), for every
 `m ≥ 1` (no label wire for a single program):
 
 * `liftL`, `padL`, `bitsVal_padL`, `zeroExt_liftL`, `bemb_liftL_mul_ctlSec`: the wires with `L`
@@ -249,7 +249,7 @@ noncomputable def binCircL (N k m : ℕ) (μ : Fin m → Bits (Fin k) → Bits (
 noncomputable def numL (N k m : ℕ) : (Fin k ⊕ (Fin (Nat.clog 2 m) ⊕ RL N)) ⊕ TL N k m → ℕ :=
   numB ∘ (resEqv k (RL N) _ (clog_le_labB m)).symm
 
-/-- **Proposition 8.2(ii) with `⌈log₂ m⌉` label wires** (Proposition 3.1(ii), Eq. (40)): there
+/-- **Proposition 8.2(ii) with `⌈log₂ m⌉` label wires** (Proposition 3.1(ii), Eq. (41)): there
 are absolute constants `C`, `K` such that for every dimension parameter `N ≥ 2` (`q = qOf N` data
 qubits), every number `k` of control qubits, every list `xs` of `m ≥ 1` programs of the
 implemented layout (repetitions allowed) and every mode table `μ`: every program has a label

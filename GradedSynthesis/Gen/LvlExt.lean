@@ -4,7 +4,7 @@ import GradedSynthesis.Level.ELoad
 import GradedSynthesis.Level.ERoot
 
 /-!
-# Counted generation of the external-label gadgets (Section 7.5, Eqs. (219)–(222))
+# Counted generation of the external-label gadgets (Section 7.5, Eqs. (220)–(223))
 
 Generators on wire numbers (`Gen/Reg.lean`) for the gadgets that act under an external label
 split into a row `i` (`L_r` bits) and a column `j` (`L_c` bits):
@@ -17,12 +17,12 @@ split into a row `i` (`L_r` bits) and a column `j` (`L_c` bits):
 * `Ext.gLayerR`, `Ext.gPrepR`: the combined indicators `g (a, b) = R a ∧ e b` and their
   preparation (the decoder `decoderR` followed by the layer);
 * `Ext.readMatR`, `Ext.readMapR`, `Ext.selLayerR`, `Ext.extReadR`: a table read under the
-  external label (Eq. (221)); the table `T a l b` is a counted data family on the ranks of the
+  external label (Eq. (222)); the table `T a l b` is a counted data family on the ranks of the
   row, the column, the internal label and the bit index;
 * `Ext.corrTabR`, `Ext.corrLoadR`: the correction word `((Q + Qᵀ) s, sᵀ Q s)` of a label
-  (Eq. (160)) as a counted data family, from a counted family of matrices, and its loader;
+  (Eq. (161)) as a counted data family, from a counted family of matrices, and its loader;
 * `Ext.copyAR`, `Ext.copyBR`, `Ext.rootCopiesR`, `Ext.rootMatR`, `Ext.rootMapR`, `Ext.rootPrepR`:
-  the root phase preparation (Eq. (219)).
+  the root phase preparation (Eq. (220)).
 
 The index `Ext.pairIdx` of the pairs `(row, internal value)` and the index `LeafCall.rIdx` of the
 word bits are the explicit rankings, so on ranks they are the identity (`rk_rIdx`, `rk_pairIdx`).
@@ -452,7 +452,7 @@ lemma length_xorMapR_blockLen_le (a b : ℕ) (BR : ℕ → ℕ → Cnt Bool) (xR
 
 end Map
 
-/-! ### Table reads under an external label (Eq. (221)) -/
+/-! ### Table reads under an external label (Eq. (222)) -/
 
 section Read
 
@@ -623,7 +623,7 @@ theorem selLayerR_cost_le {Z : ℕ} (Lc n : ℕ) (CR wdR tgR : ℕ → Cnt ℕ) 
       2 ^ Lc * n * (3 * cB Z + cc + cw + ctg + 1) := by ring
   omega
 
-/-- **The counted table read under an external label** (`Ext.extRead`, Eq. (221)): the column
+/-- **The counted table read under an external label** (`Ext.extRead`, Eq. (222)): the column
 words, the selection of the word of the column into the target `tgR`, and the column words
 again (the same list). -/
 def extReadR (Lr Lc Li n : ℕ) (TR : ℕ → ℕ → ℕ → ℕ → Cnt Bool) (gR CR wdR : ℕ → Cnt ℕ) (aux : ℕ)
@@ -678,7 +678,7 @@ theorem extReadR_cost_le {Z : ℕ} (Lr Lc Li n : ℕ) (TR : ℕ → ℕ → ℕ 
 
 end Read
 
-/-! ### Correction words (Eq. (160)) -/
+/-! ### Correction words (Eq. (161)) -/
 
 section Corr
 
@@ -923,7 +923,7 @@ theorem corrLoadR_cost_le {Z : ℕ} (Lr Lc Li m : ℕ) (QR : ℕ → ℕ → ℕ
 
 end Corr
 
-/-! ### The root phase preparation (Eq. (219)) -/
+/-! ### The root phase preparation (Eq. (220)) -/
 
 section Root
 
@@ -1179,7 +1179,7 @@ theorem rootMapR_cost_le {Z : ℕ} (Lr Lc w : ℕ) (FR : ℕ → ℕ → ℕ →
   have e : (5 * Z + 3) * cB Z = 2 * (Z * cB Z) + 2 * cB Z + (3 * Z + 1) * cB Z := by ring
   omega
 
-/-- **The counted root phase preparation** (`Ext.rootPrep`, Eq. (219)): Hadamards on the resource,
+/-- **The counted root phase preparation** (`Ext.rootPrep`, Eq. (220)): Hadamards on the resource,
 the controlled copies, Hadamards on the column copies around the root linear map, and the copies
 undone (the reversed list). -/
 def rootPrepR (Lr Lc w : ℕ) (FR : ℕ → ℕ → ℕ → ℕ → Cnt Bool) (RR CR resR AR BR : ℕ → Cnt ℕ)

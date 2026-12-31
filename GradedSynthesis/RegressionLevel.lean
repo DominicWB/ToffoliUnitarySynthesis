@@ -27,7 +27,7 @@ import GradedSynthesis.Colour.ChainX
   `2 × 2` matrices): consuming slot `A` leaves the pending state of slot `B` (`slotA_keeps_slotB`),
   and the two consumptions in turn apply both selected phases with the records `teleWeights 2`
   (`slots_AB`).
-* **The correction scalar** (Eq. (160)). For `F = (1)` and the outcome `s = (1, 1)`: the scalar
+* **The correction scalar** (Eq. (161)). For `F = (1)` and the outcome `s = (1, 1)`: the scalar
   bit `sᵀ Q s` and the mask `(Q + Qᵀ) s` are all set (`corrBit_s₁₁`, `corrMask_s₁₁`), as is the
   table word of the read (`corrTab_s₁₁`); the record phase times the correction phase is
   `(−1)^{q(y)}` for every data value `y`, the mask alone leaves the opposite sign, and on zero
@@ -382,7 +382,7 @@ theorem corrMask_s₁₁ {L : ℕ} (x : Bits (Fin L)) :
   show matVecBits (Parity.blockQ F₁ + (Parity.blockQ F₁)ᵀ) s₁₁ = fun _ => true
   decide
 
-/-- **The correction word read from a table** (Eq. (221)): mask and scalar bit all set; the
+/-- **The correction word read from a table** (Eq. (222)): mask and scalar bit all set; the
 scalar bit is the last of the `m + 1 = 3` bits. -/
 theorem corrTab_s₁₁ {Lr Lc Li : ℕ} (a : Bits (Fin Lr)) (l : Bits (Fin Lc)) (b : Bits (Fin Li)) :
     Ext.corrTab (fun _ _ _ => Parity.blockQ F₁) s₁₁ a l b = fun _ => true := by
@@ -428,7 +428,7 @@ theorem corrPhase_s₁₁ (lab : Fin L → ι) (o : Fin (1 + 1) → ι) (z : Bit
     have : zdot (matVecBits (Parity.blockQ F₁ + (Parity.blockQ F₁)ᵀ) s₁₁) bzero = 0 := by decide
     rw [this, sgn_zero, sgn_one, one_mul]
 
-/-- **The scalar bit in a word-register correction read under an external label** (Eq. (221),
+/-- **The scalar bit in a word-register correction read under an external label** (Eq. (222),
 `Ext.corrLoad`, `Ext.extCorr_valid`), for the matrix `blockQ F₁` at every label and every layout
 of the read: on every input satisfying the read conditions with a clean word register, the loader
 of the outcome `(1, 1)` writes `1` into the scalar wire `c₀`, and the correction word acts as a

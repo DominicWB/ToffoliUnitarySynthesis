@@ -235,8 +235,8 @@ unitaries `V_ω` on the data and persistent work qubits, has the following prope
 * *(i) Approximation.* Every matrix `A` with `‖A‖ ≤ 2⁻¹⁰` has a program `ω` in the family with
   `‖B_ω - A‖ ≤ 2⁻¹⁰/4`, where `B_ω = J₀† V_ω J₀`.
 * *(ii) Coherent selection.* For any list of `m ≥ 1` programs of the family, `k` control qubits
-  and any table `μ` of operations, `selection k xs hx μ` implements `SEL_bin` (Eq. (40)) in the
-  sense of Eq. (38) on arbitrary inputs. On every record it uses at most `C 2^k d √m` Toffoli
+  and any table `μ` of operations, `selection k xs hx μ` implements `SEL_bin` (Eq. (41)) in the
+  sense of Eq. (39) on arbitrary inputs. On every record it uses at most `C 2^k d √m` Toffoli
   gates and at most `C 2^k d² m / log₂(2 + d m)` elementary operations, the preparation of its
   temporary qubits included, and it has at most `C 2^k d √m` qubits in all.
 * *(iii) Classical compilation, one target.* For a complex dyadic `A` with `‖A‖ ≤ 2⁻¹⁰` whose

@@ -2,13 +2,13 @@ import GradedSynthesis.Prog.Tree
 import GradedSynthesis.Haar.Fnorm
 
 /-!
-# The interval condition at the leaves (Eq. (135))
+# The interval condition at the leaves (Eq. (136))
 
 For a leaf target `A` on the grid `g = 2^{-m}`, every rounded coefficient satisfies
 `|n_q| ≤ |x_q|/g + 1`. By Cauchy–Schwarz over the `2b²` real coordinates,
 `∑_q |x_q| ≤ √(2b²) ‖A‖_F`, so
 
-`∑_q |n_q| ≤ (√(2b²) ‖A‖_F + 2b² g)/g`  (Eq. (135) divided by `g`).
+`∑_q |n_q| ≤ (√(2b²) ‖A‖_F + 2b² g)/g`  (Eq. (136) divided by `g`).
 
 `tot_le_of_mass`: if `√(2b²) ‖A‖_F + 2b² g ≤ 1`, the intervals fit into the `2^m` addresses,
 for **every** rounding outcome.
@@ -73,7 +73,7 @@ lemma sum_abs_coord_le (A : Sec5.Mat sh 0) :
 def eLQ : LQb bexp ≃ Sec5.LQ sh :=
   Equiv.prodCongr enc0 (Equiv.prodCongr enc0 (Equiv.refl Bool))
 
-/-- **Eq. (135)**: the intervals of every rounding outcome fit into the `2^m` addresses. -/
+/-- **Eq. (136)**: the intervals of every rounding outcome fit into the `2^m` addresses. -/
 theorem tot_le_of_mass (hg : D.g = (1 / 2 : ℝ) ^ m) (A : Sec5.Mat sh 0)
     (hmass : Real.sqrt (Fintype.card (Sec5.LQ sh)) * fnorm A +
       Fintype.card (Sec5.LQ sh) * D.g ≤ 1) (ω : Sec5.LQ sh → Bool) :
@@ -110,7 +110,7 @@ theorem tot_le_of_mass (hg : D.g = (1 / 2 : ℝ) ^ m) (A : Sec5.Mat sh 0)
   rw [h6] at h3
   exact_mod_cast h3
 
-/-- The unary length of a leaf: `Σ |n_q| ≤ √(2b²) ‖A‖_F / g + 2b²` (Eq. (135)). -/
+/-- The unary length of a leaf: `Σ |n_q| ≤ √(2b²) ‖A‖_F / g + 2b²` (Eq. (136)). -/
 theorem tot_le_mass (hgpos : 0 < D.g) (A : Sec5.Mat sh 0) (ω : Sec5.LQ sh → Bool) :
     (tot (nqOf (bexp := bexp) enc0 D A ω) : ℝ) ≤
       Real.sqrt (Fintype.card (Sec5.LQ sh)) * fnorm A / D.g + Fintype.card (Sec5.LQ sh) := by

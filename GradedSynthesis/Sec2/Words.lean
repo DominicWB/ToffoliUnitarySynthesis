@@ -10,7 +10,7 @@ once (`mem_colList`, `colList_nodup`). Bits are added at the top: the colours wi
 come first (they are the later factors, i.e. further to the left in the product).
 
 **The ordered product.** `oProd h γ Y = P(Y_{s−1}) ⋯ P(Y_0)`, with `Y_t = cpart γ t Y` and the
-colours in increasing binary order from right to left (Eq. (60)). Splitting the top bit gives
+colours in increasing binary order from right to left (Eq. (61)). Splitting the top bit gives
 `oProd (h+1) γ Y = oProd h γ' (Y^{(1)}) · oProd h γ' (Y^{(0)})` (`oProd_succ`). Here `γ'` is the
 colouring by the lower bits, and `Y^{(v)}` keeps the entries whose top bits differ by `v`.
 
@@ -139,7 +139,7 @@ lemma cpart_col0 (γ : α → Col 0) (t : Col 0) (M : Matrix α α ℂ) : cpart 
 
 /-! ### The ordered product -/
 
-/-- **The ordered product** `P(Y_{s−1}) ⋯ P(Y_0)` (Eq. (60)). -/
+/-- **The ordered product** `P(Y_{s−1}) ⋯ P(Y_0)` (Eq. (61)). -/
 noncomputable def oProd (h : ℕ) (γ : α → Col h) (Y : Matrix α α ℂ) : Matrix α α ℂ :=
   ((colList h).map fun t => Pp (cpart γ t Y)).prod
 

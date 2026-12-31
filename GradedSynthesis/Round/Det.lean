@@ -6,11 +6,11 @@ import GradedSynthesis.Round.Tree
 Under `Scales` at heights up to `K`, for a fixed tree with unitary bases and the operator envelope `‖A‖ ≤ a` at every internal node,
 and for **every** leaf draw on which the leaf contribution satisfies `‖X‖ ≤ λ/8` at every
 internal node, the remainder `R = C - A - X` satisfies `‖R‖ ≤ 2tλ` at every internal node
-(`det_rem`), so `‖C - A‖ ≤ λ/4` (`det_block`). At the root this is Eq. (41) with the scheduled root scale `c`.
+(`det_rem`), so `‖C - A‖ ≤ λ/4` (`det_block`). At the root this is Eq. (42) with the scheduled root scale `c`.
 
-The induction follows Eq. (106): with `Â = α [C_c]`,
+The induction follows Eq. (107): with `Â = α [C_c]`,
 `C - A - X = V† (𝒢(2Â) - Â) W + V† α [R_c] W`. The children remainders contribute at most
-`2√D t' λ ≤ tλ` (Eq. (128), `Scales.tt_succ`), or nothing at the last internal level;
+`2√D t' λ ≤ tλ` (Eq. (129), `Scales.tt_succ`), or nothing at the last internal level;
 `‖Â‖ ≤ 5a/4` follows; and Lemma 4.1 (`Sec2.norm_Gmap_sub_le`) adds at most `δ = tλ`.
 
 The scale relations are collected in `Scales` (in height form; `Round/Schedule.lean`
@@ -78,7 +78,7 @@ lemma rem_nonneg (hS : Scales sh cb al lamH aH tH K) {h : ℕ} (hh : h ≤ K) :
     simp only [rem]
     positivity
 
-/-- The children remainders: `α R (2t'λ') ≤ tλ` (Eq. (128)), and `0` at the last internal
+/-- The children remainders: `α R (2t'λ') ≤ tλ` (Eq. (129)), and `0` at the last internal
 level. -/
 lemma rem_child (hS : Scales sh cb al lamH aH tH K) {h : ℕ} (hh : h < K) :
     al h * ((sh.R h : ℝ) * rem lamH tH h) ≤ tH (h + 1) * lamH (h + 1) := by

@@ -2,7 +2,7 @@ import GradedSynthesis.Algo.Dyadic
 import GradedSynthesis.Algo.Stage
 
 /-!
-# Bit lengths along the recursion (Section 8, Eq. (246))
+# Bit lengths along the recursion (Section 8, Eq. (247))
 
 All numbers the compiler handles are Gaussian dyadics (`GD`, `MGD`), and their exponents and
 widths are bounded by explicit public recursions.
@@ -17,7 +17,7 @@ widths are bounded by explicit public recursions.
 * **Actual blocks** (`blk_gd`): for every tree passing the compiler's tests and **every** leaf
   draw (accepted or rejected), the actual block at height `h` has exponent `eB h` and width
   `wB h`, where `eB (h + 1) = 2 EW + s (3 (eB h + j + 1) + 1) + 4` with `s = 2^{cb}` the number of
-  colours (the degree `3 s` of Eq. (246)); the exponent `eB` does not depend on the target.
+  colours (the degree `3 s` of Eq. (247)); the exponent `eB` does not depend on the target.
 * **The residual chain** (`inv_next`, `Algo/Bounds.lean`): aligned at a common exponent
   `Er ≥ eB (k + 1)`, every residual target `2 (A − B)` of an accepted description again has
   exponent `Er` and width `Er + 1`: the bit lengths do not grow along the `P` stages.
@@ -251,15 +251,15 @@ lemma rnd_gd {sh : Shape} (G : ℕ) {A : Mat sh 0} {e w : ℕ} (hA : MGD e w A)
     have : ((2 : ℂ) ^ G) = ((2 ^ G : ℝ) : ℂ) := by push_cast; ring
     rw [this, Complex.div_ofReal_im]; simp
 
-/-- The exponent of an actual block after one node (Eq. (246)). -/
+/-- The exponent of an actual block after one node (Eq. (247)). -/
 def eStep (l h e : ℕ) : ℕ := 2 * EW l + (2 ^ cbS l h * (3 * (e + (jcL l h + 1)) + 1) + 4)
 
-/-- The width of an actual block after one node (Eq. (246)). -/
+/-- The width of an actual block after one node (Eq. (247)). -/
 def wStep (l h e w : ℕ) : ℕ :=
   2 * EW l + (2 ^ cbS l h * (3 * max w (e + (jcL l h + 1)) +
     3 * Nat.clog 2 (2 * (shp l).dim (h + 1)) + 17) + 11) + 4 + 2 * Nat.clog 2 ((shp l).dim (h + 1))
 
-/-- **One node of the actual block** (Eq. (104)): `V† 𝒢(2 α [C]) W`. -/
+/-- **One node of the actual block** (Eq. (105)): `V† 𝒢(2 α [C]) W`. -/
 lemma blk_step_gd {l : ℕ} (hl : 4095 ≤ l) {h : ℕ} (hh : h < kk l + 1) (sd : SeedPair (walshFam l) h)
     {C : Cell (shp l) h → Mat (shp l) h} {e w : ℕ} (hC : ∀ c, MGD e w (C c)) :
     MGD (eStep l h e) (wStep l h e w) ((nodeT hl sd).Vᴴ *
@@ -298,7 +298,7 @@ lemma aS_le_one (l h : ℕ) : aS l h ≤ 1 := by
   refine this.trans ?_
   norm_num
 
-/-- **The actual blocks have the sizes `eB`, `wB` for every leaf draw** (Eq. (246)), for trees
+/-- **The actual blocks have the sizes `eB`, `wB` for every leaf draw** (Eq. (247)), for trees
 passing the operator envelopes; the exponent does not depend on the target. -/
 theorem blk_gd {l : ℕ} (hl : 4095 ≤ l) (Er : ℕ) : ∀ (h : ℕ), h ≤ kk l + 1 →
     ∀ (S : STree (walshFam l) h) (A : Mat (shp l) h),

@@ -485,7 +485,7 @@ noncomputable abbrev attemptLaw (D : Type) [Fintype D] [DecidableEq D]
 
 /-- **The certified root test with sampled basis words** (Section 8.1). For `|D| = q ≥ q₀`, every
 choice `τ` of the clip thresholds, all word tests `wt` (`Sec4.Sched.WordTests`: norm tests with
-gaps on the child targets, cf. Eqs. (241) and (242)), every finite set `K` of keys, every
+gaps on the child targets, cf. Eqs. (242) and (243)), every finite set `K` of keys, every
 contraction `X` and every decidable norm test `accM` with the gap `[7c/40, c/4]` on the root
 error `Y`:
 

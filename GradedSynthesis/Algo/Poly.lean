@@ -6,7 +6,7 @@ import GradedSynthesis.Algo.Bounds
 The public sizes of the layout are polynomial in `d = 2^l`: the dimensions, the splitting ratios,
 the number of nodes and leaves, the seeds, the colour bits and the grid exponent
 (`dim_le`, `R_le`, `nodes_le_aux`, `leaves_le_aux`, `gridExp_le`, `sum_cb_le`, ...). The size
-recursions of Eq. (246) multiply by at most `8 s_j` per level, and `∏_j 8 s_j ≤ d²`
+recursions of Eq. (247) multiply by at most `8 s_j` per level, and `∏_j 8 s_j ≤ d²`
 (`eB_le`, `U_le`): the bit lengths are polynomial in `d`. All charges are then bounded by powers
 of `Z = d⁵ (p + |M| + 2)` (`Pb`), and `d ≤ 2^{4095} N`.
 -/

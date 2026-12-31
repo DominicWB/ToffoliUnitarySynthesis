@@ -7,7 +7,7 @@ import GradedSynthesis.Algo.Cert
 
 At an internal node of height `h + 1` the compiler of Theorem 2.2 draws a seed pair and accepts
 it when every cell target `T_c = α⁻¹ (V A W†)_c` passes the operator envelope `‖T_c‖ ≤ a_h` and
-the Frobenius envelope `τ(T_c) ≤ τ_h` (`NodeOK`, Eqs. (99)–(100)). This file executes the test with
+the Frobenius envelope `τ(T_c) ≤ τ_h` (`NodeOK`, Eqs. (100)–(101)). This file executes the test with
 exact counted arithmetic from an explicit target: a Gaussian dyadic matrix `X` at the exponent
 `e` with `(toC e X)(ρ ·, ρ ·) = A`, `ρ = rkIx (shp l) (h + 1)` the ranking of the node index.
 
@@ -271,7 +271,7 @@ def cellTestC (l h E : ℕ) (T : DM ((shp l).dim h) ((shp l).dim h)) : Cnt Bool 
 lemma aS_nonneg (l h : ℕ) : 0 ≤ aS l h := by
   unfold aS; exact (Depth.aa_pos _ _).le
 
-/-- **The executed tests of a cell decide the envelopes (99)–(100)** of the represented cell
+/-- **The executed tests of a cell decide the envelopes (100)–(101)** of the represented cell
 target. -/
 theorem cellTestC_val (l h E : ℕ) (T : DM ((shp l).dim h) ((shp l).dim h)) :
     (cellTestC l h E T).val = decide (‖(toC E T).submatrix (rkIx (shp l) h) (rkIx (shp l) h)‖ ≤

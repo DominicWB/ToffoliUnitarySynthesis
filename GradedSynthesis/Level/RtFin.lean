@@ -10,21 +10,21 @@ field `Round.SelectWith` asks, for every label width `L` and every family `xs` o
 descriptions, for one elementary circuit on the wires
 `(Fin 2 ⊕ (Fin L ⊕ (D ⊕ Fin (concWork |D|)))) ⊕ Fin t` implementing the coherent selection with
 modes of the programs `finUnit F (xs y) = liftOp (eIface D hl) (decU hl (kk + 1) (xs y))`, with
-counted Toffolis, wires and operations (Eqs. (42)–(43)).
+counted Toffolis, wires and operations (Eqs. (43)–(44)).
 
 The external label of `L` bits is split into the row (the first `L_r = L − ⌊L/2⌋` bits) and the
 column (the last `L_c = ⌊L/2⌋` bits); the root call at the height `kk |D| + 1` then gives the
 selection (`RtSel.rootSel_spec`), relabelled to the interface's wires.
 
 * `ovT`, `ovW`, `ovO`: **the additive overheads of the root** (Toffolis: the decoders and their
-  inverses and the root preparation of Eq. (219); wires: the root registers; operations: the
-  indicator circuit twice and the root preparation, with the bound (227) of its linear map).
+  inverses and the root preparation of Eq. (220); wires: the root registers; operations: the
+  indicator circuit twice and the root preparation, with the bound (228) of its linear map).
 * `select_of_root`: one root call gives the selection for one family, with exact overheads.
 * `selectBounds_of_root`: root calls with bounds `T`, `W`, `O` on their Toffolis, wires and
   wires plus operations give selections with Toffolis `≤ T + ovT`, wires `≤ W + ovW` and
   temporaries plus operations `≤ 3 (O + ovO)` (legalisation triples the operations).
 * `selectWith_of_root`, `fixedAccuracy_of_root`: if these bounds are within `C_sel` times the
-  bounds of Eqs. (42)–(43), the selection field `SelectWith (finCore F hS) C_sel` holds, and with
+  bounds of Eqs. (43)–(44), the selection field `SelectWith (finCore F hS) C_sel` holds, and with
   `AbsSupply` Proposition 3.1 follows.
 * `select_of_levelOK`: the invariant of the recursion at the root height gives the selection
   (without counts).
@@ -101,7 +101,7 @@ noncomputable def ePW (D : Type) [Fintype D] [DecidableEq D] (hl : 4095 ≤ Fint
 /-! ### The overheads of the root -/
 
 /-- **The Toffolis added at the root**: the two decoders and their inverses
-(`2 (2^{L_r} − 1 + 2^{L_c} − 1)`) and the root preparation of Eq. (219)
+(`2 (2^{L_r} − 1 + 2^{L_c} − 1)`) and the root preparation of Eq. (220)
 (`2 (2^{L_r} w + 2^{L_c} w)`). -/
 def ovT (Lr Lc w : ℕ) : ℕ := 2 * ((2 ^ Lr - 1) + (2 ^ Lc - 1)) + 2 * (2 ^ Lr * w + 2 ^ Lc * w)
 
@@ -113,7 +113,7 @@ def ovW (Lr Lc w : ℕ) : ℕ := 2 ^ Lr * w + 2 ^ Lc * w + 1
 the indicator circuit twice (`2^{L_r + 1} − 1 + 2^{L_c + 1} − 1 + 2^{L_r}` gates each time) and the
 root preparation: `2w` Hadamards, the copies twice, `2 · 2^{L_c} w` Hadamards and the linear map
 with `a = 2^{L_r} w` inputs and `b = 2^{L_c} w` outputs, at most `9 (a b / log₂ (2 + b) + b)`
-gates (Eq. (227)). -/
+gates (Eq. (228)). -/
 noncomputable def ovO (Lr Lc w : ℕ) : ℝ :=
   (ovW Lr Lc w : ℝ) + 2 * (((2 ^ (Lr + 1) - 1) + (2 ^ (Lc + 1) - 1) + 2 ^ Lr : ℕ) : ℝ) +
     ((w + w + 2 * (2 ^ Lr * w + 2 ^ Lc * w) + 2 * (2 ^ Lc * w) : ℕ) : ℝ) +
@@ -254,7 +254,7 @@ theorem selectBounds_of_root (P : ∀ l, Plan l) (T W O : ℕ → ℕ → ℝ)
     exact hO'.trans h3
 
 /-- **The selection field of the finite core from root calls with bounds.** If the bounds of
-`selectBounds_of_root` with their overheads are within `C_sel` times the bounds of Eqs. (42)–(43)
+`selectBounds_of_root` with their overheads are within `C_sel` times the bounds of Eqs. (43)–(44)
 (`C d √m` Toffolis and wires, `C d² m / log₂ (2 + d m)` temporaries plus operations, `d = 2^{|D|}`,
 `m = 2^L`), then `SelectWith (finCore F hS) C_sel` holds. -/
 theorem selectWith_of_root (P : ∀ l, Plan l) (T W O : ℕ → ℕ → ℝ)

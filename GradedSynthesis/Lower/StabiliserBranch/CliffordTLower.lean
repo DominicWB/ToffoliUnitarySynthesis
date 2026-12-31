@@ -115,7 +115,7 @@ theorem description_count_cliffordT (hL : (2 : ℝ) ^ 21 ≤ (N : ℝ) ^ 2 * ell
   push_cast at h
   linarith
 
-/-- **The number of `T` gates** (Section 10.3, Eq. (305)) for `N² log₂ (1/ε) ≥ 2^100`:
+/-- **The number of `T` gates** (Section 10.3, Eq. (306)) for `N² log₂ (1/ε) ≥ 2^100`:
 `t_max ≥ N √(log₂ (1/ε)) / 2^13`. -/
 theorem t_main_term (hL : (2 : ℝ) ^ 100 ≤ (N : ℝ) ^ 2 * ell ε)
     (T : ℕ) (hT : ∀ U ∈ unitaryGroup (Fin N) ℂ, (F U).tcount ≤ T) :

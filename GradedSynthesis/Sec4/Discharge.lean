@@ -30,7 +30,7 @@ Field by field:
   module.
 * `leaf_contr`: the rounded leaf target is a contraction. Here `τ_b(A) ≤ 2λ_L` and
   `g ≤ βλ_L/√b` give `‖C‖ ≤ ‖A‖_F + 2bg ≤ 3√b λ_L ≤ 1`, directly. The description obtains it
-  from its leaf mass bound (the intervals fit, as in Eq. (135), so `C` is the clean block of a
+  from its leaf mass bound (the intervals fit, as in Eq. (136), so `C` is the clean block of a
   unitary); Lean proves that fit separately, for `c ≤ 10^{−5}` and `μ_L ≤ 2`
   (`Prog.tot_le_of_mass`, `Prog.leaf_mass`).
 * `g_le`, `early_sum`, `late_sum`: the identity `λ_H = (∏ς)√(z_H/z_h) λ_h` (from the steps of the

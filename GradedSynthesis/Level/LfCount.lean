@@ -4,13 +4,13 @@ import GradedSynthesis.Level.LfCall
 # Resources of a leaf-level call
 
 The circuit of a leaf-level call (`Plan.leafC`, `Level/LfCall.lean`) is the selected leaf call of
-Section 7.1: two XOR lookups of width `w = wd ah al K` (Eq. (186)), each consuming one phase state
-with the corrections of Eq. (160), and the leaf circuit between them. Every correction reads its
-correction word of `2w + 1` bits under the outer label (Eq. (221)).
+Section 7.1: two XOR lookups of width `w = wd ah al K` (Eq. (187)), each consuming one phase state
+with the corrections of Eq. (161), and the leaf circuit between them. Every correction reads its
+correction word of `2w + 1` bits under the outer label (Eq. (222)).
 
 * `Lf.corrLen`: the bound on the gates of one correction, uniform in the table: two reads, each
   of two rectangular linear maps with `a = 2^{L_r} 2^{L_i}` inputs and `b = 2^{L_c} (2w + 1)`
-  outputs (`⌈a / r⌉ · 3 b` gates each, `r = max 1 ⌊log₂ b⌋`, Eq. (227)) and `b` Toffoli gates,
+  outputs (`⌈a / r⌉ · 3 b` gates each, `r = max 1 ⌊log₂ b⌋`, Eq. (228)) and `b` Toffoli gates,
   and the `2w + 1` gates applying the word.
 * `Lf.counts_circ`: on every record, at most `2 (6w + 2 · 2^{L_c} (2w + 1))` Toffoli gates and
   `2 (18w + corrLen)` operations besides those of the leaf circuit.
@@ -33,7 +33,7 @@ namespace Lf
 open SelLeaf Colour
 open LeafCall (wd)
 
-/-- **The gates of one correction**, uniform in the table (Eq. (227)): two reads of a word of `n`
+/-- **The gates of one correction**, uniform in the table (Eq. (228)): two reads of a word of `n`
 bits under the outer label, each two linear maps of at most `⌈a / r⌉ · 3 b` gates and `b` Toffoli
 gates (`a = 2^{L_r} 2^{L_i}`, `b = 2^{L_c} n`, `r = max 1 ⌊log₂ b⌋`), and the `n` gates applying the
 word. -/

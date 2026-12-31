@@ -1,19 +1,19 @@
 import GradedSynthesis.Level.WGeom
 
 /-!
-# The total phase width consumed by all calls (Eqs. (207) and (211)–(213))
+# The total phase width consumed by all calls (Eqs. (208) and (212)–(214))
 
 With `E_0 = 1`, `E_{j+1} = 3 s_j E_j` (`EE`), the calls at depth `j ≤ k` consume `E_{j+1}` phase
 occurrences of width `w_j` (two per call at depth `k`, one lookup to load and one to erase the
 leaf string). The manuscript bounds these by the work scale `B_j = E_j z_j √s_j` (the `𝒲_j` of
-Eqs. (211)–(212)).
+Eqs. (212)–(213)).
 
 * `yy l j = B_j² = E_j² s_j z_j²`; `yy_succ`: `B_{j+1}² D_j² = 9 s_j s_{j+1} B_j²`.
 * `yy_succ_le`: `B_{j+1}² ≤ 9 · 2^{18} B_j²` (from `Depth.gap`), and `four_yy_succ_le`:
   `4 B_{j+1}² ≤ B_j²` once `u_j ≥ 1708` (`Depth.work_tail_int`), which holds for `j ≥ 7`
   (`uu_ge_of_seven`).
 * `EE_ww_sq_le`: `(E_{j+1} w_j)² ≤ 3 C_W1 B_j²` by the bit estimate `PP_le`.
-* `sum_EE_ww_le`: **Eq. (207)**, `Σ_{j ≤ k} E_{j+1} w_j ≤ C_W2 d` with
+* `sum_EE_ww_le`: **Eq. (208)**, `Σ_{j ≤ k} E_{j+1} w_j ≤ C_W2 d` with
   `C_W2 = ⌈6 C_W1 · 3072^7 · 2^{39}⌉`; `sum_occ_le`: the same for all `3 H_j E_j` occurrences of
   width `w_j` (`≤ 2 C_W2 d`); `sum_ww_le`: `Σ_{j ≤ k} w_j ≤ C_W2 d`.
 -/
@@ -24,7 +24,7 @@ open Finset Depth
 
 variable {l : ℕ}
 
-/-- `B_j² = E_j² s_j z_j²`, the square of the work scale `B_j = E_j z_j √s_j` (Eq. (212)). -/
+/-- `B_j² = E_j² s_j z_j²`, the square of the work scale `B_j = E_j z_j √s_j` (Eq. (213)). -/
 def yy (l j : ℕ) : ℕ := EE l j ^ 2 * 2 ^ fc l j * (2 ^ zexp l j) ^ 2
 
 /-- `B_{j+1}² D_j² = 9 s_j s_{j+1} B_j²` for `j < k`. -/
@@ -51,7 +51,7 @@ lemma yy_succ_le (hl : 4095 ≤ l) {j : ℕ} (hj : j < kk l) :
       _ = (9 * 2 ^ 18 * yy l j) * 2 ^ (2 * uu l j) := by ring
   exact Nat.le_of_mul_le_mul_right h4 (by positivity)
 
-/-- `4 B_{j+1}² ≤ B_j²` once `u_j ≥ 1708` (Eq. (213)). -/
+/-- `4 B_{j+1}² ≤ B_j²` once `u_j ≥ 1708` (Eq. (214)). -/
 lemma four_yy_succ_le (hl : 4095 ≤ l) {j : ℕ} (hj : j < kk l) (hu : 1708 ≤ uu l j) :
     4 * yy l (j + 1) ≤ yy l j := by
   have h1 := work_tail_int hu ((ratios hl).hi j hj)
@@ -87,7 +87,7 @@ lemma EE_ww_sq_le (hl : 4095 ≤ l) {j : ℕ} (hj : j ≤ kk l) :
 /-- The constant of the width sum: `C_W2 = ⌈6 C_W1 · 3072^7 · 2^{39}⌉`. -/
 noncomputable def CW2 : ℕ := ⌈(3 * (CW1 : ℝ)) * (2 * (2 * 1536) ^ 7 * 2 ^ 39)⌉₊
 
-/-- **Eq. (207)**: the phase widths consumed by all calls, `Σ_{j ≤ k} E_{j+1} w_j ≤ C_W2 d`. -/
+/-- **Eq. (208)**: the phase widths consumed by all calls, `Σ_{j ≤ k} E_{j+1} w_j ≤ C_W2 d`. -/
 theorem sum_EE_ww_le (hl : 4095 ≤ l) :
     ∑ j ∈ range (kk l + 1), EE l (j + 1) * ww l j ≤ CW2 * 2 ^ l := by
   set x : ℕ → ℝ := fun j => Real.sqrt (yy l j) with hx

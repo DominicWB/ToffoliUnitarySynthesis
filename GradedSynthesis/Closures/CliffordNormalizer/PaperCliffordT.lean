@@ -113,7 +113,7 @@ theorem width_main_paper_cliffordT {N : ℕ} (hN : 2 ≤ N) {ε : ℝ} (hε0 : 0
       (compile_approximates_iff _ (hF U hU).1 U ε).2 (hF U hU).2.2⟩)
     W T hW1 hW' (fun U hU => by rw [compile_tcount _ (hF U hU).1]; exact hT U hU)
 
-/-- This result holds under the hypotheses of `Graded.Lower.width_product_paper_cliffordT`. **Standalone pure-product lower bound (Eq. (318))** for dynamic Clifford+`T` programs
+/-- This result holds under the hypotheses of `Graded.Lower.width_product_paper_cliffordT`. **Standalone pure-product lower bound (Eq. (319))** for dynamic Clifford+`T` programs
 (no `Gb`): `1 / 2^30 * (N² * ℓ) ≤ Wb * Tb` with `peakWidth ≤ Wb`. -/
 theorem width_product_paper_cliffordT {N : ℕ} (hN : 2 ≤ N) {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1 / 2)
     (hL : (2 : ℝ) ^ 100 ≤ (N : ℝ) ^ 2 * ell ε)
@@ -162,7 +162,7 @@ def LowerStatementPaperModelCliffordT : Prop :=
       c * ((N : ℝ) ^ 2 * ell ε) ≤ Wb ^ 2 + Wb * Tb
 
 /-- **The lower bounds of Proposition 10.4 for Clifford+`T` circuits in the dynamic model (`PaperCircuit`, `peakWidth`)**,
-directly asserting the pure product `c * (N² * ℓ) ≤ Wb * Tb` (Eq. (318)). -/
+directly asserting the pure product `c * (N² * ℓ) ≤ Wb * Tb` (Eq. (319)). -/
 def LowerStatementPaperModelCliffordTProduct : Prop :=
   ∃ c L₀ : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N → ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 →
     L₀ ≤ (N : ℝ) ^ 2 * ell ε →

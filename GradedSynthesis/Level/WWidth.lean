@@ -1,22 +1,22 @@
 import GradedSynthesis.Level.WLevel
 
 /-!
-# The phase widths of every level and the bit estimate (Eqs. (186), (190) and Lemma 7.3)
+# The phase widths of every level and the bit estimate (Eqs. (187), (191) and Lemma 7.3)
 
 For `l ≥ 4095` the common phase width at depth `j ≤ k` is `ww l j = w_j`: the lookup width
-`w_k` of Eq. (186) at the last internal level and `w_j = R_j w_{j+1}` for `j < k` (Eq. (190)), so
+`w_k` of Eq. (187) at the last internal level and `w_j = R_j w_{j+1}` for `j < k` (Eq. (191)), so
 `w_j = w_k ∏_{j ≤ i < k} R_i`. The root has width `wroot l = R_root w_0`.
 
 A program at depth `j` exposes `3 H_j` phase occurrences of width `w_j` to its parent;
-`PP l j = 3 H_j w_j²` is their number of coefficients (`A_j^bits`, the count of Eq. (198)).
+`PP l j = 3 H_j w_j²` is their number of coefficients (`A_j^bits`, the count of Eq. (199)).
 
-* `PP_kk`: `A_k^bits = 6 s_k w_k² ≤ 12 s_k M_k K = 252 z_k²` (Eq. (199)).
-* `PP_rec`: **Eq. (200)** in integer form, `u_j q_j A_j ≤ (u_j + C_side)(q_j + 2) D_j² A_{j+1}` for
+* `PP_kk`: `A_k^bits = 6 s_k w_k² ≤ 12 s_k M_k K = 252 z_k²` (Eq. (200)).
+* `PP_rec`: **Eq. (201)** in integer form, `u_j q_j A_j ≤ (u_j + C_side)(q_j + 2) D_j² A_{j+1}` for
   `j < k`, i.e. `A_j ≤ (1 + C_side/u_j)(1 + 2/q_j) D_j² A_{j+1}`: the factor three of the calls
   cancels the factor three of the triples.
 * `sum_inv_uu_le`: `Σ_{j ≤ i < k} 1/u_i ≤ 19/324`, since `u_i ≥ 36 (1.9)^i`.
 * `PP_le`: **the bit estimate** `A_j^bits ≤ C_W1 z_j²` at every depth `j ≤ k` (the conclusion
-  drawn from Eq. (200), as in Eq. (203)), with the explicit constant
+  drawn from Eq. (201), as in Eq. (204)), with the explicit constant
   `C_W1 = ⌈252 exp ((C_side + 2) · 19/324)⌉`; `three_s_w_sq_le` is the form
   `3 s_j w_j² ≤ C_W1 z_j²` used in Section 7.4.
 * `wroot_le`: the root width is `O(d)`: `w_root ≤ 3 · 2^{77} C_W1 d`.
@@ -31,7 +31,7 @@ variable {l : ℕ}
 /-! ### Widths -/
 
 /-- **The common phase width at depth `j ≤ k`**: `w_j = w_k ∏_{j ≤ i < k} R_i`, i.e. `w_k` of
-Eq. (186) and `w_j = R_j w_{j+1}` for `j < k`. -/
+Eq. (187) and `w_j = R_j w_{j+1}` for `j < k`. -/
 noncomputable def ww (l j : ℕ) : ℕ := wk l * ∏ i ∈ Ico j (kk l), RR l i
 
 /-- **The root width** `w_root = R_root w_0`. -/
@@ -65,7 +65,7 @@ noncomputable def PP (l j : ℕ) : ℕ := 3 * HH l j * ww l j ^ 2
 lemma zexp_kk_eq (hl : 4095 ≤ l) : zexp l (kk l) = uu l (kk l) + bexp l := by
   rw [zexp_succ hl le_rfl, zexp_leaf]
 
-/-- **The last internal level (Eq. (199))**: `A_k^bits = 6 s_k w_k² ≤ 252 z_k²`. -/
+/-- **The last internal level (Eq. (200))**: `A_k^bits = 6 s_k w_k² ≤ 252 z_k²`. -/
 theorem PP_kk (hl : 4095 ≤ l) : PP l (kk l) ≤ 252 * (2 ^ zexp l (kk l)) ^ 2 := by
   have hw := wk_sq_le hl
   have h1 := fc_add_ae hl (le_refl (kk l))
@@ -80,7 +80,7 @@ theorem PP_kk (hl : 4095 ≤ l) : PP l (kk l) ≤ 252 * (2 ^ zexp l (kk l)) ^ 2 
     _ ≤ 6 * 2 ^ fc l (kk l) * (2 * 2 ^ ae l (kk l) * Round.KL l) := Nat.mul_le_mul_left _ hw
     _ = 12 * (2 ^ fc l (kk l) * 2 ^ ae l (kk l)) * Round.KL l := by ring
 
-/-- **Eq. (200)**: `u_j q_j A_j ≤ (u_j + C_side)(q_j + 2) D_j² A_{j+1}` for `j < k`. -/
+/-- **Eq. (201)**: `u_j q_j A_j ≤ (u_j + C_side)(q_j + 2) D_j² A_{j+1}` for `j < k`. -/
 theorem PP_rec (hl : 4095 ≤ l) {j : ℕ} (hj : j < kk l) :
     uu l j * qq l j * PP l j ≤
       (uu l j + Cside) * (qq l j + 2) * 2 ^ (2 * uu l j) * PP l (j + 1) := by
@@ -219,7 +219,7 @@ lemma one_le_CW1 : 1 ≤ CW1 := by
     linarith)
 
 /-- **The bit estimate (Lemma 7.3)**: at every depth `j ≤ k`, the coefficients exposed by one
-program satisfy `A_j^bits = 3 H_j w_j² ≤ C_W1 z_j²`; the extra factors of Eq. (201) have a
+program satisfy `A_j^bits = 3 H_j w_j² ≤ C_W1 z_j²`; the extra factors of Eq. (202) have a
 bounded product. -/
 theorem PP_le (hl : 4095 ≤ l) {j : ℕ} (hj : j ≤ kk l) : PP l j ≤ CW1 * (2 ^ zexp l j) ^ 2 := by
   have h := PP_le_exp hl (kk l - j) (by omega)

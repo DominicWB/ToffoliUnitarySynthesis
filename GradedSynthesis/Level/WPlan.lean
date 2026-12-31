@@ -13,7 +13,7 @@ height `h + 1 ≤ k + 1` sits at depth `k - h`; the root has height `k + 1` and 
 * `supOfData`: a packed supply from the public data `LevelData` of a level: the group bits read
   as one of `2^g` groups, the entry bits as an entry of a square of side `q` with `q² = 2^e`.
 * `plan l` (`plan_eq`: it is `planSched l hl` for `l ≥ 4095`): the leaf address split
-  `a_k = ahi + alo` of Eq. (186) (`plan_ah`, `plan_al`); top height `k` (`plan_top`); below the
+  `a_k = ahi + alo` of Eq. (187) (`plan_ah`, `plan_al`); top height `k` (`plan_top`); below the
   top height the inner label of the invocation at height `h + 1` is the compact address within
   its caller at depth `j = k - h - 1`: `g_j` group bits and `e_j` entry bits, `M = 2^{g_j}`
   groups, squares of side `q_j`, and the bank and router of `lev l j` (`plan_M`, `plan_q`,
@@ -22,12 +22,12 @@ height `h + 1 ≤ k + 1` sits at depth `k - h`; the root has height `k + 1` and 
   `plan_Rb_top`, `plan_rtk_top`).
 * `plan_Lin_zero`, `plan_Lin_succ`, `plan_Lin`, `plan_Lin_top`: the inner labels have `a_k`,
   `a_{k-h-1}` and `0` bits.
-* `plan_wid_zero`, `plan_wid`, `plan_wid_top`: the widths are `w_k`, `w_{k-h}` (Eq. (190)) and
+* `plan_wid_zero`, `plan_wid`, `plan_wid_top`: the widths are `w_k`, `w_{k-h}` (Eq. (191)) and
   `w_root`.
 * The estimates in height form: `plan_bits_le` (`3 H w² ≤ C_W1 z²`) and
-  `plan_three_s_w_sq_le`; `plan_wid_zero_sq_le` (Eq. (186)); `plan_wid_top_le` and
+  `plan_three_s_w_sq_le`; `plan_wid_zero_sq_le` (Eq. (187)); `plan_wid_top_le` and
   `plan_wid_le_d` (`w ≤ C_root d`); `plan_sum_wid_le`, `plan_sum_EE_wid_le` and
-  `plan_sum_occ_le` (Eq. (207)); `plan_rt_le`, `plan_rt_top_le` and `plan_rt_top_le_d`
+  `plan_sum_occ_le` (Eq. (208)); `plan_rt_le`, `plan_rt_top_le` and `plan_rt_top_le_d`
   (routers); `plan_sum_decoders_le` (decoders and routers of all calls).
 -/
 
@@ -138,7 +138,7 @@ lemma plan_node_card {l : ℕ} (hl : 4095 ≤ l) {h : ℕ} (hh : h < kk l) :
   omega
 
 /-- **The public data of the recursion for the schedule** (`l ≥ 4095`): the leaf address split
-`a_k = ahi + alo` of Eq. (186), top height `k`, the inner label of the invocation at height
+`a_k = ahi + alo` of Eq. (187), top height `k`, the inner label of the invocation at height
 `h + 1 ≤ k` read as the compact address of its caller (group and entry bits `g_{k-h-1}`,
 `e_{k-h-1}`, placed on the address wires by `eAd`), and the supplies `planSp`. -/
 noncomputable def planSched (l : ℕ) (hl : 4095 ≤ l) : Plan l where
@@ -337,12 +337,12 @@ lemma plan_M' {h j : ℕ} (hj : j + h + 1 = kk l) : ((plan l).sp h).M = 2 ^ ge l
 omit hl in
 lemma plan_wid_succ (h : ℕ) : (plan l).wid (h + 1) = ((plan l).sp h).Rb * (plan l).wid h := rfl
 
-/-- The leaf width is the lookup width `w_k` of Eq. (186). -/
+/-- The leaf width is the lookup width `w_k` of Eq. (187). -/
 lemma plan_wid_zero : (plan l).wid 0 = wk l := by
   rw [plan_eq hl]
   rfl
 
-/-- **The widths of the plan are those of the schedule** (Eq. (190)): `wid h = w_{k-h}` for
+/-- **The widths of the plan are those of the schedule** (Eq. (191)): `wid h = w_{k-h}` for
 `h ≤ k`. -/
 lemma plan_wid : ∀ {h : ℕ}, h ≤ kk l → (plan l).wid h = ww l (kk l - h)
   | 0, _ => by rw [plan_wid_zero hl, Nat.sub_zero, ww_kk]
@@ -389,7 +389,7 @@ theorem plan_three_s_w_sq_le {h : ℕ} (hh : h ≤ kk l) :
   rw [plan_wid hl hh]
   exact three_s_w_sq_le hl (Nat.sub_le _ _)
 
-/-- **The lookup width (Eq. (186))**: `w_k² ≤ 2 M_k K`. -/
+/-- **The lookup width (Eq. (187))**: `w_k² ≤ 2 M_k K`. -/
 theorem plan_wid_zero_sq_le : (plan l).wid 0 ^ 2 ≤ 2 * 2 ^ ae l (kk l) * KL l := by
   rw [plan_wid_zero hl]
   exact wk_sq_le hl
@@ -413,7 +413,7 @@ theorem plan_sum_wid_le : ∑ h ∈ range (kk l + 1), (plan l).wid h ≤ CW2 * 2
     _ = ∑ j ∈ range (kk l + 1), ww l j := sum_range_reflect (fun j => ww l j) (kk l + 1)
     _ ≤ CW2 * 2 ^ l := sum_ww_le hl
 
-/-- **Eq. (207) in height form**: the phase widths consumed by all calls below the root,
+/-- **Eq. (208) in height form**: the phase widths consumed by all calls below the root,
 `Σ_{h ≤ k} E_{k-h+1} wid h ≤ C_W2 d`. -/
 theorem plan_sum_EE_wid_le :
     ∑ h ∈ range (kk l + 1), EE l (kk l - h + 1) * (plan l).wid h ≤ CW2 * 2 ^ l := by

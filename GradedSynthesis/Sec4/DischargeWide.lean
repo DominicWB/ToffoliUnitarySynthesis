@@ -6,7 +6,7 @@ import GradedSynthesis.Sec4.Discharge
 The description of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md),
 in its discussion of the child targets and their envelopes, reserves room for every candidate `A'`
 within `4δ_j` of an admissible target `A` and states the two public bounds for the child targets
-`T_{ik} = (V A' W†)_{ik}/ς_j` (as in Eq. (94) of the paper) of every such candidate: if
+`T_{ik} = (V A' W†)_{ik}/ς_j` (as in Eq. (95) of the paper) of every such candidate: if
 `4δ_j ≤ a_j` then `‖T_{ik}‖ ≤ 4 C a_j/σ_j ≤ a_{j+1}`, and `τ(T_{ik}) ≤ μ_{j+1} λ_{j+1}` with
 `μ_{j+1} = (1 + 1/n)(μ_j + 4t_j)`. `Sec4/Discharge.lean` proves these bounds on the narrower range
 `2δ_j` (`child_bounds_of_flat`, `pairOK_of_flat`, `wordsOK_wc0`); this file states them on the

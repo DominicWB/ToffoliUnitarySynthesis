@@ -1284,7 +1284,7 @@ lemma polyWalsh_cells_of_tests {u β : ℕ} (hq : u + β ≠ 0) {t n : ℕ} (hn 
           conv_lhs => rw [← hDD]
           field_simp
 
-/-- Under the hypotheses of `Graded.CompilerMath.polyWalshUB_cells_prob`, two independent seeds pass the Lemma 5.2 tests of Eqs. (91)–(92),
+/-- Under the hypotheses of `Graded.CompilerMath.polyWalshUB_cells_prob`, two independent seeds pass the Lemma 5.2 tests of Eqs. (92)–(93),
 jointly over all cells, with probability at least `1/2`. -/
 theorem polyWalshUB_cells_prob {u β : ℕ} (hq : u + β ≠ 0) {n : ℕ} (hn : 20 ≤ n)
     (hz : (4 * ((2 * n : ℕ) : ℝ) ^ 2) ^ 8 ≤ (2 : ℝ) ^ (u + β))

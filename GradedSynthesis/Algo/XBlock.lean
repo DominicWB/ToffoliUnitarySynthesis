@@ -2,9 +2,9 @@ import GradedSynthesis.Algo.XGmap
 import GradedSynthesis.Algo.Sizes
 
 /-!
-# The actual block of Eq. (104) executed (Sections 5.2 and 8)
+# The actual block of Eq. (105) executed (Sections 5.2 and 8)
 
-The actual block of a node at height `h + 1` (Eq. (104), `Round.blk`) is `V† 𝒢(2α [C_c]) W`, where
+The actual block of a node at height `h + 1` (Eq. (105), `Round.blk`) is `V† 𝒢(2α [C_c]) W`, where
 `[C_c]` is the array of the actual blocks of the cells (`Sec5.asm`). Here it is computed on explicit
 Gaussian dyadic numerators in the counted monad (`Algo/XRep.lean`, `Algo/XGmap.lean`).
 
@@ -21,7 +21,7 @@ Gaussian dyadic numerators in the counted monad (`Algo/XRep.lean`, `Algo/XGmap.l
   `encBL`/`grpB`). `nodeColC` tabulates them from `⌊r / n⌋` (`colRep_nodeColC`). **`blkNodeC`**,
   **`repX_blkNodeC`**: the actual block of a node of the layout whose colouring reads the group
   bits. `eNode_EW`: with the bases at the exponent `EW` of the basis words, one node is `eStep` of
-  Eq. (246).
+  Eq. (247).
 * **The recursion** over explicit trees `XTr` (leaf blocks given, the bases of every node):
   `blkGC` (generic) and `blkC` (layout) compute the cells' blocks in a counted loop and then the
   node. **`repX_blkGC`**, **`repX_blkC`** (under the representation and colouring hypotheses of the cited declarations): the counted block of every
@@ -215,7 +215,7 @@ bases at the exponents `eV`, `eW`, the children's blocks at `e_c`, `s = 2^{hc}` 
 `2α = 2^{-(j+1)}`. -/
 def eNode (eV eW hc j ec : ℕ) : ℕ := eV + eG hc (ec + (j + 1)) + eW
 
-/-- **The counted actual block of a node** (Eq. (104)), `V† 𝒢(2α [C_c]) W`, from the numerators of
+/-- **The counted actual block of a node** (Eq. (105)), `V† 𝒢(2α [C_c]) W`, from the numerators of
 the bases, of the children's actual blocks (all at the exponent `ec`) and the colouring table
 `gt`, for `2α = 2^{-(j+1)}`: the assembly, then `𝒢` of the assembly read at the exponent
 `ec + j + 1` (the scaling by `2α` moves no data), then two products. -/
@@ -235,7 +235,7 @@ lemma two_smul_al_smul {j : ℕ} {a : ℝ} (ha : a = (1 / 2) ^ (j + 2)) {ι : Ty
   rw [pow_succ (1 / 2 : ℂ) (j + 1), one_div, inv_pow]
   field_simp
 
-/-- **The actual block of a node is represented by the counted node** (Eq. (104)): for the bases
+/-- **The actual block of a node is represented by the counted node** (Eq. (105)): for the bases
 `V`, `W` represented at `eV`, `eW`, the children's actual blocks at `ec`, the colouring read from
 the table `gt` and `α = 2^{-(j+2)}`, at the exponent `eNode eV eW (cb h) j ec`. -/
 theorem repX_nodeC {g : ℝ} {al : ℕ → ℝ} {h ec j eV eW : ℕ} (hal : al h = (1 / 2) ^ (j + 2))
@@ -342,7 +342,7 @@ theorem repX_blkNodeC {l : ℕ} (hl : 4095 ≤ l) {g : ℝ} {h ec eV eW : ℕ}
   exact this
 
 /-- With the bases at the exponent `EW` of the basis words, one node raises the exponent as
-`eStep` of Eq. (246) (`Algo/Sizes.lean`). -/
+`eStep` of Eq. (247) (`Algo/Sizes.lean`). -/
 lemma eNode_EW (l h e : ℕ) :
     eNode (EW l) (EW l) (Round.cbS l h) (Round.jcL l h) e = eStep l h e := by
   unfold eNode eG eF eStep
@@ -371,7 +371,7 @@ def eBX (cb : ℕ → ℕ) (eL : ℕ) (eV eW j : ℕ → ℕ) : ℕ → ℕ
   | 0 => eL
   | h + 1 => eNode (eV h) (eW h) (cb h) (j h) (eBX cb eL eV eW j h)
 
-/-- **The counted actual blocks of a subtree** (Eq. (104)), bottom-up: the leaf blocks are given; at
+/-- **The counted actual blocks of a subtree** (Eq. (105)), bottom-up: the leaf blocks are given; at
 an internal node the actual blocks of all cells (a counted loop over the cells), the colouring
 table `gtC h`, then the node (`nodeC`). -/
 def blkGC (eL : ℕ) (eV eW j : ℕ → ℕ)
@@ -462,7 +462,7 @@ lemma trRep_of_L {l : ℕ} (hl : 4095 ≤ l) {g : ℝ} {eL : ℕ} {eV eW : ℕ �
 
 /-- **The actual blocks of the layout are represented by the counted recursion**: for a tree whose
 colourings read the group bits (`ColOK`) and explicit data representing its leaf blocks and
-bases, the counted block of every subtree is the actual block of Eq. (104) at the exponent
+bases, the counted block of every subtree is the actual block of Eq. (105) at the exponent
 `eBX (cbS l) eL eV eW (jcL l) h`. -/
 theorem repX_blkC {l : ℕ} (hl : 4095 ≤ l) {g : ℝ} {eL : ℕ} {eV eW : ℕ → ℕ} (h : ℕ)
     (T : XTr (shp l) h) (B : Bases (shp l) (cbS l) h) (A : Mat (shp l) h) (ω : Om (shp l) h)
@@ -470,7 +470,7 @@ theorem repX_blkC {l : ℕ} (hl : 4095 ≤ l) {g : ℝ} {eL : ℕ} {eV eW : ℕ 
     RepX (eBX (cbS l) eL eV eW (jcL l) h) (blkC l eL eV eW h T).val (blk g (alS l) h B A ω) :=
   repX_blkGC (fun k => alS_eq hl k) h T B A ω (trRep_of_L hl h T B A ω hcol hT)
 
-/-- **The exponents are those of Eq. (246)**: with the leaf blocks at the grid exponent and the
+/-- **The exponents are those of Eq. (247)**: with the leaf blocks at the grid exponent and the
 bases at the exponent `EW` of the basis words, the executed block at height `h` is at the exponent
 `eB l h` of `Algo/Sizes.lean`. -/
 theorem eBX_eq_eB (l : ℕ) : ∀ h, eBX (cbS l) (gridExp l) (fun _ => EW l) (fun _ => EW l) (jcL l) h =
@@ -480,7 +480,7 @@ theorem eBX_eq_eB (l : ℕ) : ∀ h, eBX (cbS l) (gridExp l) (fun _ => EW l) (fu
     rw [eBX, eBX_eq_eB l h, eNode_EW]
     rfl
 
-/-- **The executed blocks at the exponents of Eq. (246)**: for `l ≥ 4095` with `ColOK` and `TrRepL`, the leaf blocks at the grid exponent
+/-- **The executed blocks at the exponents of Eq. (247)**: for `l ≥ 4095` with `ColOK` and `TrRepL`, the leaf blocks at the grid exponent
 and the bases at the exponent `EW` give the counted block of every subtree as the actual block at the
 exponent `eB l h`. -/
 theorem repX_blkC_eB {l : ℕ} (hl : 4095 ≤ l) {g : ℝ} (h : ℕ) (T : XTr (shp l) h)

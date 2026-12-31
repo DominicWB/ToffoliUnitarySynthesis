@@ -192,7 +192,7 @@ def tgC₀ : IW P h Lr Lc Li Scc := CallW.ro (RoC.tw (Fin.last _))
 def wdI (ck : Bits (Fin Lc) × Fin ((P.sp h).Rb * P.wid h + (P.sp h).Rb * P.wid h + 1)) :
     IW P h Lr Lc Li Scc := CallW.ro (RoC.wd ck)
 
-/-- **The correction of the consumed phase state** (Eq. (160)): the correction word of the outcome
+/-- **The correction of the consumed phase state** (Eq. (161)): the correction word of the outcome
 read from the table of the outer label through the indicators of the read-only region. -/
 noncomputable def corrI (desc : P.DescF (F := F) (h + 1) Lr Lc Li) :
     Bits (Fin ((P.sp h).Rb * P.wid h + (P.sp h).Rb * P.wid h)) → List (Gate (IW P h Lr Lc Li Scc)) :=

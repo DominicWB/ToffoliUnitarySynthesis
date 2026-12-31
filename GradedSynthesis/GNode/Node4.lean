@@ -3,7 +3,7 @@ import GradedSynthesis.GNode.Core
 import GradedSynthesis.Prog.Node4
 
 /-!
-# The four-scale node in mode `(a, e)`, as one circuit (Section 4.4, Eq. (68))
+# The four-scale node in mode `(a, e)`, as one circuit (Section 4.4, Eq. (69))
 
 * `Node.LCons.unlabel`: label wires of a consumer become persistent wires; the operator becomes
   the selection over their values (the resources must not depend on them).

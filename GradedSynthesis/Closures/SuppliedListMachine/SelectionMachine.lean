@@ -14,7 +14,7 @@ deterministic program and one deterministic evaluator on the bit machine of Theo
 * `selection_machine`: for any number `k` of control qubits, with time polynomial in
   `d + m + 2 ^ k` and a factor `2 ^ k` in the size of the circuit;
 * `selection_machine_constant_control`: for a control register of constant size, as in the paper,
-  with time polynomial in `d + m` and the bounds of Eqs. (42) and (43).
+  with time polynomial in `d + m` and the bounds of Eqs. (43) and (44).
 -/
 
 open Matrix
@@ -27,7 +27,7 @@ namespace Graded.Paper.SuppliedListMachine
 
 open Precision Precision.Bin CompileV3 BitWhile HighPrecisionMachine Algo.X
 
-/-- **The registers on which the selection of Eq. (40) acts**: `k` control qubits, `⌈log m⌉` qubits
+/-- **The registers on which the selection of Eq. (41) acts**: `k` control qubits, `⌈log m⌉` qubits
 for the index of the program, `q` data qubits and the persistent work of the common layout. -/
 abbrev Registers (q m k : ℕ) : Type :=
   Fin k ⊕ (Fin (Nat.clog 2 m) ⊕ (Fin q ⊕ Fin (Round.concWork q)))
@@ -71,7 +71,7 @@ structure Numbering {q m k T : ℕ} (c : ℕ)
 /-- **The guarantees for a given list of programs.** The program `a` compiles the list `xs` with the
 modes `μ`, and the evaluator `e` computes the corrections during execution. The circuit has `T`
 temporary qubits, `num` gives the numbers of its wires, `c` is the number of the first control
-qubit, `R` bounds the running times and `C` is the constant in Eqs. (42) and (43). -/
+qubit, `R` bounds the running times and `C` is the constant in Eqs. (43) and (44). -/
 structure Compiles (a e : DetProg) {q m k T : ℕ} (c : ℕ)
     (num : Registers q m k ⊕ Fin T → Fin (Fintype.card (Registers q m k ⊕ Fin T)))
     (R : ℕ) (C : ℝ) (xs : Fin m → Program q) (μ : Fin m → Bits (Fin k) → Bits (Fin 2))
@@ -87,15 +87,15 @@ structure Compiles (a e : DetProg) {q m k T : ℕ} (c : ℕ)
   blocks : ∀ j, (B j).toOpFin q = progBlock (finUnitC (xs j))
   /-- The circuit consists of elementary gates. -/
   elementary : D.circ.Elem
-  /-- The circuit implements the selection of Eq. (40) for arbitrary inputs and every measurement
+  /-- The circuit implements the selection of Eq. (41) for arbitrary inputs and every measurement
   record, with all temporary qubits returned to `|0⟩`. -/
   selects : Implements D.circ (cleanEmb (Registers q m k) (Fin T))
     (binSel (fun j => finUnitC (xs j)) μ)
-  /-- Eq. (42) for the number of Toffoli gates. -/
+  /-- Eq. (43) for the number of Toffoli gates. -/
   toffoli : (D.circ.tofCount : ℝ) ≤ C * (2 ^ q * Real.sqrt m)
-  /-- Eq. (42) for the number of qubits. -/
+  /-- Eq. (43) for the number of qubits. -/
   qubits : (Fintype.card (Registers q m k ⊕ Fin T) : ℝ) ≤ C * (2 ^ q * Real.sqrt m)
-  /-- Eq. (43) for the number of elementary operations, even together with the number of qubits. -/
+  /-- Eq. (44) for the number of elementary operations, even together with the number of qubits. -/
   operations : (D.circ.opCount : ℝ) + Fintype.card (Registers q m k ⊕ Fin T) ≤
     C * (((2 : ℝ) ^ q) ^ 2 * m / Real.logb 2 (2 + 2 ^ q * m))
   /-- The description that the program writes is one of the same circuit. -/
@@ -285,7 +285,7 @@ deterministic program `a`, one deterministic evaluator `e`, an exponent `κ` and
 the following property. For every dimension `d = 2 ^ q` with `q ≥ 4095`, every `m ≥ 1`, every number
 `k` of control qubits, every list of `m` programs of the family of Proposition 3.1, with
 repetitions allowed, and every table of modes, `a` computes the exact clean blocks and writes the
-description of a circuit for the selection of Eq. (40), and `e` computes all corrections for every
+description of a circuit for the selection of Eq. (41), and `e` computes all corrections for every
 measurement record. Both take time polynomial in `d + m + 2 ^ k`. The layout of the circuit, that is
 the number `T` of temporary qubits and the numbers `num` of the wires, depends only on `q`, `m` and
 `k`, and `Numbering` gives the numbers of all registers. The program also writes the number
@@ -325,8 +325,8 @@ There are one deterministic program `a` and one deterministic evaluator `e` with
 property for a control register of constant size, that is with at most `K` qubits. For every
 dimension `d = 2 ^ q` with `q ≥ 4095`, every `m ≥ 1`, every list of `m` programs of the family of
 Proposition 3.1 and every table of modes, `a` computes the exact clean blocks and writes the
-description of a circuit for the selection of Eq. (40), and `e` computes all corrections for every
-measurement record. Both take time polynomial in `d + m`. The circuit satisfies Eqs. (42) and (43):
+description of a circuit for the selection of Eq. (41), and `e` computes all corrections for every
+measurement record. Both take time polynomial in `d + m`. The circuit satisfies Eqs. (43) and (44):
 it has at most `C d √m` Toffoli gates and qubits, and at most `C d ^ 2 m / log (2 + d m)` elementary
 operations. `Numbering` gives the numbers of all its registers, and the program writes the number
 `ctl q m` of the first control qubit.

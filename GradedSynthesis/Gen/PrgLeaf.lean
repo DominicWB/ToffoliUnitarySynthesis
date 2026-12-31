@@ -5,8 +5,8 @@ import GradedSynthesis.Gen.PrgLeafRule
 
 The leaf-level call `Level.Plan.leafC desc` is the selected leaf call of Section 7.1 placed on the
 canonical wires of a call (`Lf.circ`, `Lf.circ_eq`): the gates of the first lookup, the
-consumption of the first phase state with the corrections `Lf.corr D false` (Eq. (160) with the
-reads of Eq. (221)), the gates after it, the interpreter of the leaf code and the gates of the
+consumption of the first phase state with the corrections `Lf.corr D false` (Eq. (161) with the
+reads of Eq. (222)), the gates after it, the interpreter of the leaf code and the gates of the
 second lookup, the consumption of the second phase state with `Lf.corr D true`, and the gates
 after it (`SelLeaf.call_eq`). This file generates its compact description (`Gen.Prg CRule ℕ`):
 

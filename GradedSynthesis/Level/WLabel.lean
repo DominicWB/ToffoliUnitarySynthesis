@@ -1,11 +1,11 @@
 import GradedSynthesis.Level.WWork
 
 /-!
-# Indicators, time slots, decoders and routers (Eqs. (208)–(210) and Section 7.4)
+# Indicators, time slots, decoders and routers (Eqs. (209)–(211) and Section 7.4)
 
 For `l ≥ 4095` (`d = 2^l`, `n = l + 1`, `L = ⌊(49/100) l⌋`):
 
-* **Indicators (Eq. (209))**: an invocation at depth `j` retains `I_j = Σ_{i<j} (a_i + 1)` label
+* **Indicators (Eq. (210))**: an invocation at depth `j` retains `I_j = Σ_{i<j} (a_i + 1)` label
   bits, so it forms at most `2^{I_j}` indicators. `EE_two_pow_II_le`: `E_j 2^{I_j} ≤ n³ 4^L` for
   `j ≤ k`, since `E_j 2^{I_j} = 6^j (d/z_j)²` and `z_j ≥ z_k = d/2^L`. `sum_labels_le`:
   `Σ_{1 ≤ j ≤ k} E_j 2^{I_j} ≤ n⁴ 4^L`; `sum_labels_le_rpow`: `≤ n⁴ d^{98/100}`;
@@ -26,7 +26,7 @@ open Finset Depth
 
 variable {l : ℕ}
 
-/-! ### Indicators (Eq. (209)) -/
+/-! ### Indicators (Eq. (210)) -/
 
 /-- `Σ_{i<j} u_i ≤ L` for `j ≤ k`: the splits above the last internal level. -/
 lemma sum_uu_le_LL (hl : 4095 ≤ l) {j : ℕ} (hj : j ≤ kk l) : ∑ i ∈ range j, uu l i ≤ LL l := by
@@ -56,7 +56,7 @@ lemma kk_le (l : ℕ) : kk l ≤ l + 1 := by
   have h2 : kk l < 2 ^ kk l := Nat.lt_two_pow_self
   omega
 
-/-- **Eq. (209)**: the indicators of all intervals, `Σ_{1 ≤ j ≤ k} E_j 2^{I_j} ≤ n⁴ 4^L`. -/
+/-- **Eq. (210)**: the indicators of all intervals, `Σ_{1 ≤ j ≤ k} E_j 2^{I_j} ≤ n⁴ 4^L`. -/
 theorem sum_labels_le (hl : 4095 ≤ l) :
     ∑ j ∈ Icc 1 (kk l), EE l j * 2 ^ II l j ≤ (l + 1) ^ 4 * 4 ^ LL l := by
   have h := sum_le_card_nsmul (Icc 1 (kk l)) (fun j => EE l j * 2 ^ II l j)
@@ -67,7 +67,7 @@ theorem sum_labels_le (hl : 4095 ≤ l) :
     _ ≤ (l + 1) * ((l + 1) ^ 3 * 4 ^ LL l) := Nat.mul_le_mul_right _ (by omega)
     _ = (l + 1) ^ 4 * 4 ^ LL l := by ring
 
-/-- **Eq. (209), with `d^{98/100}`**: `Σ_{1 ≤ j ≤ k} E_j 2^{I_j} ≤ n⁴ d^{98/100}`. -/
+/-- **Eq. (210), with `d^{98/100}`**: `Σ_{1 ≤ j ≤ k} E_j 2^{I_j} ≤ n⁴ d^{98/100}`. -/
 theorem sum_labels_le_rpow (hl : 4095 ≤ l) :
     ((∑ j ∈ Icc 1 (kk l), EE l j * 2 ^ II l j : ℕ) : ℝ) ≤
       ((l : ℝ) + 1) ^ 4 * ((2 : ℝ) ^ l) ^ ((98 : ℝ) / 100) := by
@@ -100,7 +100,7 @@ theorem two_pow_II_le_rpow (hl : 4095 ≤ l) {j : ℕ} (hj : j ≤ kk l) :
         gcongr
         exact four_pow_LL_le_rpow l
 
-/-- **Eq. (209), corollary**: `Σ_{1 ≤ j ≤ k} E_j 2^{I_j} ≤ d`. -/
+/-- **Eq. (210), corollary**: `Σ_{1 ≤ j ≤ k} E_j 2^{I_j} ≤ d`. -/
 theorem sum_labels_le_d (hl : 4095 ≤ l) : ∑ j ∈ Icc 1 (kk l), EE l j * 2 ^ II l j ≤ 2 ^ l :=
   (sum_labels_le hl).trans (pow_four_mul_le hl)
 

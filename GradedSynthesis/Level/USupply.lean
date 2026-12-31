@@ -415,7 +415,7 @@ section Circuit
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Lx M q H w Rb g k : ℕ}
 
-/-- **The packed supply** (Eqs. (169), (170) and (176) with Lemma 6.2): the Hadamards on the `3H`
+/-- **The packed supply** (Eqs. (170), (171) and (177) with Lemma 6.2): the Hadamards on the `3H`
 slots and the supply with the packed consumption of the parent, with the correction `corr`. -/
 noncomputable def pCoreG (rt : Router Rb (nEv q H))
     (L : ULay ι Lx M q H w Rb (BatchW.ancN rt.k Rb) g k) (hw : 0 < w)

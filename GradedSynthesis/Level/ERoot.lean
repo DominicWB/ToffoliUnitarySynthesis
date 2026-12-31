@@ -1,17 +1,17 @@
 import GradedSynthesis.Level.ERead
 
 /-!
-# The root phase states under an external label (Section 7.5, Eq. (219))
+# The root phase states under an external label (Section 7.5, Eq. (220))
 
 The external label is split into a row `i` (`L_r` bits) and a column `j` (`L_c` bits), with
 retained one-hot row indicators `R a = [i = a]` and column indicators `C l = [j = l]`. For fixed
-matrices `F a l ∈ 𝔽₂^{w×w}` the selected phase state `|φ_{F i j}⟩` (Eq. (157)) is prepared on a
+matrices `F a l ∈ 𝔽₂^{w×w}` the selected phase state `|φ_{F i j}⟩` (Eq. (158)) is prepared on a
 clean resource register `res` of `2w` qubits:
 
 1. Hadamards on `res = (α, β)`;
 2. controlled copies `A (a, k) = R a ∧ α_k` and `B (l, k') = C l ∧ β_{k'}` into clean registers
    (`2^{L_r} w + 2^{L_c} w` Toffoli gates);
-3. the phase `(-1)^{Σ_{a,l} A_aᵀ F a l B_l} = (-1)^{αᵀ F i j β}` (Eq. (219)), applied as
+3. the phase `(-1)^{Σ_{a,l} A_aᵀ F a l B_l} = (-1)^{αᵀ F i j β}` (Eq. (220)), applied as
    Hadamards on `B`, the rectangular binary linear map `B ⊕= M A` with the block matrix `M` of the
    `F a l` (`Gray.xorMap`, one clean auxiliary wire), and Hadamards on `B`
    (`XorLk.hReg_conj_mask`);
@@ -44,7 +44,7 @@ noncomputable def rootMat (Fm : Bits (Fin Lr) → Bits (Fin Lc) → Matrix (Fin 
   decide (Fm (LeafCall.rIdx Lr w j).1 (LeafCall.rIdx Lc w i).1 (LeafCall.rIdx Lr w j).2
     (LeafCall.rIdx Lc w i).2 = 1)
 
-/-- **The block phase of one-hot copies** (Eq. (219)): for copies `A (a, k) = [r₀ = a] u_k` and
+/-- **The block phase of one-hot copies** (Eq. (220)): for copies `A (a, k) = [r₀ = a] u_k` and
 `B (l, k') = [c₀ = l] v_{k'}`, the bilinear form `Bᵀ M A` of the block matrix is `uᵀ F r₀ c₀ v`. -/
 lemma rootMat_phase (Fm : Bits (Fin Lr) → Bits (Fin Lc) → Matrix (Fin w) (Fin w) (ZMod 2))
     (r₀ : Bits (Fin Lr)) (c₀ : Bits (Fin Lc)) (u v : Fin w → Bool) :
@@ -107,7 +107,7 @@ noncomputable def rootMap (Fm : Bits (Fin Lr) → Bits (Fin Lc) → Matrix (Fin 
   Gray.xorMap (max 1 (Nat.log 2 (2 ^ Lc * w))) (rootMat Fm) (A ∘ LeafCall.rIdx Lr w)
     (B ∘ LeafCall.rIdx Lc w) aux
 
-/-- **The root phase preparation** (Eq. (219)): Hadamards on the resource, the controlled copies,
+/-- **The root phase preparation** (Eq. (220)): Hadamards on the resource, the controlled copies,
 the block phase as Hadamards on `B` around the linear map, and the copies undone. -/
 noncomputable def rootPrep (Fm : Bits (Fin Lr) → Bits (Fin Lc) → Matrix (Fin w) (Fin w) (ZMod 2))
     (R : Bits (Fin Lr) → ι) (C : Bits (Fin Lc) → ι) (res : Fin (w + w) → ι)
@@ -294,11 +294,11 @@ lemma hMap_mul (h : RootOK yr yc R C res A B aux)
           simp only [Matrix.mul_assoc]
     _ = mono id (rootPh Fm A B) * M := by rw [hHH, Matrix.one_mul, Matrix.mul_one]
 
-/-- **The root phase preparation** (Eq. (219)). On every input with correct row and column
+/-- **The root phase preparation** (Eq. (220)). On every input with correct row and column
 indicators for the row bits `yr` and the column bits `yc`, clean copy registers and a clean
 auxiliary wire, the circuit acts as the label-selected preparation `D_{Q_{(i,j)}} H^{⊗ 2w}` on the
 resource, with `Q_{(i,j)} = blockQ (F i j)` read on the label wires `(yr, yc)`. On a clean
-resource this prepares the selected phase state `|φ_{F i j}⟩` (Eq. (157)). -/
+resource this prepares the selected phase state `|φ_{F i j}⟩` (Eq. (158)). -/
 theorem rootPrep_mul (h : RootOK yr yc R C res A B aux)
     (Fm : Bits (Fin Lr) → Bits (Fin Lc) → Matrix (Fin w) (Fin w) (ZMod 2))
     {K : Type*} (E : Matrix (Bits ι) K ℂ)

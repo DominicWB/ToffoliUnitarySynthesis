@@ -6,7 +6,7 @@ import GradedSynthesis.Algo.CostXNode
 
 The executed attempt of the compiler of Theorem 2.2 (`postX`, `Algo/StageX.lean`) first computes,
 below the canonical explicit tree of a tree of seeds (`canonTree`), the leaf strings and the
-rounded leaf matrices (`postTree`), then the actual block of Eq. (104) (`blockX`, the counted
+rounded leaf matrices (`postTree`), then the actual block of Eq. (105) (`blockX`, the counted
 recursion `blkC` of `Algo/XBlock.lean`). The compiler `compile` charges this arithmetic
 `attArith` (`Algo/Compile.lean`): `(12 · 2^l + 16)` products of order `2 · 2^l` per internal
 node on numbers of `U = eB + wB + 2 EW` bits, and one operation on numbers of
@@ -23,7 +23,7 @@ node on numbers of `U = eB + wB + 2 EW` bits, and one operation on numbers of
 * `trBnd_postTree`: the leaf blocks have width `wB 0` and the aligned words width
   `wVX h = wWd + (EW − eWd) ≤ 5 EW + 1`.
 * `wBX_le`: **the executed widths of the actual blocks are at most six times the widths `wB` of
-  Eq. (246)** (by induction on the height: the colour sum `𝒢` multiplies the width by
+  Eq. (247)** (by induction on the height: the colour sum `𝒢` multiplies the width by
   `3 · 2^{cb}` in both recursions).
 * **`cTree_le`**, `blockX_cost_le`: the counted recursion costs at most
   `nodes · (216 nodeAtt + 2 · 4^l)`, `nodeAtt = (12 · 2^l + 16) (2 · 2^l)³ cQ(U)` the charge of one
@@ -323,7 +323,7 @@ theorem trBnd_postTree : ∀ (h : ℕ), h ≤ kk l + 1 → ∀ (S : STree (walsh
       rw [Et_succ (by omega)] at hgd
       exact trBnd_postTree h (by omega) (S.2 c) _ (ω c) (hch c) hgd
 
-/-! ### The executed widths against Eq. (246) -/
+/-! ### The executed widths against Eq. (247) -/
 
 lemma wVX_le {h : ℕ} (hh : h < kk l + 1) : wVX l h ≤ 5 * EW l + 1 := by
   have := wWd_le hl hh
@@ -347,7 +347,7 @@ lemma wB_mono {h h' : ℕ} (hh : h ≤ h') : wB l E h ≤ wB l E h' :=
   monotone_nat_of_le_succ (wB_le_succ (l := l) E) hh
 
 /-- **The executed widths of the actual blocks are at most six times the widths of
-Eq. (246).** -/
+Eq. (247).** -/
 theorem wBX_le : ∀ (h : ℕ), h ≤ kk l + 1 →
     wBX (shp l) (cbS l) (gridExp l) (wB l E 0) (fun _ => EW l) (fun _ => EW l) (jcL l)
       (wVX l) (wVX l) h ≤ 6 * wB l E h
@@ -476,7 +476,7 @@ theorem cTree_le : ∀ (h : ℕ), h ≤ kk l + 1 →
     simp only [mul_zero, add_zero] at k1 k2
     omega
 
-/-- **The cost of the actual block of a canonical explicit tree** (Eq. (104)), for a root target
+/-- **The cost of the actual block of a canonical explicit tree** (Eq. (105)), for a root target
 of width `wT` at `Et` whose internal targets pass the operator envelopes. -/
 theorem blockX_cost_le (S : STree (walshFam l) (kk l + 1)) (A : Mat (shp l) (kk l + 1))
     (ω : Om (shp l) (kk l + 1)) (hF : Fixed (alS l) (aS l) (kk l + 1) (basesT hl _ S) A)

@@ -200,7 +200,7 @@ theorem indicators_eq_card {l : ℕ} (hl : 4095 ≤ l) {ℓ : ℕ} (hℓ : ℓ �
 
 /-- **The other decoders of a call.** To prepare its phase states a call also decodes the group and
 the entry, two parts of the label of its smaller calls. These are `M + q²` further indicators, where
-`M` is the number of groups, Eq. (187), and `q²` the number of programs in a group. They are at most
+`M` is the number of groups, Eq. (188), and `q²` the number of programs in a group. They are at most
 as many as the values of that label, and they are not needed in the circuit of Lemma 7.1, whose
 phase states are given. -/
 theorem supply_decoders_le {l : ℕ} (P : Plan l) (h Li : ℕ) :

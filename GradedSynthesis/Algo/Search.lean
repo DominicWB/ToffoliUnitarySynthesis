@@ -7,7 +7,7 @@ import GradedSynthesis.Walsh.Balance
 
 The compiler chooses the bases from the root downwards. At an internal node at height `h + 1`
 with prescribed target `A` it draws fresh independent seed pairs until one passes the compiler's
-local tests (`NodeOK`): the absolute envelopes (99)–(100) of all cell targets
+local tests (`NodeOK`): the absolute envelopes (100)–(101) of all cell targets
 `T_c = α⁻¹ (V A W†)_c`, `‖T_c‖ ≤ a_h` and `τ(T_c) ≤ τ_h`; then it proceeds to the cell targets.
 Each draw is charged the bit cost `tc h A sd` of computing the words, the cell targets and the two
 exact tests (`Algo/NormTest.lean`); the coins are charged one operation each.
@@ -194,7 +194,7 @@ variable {l : ℕ} (hl : 4095 ≤ l) (F : Round.SeedFamily l)
 open Round Sec5
 
 /-- **The compiler's local test at a node** at height `h + 1` for the seed pair `sd`: the absolute
-envelopes (99)–(100) of all cell targets. -/
+envelopes (100)–(101) of all cell targets. -/
 def NodeOK {h : ℕ} (A : Mat (shp l) (h + 1)) (sd : SeedPair F h) : Prop :=
   ∀ c, ‖tgt (alS l) (nodeT hl sd) A c‖ ≤ aS l h ∧
     tau ((shp l).dim h) (tgt (alS l) (nodeT hl sd) A c) ≤ tauS l h

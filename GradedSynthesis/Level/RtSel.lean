@@ -12,10 +12,10 @@ call (Section 7.5):
 
 1. the row and column parts are decoded into the one-hot row indicators `R a = [i = a]` and
    column indicators `C c = [j = c]` (`Circ.decoder`), and the combined indicators
-   `g (a, b) = [i = a][y_int = b]` of Eq. (220) are copied from the row indicators (the internal
+   `g (a, b) = [i = a][y_int = b]` of Eq. (221) are copied from the row indicators (the internal
    label is empty, so `[y_int = b] = 1`);
 2. the root phase state `|φ_{F i j}⟩` is prepared on the call's clean resource register by the
-   block matrix of Eq. (219) (`Ext.rootPrep`), for the matrices `F a c = Ψ` of the program of the
+   block matrix of Eq. (220) (`Ext.rootPrep`), for the matrices `F a c = Ψ` of the program of the
    label `(a, c)`;
 3. the call consumes it and applies the selected program in the mode of the mode wires;
 4. the indicators are erased by the reversed decoders.
@@ -27,7 +27,7 @@ Main results:
   indicators, read scratch, inner label, resource registers, scratch and the root registers).
 * `listFn_decs`: the indicator circuit.
 * `liftOp_pendAll`, `liftOp_callOp`: the placed pending input of the root call is the phase state
-  prepared by Eq. (219), and its placed selected operator is the coherent selection with modes on
+  prepared by Eq. (220), and its placed selected operator is the coherent selection with modes on
   the persistent wires of the root.
 * `rootCirc`, `records_rootCirc`, `implements_rootCirc`: **the root circuit implements the
   coherent selection with modes** `modeSelect (fun y => decU hl h (xs y))` on the clean embedding
@@ -66,7 +66,7 @@ abbrev RoX (Lr Lc Kr : ℕ) : Type :=
   (Bits (Fin Lr) ⊕ (Bits (Fin Lc) ⊕ (Bits (Fin Lr) × Bits (Fin 0)))) ⊕
     ((Bits (Fin Lc) × Fin Kr) ⊕ (Fin Kr ⊕ Unit))
 
-/-- The registers of the root phase preparation (Eq. (219)): row copies `a_l = [i = l] a`, column
+/-- The registers of the root phase preparation (Eq. (220)): row copies `a_l = [i = l] a`, column
 copies `b_h = [j = h] b`, and the auxiliary wire of the linear map. -/
 abbrev RR (Lr Lc w : ℕ) : Type := (Bits (Fin Lr) × Fin w) ⊕ ((Bits (Fin Lc) × Fin w) ⊕ Unit)
 
@@ -163,7 +163,7 @@ variable {l : ℕ} (P : Plan l) (h Lr Lc : ℕ) (Sc : Type) [Fintype Sc] [Decida
 
 /-- **The indicators of the external label**: the one-hot decoders of the row part and of the
 column part into the row and column indicators, then the combined indicators
-`g (a, b) = [i = a][y_int = b]` of Eq. (220) as CNOT copies of the row indicators (the internal
+`g (a, b) = [i = a][y_int = b]` of Eq. (221) as CNOT copies of the row indicators (the internal
 label `y_int` is empty). -/
 noncomputable def decs : List (Gate (AW P h Lr Lc Sc)) :=
   Circ.decoder Lr (place P h Lr Lc Sc ∘ CallW.ro ∘ RoC.yr)
@@ -305,12 +305,12 @@ def rootDesc (xs : Bits (Fin (Lr + Lc)) → FDesc F h) : P.DescF (F := F) h Lr L
   fun r c _ _ => xs (Fin.append r c)
 
 /-- **The matrices of the root phase states** as functions of the row and the column: the
-matrix `Ψ` of the call at the outer label `(row, column)` (Eq. (219)). -/
+matrix `Ψ` of the call at the outer label `(row, column)` (Eq. (220)). -/
 noncomputable def rootFm (desc : P.DescF (F := F) h Lr Lc 0) :
     Bits (Fin Lr) → Bits (Fin Lc) → Matrix (Fin (P.wid h)) (Fin (P.wid h)) (ZMod 2) :=
   fun r c => P.callF hl desc (b0 h) (RoC.joinL r c fun i => i.elim0)
 
-/-- **The root phase preparation** (Eq. (219)) on the wires of the root: controlled copies of the
+/-- **The root phase preparation** (Eq. (220)) on the wires of the root: controlled copies of the
 resource into the row and column copies, the block phase of the matrices `rootFm`, the copies
 undone. -/
 noncomputable def prep (desc : P.DescF (F := F) h Lr Lc 0) : List (Gate (AW P h Lr Lc Sc)) :=
@@ -581,7 +581,7 @@ theorem records_rootCirc (hnb : nbOf h = 1) (xs : Bits (Fin (Lr + Lc)) → FDesc
       liftOp_mul_bemb_zeroExt Sum.inl_injective]
 
 /-- **The root circuit implements the coherent selection with modes** (Proposition 3.1,
-Eqs. (38) and (40), for the programs `xs y` of the external label `y = (row, column)`), on the
+Eqs. (39) and (41), for the programs `xs y` of the external label `y = (row, column)`), on the
 clean embedding of its temporaries. -/
 theorem implements_rootCirc (hnb : nbOf h = 1) (xs : Bits (Fin (Lr + Lc)) → FDesc F h)
     (c : Circ (P.CW h Lr Lc 0 Sc)) {γ : List ℝ} (hγ : Weights γ 1)
@@ -647,7 +647,7 @@ lemma opCount_rootCirc (desc : P.DescF (F := F) h Lr Lc 0) (c : Circ (P.CW h Lr 
     length_decs]
   ring
 
-/-- The operations of the root preparation (Eq. (227) for its linear map with
+/-- The operations of the root preparation (Eq. (228) for its linear map with
 `a = 2^{L_r} w` inputs and `b = 2^{L_c} w` outputs). -/
 lemma opCount_prep_le (desc : P.DescF (F := F) h Lr Lc 0) :
     ((Circ.ofList (prep P hl h Lr Lc Sc desc)).opCount : ℝ) ≤
@@ -700,16 +700,16 @@ noncomputable def rootSel (desc : P.DescF (F := F) h Lr Lc 0) (c : Circ (P.CW h 
   (Circ.legal (rootCirc P hl h Lr Lc Sc desc c)).map
     (Sum.map id (Fintype.equivFin (TW P h Lr Lc Sc)))
 
-/-- **The root of the recursion** (Section 7.5, Eqs. (219)–(220)). Let `c` be a root call at height
+/-- **The root of the recursion** (Section 7.5, Eqs. (220)–(221)). Let `c` be a root call at height
 `h` (one resource register, `nbOf h = 1`) without `T` gates whose records, with the weights `γ`,
 apply the programs `xs (row, column)` selected by its outer label `(row, column)` (empty internal
 label, inner label ignored). Then the elementary circuit `rootSel` on the mode wires, the external
 label of `L_r + L_c` bits, the persistent wires of a program at height `h` and
 `t = |TW|` temporaries implements the coherent selection with modes
-`modeSelect (fun y => decU hl h (xs y))` (Proposition 3.1, Eqs. (38) and (40)), with
+`modeSelect (fun y => decU hl h (xs y))` (Proposition 3.1, Eqs. (39) and (41)), with
 
 * Toffoli count at most that of `c` plus `2 (2^{L_r} − 1 + 2^{L_c} − 1)` (the decoders and their
-  inverses) plus `2 (2^{L_r} w + 2^{L_c} w)` (the root preparation of Eq. (219));
+  inverses) plus `2 (2^{L_r} w + 2^{L_c} w)` (the root preparation of Eq. (220));
 * at most three times the operations of `c`, of the indicator circuit twice
   (`2^{L_r + 1} − 1 + 2^{L_c + 1} − 1 + 2^{L_r}` gates) and of the root preparation;
 * the wires of `c` and `2^{L_r} w + 2^{L_c} w + 1` root registers. -/

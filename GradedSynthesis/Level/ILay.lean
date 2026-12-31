@@ -17,7 +17,7 @@ child calls:
 
 * the enable wire `en` (`μ 0 ⊕ μ 1`);
 * the indicators of its full label `(internal, inner, direction)`: the internal indicators `e'`
-  and the combined indicators `g'` (rows × internal), passed to the child calls (Eq. (220));
+  and the combined indicators `g'` (rows × internal), passed to the child calls (Eq. (221));
 * the read scratch of the child calls (words, target, auxiliary wire) and the read scratch of the
   seed loads;
 * the registers of the two basis words (mode wires, seed, scratch);

@@ -7,7 +7,7 @@ import GradedSynthesis.Level.PMid
 (`Logical.avgImpl (QT U t) ZQ σ (a ⊕ df) k`, selected over the read-only region, the selector and
 the modes) is the circuit: the coin Hadamards, the preparation of `Q_t`, the middle (`mid_eq`),
 the preparation reversed and the coin Hadamards; one placed call in the middle (Section 4.4,
-Eq. (64)).
+Eq. (65)).
 -/
 
 open Matrix

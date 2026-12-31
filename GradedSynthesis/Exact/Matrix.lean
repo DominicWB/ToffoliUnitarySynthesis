@@ -208,7 +208,7 @@ lemma oProd_mem {h : ℕ} (γ : α → Col h) {Y : Matrix α α ℂ} (hY : MatRE
   convert this using 2
   ring
 
-/-- **The graded map `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁`** (Eq. (60) of the paper):
+/-- **The graded map `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁`** (Eq. (61) of the paper):
 degree `3s` in `B`. -/
 lemma Fmap_mem {h : ℕ} (γ : α → Col h) {B : Matrix α α ℂ} (hB : MatRE e w B) (hew : e ≤ w) :
     MatRE (2 ^ h * (3 * e + 1))

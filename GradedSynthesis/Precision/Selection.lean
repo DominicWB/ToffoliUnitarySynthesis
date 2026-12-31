@@ -3,7 +3,7 @@ import GradedSynthesis.Precision.Scale
 import GradedSynthesis.Sec11.Uni.Layout
 
 /-!
-# Realised programs and their coherent selection (Proposition 3.1, Eqs. (38), (40)–(43))
+# Realised programs and their coherent selection (Proposition 3.1, Eqs. (39), (41)–(44))
 
 The precision reduction of Sections 3 and 9 combines `P` programs compiled for different
 targets. In the paper's compiler each program comes from its own run, so the same target can be
@@ -15,9 +15,9 @@ This file records the interface used by the precision reduction.
   `d = 2^{|D|}`), with a common persistent work register of `work |D| ≤ C d` qubits and a common
   clean embedding `cleanEmb D (Fin (work |D|))`. Every description has an actual unitary
   `unit x`; for `d ≥ 2^{4095}` every target of norm at most `c = 2^{−10}` has a description whose
-  actual clean block is within `c/4` (Eq. (41)), and **every array** of descriptions, indexed by
+  actual clean block is within `c/4` (Eq. (42)), and **every array** of descriptions, indexed by
   `m = 2^L` labels, is selected coherently by one elementary circuit with forward, adjoint and
-  disabled modes (Eq. (40)) in the sense of Eq. (38), with the bounds of Eqs. (42)–(43).
+  disabled modes (Eq. (41)) in the sense of Eq. (39), with the bounds of Eqs. (43)–(44).
 * `Realised`: a description together with its prescribed target and the evidence that its actual
   block is within `c/4` of that target. An array of realised programs may contain different
   programs for the same target.
@@ -82,9 +82,9 @@ noncomputable def progBlock {D : Type} [Fintype D] [DecidableEq D] {w : ℕ}
 every data wire set `D` there is a type of program descriptions with a common persistent work
 register `Fin (work |D|)` and actual unitaries `unit x`. For `|D| ≥ 4095`:
 
-* `exists_desc` (Eq. (41)): every target `A` with `‖A‖ ≤ c = 2^{−10}` has a description whose
+* `exists_desc` (Eq. (42)): every target `A` with `‖A‖ ≤ c = 2^{−10}` has a description whose
   actual clean block is within `c/4` of `A`;
-* `select` (Eqs. (38), (40) and (42)–(43)): every array of `2^L` descriptions (repetitions
+* `select` (Eqs. (39), (41) and (43)–(44)): every array of `2^L` descriptions (repetitions
   allowed) is selected coherently by one elementary circuit implementing `modeSelect` of their
   actual unitaries: forward, adjoint and disabled modes, with the same record scalars for every
   mode and label. Its worst-record Toffoli count and its width are at most `C d √m` and its
@@ -181,7 +181,7 @@ namespace ProgScheme
 
 variable (S : ProgScheme)
 
-/-- **Coherent selection of any array of realised programs** (Eqs. (42)–(43) for `m`
+/-- **Coherent selection of any array of realised programs** (Eqs. (43)–(44) for `m`
 programs). On at least 4095 data wires, for `m ≥ 1` realised programs (repeated targets allowed), padding the array by
 repetition to `2^L` labels with `m ≤ 2^L < 2m` gives one elementary circuit implementing the mode
 selection of their actual unitaries; label `j < m` selects program `j`. Its Toffoli count and

@@ -1,7 +1,7 @@
 import GradedSynthesis.Algo.XLeaf
 
 /-!
-# The rounded coefficients and the leaf code, executed (Section 5, Eqs. (132)–(138), Section 8)
+# The rounded coefficients and the leaf code, executed (Section 5, Eqs. (133)–(139), Section 8)
 
 A leaf of the generated description (`Round.genD`) stores the leaf code `Micro.encLB 7` of the
 rounded coefficients `nqG (enc0L l) g A ω q = ⌊coord A q' / g⌋ + [ω q']` of its target, indexed by

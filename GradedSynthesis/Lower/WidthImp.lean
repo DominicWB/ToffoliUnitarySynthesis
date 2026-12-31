@@ -3,7 +3,7 @@ import GradedSynthesis.Lower.Statement
 /-!
 # The width of circuits with an optimal Toffoli count
 
-The lower bound `W² + W T ≥ c N² ℓ` of Section 10 (Eq. (320)) bounds the width of the
+The lower bound `W² + W T ≥ c N² ℓ` of Section 10 (Eq. (321)) bounds the width of the
 circuits whose Toffoli count is of optimal order. Write `x = N √ℓ`, so that `x² = N² ℓ`, and
 `u = min(x, N²)`. If `T ≤ K (x + ℓ)` with `K ≥ 0`, then
 
@@ -28,7 +28,7 @@ namespace Graded
 
 namespace Lower
 
-/-- **The width implication of Eq. (320)**, for real numbers: if `x > 0`, `u ≤ x`, `u ℓ ≤ x²`,
+/-- **The width implication of Eq. (321)**, for real numbers: if `x > 0`, `u ≤ x`, `u ℓ ≤ x²`,
 `K, W ≥ 0`, `T ≤ K (x + ℓ)` and `c x² ≤ W² + W T` with `c > 0`, then
 `W ≥ min(1, c / (1 + 2K)) · u`. It is applied with `x = N √ℓ` and `u = min(N √ℓ, N²)`. -/
 theorem width_imp {x u ℓ K W T c : ℝ} (hx : 0 < x) (hux : u ≤ x) (huℓ : u * ℓ ≤ x ^ 2)
@@ -124,8 +124,8 @@ theorem widthLower {N : ℕ} (hN : 2 ≤ N) {ε : ℝ} (hε0 : 0 < ε) (hε1 : �
 
 end Lower
 
-/-- **The width of circuits with an optimal Toffoli count** (as in Theorem 2.1 and Section 10, Eqs. (320)
-and (321)) in the fixed-wire five-generator model, here with an operation cap.
+/-- **The width of circuits with an optimal Toffoli count** (as in Theorem 2.1 and Section 10, Eqs. (321)
+and (322)) in the fixed-wire five-generator model, here with an operation cap.
 There are `c > 0` and `L₀` such that, for every `K ≥ 0`, `N ≥ 2` and `0 < ε ≤ 1/2`: if elementary adaptive circuits
 approximate every unitary of dimension `N` to diamond error `ε ≤ 1/2`, with common bounds `T, G, W`
 on the Toffoli count, the number of operations and the width, and `T ≤ K (N √ℓ + ℓ)`, then

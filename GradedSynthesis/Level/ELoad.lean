@@ -12,7 +12,7 @@ Two uses of the table read `Ext.extRead`:
   off the word's wires.
 * **Correction words.** A phase state of the matrix `Q x` of a label `x` is consumed with the
   correction word of the outcome `s`: the mask `(Q_x + Q_xᵀ) s` and the scalar bit `sᵀ Q_x s`
-  (Eq. (160)). If `Q x` depends on the label only through its row, column and internal parts,
+  (Eq. (161)). If `Q x` depends on the label only through its row, column and internal parts,
   `Q (z ∘ lab) = Q' i j y`, one read of the table `Ext.corrTab Q' s` (mask and scalar bit in one
   word of `m + 1` bits) loads the whole word: `Ext.extCorr_valid` gives a valid correction
   (`CorrValid`) via `wordCorr_valid`, on inputs satisfying `Ext.ReadGood` with a clean word
@@ -21,7 +21,7 @@ Two uses of the table read `Ext.extRead`:
 Counts: `Ext.tofCount_extCorr` (`2 · 2^{L_c} (m + 1)` Toffoli gates per correction) and
 `Ext.length_extCorr` (two reads and the `m + 1` gates applying the word).
 
-`Ext.records_extFeed`: the consumption of a phase state (Eq. (159), `RecordsAre.feedWith`) with
+`Ext.records_extFeed`: the consumption of a phase state (Eq. (160), `RecordsAre.feedWith`) with
 these corrections; `Ext.counts_extFeed`, `Ext.opCount_extFeed_le`: its Toffoli and operation
 counts on every record.
 -/
@@ -154,7 +154,7 @@ lemma append_injective {m : ℕ} {c : Fin m → ι} (hc : Function.Injective c) 
 /-- **A valid correction read under an external label.** Let the matrix of the label `x` on the
 wires `lab` depend only on the row, column and internal parts, `Qx (z ∘ lab) = Q i j y`. On the
 inputs satisfying `ReadGood` with a clean word register `(c, c₀)`, the word-register correction
-whose loader reads `corrTab Q s` applies the correction of outcome `s` (Eq. (160)), provided the
+whose loader reads `corrTab Q s` applies the correction of outcome `s` (Eq. (161)), provided the
 data register `o` avoids `(c, c₀)`. -/
 theorem extCorr_valid {m L : ℕ} {lab : Fin L → ι} {o : Fin m → ι}
     {Qx : Bits (Fin L) → Matrix (Fin m) (Fin m) (ZMod 2)}
@@ -232,7 +232,7 @@ lemma opCount_extCorr_le (s : Bits (Fin m)) :
 
 /-! ### Consuming a phase state with corrections read under an external label -/
 
-/-- **Consuming a phase state with corrections read under an external label** (Eq. (159)). For an
+/-- **Consuming a phase state with corrections read under an external label** (Eq. (160)). For an
 input supported on a clean resource register, the read conditions and a clean word register, each
 of the `2^{2w}` records of the consumption acts as `2^{-w} Σ_x |x⟩⟨x| ⊗ D_{Q_x}` on the data
 register `o`, with the resource reset. -/
@@ -275,7 +275,7 @@ lemma counts_extFeed {m : ℕ} (r o : Fin m → ι)
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- The operation count of the consumption with the asymptotic bound of the linear maps
-(Eq. (227)). -/
+(Eq. (228)). -/
 lemma opCount_extFeed_le {m : ℕ} (r o : Fin m → ι)
     (Q : Bits (Fin Lr) → Bits (Fin Lc) → Bits (Fin Li) → Matrix (Fin m) (Fin m) (ZMod 2))
     (g : Bits (Fin Lr) × Bits (Fin Li) → ι) (C : Bits (Fin Lc) → ι)

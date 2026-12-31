@@ -7,17 +7,17 @@ import GradedSynthesis.Round.Accept
 For a fixed tree of unitary bases, list the real and imaginary parts of the rounding errors at all
 the leaves below a node of height `h` as a real vector `ξ`. Its components are independent, have
 mean zero and lie in intervals of length `g`. Each subdivision permutes the entries of the blocks,
-changes the two bases, which preserves the Frobenius norm, and multiplies by `α` (Eq. (140)).
+changes the two bases, which preserves the Frobenius norm, and multiplies by `α` (Eq. (141)).
 Hence the contribution `X` of the leaves below the node has real and imaginary parts
-`ζ O ξ` with `O` real orthogonal and `ζ = ∏ α = (λ_h / λ_0) √(b / z_h)` (Eqs. (141) and (142)),
+`ζ O ξ` with `O` real orthogonal and `ζ = ∏ α = (λ_h / λ_0) √(b / z_h)` (Eqs. (142) and (143)),
 and Lemma 5.5 applies to it.
 
 * `rounding_tail_finite`: Lemma 5.5 for a finite probability law.
 * `lx_vec`: the real and imaginary parts of the leaf contribution of a node are `ζ O ξ`.
-* `node_tail`: `Pr{‖X‖ > λ/8} ≤ e^{-z}` at every internal node (Eq. (144)).
-* `bad_le`: the union bound over the internal nodes (Eq. (145)).
+* `node_tail`: `Pr{‖X‖ > λ/8} ≤ e^{-z}` at every internal node (Eq. (145)).
+* `bad_le`: the union bound over the internal nodes (Eq. (146)).
 * `root_within`, `root_error`, `round_root`, `progBlock_within`: the error at the root,
-  Eq. (88) of Proposition 5.1.
+  Eq. (89) of Proposition 5.1.
 -/
 
 open Matrix MeasureTheory ProbabilityTheory
@@ -221,7 +221,7 @@ lemma propagate_smul (al : ℕ → ℝ) (r : ℝ) : ∀ (h : ℕ) (B : Bases sh 
       exact congrFun (congrFun h1 p.2) q.2
     simp only [propagate, e, smul_comm (al h : ℂ) (r : ℂ), Matrix.mul_smul, Matrix.smul_mul]
 
-/-- The product `ζ` of the coefficients `α` of the linear terms below height `h` (Eq. (142)). -/
+/-- The product `ζ` of the coefficients `α` of the linear terms below height `h` (Eq. (143)). -/
 noncomputable def pathCoef (al : ℕ → ℝ) (h : ℕ) : ℝ := ∏ i ∈ Finset.range h, al i
 
 /-- Changing both bases preserves the Frobenius norm. -/
@@ -250,7 +250,7 @@ lemma fnorm_conj {n : Type*} [Fintype n] [DecidableEq n] {V W : Matrix n n ℂ}
       Matrix.one_mul, Matrix.mul_assoc, unitary_right hW, Matrix.mul_one]
   rwa [e] at h
 
-/-- **The propagated errors have norm `ζ ‖v‖`** (Eq. (140) at every subdivision). -/
+/-- **The propagated errors have norm `ζ ‖v‖`** (Eq. (141) at every subdivision). -/
 lemma sum_vecR_propagate_sq (al : ℕ → ℝ) : ∀ (h : ℕ) (B : Bases sh cb h), Uni h B →
     ∀ v : Leaves sh h → ℝ,
       ∑ p, vecR (propagate al h B v) p ^ 2 = pathCoef al h ^ 2 * ∑ k, v k ^ 2
@@ -279,7 +279,7 @@ lemma sum_vecR_propagate_sq (al : ℕ → ℝ) : ∀ (h : ℕ) (B : Bases sh cb 
     rw [← Finset.mul_sum, Complex.norm_real, Real.norm_eq_abs, sq_abs, e3, e4]
     ring
 
-/-- **Eq. (141)**: for unitary bases and nonzero coefficients the real and imaginary parts of the
+/-- **Eq. (142)**: for unitary bases and nonzero coefficients the real and imaginary parts of the
 leaf contribution of a node are `ζ O ξ`, with `O` a real orthogonal matrix fixed by the bases and
 `ξ` the vector of rounding errors at the leaves below the node. -/
 theorem lx_vec {al : ℕ → ℝ} {h : ℕ} (hal : pathCoef al h ≠ 0) (B : Bases sh cb h)
@@ -365,7 +365,7 @@ theorem leafErr_mem_Icc {g : ℝ} (hg : 0 < g) (al : ℕ → ℝ) : ∀ (h : ℕ
 
 variable {g : ℝ} {al lamH : ℕ → ℝ}
 
-/-- **Eq. (142)**: `ζ_h = (λ_h / λ_0) √(b / z_h)`, written without division. -/
+/-- **Eq. (143)**: `ζ_h = (λ_h / λ_0) √(b / z_h)`, written without division. -/
 lemma pathCoef_mul_sqrt : ∀ {h : ℕ},
     (∀ h' < h, al h' * Real.sqrt (sh.R h') * lamH h' = lamH (h' + 1)) →
       pathCoef al h * Real.sqrt (sh.dim h) * lamH 0 = Real.sqrt sh.b * lamH h
@@ -383,7 +383,7 @@ lemma pathCoef_mul_sqrt : ∀ {h : ℕ},
         = al h * Real.sqrt (sh.R h) * (pathCoef al h * Real.sqrt (sh.dim h) * lamH 0) := by ring
       _ = Real.sqrt sh.b * (al h * Real.sqrt (sh.R h) * lamH h) := by rw [ih]; ring
 
-/-- **The tail at an internal node** (Eq. (144)), from Lemma 5.5: for unitary bases, compatible
+/-- **The tail at an internal node** (Eq. (145)), from Lemma 5.5: for unitary bases, compatible
 positive scales and a grid `0 < g ≤ λ_0 / (64 √b)`, the leaf contribution of a node of dimension
 `z` satisfies `Pr{‖X‖ > λ/8} ≤ e^{-z}`. -/
 theorem node_tail (hg : 0 < g) (hgl : g ≤ lamH 0 / (64 * Real.sqrt sh.b)) {h : ℕ}
@@ -411,7 +411,7 @@ theorem node_tail (hg : 0 < g) (hgl : g ≤ lamH 0 / (64 * Real.sqrt sh.b)) {h :
     (E_leafErr hg al (h + 1) B A) (leafErr_mem_Icc hg al (h + 1) B A) hO (position sh (h + 1))
     (hvec g A)
   rw [hcard] at htail
-  -- `g ζ √z ≤ λ / 64` (Eq. (143))
+  -- `g ζ √z ≤ λ / 64` (Eq. (144))
   have hscale : 8 * g * pathCoef al (h + 1) * Real.sqrt (sh.dim (h + 1)) ≤ lamH (h + 1) / 8 := by
     have h1 : g * (64 * Real.sqrt sh.b) ≤ lamH 0 := (le_div_iff₀ (by positivity)).1 hgl
     have h2 : g * (64 * Real.sqrt sh.b) *
@@ -425,7 +425,7 @@ theorem node_tail (hg : 0 < g) (hgl : g ≤ lamH 0 / (64 * Real.sqrt sh.b)) {h :
   refine (FinLaw.P_mono _ fun ω hω => ?_).trans htail
   exact hscale.trans_lt (not_le.1 hω)
 
-/-- **The union bound over the internal nodes** (Eq. (145)): the probability that `‖X‖ ≤ λ/8`
+/-- **The union bound over the internal nodes** (Eq. (146)): the probability that `‖X‖ ≤ λ/8`
 fails at some internal node of a tree of height `h`, its root included, is at most `fl h`, the sum of
 `e^{-z}` over these nodes. -/
 theorem bad_le (hg : 0 < g) (hgl : g ≤ lamH 0 / (64 * Real.sqrt sh.b)) (K : ℕ)

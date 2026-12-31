@@ -1,7 +1,7 @@
 import GradedSynthesis.Micro.Interp
 
 /-!
-# The leaf code with remainder bits (Section 5.4, Eqs. (132)–(138))
+# The leaf code with remainder bits (Section 5.4, Eqs. (133)–(139))
 
 The leaf program of integer coefficients `n_q` is stored with `B` remainder bits: one block
 `[sign] [B low bits of |n_q|] 1^{⌊|n_q|/2^B⌋} [0]` per coordinate in the public order, padded with

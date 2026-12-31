@@ -3,7 +3,7 @@ import GradedSynthesis.Lower.StabiliserBranch.BranchInjection
 /-!
 # Injection of the `T` gates of a branch
 
-Section 10.3 of the paper, Eqs. (300) and (301). Write `T₊ = T` and `T₋ = T†`. One additional
+Section 10.3 of the paper, Eqs. (301) and (302). Write `T₊ = T` and `T₋ = T†`. One additional
 input qubit in the state `|τ_±⟩ = (|0⟩ + e^{±iπ/4}|1⟩)/√2` replaces each `T` or `T†` gate.
 
 * `t_injection`: `(1 ⊗ ⟨0|) CNOT (|ψ⟩ ⊗ |τ_±⟩) = 2^{-1/2} T_± |ψ⟩`, the control of the `CNOT` gate
@@ -139,7 +139,7 @@ lemma braZero_cnot_apply (w : ι) (z y : Bits ι) (m : Bits Unit) :
     rw [braZero, conjTranspose_apply, bemb_apply, if_neg hx, star_zero, zero_mul]
   · intro h; exact absurd (mem_univ _) h
 
-/-- **The injection of a `T` or `T†` gate** (Eq. (301)):
+/-- **The injection of a `T` or `T†` gate** (Eq. (302)):
 `(1 ⊗ ⟨0|) CNOT (|ψ⟩ ⊗ |τ_±⟩) = 2^{-1/2} T_± |ψ⟩`. The qubit `w` of the register is the control of
 the `CNOT` gate, and the additional input its target. -/
 theorem t_injection (σ : Bool) (w : ι) (ψ : Bits ι → ℂ) :
