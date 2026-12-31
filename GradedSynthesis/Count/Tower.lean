@@ -2,7 +2,7 @@ import GradedSynthesis.Count.Sched
 import GradedSynthesis.Tower.Ident
 
 /-!
-# Section 10. The invariant along the tower
+# The tower counts: the invariant along the tower
 
 For a schedule `S` satisfying the ratio facts, with polynomial local terms below the dimension
 of every child (`hpc`, `hpl`) and the leaf's address split possible (`hl1`, `hl2`),
@@ -10,6 +10,9 @@ of every child (`hpc`, `hpl`) and the leaf's address split possible (`hl1`, `hl2
 graded node levels with the bank specs of `coded_step`) and proves the invariant `LInv` at every
 height `H`, with `Z = hexp H`, own ratio `e_{L−H}`, and indicator exponent
 `Bs H = Σ_{L−H ≤ j < L−1} (f_j + 2e_j + 6)`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset
@@ -34,7 +37,7 @@ def alL : ℕ := (S.hc 0 + 2 * jcS S 0 - (2 * S.bexp + 12)) / 2
 /-- The high part of the large leaf's address split. -/
 def ahL : ℕ := S.hc 0 + 2 * jcS S 0 - alL S
 
-/-- The microleaf programme length of the concrete tower, `K = O(b²)`. -/
+/-- The microleaf program length of the concrete tower, `K = O(b²)`. -/
 abbrev KS : ℕ := KOf S.bexp (Prog.k2 S.bexp + 10)
 
 lemma KS_le : KS S ≤ 2 ^ (2 * S.bexp + 12) := by

@@ -2,18 +2,19 @@ import GradedSynthesis.Exact.Cost
 import GradedSynthesis.Prob.Stages
 
 /-!
-# Theorem 1.2: the `P` programmes of the circuit, their cost and the return of the compiler
+# Theorem 2.2: the `P` programs of the circuit, their cost and the return of the compiler
 
-The compiler compiles the programmes of the root targets `X₀, X₁, …, X_{P−1}` one after the
+The compiler compiles the programs of the root targets `X₀, X₁, …, X_{P−1}` one after the
 other: for the target `X_q` it runs independent root attempts (a table of accepted pairs of basis
-words, then the programme sample of Section 5) until the root test accepts one, at most `m` of
+words, then a sample of the program sampler) until the root test accepts one, at most `m` of
 them, and continues with the residual `X_{q+1} = 2 (X_q − B_q / c)` of the accepted actual block
-`B_q` (Lemma 11.4). These are dependent stages (`stageLaw`): the state is the current target.
+`B_q` (as in Eq. (249) for `R_q = c X_q`). These are dependent stages (`stageLaw`): the state
+is the current target.
 
 * `accBlk`, `accR`: the actual block of an attempt and its root test; `nextTgt`: the residual of
   the first accepted attempt (the zero matrix if none was accepted, which ends the run);
 * **`compiler_stages`**: for all large `n`, every root test with the gap `[7c/40, c/4]`, every
-  number `P` of programmes, every cap `m` on the attempts per programme and every starting
+  number `P` of programs, every cap `m` on the attempts per program and every starting
   contraction `X₀`:
   - the expected bit cost of the `P` stages is at most `P · 8n (n + 1) 4^n BitsMax`
     (`expected_bits` for each stage, `E_stageCost_le`);
@@ -22,6 +23,9 @@ them, and continues with the residual `X_{q+1} = 2 (X_q − B_q / c)` of the acc
   - on **every** outcome all targets are contractions, and every accepted block satisfies
     `‖B_q − c X_q‖ ≤ c/4` (the soundness of the root test), which is what the circuit of
     `Compile.compile_fixed_error` needs.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter
@@ -43,7 +47,7 @@ lemma firstAcc_acc {Ω : Type} [Fintype Ω] (acc : Ω → Prop) [DecidablePred a
 
 variable {e₀ k n : ℕ}
 
-/-- The actual block of a root attempt `(T, ω)` (table, programme sample) for the target `X`. -/
+/-- The actual block of a root attempt `(T, ω)` (table, program sample) for the target `X`. -/
 noncomputable def accBlk (σf : (sched e₀ n).SigmaF) (wt : (sched e₀ n).WordTests (cAmp k))
     (K : Finset (sched e₀ n).Key) (X : Mat (sched e₀ n).shape (sched e₀ n).L)
     (x : (sched e₀ n).Tab K × Samp (sched e₀ n).shape (sched e₀ n).L) :
@@ -73,7 +77,7 @@ noncomputable def nextTgt (accM : Mat (sched e₀ n).shape (sched e₀ n).L → 
   | some p => (((2 / cAmp k : ℝ)) : ℂ) • (((cAmp k : ℝ) : ℂ) • X - accBlk σf wt K X p.2)
   | none => 0
 
-/-- **The `P` programmes of the circuit** (Section 12): expected bit cost, return, and the
+/-- **The `P` programs of the circuit** (Section 8.3): expected bit cost, return, and the
 soundness of every returned run. -/
 theorem compiler_stages (he : 179 ≤ e₀) (hk : 12 ≤ k)
     (hck : 600 * ((e₀ : ℝ) + 41) * cAmp k ≤ 1) :

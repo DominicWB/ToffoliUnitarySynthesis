@@ -5,11 +5,11 @@ import GradedSynthesis.Exec.Lazy
 import GradedSynthesis.Tower.LevelCost
 
 /-!
-# Theorem 1.2 as a Las Vegas compiler with its classical cost
+# Theorem 2.2 as a Las Vegas compiler with its classical cost
 
 From the promised dyadic input `M` (entries of `eM` fractional bits and width `wM`, within
-`ρ_D(ε₀)` of a unitary) to a returned, certified circuit description, with every classical cost
-of a run charged:
+`ρ_D(ε₀)` of a unitary) to a returned, certified circuit description, with the costs listed
+below charged:
 
 * **one run** (`runGLaw` with `m = mRun ε₀ N = mStar (P) (nLev (runD N))` attempts per stage
   and per coded level) fails with probability at most `1/2` (`fail_le_half`);
@@ -26,8 +26,9 @@ of a run charged:
 cost is at most `Cset + 2 (B_stage + 70/61 · CchkG N⁷ + 70/61 · Φ + Φ + B_out)` with
 `Φ = cG N · levelPoly (cG N)` and `B_out` polynomial in `N`; and on every returned run the
 output decodes to the circuit `runCircOut` of that run, which implements `Vrun` exactly with
-`T, W ≤ CrunTG ε₀ N`, full-output error `ε₀` for every admissible unitary, and has a
-serialisation of at most `B_out` bits.
+`T ≤ CrunTG ε₀ N`, full-output error `ε₀` for every admissible unitary, and has a
+serialisation of at most `B_out` bits. The same bound on the number of wires is a conjunct of
+`one_run_graphs`.
 
 **Cost scope.** This theorem treats the public setup and stage costs as parameters and uses an eager table of basis words. The on-demand stages and their polynomial bound are in `Compile/LazyOneRun.lean`. The cost of public setup and all arithmetic for emission are not included in the polynomial stage bound.
 -/
@@ -217,7 +218,7 @@ lemma towerSum_runD_le (f : ∀ {Tc wc : ℕ}, SpecW Tc wc → ℕ)
 /-! ### The Las Vegas compiler -/
 
 open Classical in
-/-- **Theorem 1.2 as a Las Vegas compiler with its classical cost**. See the
+/-- **Theorem 2.2 as a Las Vegas compiler with its classical cost**. See the
 module documentation for the open cost terms. -/
 theorem las_vegas {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {N : ℕ} (hN : 2 ≤ N)
     {eM wM : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (hMd : MatRE eM wM M)

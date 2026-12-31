@@ -2,11 +2,12 @@ import GradedSynthesis.Bank.Benes
 import GradedSynthesis.Bank.Matching
 
 /-!
-# The switch settings of Lemma 9.3, computed
+# The switch settings of Lemma C.1, computed
 
 `Benes.lean` proves that the network `net k` realises every permutation (`exists_setting`); the
-settings there are chosen from Hall's theorem. Section 12 of the manuscript computes them: "the
-switch settings then follow from the alternating colourings of the cycles". Here the settings are
+settings there are chosen from Hall's theorem. The proof of Lemma C.1 computes them: alternating
+the edges around each cycle separates the permutation into two permutations of half the size. Here
+the settings are
 an explicit function of the permutation.
 
 * `permOfInj f hf`: the permutation of a finite type given by an injective map, with the

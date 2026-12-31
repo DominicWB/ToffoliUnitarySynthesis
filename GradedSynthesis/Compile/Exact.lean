@@ -1,9 +1,9 @@
 import GradedSynthesis.Compile.Cost
 
 /-!
-# Theorem 1.2: certified sizes of the root targets that the compiler visits
+# Theorem 2.2: certified sizes of the root targets that the compiler visits
 
-Section 12 of the manuscript ("Bit lengths", "The programmes of the circuit"). The compiler
+Sections 8.2 and 8.3 (bit lengths of the targets and residuals, Eqs. (248) and (249)). The compiler
 works on root targets `A_q = c X_q` over `ℛ = ℤ[ζ, 1/2]`: the input `A₀` and the residuals
 `A_{q+1} = 2 A_q − 2 B_q` of the accepted actual blocks `B_q`. The bit costs of
 `Exact.expected_bits` and `Compile.compiler_stages` are stated for root targets of given sizes
@@ -21,6 +21,9 @@ works on root targets `A_q = c X_q` over `ℛ = ℤ[ζ, 1/2]`: the input `A₀` 
   target and every attempt the public sizes `TE, TW` of all targets of its tree
   (`Exact.targets_exact`) and the sizes of its actual block (`Exact.blocks_exact`). So the
   operand sizes on which the bit profile is computed are those of the compiler's own residuals.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter
@@ -62,7 +65,7 @@ lemma smul_two_div {c : ℝ} (hc : c ≠ 0) {ι : Type*} (M : Matrix ι ι ℂ) 
   push_cast
   field_simp
 
-/-- **The sizes of the root targets visited by the compiler** (Section 12, "Bit lengths"). For all
+/-- **The sizes of the root targets visited by the compiler** (Section 8.2). For all
 large `n`: if the first root target `c X₀` has exponent `E ≥ Eb L` and width
 `w ≥ Wb L + (E − Eb L)`, then on every outcome of `P` stages every visited target `Y` is a
 contraction whose root target `c Y` has exponent `E` and width at most `w + 2P`. -/
@@ -136,9 +139,10 @@ theorem stage_sizes (he : 179 ≤ e₀) (hk : 12 ≤ k)
   have := stageStates_grow (nextTgt accM σf wt K m) Sz 2 hmono hstep P w X₀ hX₀' h Y hY
   exact ⟨this.1, this.2.2⟩
 
-/-- **The `P` programmes of the circuit with certified operand sizes** (Section 12). For all
-large `n`, every gap root test, every first target `X₀` whose root target `c X₀` has exponent
-`E ≥ Eb L` and width `w ≥ Wb L + (E − Eb L)`, every number `P` of programmes and every cap `m`:
+/-- **The `P` programs of the circuit with certified operand sizes** (Sections 8.2 and 8.3).
+For all large `n`, every gap root test, every first target `X₀` whose root target `c X₀` has
+exponent `E ≥ Eb L` and width `w ≥ Wb L + (E − Eb L)`, every number `P` of programs and every
+cap `m`:
 
 * the expected bit cost of the `P` stages, with the cost model at the root sizes `(E, w + 2P)`,
   is at most `P · 8n (n + 1) 4^n BitsMax (E, w + 2P)`, and the compiler fails to return with

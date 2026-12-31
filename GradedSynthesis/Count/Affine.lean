@@ -1,7 +1,7 @@
 import GradedSynthesis.Tower.Tower
 
 /-!
-# Section 10. The costs of the tower are affine in `2^lz` and `2^lw`
+# The tower counts: the costs of the tower are affine in `2^lz` and `2^lw`
 
 With a split caller label of `lz` undecoded and `lw` decoded wires, every cost of the tower has
 the form `a · 2^lz + b · 2^lw + c` (`Aff`): the coefficient `a` is the volume of instruction bits
@@ -14,6 +14,9 @@ level by level:
 * a coded graded node level over a child with affine costs (`nodeAffT`, `nodeAffW`,
   `codedTcost_le`, `nodeTcost_le`, `nodeWcost_le`);
 * the tower (`towerAffT`, `towerAffW`, `tower_tcost_le`, `tower_wcost_le`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

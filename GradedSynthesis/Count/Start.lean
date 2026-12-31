@@ -2,17 +2,19 @@ import GradedSynthesis.Sec4.Final
 import GradedSynthesis.Bank.Graph
 
 /-!
-# The fixed constants of the concrete programmes: `u₀` and `k`
+# The fixed constants of the concrete programs: `u₀` and `k`
 
-The manuscript chooses its constants in the order `K₁, β, K_a`, then `σ_base = 2^{40}`, then a
+The description of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md)
+chooses its constants in the order `K₁, β, K_a`, then `σ_base` (here `2^{40}`), then a
 sufficiently large fixed lattice point `u₀ = e₀ ln 2` ("`u₀` large enough also for the packing
-bounds"; Section 10: the bank condition in Eq. (55) and the work ratio
-in Eq. (58)), then `c` (here `c = cAmp k`), then `d₀`.
+bounds"; in the tower counts: the bank condition and the work ratio), then `c` (here
+`c = cAmp k`), then `d₀`.
 
-* `Count.bankU₀`, `Count.bankCb`: the constants of Lemma 9.1 (`Bank.exists_bank`) at the margin
-  `1/100` of Eq. (55); `Count.Kγ = 5 C_b + 5`, the constant of the area loss factor
-  `γ_j² ≤ exp(K_γ/e_j)` of one bank level.
-* `Count.BigE e`: the numeric conditions of Section 10 on the logarithmic size `e` of a level
+* `Count.bankU₀`, `Count.bankCb`: the constants of the bank lemma (`Bank.exists_bank`) at
+  `c = 1/100`, that is `ln(M/h) ≥ (1/200) ln(M h)`, half the margin of the bank condition;
+  `Count.Kγ = 5 C_b + 5`, the constant of the area loss factor `γ_j² ≤ exp(K_γ/e_j)` of one bank
+  level.
+* `Count.BigE e`: the numeric conditions of the tower counts on the logarithmic size `e` of a level
   (`e ≥ 10⁹`, `ln e ≤ e/10⁶`, `U₀ ≤ e/10`, `4 K_γ ≤ e`); they hold for all large `e`
   (`bigE_eventually`).
 * `eStart = max 179 eBig`: the prefix start of the concrete schedule (`Sec4.sched eStart`).
@@ -27,16 +29,17 @@ namespace Graded
 
 namespace Count
 
-/-- The threshold `U₀` of Lemma 9.1 at margin `1/100`. -/
+/-- The threshold `U₀` of the bank lemma at margin `1/200` (`c = 1/100` in `Bank.exists_bank`). -/
 noncomputable def bankU₀ : ℝ := (Bank.exists_bank (1 / 100) (by norm_num)).choose
 
-/-- The constant `C_b` of Lemma 9.1 at margin `1/100`: `R ≤ (1 + C_b/Λ) √(M h)`. -/
+/-- The constant `C_b` of the bank lemma at margin `1/200`: `R ≤ (1 + C_b/Λ) √(M h)`,
+`Λ = ln(M h)/2`. -/
 noncomputable def bankCb : ℝ := (Bank.exists_bank (1 / 100) (by norm_num)).choose_spec.choose
 
 lemma bankCb_pos : 0 < bankCb :=
   (Bank.exists_bank (1 / 100) (by norm_num)).choose_spec.choose_spec.1
 
-/-- **Lemma 9.1** with the named constants. -/
+/-- **The bank lemma** with the named constants. -/
 lemma bank_exists (M h : ℕ) (hM : 0 < M) (hh : 0 < h)
     (h1 : bankU₀ ≤ Real.log ((M : ℝ) * h) / 2)
     (h2 : 1 / 100 * (Real.log ((M : ℝ) * h) / 2) ≤ Real.log ((M : ℝ) / h)) :
@@ -49,7 +52,7 @@ noncomputable def Kγ : ℝ := 5 * bankCb + 5
 
 lemma Kγ_pos : 0 < Kγ := by unfold Kγ; have := bankCb_pos; linarith
 
-/-- The numeric conditions of Section 10 on the logarithmic size `e` of a level. -/
+/-- The numeric conditions of the tower counts on the logarithmic size `e` of a level. -/
 def BigE (e : ℕ) : Prop :=
   10 ^ 9 ≤ e ∧ Real.log e ≤ e / 10 ^ 6 ∧ bankU₀ ≤ e / 10 ∧ 4 * Kγ ≤ e
 
@@ -73,15 +76,15 @@ end Count
 
 namespace Sec4
 
-/-- **The prefix start** `e₀` (`u₀ = e₀ ln 2`): at least `179` (Section 4) and large enough for
-the conditions of Section 10. -/
+/-- **The prefix start** `e₀` (`u₀ = e₀ ln 2`): at least `179` (the schedule) and large enough for
+the conditions of the tower counts. -/
 noncomputable irreducible_def eStart : ℕ := max 179 Count.eBig
 
 lemma eStart_ge : 179 ≤ eStart := by rw [eStart_def]; exact le_max_left _ _
 
 lemma eBig_le_eStart : Count.eBig ≤ eStart := by rw [eStart_def]; exact le_max_right _ _
 
-/-- **The number `k` of amplification rounds** of the concrete programmes. -/
+/-- **The number `k` of amplification rounds** of the concrete programs. -/
 noncomputable irreducible_def kStart : ℕ := 12 + 2400 * (eStart + 41)
 
 lemma kStart_ge : 12 ≤ kStart := by rw [kStart_def]; exact Nat.le_add_right _ _

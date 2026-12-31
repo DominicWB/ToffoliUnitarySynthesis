@@ -5,7 +5,7 @@ import GradedSynthesis.Programs.Grid
 import GradedSynthesis.Semantics.SelTeleport
 
 /-!
-# One bank for an entire sequential template (Lemma 9.4), logical form
+# One bank for an entire sequential template (Section 6.4), logical form
 
 A template has `H` events with widths `w e`; alternative `a : Fin M` has coefficient matrices
 `F a e ∈ 𝔽₂^{w_e × w_e}`. With tile size `q`, every event splits into `⌈w_e/q⌉²` tiles
@@ -19,7 +19,7 @@ The dense matrix `F̂ ∈ 𝔽₂^{Rq × Rq}` (`Fhat`) puts tile `t` of alternat
 1. `loads`: CNOT copies of the event-port bits into the tile ports (padding stays `0`), and CNOT
    parity loads, from the one-hot indicators, of the routing settings (switches and link enables)
    of the left list `(m a ·).1` and of the right list `(m a ·).2` (`ancSet`);
-2. the coherent scatter of Lemma 9.3 (the routing circuit of `Bank/Route.lean`) of the left tile
+2. the coherent scatter of Lemma 6.2 (the routing circuit of `Bank/Route.lean`) of the left tile
    ports into the left bank;
 3. the same scatter of the right tile ports into the right bank.
 
@@ -151,6 +151,43 @@ namespace BatchW
 
 variable {H : ℕ} {w : Fin H → ℕ} {M R q h K ng : ℕ}
 
+/-- The wires of a bank event as a sum of explicit finite types, constructor by constructor. -/
+def proxyE : BatchW H w M R q h K ng ≃
+    (Σ e : Fin H, Fin (w e)) ⊕ ((Σ e : Fin H, Fin (w e)) ⊕ (Fin M ⊕ ((Fin h × Fin q) ⊕
+      ((Fin h × Fin q) ⊕ ((Fin h × Fin K) ⊕ ((Fin h × Fin K) ⊕ ((Fin R × Fin q) ⊕
+        ((Fin R × Fin q) ⊕ Fin ng)))))))) where
+  toFun
+    | portA e i => .inl ⟨e, i⟩
+    | portB e i => .inr (.inl ⟨e, i⟩)
+    | ind a => .inr (.inr (.inl a))
+    | tA t i => .inr (.inr (.inr (.inl (t, i))))
+    | tB t i => .inr (.inr (.inr (.inr (.inl (t, i)))))
+    | iL t k => .inr (.inr (.inr (.inr (.inr (.inl (t, k))))))
+    | iR t k => .inr (.inr (.inr (.inr (.inr (.inr (.inl (t, k)))))))
+    | bL r i => .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl (r, i))))))))
+    | bR r i => .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl (r, i)))))))))
+    | anc g => .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr g))))))))
+  invFun
+    | .inl ⟨e, i⟩ => portA e i
+    | .inr (.inl ⟨e, i⟩) => portB e i
+    | .inr (.inr (.inl a)) => ind a
+    | .inr (.inr (.inr (.inl (t, i)))) => tA t i
+    | .inr (.inr (.inr (.inr (.inl (t, i))))) => tB t i
+    | .inr (.inr (.inr (.inr (.inr (.inl (t, k)))))) => iL t k
+    | .inr (.inr (.inr (.inr (.inr (.inr (.inl (t, k))))))) => iR t k
+    | .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl (r, i)))))))) => bL r i
+    | .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl (r, i))))))))) => bR r i
+    | .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr g)))))))) => anc g
+  left_inv x := by cases x <;> rfl
+  right_inv x := by
+    rcases x with ⟨e, i⟩ | ⟨e, i⟩ | a | ⟨t, i⟩ | ⟨t, i⟩ | ⟨t, k⟩ | ⟨t, k⟩ | ⟨r, i⟩ | ⟨r, i⟩ | g <;>
+      rfl
+
+/-- **The wires of a bank event in an explicit order**: the constructors in order, each in the
+order of its arguments. -/
+instance instEnum : Enum (BatchW H w M R q h K ng) :=
+  Enum.ofEquiv proxyE
+
 /-- Clean scratch: tile ports, index registers, banks and program ancillas are `0`. -/
 def Clean (z : Bits (BatchW H w M R q h K ng)) : Prop :=
   (∀ t i, z (tA t i) = false) ∧ (∀ t i, z (tB t i) = false) ∧ (∀ t k, z (iL t k) = false) ∧
@@ -187,8 +224,8 @@ lemma card_AncRole (k R : ℕ) : Fintype.card (AncRole k R) = ancN k R := by
   ring
 
 /-- The shared ancillas, numbered. -/
-noncomputable def ancE (k R : ℕ) : AncRole k R ≃ Fin (ancN k R) :=
-  Fintype.equivFinOfCardEq (card_AncRole k R)
+def ancE (k R : ℕ) : AncRole k R ≃ Fin (ancN k R) :=
+  Rk.eqvOfCard (Rk.card_eq_fintypeCard.trans (card_AncRole k R))
 
 /-- Wire map of the left scatter: left bank, tile row ports, intermediate wires, left settings. -/
 noncomputable def fL (k : ℕ) : RtW R h q k → BatchW H w M R q h K (ancN k R)
@@ -247,7 +284,7 @@ def lstR (a : Fin M) : Fin h → Fin R := fun t => (m a t).2
 
 variable (rt : Router R h)
 
-/-- **The routing tests of a bank** (Lemma 9.3): the drawn graph has the tested property
+/-- **The routing tests of a bank** (routing of Lemma 6.2): the drawn graph has the tested property
 (`Router.Asg`, found by bipartite matching) for both lists of every alternative. A graph is used
 only after these tests have passed. -/
 def Tests : Prop := ∀ a : Fin M, rt.Asg (lstL m a) ∧ rt.Asg (lstR m a)
@@ -286,9 +323,9 @@ noncomputable def ctrls :
 /-- Copies of the event ports into the tile ports and parity loads of the routing settings
 (CNOT gates only). -/
 noncomputable def loads : List (Gate (BatchW H w M R q h K (ancN rt.k R))) :=
-  xorInto Finset.univ.toList (ctrls τ m rt)
+  xorInto Enum.elems (ctrls τ m rt)
 
-/-- The preparation: copies and loads, left scatter, right scatter (Lemma 9.3). -/
+/-- The preparation: copies and loads, left scatter, right scatter (Lemma 6.2). -/
 noncomputable def pre : List (Gate (BatchW H w M R q h K (ancN rt.k R))) :=
   loads τ m rt ++ (rt.route (q := q)).map (Gate.map (fL rt.k)) ++
     (rt.route (q := q)).map (Gate.map (fR rt.k))
@@ -502,8 +539,8 @@ lemma ctrls_ctrls (v : BatchW H w M R q h K (ancN rt.k R)) :
 lemma listFn_loads (z : Bits (BatchW H w M R q h K (ancN rt.k R)))
     (u : BatchW H w M R q h K (ancN rt.k R)) :
     listFn (loads τ m rt) z u = xor (z u) (xorList z (ctrls τ m rt u)) := by
-  rw [loads, listFn_xorInto _ (ctrls_ctrls τ m rt) _ (Finset.nodup_toList _),
-    if_pos (Finset.mem_toList.2 (Finset.mem_univ u))]
+  rw [loads, listFn_xorInto _ (ctrls_ctrls τ m rt) _ Enum.nodup_elems,
+    if_pos (Enum.mem_elems u)]
 
 lemma loads_of_ctrls_nil (z : Bits (BatchW H w M R q h K (ancN rt.k R)))
     (u : BatchW H w M R q h K (ancN rt.k R))
@@ -628,7 +665,7 @@ theorem pre_reverse_mul :
     listOp (pre (K := K) τ m rt).reverse * listOp (pre (K := K) τ m rt) = 1 :=
   listOp_reverse_mul_self _ (pre_isInvol τ m rt)
 
-/-- Contents of the left bank after the preparation, on branch `a` (Lemma 9.3 with the settings of
+/-- Contents of the left bank after the preparation, on branch `a` (Lemma 6.2 with the settings of
 the left list). -/
 lemma final_bL (hm : IsBank m) (hrt : Tests m rt) {z : Bits (BatchW H w M R q h K (ancN rt.k R))}
     (hz : Clean z)
@@ -740,7 +777,7 @@ theorem phase_final (hm : IsBank m) (hrt : Tests m rt) (hq : 0 < q)
         intro e _
         exact zbil_tiles hq (F a e) _ _
 
-/-- **Lemma 9.4 (selected batch), logical form.** On every operator supported on basis states
+/-- **The selected phase of Section 6.4, logical form.** On every operator supported on basis states
 with clean scratch and one-hot indicators, the prepared dense module applies the selected
 template phase `(-1)^{Σ_e a_eᵀ F_{sel,e} b_e}` and restores the scratch. -/
 theorem bank_event (hq : 0 < q) (hm : IsBank m) (hrt : Tests m rt) {κ : Type*}
@@ -754,7 +791,7 @@ theorem bank_event (hq : 0 < q) (hm : IsBank m) (hrt : Tests m rt) {κ : Type*}
   obtain ⟨hc, a, ha⟩ := hE z k hzk
   rw [selPhase_of_oneHot F ha, phase_final τ m rt F hm hrt hq hc ha]
 
-/-- **Lemma 9.4**, with the selected alternative `sel z`. -/
+/-- **The selected phase of Section 6.4**, with the selected alternative `sel z`. -/
 theorem bank_event_sel [NeZero M] (hq : 0 < q) (hm : IsBank m) (hrt : Tests m rt) {κ : Type*}
     (E : Matrix (Bits (BatchW H w M R q h K (ancN rt.k R))) κ ℂ)
     (hE : ∀ z k, E z k ≠ 0 → Clean z ∧ ∃ a, OneHot z a) :
@@ -766,9 +803,9 @@ theorem bank_event_sel [NeZero M] (hq : 0 < q) (hm : IsBank m) (hrt : Tests m rt
   obtain ⟨_, a, ha⟩ := hE z k hzk
   rw [selPhase_of_oneHot F ha, sel_eq ha]
 
-/-- **Lemma 9.4, transported** along an injective wire map `f` into a larger circuit: on every
-operator supported on states whose restriction to the gadget wires is good, the mapped gate
-lists apply the selected template phase. -/
+/-- **The selected phase of Section 6.4, transported** along an injective wire map `f` into a larger
+circuit: on every operator supported on states whose restriction to the gadget wires is good, the
+mapped gate lists apply the selected template phase. -/
 theorem bank_event_map {ι : Type*} [Fintype ι] [DecidableEq ι]
     {f : BatchW H w M R q h K (ancN rt.k R) → ι} (hf : Function.Injective f)
     (hq : 0 < q) (hm : IsBank m) (hrt : Tests m rt) {κ : Type*} (E : Matrix (Bits ι) κ ℂ)

@@ -2,23 +2,26 @@ import GradedSynthesis.Count.Spec
 import GradedSynthesis.Count.Affine
 
 /-!
-# Section 10. One level of the tower
+# The tower counts: one level of the tower
 
 The invariant `LInv fT fW T w Z e B` of a tower level with `T` triples of the constant width `w`
 (`Z = log₂` of its dimension, `e` its own logarithmic splitting ratio, `B` its indicator
 exponent) and affine costs `fT` (non-Clifford gates) and `fW` (temporaries):
 
-* `4^Z ≤ T w² ≤ C_A 4^Z exp(4K_γ/e)` (Eqs. (56) and (57): the area is
-  `Θ(z²)` up to the convergent product of the loss factors);
-* `fT.a + fT.c ≤ K T w` and `fW.a + fW.c ≤ K T w` (Section 10.2: one invocation costs `O(T w)`,
-  the bank work of the level, because the work ratio in Eq. (58) is at most `1/2` and all
-  local terms are small against `w`);
-* `fT.b + 3, fW.b + 3 ≤ 41 · 2^B` (the indicator volume, Eq. (60)).
+* `4^Z ≤ T w² ≤ C_A 4^Z exp(4K_γ/e)` (the area factor and the area bound of the tower counts:
+  the area is `Θ(z²)` up to the convergent product of the loss factors);
+* `fT.a + fT.c ≤ K T w` and `fW.a + fW.c ≤ K T w` (the resource recurrence: one invocation costs
+  `O(T w)`, the bank work of the level, because the work ratio is at most `1/2` and all local
+  terms are small against `w`);
+* `fT.b + 3, fW.b + 3 ≤ 41 · 2^B` (the indicator volume).
 
 **`coded_step`**: a coded graded node level (`h` colour bits, `j` intra bits, `e = h + j`) over a
 child with the invariant has the invariant, with `Z = Z' + e`, `B = B' + h + 2e + 6`, provided
 `e` is large (`BigE`), the schedule's gap conditions hold, and the polynomial local terms are
 below `2^{Z'}/10^5`. **`leaf_inv`**: the large leaf has the invariant.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -603,10 +606,10 @@ lemma leaf_width_eq {bexp K ah al : ℕ} (hKle : K ≤ 2 ^ (2 * bexp + 12))
   exact max_eq_left hlo
 
 set_option maxHeartbeats 4000000 in
-/-- **The large leaf has the invariant** (Eq. (52)): its `2|cs|` triples have the
-width `max (2^ah) (2^al K)` of the split lookup table (Lemma 7.2's `w = max(M/μ, μK)`), with
-`2^al K ≤ 2^ah` (so the width is `2^ah`, `leaf_width_eq`) and `ah ≈ (log₂ M + κ)/2`,
-`K ≤ 2^κ`, `κ = 2 bexp + 12`. -/
+/-- **The large leaf has the invariant**: its `2|cs|` triples have the width `max (2^ah) (2^al K)`
+of the split lookup table (`w = max(M/μ, μK)` as in Eq. (186) of the paper), with `2^al K ≤ 2^ah`
+(so the width is `2^ah`, `leaf_width_eq`) and `ah ≈ (log₂ M + κ)/2`, `K ≤ 2^κ`, `κ = 2 bexp + 12`.
+-/
 theorem leaf_inv {bexp m K h j nb ah al : ℕ} (hK1 : 1 ≤ K) (hKle : K ≤ 2 ^ (2 * bexp + 12))
     (hah : ah + al = h + 2 * j) (hal : 2 * al + (2 * bexp + 12) ≤ h + 2 * j)
     (hal2 : h + 2 * j ≤ 2 * al + (2 * bexp + 12) + 1) (hcol : h + 4 ≤ 2 * j + 2 * bexp)

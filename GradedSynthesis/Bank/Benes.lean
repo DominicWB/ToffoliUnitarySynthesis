@@ -4,11 +4,12 @@ import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Tactic
+import GradedSynthesis.Semantics.Enum
 
 /-!
-# The rearrangeable switch network of Lemma 9.3
+# The rearrangeable switch network of Lemma C.1
 
-The proof of Lemma 9.3 realises every permutation of the `B = 2^k` intermediate words with one
+The proof of Lemma C.1 realises every permutation of the `B = 2^k` intermediate words with one
 fixed network of two-word switches: pair the inputs and the outputs; the permutation edges
 between input pairs and output pairs form a degree-two bipartite multigraph whose edges admit two
 alternating colours; one switch per input pair and one per output pair place the two colours on
@@ -67,7 +68,7 @@ def mergeP (σ₀ σ₁ : Equiv.Perm P) : Equiv.Perm (Bool × P) where
 lemma bool_eq_not_of_ne {a b : Bool} (h : a ≠ b) : b = !a := by
   cases a <;> cases b <;> simp_all
 
-/-- **Decomposition** (the two colours of the proof of Lemma 9.3). Every permutation of
+/-- **Decomposition** (the two colours of the proof of Lemma C.1). Every permutation of
 `Bool × P` is an input layer of pair switches, two independent half permutations, and an output
 layer of pair switches. -/
 theorem decomp (σ : Equiv.Perm (Bool × P)) : ∃ (a b : P → Bool) (σ₀ σ₁ : Equiv.Perm P),
@@ -219,6 +220,20 @@ instance instDecEqSwI : (k : ℕ) → DecidableEq (SwI k)
     letI := instDecEqSwI k
     inferInstanceAs (DecidableEq ((Fin k → Bool) ⊕ (SwI k ⊕ SwI k) ⊕ (Fin k → Bool)))
 
+/-- The explicit ranking of the switches, by recursion on `k`. -/
+instance instRkSwI : (k : ℕ) → Rk (SwI k)
+  | 0 => inferInstanceAs (Rk Empty)
+  | k + 1 =>
+    letI := instRkSwI k
+    inferInstanceAs (Rk ((Fin k → Bool) ⊕ (SwI k ⊕ SwI k) ⊕ (Fin k → Bool)))
+
+/-- The explicit enumeration of the switches, by recursion on `k`. -/
+instance instEnumSwI : (k : ℕ) → Enum (SwI k)
+  | 0 => inferInstanceAs (Enum Empty)
+  | k + 1 =>
+    letI := instEnumSwI k
+    inferInstanceAs (Enum ((Fin k → Bool) ⊕ (SwI k ⊕ SwI k) ⊕ (Fin k → Bool)))
+
 /-- The input switch of pair `v`. -/
 def SwI.inp {k : ℕ} (v : Fin k → Bool) : SwI (k + 1) := Sum.inl v
 
@@ -301,12 +316,12 @@ end RunSw
 /-! ### The network -/
 
 /-- One layer of pair switches with indices `sid`. -/
-noncomputable def layer {κ : Type*} {k : ℕ} (sid : (Fin k → Bool) → κ) :
+def layer {κ : Type*} {k : ℕ} (sid : (Fin k → Bool) → κ) :
     List (κ × (Fin (k + 1) → Bool) × (Fin (k + 1) → Bool)) :=
-  (univ : Finset (Fin k → Bool)).toList.map fun v => (sid v, pr v false, pr v true)
+  (Enum.elems : List (Fin k → Bool)).map fun v => (sid v, pr v false, pr v true)
 
 /-- **The network** on `2^k` positions: input layer, the two halves, output layer. -/
-noncomputable def net : (k : ℕ) → List (SwI k × (Fin k → Bool) × (Fin k → Bool))
+def net : (k : ℕ) → List (SwI k × (Fin k → Bool) × (Fin k → Bool))
   | 0 => []
   | k + 1 =>
     layer (k := k) SwI.inp ++
@@ -317,7 +332,7 @@ noncomputable def net : (k : ℕ) → List (SwI k × (Fin k → Bool) × (Fin k 
 lemma length_net : ∀ k, (net k).length = k * 2 ^ k
   | 0 => rfl
   | k + 1 => by
-    simp only [net, layer, List.length_append, List.length_map, length_toList, card_univ,
+    simp only [net, layer, List.length_append, List.length_map, Enum.length_elems,
       Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, length_net k]
     ring
 
@@ -376,9 +391,9 @@ lemma runSw_layer {κ α : Type*} {k : ℕ} (c : κ → Bool) (sid : (Fin k → 
           · rfl
         simp only [hmem]
         rw [hu' x hxv, hu' _ (by rw [tail_pr]; exact hxv)]
-  rw [layer, key _ (nodup_toList _) u]
+  rw [layer, key _ Enum.nodup_elems u]
   funext x
-  simp only [mem_toList, mem_univ, true_and]
+  simp only [Enum.mem_elems, true_and]
   split_ifs with h
   · rw [h]; cases x 0 <;> rfl
   · have : c (sid (Fin.tail x)) = false := by simpa using h

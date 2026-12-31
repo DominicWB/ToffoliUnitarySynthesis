@@ -5,10 +5,10 @@ import GradedSynthesis.Sec3.Balance
 import GradedSynthesis.Analysis.TracePower
 
 /-!
-# The node data of Sections 2–4 on the public shape
+# The node data on the public shape
 
-From a schedule `S` and a root amplitude `c` this file builds the objects that Section 5 takes as
-parameters.
+From a schedule `S` and a root amplitude `c` this file builds, from the graded map, the balancing
+lemma and the schedule, the objects that the fixed-error analysis takes as parameters.
 
 * `S.shape` (`Sec5.Shape`): leaf dimension `b = 2^{bexp}`, splitting ratio
   `R k = D_{L−1−k} = 2^{e_{L−1−k}}` at height `k + 1`.
@@ -18,18 +18,23 @@ parameters.
   `σ k` of the word qubits with the data index, and a threshold `thr k` of the clipping rule.
 * `S.WC`: a **word choice**, a pair of words of public length `≤ nbW n` for every candidate at
   every height; `S.vwW σf θ k A'` are its actual matrices `reindex σ σ (listOp w)` (`σ = σf.σ k`
-  identifies the qubits with the data index; Lemma 3.1 holds for every identification, and the
-  circuit uses the one induced by its wire layout). `S.wc0 σf` is the canonical choice: words of
-  Lemma 3.1 chosen by existence (the empty words when none exist, for small `n`).
-* `S.dataW σf θ c` (`Sec5.Data`), and `S.data σf c = S.dataW σf (S.wc0 σf) c`: `ς_{k+1} = s/(2D)`, `δ_{k+1} = K₁ r² a³`, the grid `g = 2^{−m}`, the
-  graded map `𝓕` of Section 2 with the colouring `grp`, the basis words, and the **trace-power
+  identifies the qubits with the data index; the balancing lemma holds for every identification,
+  and the circuit uses the one induced by its wire layout). `S.wc0 σf` is the canonical choice:
+  words of the balancing lemma chosen by existence (the empty words when none exist, for small
+  `n`).
+* `S.dataW σf θ c` (`Sec5.Data`), and `S.data σf c = S.dataW σf (S.wc0 σf) c`: `ς_{k+1} = s/(2D)`,
+  `δ_{k+1} = K₁ r² a³`, the grid `g = 2^{−m}`, the graded map `𝓕` of Section 4.2 with
+  the colouring `grp`, the basis words, and the **trace-power
   clipping rule** `tpClip` (`Analysis/TracePower.lean`): the remainder `R` of a trial is kept if
   `Tr (Rᴴ R)^p ≤ τ` and replaced by `0` otherwise, with `p = 2^{pexp}`, `pexp = ⌈log₂ n⌉`, and the
   threshold `τ = σf.thr k` clamped into the window `[z (δ/2)^{2p}, δ^{2p}]`. Everything proved
   for `S.data σf c` therefore holds for every choice of thresholds; a compiler takes dyadic
   thresholds inside the windows, for which the rule is an exact comparison in `ℤ[√2, 1/2]`.
-* `S.par c` (`Sec5.Par`): `a_H`, `λ_H` (Eq. (4), by height), `β`, the prefix boundary
-  `hE = L − J`, and the admissibility `‖A‖ ≤ a`, `τ(A) ≤ μλ` (Eq. (7)).
+* `S.par c` (`Sec5.Par`): `a_H`, `λ_H` (the amplitude and scale steps, by height), `β`, the
+  prefix boundary `hE = L − J`, and the admissibility `‖A‖ ≤ a`, `τ(A) ≤ μλ` (the envelopes).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Finset
@@ -160,18 +165,18 @@ lemma grp_card (hS : S.OK) {k : ℕ} (hk : k < S.L) (t : Sec2.Col (S.hc k)) :
         simp only [mem_filter, mem_univ, true_and, mem_product, mem_singleton, and_true]
     _ = S.mc k := by rw [card_product, card_singleton, card_univ, Fintype.card_fin, one_mul]
 
-/-! ### The basis words of Lemma 3.1 -/
+/-! ### The basis words of the balancing lemma -/
 
 /-- The number of qubits of the data index at height `k + 1`, minus two. -/
 def qk (k : ℕ) : ℕ := S.hexp (k + 1) - 2
 
-/-- Words satisfying the conclusion of Lemma 3.1 for the candidate `A` (`Sec3.Flat`). -/
+/-- Words satisfying the balancing bounds for the candidate `A` (`Sec3.Flat`). -/
 abbrev GoodW {q D : ℕ} {Y : Type} [Fintype Y] [DecidableEq Y] (n : ℕ)
     (σ : Bits (Fin (q + 2)) ≃ Fin D × Y) (A : Matrix (Fin D × Y) (Fin D × Y) ℂ)
     (wV wW : List (Gate (Fin (q + 2)))) : Prop :=
   Sec3.Flat n σ A wV wW
 
-/-- The word-length constant of Lemma 3.1 (`Sec3.CwW`; the design walk has length at most
+/-- The word-length constant of the balancing lemma (`Sec3.CwW`; the design walk has length at most
 `C_w (n+1)^{C_w}`). -/
 noncomputable def Cw0 : ℕ := Sec3.CwW
 
@@ -181,8 +186,8 @@ noncomputable def nbW (n : ℕ) : ℕ := Cw0 * (n + 1) ^ Cw0
 /-- The free public choices of the construction, one per height:
 
 * `σ k`: an identification of the word qubits with the data index (used where the cardinalities
-  agree). Lemma 3.1 holds for every such identification; the circuit uses the one induced by its
-  wire layout.
+  agree). The balancing lemma holds for every such identification; the circuit uses the one
+  induced by its wire layout.
 * `thr k`: the threshold of the trace-power clipping rule at height `k + 1`. Every real value is
   allowed (it is clamped into the window in which the rule is valid, `tpThr`). -/
 structure SigmaF where
@@ -207,13 +212,13 @@ abbrev BW (k : ℕ) : Type := {w : List (Gate (Fin (S.qk k + 2))) // w.length �
 def bw0 (k : ℕ) : S.BW k := ⟨[], by simp⟩
 
 /-- **A choice of basis words**: a pair `(V`-word, `W`-word`)` of public length for every candidate
-at every height. Section 5 takes the words as a fixed function of the candidate; the construction
-is proved for every choice whose child targets are admissible on the candidate envelope
-(`WordsOK`, `Sec4/Discharge.lean`). The canonical choice is `wc0`; the compiler's choice is a
-table of accepted proposals (`Sec4/Words.lean`). -/
+at every height. The fixed-error analysis takes the words as a fixed function of the candidate;
+the construction is proved for every choice whose child targets are admissible on the candidate
+envelope (`WordsOK`, `Sec4/Discharge.lean`). The canonical choice is `wc0`; the compiler's choice
+is a table of accepted proposals (`Sec4/Words.lean`). -/
 abbrev WC : Type := ∀ k, Mat S.shape (k + 1) → S.BW k × S.BW k
 
-/-- **The canonical word choice**: words satisfying the conclusion of Lemma 3.1 through the
+/-- **The canonical word choice**: words satisfying the balancing bounds through the
 identifications of `σf`, chosen by existence (the empty words when there are none). -/
 noncomputable def wc0 (σf : S.SigmaF) : S.WC := fun k A' => by
   classical
@@ -284,7 +289,7 @@ lemma grid_le {c : ℝ} (hc : 0 < c) :
   rw [dif_pos h]
   exact Nat.find_spec h
 
-/-! ### The data and parameters of Section 5 -/
+/-! ### The data and parameters of the fixed-error analysis -/
 
 /-- The exponent of the trace-power clipping rule: `p = 2^{pexp}` is the least power of two with
 `p ≥ n`, so that every block dimension satisfies `z ≤ 2^{n-1} ≤ 2^{2p}`. -/
@@ -309,11 +314,11 @@ noncomputable def dataW (σf : S.SigmaF) (θ : S.WC) (c : ℝ) : Data S.shape wh
   W k A := (S.vwW σf θ k A).2
   clp k := tpClip S.pexp (S.δh c (k + 1)) (σf.thr k)
 
-/-- **The node data with the canonical words** of Lemma 3.1. -/
+/-- **The node data with the canonical words** of the balancing lemma. -/
 noncomputable abbrev data (σf : S.SigmaF) (c : ℝ) : Data S.shape := S.dataW σf (S.wc0 σf) c
 
 /-- The child targets of a pair of words `p` at the candidate `A'` of height `k + 1`. For the word
-choice `θ` these are Section 5's child targets (`tgtC_dataW`). -/
+choice `θ` these are the child targets of the fixed-error analysis (`tgtC_dataW`). -/
 noncomputable def ctgtP (σf : S.SigmaF) (k : ℕ) (A' : Mat S.shape (k + 1)) (p : S.BW k × S.BW k)
     (cc : Cell S.shape k) : Mat S.shape k :=
   (((S.ςh (k + 1))⁻¹ : ℝ) : ℂ) • blkOf ((S.vwP σf k p).1 * A' * ((S.vwP σf k p).2)ᴴ) cc

@@ -12,13 +12,15 @@ import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 /-!
 # Finite probability laws
 
-Every distribution in the fixed-error analysis of Section 5 is finite.
-the entry roundings at the leaves, the fair coins and the pilot trials of the sampler, and the
-resulting programme trees. We therefore use explicit finite laws: a nonnegative weight function
-summing to one on a `Fintype`. Expectations are finite sums, no measure theory is involved.
+Every distribution in the fixed-error analyses is finite: the entry roundings at the leaves, the
+fair coins, the pilot trials of the sampler of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md), and the resulting program trees. We therefore use explicit finite
+laws: a nonnegative weight function summing to one on a `Fintype`. Expectations are finite sums, no
+measure theory is involved.
 
 * `FinLaw Ω`: a probability law on the finite type `Ω`.
-* `E` (real expectation), `EM` (expectation of a matrix-valued variable), `P` (probability of a set).
+* `E` (real expectation), `EM` (expectation of a matrix-valued variable), `P` (probability of a
+  set).
 * `dirac`, `pi` (independent product over a finite index type), `prod`, `bind` (a law and a
   kernel; the result keeps both coordinates, so conditioning on the first coordinate is evaluation
   of the kernel: no division is ever needed).
@@ -26,10 +28,10 @@ summing to one on a `Fintype`. Expectations are finite sums, no measure theory i
   of the individual variables factor. For finite laws this is equivalent to the joint law being the
   product of the marginals, which is the hypothesis of the published concentration inequalities.
 
-Conditional expectations in the manuscript (given the pilot data above a depth, or all internal
-pilot data) are never formed abstractly: the laws of the random tree are built from kernels
-(`Sec5/Tree.lean`, `Sec5/Split.lean`) and every conditional statement is a statement about the
-kernel law with the conditioning data fixed.
+Conditional expectations in the construction with a cubic amplification step (given the pilot data
+above a depth, or all internal pilot data) are never formed abstractly: the laws of the random tree
+are built from kernels (`Sec5/Tree.lean`, `Sec5/Split.lean`) and every conditional statement is a
+statement about the kernel law with the conditioning data fixed.
 -/
 
 open scoped BigOperators
@@ -239,7 +241,7 @@ lemma markov (μ : FinLaw Ω) (f : Ω → ℝ) (hf : ∀ ω, 0 ≤ f ω) {t : �
 
 /-- **Positive probability gives a realisation.** If the bad event has probability `< 1`, some
 outcome of positive weight avoids it. This is how the probabilistic analysis selects one finite
-programme (Proposition 5.1: "at least one realised programme satisfies" the bound). -/
+program (in Section 5.5, a rounding that passes the root test exists). -/
 lemma exists_good (μ : FinLaw Ω) (s : Set Ω) (h : μ.P s < 1) : ∃ ω, μ.w ω ≠ 0 ∧ ω ∉ s := by
   classical
   by_contra hcon

@@ -1,9 +1,9 @@
 import GradedSynthesis.Prob.Accept
 
 /-!
-# Dependent stages (Theorem 1.2: `P` programmes compiled one after the other)
+# Dependent stages (Theorem 2.2: `P` programs compiled one after the other)
 
-The compiler of Theorem 1.2 compiles `P` programmes in sequence: the target of stage `q + 1` is
+The compiler of Theorem 2.2 compiles `P` programs in sequence: the target of stage `q + 1` is
 computed from the outcome of stage `q` (the residual of its accepted block). `stageLaw μ nxt x P`
 is the law of the outcomes of `P` stages started in the state `x`: stage `0` draws `ω ~ μ x`,
 the state moves to `nxt x ω`, and so on (outcomes in the nested product `Att Ω P`, as for

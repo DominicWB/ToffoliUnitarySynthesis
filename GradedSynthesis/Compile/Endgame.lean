@@ -2,19 +2,21 @@ import GradedSynthesis.Sec11.Uni.Main
 import GradedSynthesis.Sec11.Uni.Size
 
 /-!
-# Theorem 1.2: the programmes of the circuit for an approximate input
+# Theorem 2.2: the programs of the circuit for an approximate input
 
-This variant of Section 12 uses a fixed selector and a zero-matrix terminal target.
+This variant of the proof of Theorem 2.2 (Section 9) uses a fixed selector and a zero-matrix
+terminal target.
 The sampled compiler in `Compile/Run.lean` uses a dyadic initial scale and the full residual.
-The manuscript uses a dyadic initial scale and half the residual.
+The description of the construction with a cubic amplification step uses a dyadic initial scale
+and half the residual.
 
 The input of the compiler is an
 `N × N` matrix `M` with `‖M − U₀‖ ≤ ρ₀` for some unitary `U₀`; the compiler never sees a unitary.
 It pads `M` by the identity (`padU`), scales it to the contraction `X₀ = (1 − ρ₀) M̄`, compiles a
-programme for `X₀` and for the residuals `X_{q+1} = 2 (X_q − B_q / c)` of the *actual* blocks
-(Lemma 11.4 with `X₀` in place of `Ū`), and assembles the selection of these `P` programmes and
-the `k` amplification rounds as in Section 11. The circuit is therefore determined by `M` (and by
-the programmes); **one circuit serves every unitary `U` with `‖M − U‖ ≤ ρ₀`**:
+program for `X₀` and for the residuals `X_{q+1} = 2 (X_q − B_q / c)` of the *actual* blocks
+(Eq. (30) for `R_q = c X_q`), and assembles the selection of these `P` programs (Section 9.2)
+and the `k` cubic amplification rounds. The circuit is therefore determined by `M` (and by
+the programs); **one circuit serves every unitary `U` with `‖M − U‖ ≤ ρ₀`**:
 
 `‖F − (c/2) Ū‖ ≤ ‖F − (c/2) X₀‖ + (c/2) ‖X₀ − Ū‖ ≤ (c/2) (2^{−P} + 2 ρ₀)`,
 
@@ -22,11 +24,14 @@ because `‖M̄ − Ū‖ ≤ ‖M − U‖ ≤ ρ₀` (the padding is an isomet
 turns this into the diamond bound `ε₀` (`amp_close`, `endpoint_transfer`).
 
 * `rho0 k ε₀ = ε₀ 16^{−k} / 4` and `P = ⌈log₂(2/ε₀)⌉ + 4k` depend only on `ε₀` and `k`;
-* **`compile_construction`**: for every fixed-accuracy compiler `F` (in particular the programmes
+* **`compile_construction`**: for every fixed-accuracy compiler `F` (in particular the programs
   of any selector of samples passing the root test, `Count.selInterface`), every `N ≥ 2` and
   every `M` within `ρ₀` of a unitary, there is one circuit with worst-record non-Clifford count
   and width at most `Cfix F ε₀ · N` whose full-output channel is `ε₀`-close to the ideal clean
   output of **every** unitary `U` with `‖M − U‖ ≤ ρ₀`.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -119,8 +124,8 @@ lemma Xin_facts {N k : ℕ} (hN : N ≤ 2 ^ k) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ
           gcongr
       _ ≤ 2 * ρ := by nlinarith
 
-/-- **Lemma 11.3 with descriptions** for a fixed-accuracy compiler: family circuits of its
-programmes with the bounds of `family` and descriptions (`Desc/Lang.lean`) of size
+/-- **Proposition 7.6 with descriptions** for a fixed-accuracy compiler: family circuits of its
+programs with the bounds of `family` and descriptions (`Desc/Lang.lean`) of size
 `Cd · d⁴ · 2^L` (`d = 2^q` the data dimension, `L` the label width). -/
 def FixedAccuracyCompiler.FamilyDesc (F : FixedAccuracyCompiler) (Cd : ℝ) : Prop :=
   ∀ (D : Type) [Fintype D] [DecidableEq D], F.q₀ ≤ Fintype.card D →
@@ -151,9 +156,9 @@ noncomputable def Cdesc (F : FixedAccuracyCompiler) (ε₀ Cd : ℝ) : ℝ :=
     4 * max F.C₀ 1 * (2 + 2 ^ F.q₀) * Real.sqrt (ell (ε₀ / 2)))
 
 set_option maxHeartbeats 2000000 in
-/-- **The fixed-error construction from an approximate input** (Theorem 1.2, "The programmes of
-the circuit"). For every fixed-accuracy compiler `F`, every `N ≥ 2` and every `M` within
-`ρ₀ = rho0 F.k ε₀` of a unitary, the circuit assembled from the residual programmes of the scaled
+/-- **The fixed-error construction from an approximate input** (Theorem 2.2; its proof in
+Section 9). For every fixed-accuracy compiler `F`, every `N ≥ 2` and every `M` within
+`ρ₀ = rho0 F.k ε₀` of a unitary, the circuit assembled from the residual programs of the scaled
 padded input `X₀ = (1 − ρ₀) M̄` has worst-record non-Clifford count and width at most
 `Cfix F ε₀ · N`, and its full-output channel is `ε₀`-close to the ideal clean output of **every**
 unitary `U` with `‖M − U‖ ≤ ρ₀`. -/
@@ -210,7 +215,7 @@ theorem compile_construction (F : FixedAccuracyCompiler) {Cd : ℝ} (hFD : F.Fam
   have hprog : ∀ X : Op (Fin q), ‖X‖ ≤ 1 →
       ‖blk (F.prog (Fin q)) X - ((c : ℝ) : ℂ) • X‖ ≤ c / 4 :=
     fun X hX => F.prog_close (Fin q) hq₀ X hX
-  -- Lemma 11.3: coherent selection of the residual programmes of the input
+  -- Proposition 7.6: coherent selection of the residual programs of the input
   obtain ⟨t, cf, ca, hcf, hca, htf, hta, hw, ⟨hdf⟩, ⟨hda⟩⟩ :=
     hFD (Fin q) hq₀ L (tgt (F.prog (Fin q)) c Xs P L)
       (fun x => norm_tgt_le hc hprog hXs1 x)

@@ -1,7 +1,10 @@
 import GradedSynthesis.Haar.Net
 
 /-!
-# Haar moments of block operator norms (Lemma 3.1)
+# Haar moments of block operator norms
+
+These serve the balancing lemma of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 
 For a random matrix `G(V)` on `U(z)` with Haar-mean zero entries that is `L`-Lipschitz for the
 Frobenius distance, and a `β × β` block `Y = G[e₁, e₂]`:

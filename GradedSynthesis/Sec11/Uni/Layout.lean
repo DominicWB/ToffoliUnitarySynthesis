@@ -6,11 +6,11 @@ import GradedSynthesis.Endpoint
 /-!
 # Wire layout of the uniform-precision circuit
 
-* `D = Fin k`: the `k` data qubits (the data space of the fixed-accuracy programmes);
-* `Q = D ⊕ Fin a`: the programmes' persistent wires (`a` work qubits);
+* `D = Fin k`: the `k` data qubits (the data space of the fixed-accuracy programs);
+* `Q = D ⊕ Fin a`: the programs' persistent wires (`a` work qubits);
 * `Pers = Fin P ⊕ Q`: the `P` coins and `Q` (all persistent wires of the final circuit);
 * `Mid = Fin L ⊕ Pers`: `Pers` together with the label register;
-* `Tmp = (Fin L ⊕ Fin t) ⊕ (Fin (P+1) ⊕ Fin (P-1+a))`: label, programme temporaries, label
+* `Tmp = (Fin L ⊕ Fin t) ⊕ (Fin (P+1) ⊕ Fin (P-1+a))`: label, program temporaries, label
   scratch and reflection ancillas (all temporaries of the final circuit);
 * `G = Pers ⊕ Tmp`: all wires.
 
@@ -72,13 +72,13 @@ variable (k P L t a : ℕ)
 
 /-- The data wires. -/
 abbrev D := Fin k
-/-- Programme wires: `D` and work. -/
+/-- Program wires: `D` and work. -/
 abbrev Q := D k ⊕ Fin a
 /-- Persistent wires of the final circuit: coins and `Q`. -/
 abbrev Pers := Fin P ⊕ Q k a
 /-- Persistent wires with the label register. -/
 abbrev Mid := Fin L ⊕ Pers k P a
-/-- Temporaries: label, programme temporaries, label scratch, reflection ancillas. -/
+/-- Temporaries: label, program temporaries, label scratch, reflection ancillas. -/
 abbrev Tmp := (Fin L ⊕ Fin t) ⊕ (Fin (P + 1) ⊕ Fin (P - 1 + a))
 /-- All wires. -/
 abbrev G := Pers k P a ⊕ Tmp P L t a
@@ -98,7 +98,7 @@ lemma iMid_inr : (iMid : Mid k P L a → G k P L t a) ∘ Sum.inr = Sum.inl := r
 def fLab : LabelGadget.W P L (Q k a) → G k P L t a :=
   Sum.elim iMid fun j => .inr (.inr (.inl j))
 
-/-- Map of the programme-family wires into `G`. -/
+/-- Map of the program-family wires into `G`. -/
 def fFam : ((Fin L ⊕ Q k a) ⊕ Fin t) → G k P L t a :=
   Sum.elim (Sum.elim (fun l => .inr (.inl (.inl l))) fun q => .inl (.inr q))
     fun τ => .inr (.inl (.inr τ))

@@ -1,26 +1,29 @@
 import GradedSynthesis.Count.Final
 
 /-!
-# Lemma 11.3 for every finite number of labels
+# Proposition 7.6 for every finite number of labels
 
-Lemma 11.3 is stated for every finite `m ≥ 1`. The interface field
+Proposition 7.6 is stated for every finite `m ≥ 1`. The interface field
 `FixedAccuracyCompiler.family` and `Root.sampFamily_of_counts` index the family by a label of `L`
 bits, so `m = 2^L`. Here the family of `m` targets is padded to `2^L` labels with
-`L = ⌈log₂ m⌉` (`padWidth m`, so `2^L ≤ 2m`; the manuscript's proof pads to `R^2 < 4m` labels,
-`R` a power of two with `√m ≤ R < 2√m`): the label of index `i` is its binary value
-(`padLabel`, injective), and every unused label carries the programme of index `0` (`padIdx`),
-one given programme repeated at unused labels as in that proof. The cost `C₀ d √(2^L)` is then
-at most `2 C₀ d √m`.
+`L = ⌈log₂ m⌉` (`padWidth m`, so `2^L ≤ 2m`; the proof of Proposition 7.6 in Section 7.5 pads to
+`L_ext^2 < 4m` labels, `L_ext` a power of two with `√m ≤ L_ext < 2√m`): the label of index `i`
+is its binary value (`padLabel`, injective), and every unused label carries the program of
+index `0` (`padIdx`), one given program repeated at unused labels as in that proof. The cost
+`C₀ d √(2^L)` is then at most `2 C₀ d √m`.
 
 * `FixedAccuracyCompiler.family_card`: for any interface `F` and data register `D` with
   `F.q₀ ≤ |D|` (dimension `d = 2^|D| ≥ 2^F.q₀`, the range of the field `family`), forward and
-  actual-adjoint selection of the programmes of any `m ≥ 1` contraction targets, cost `2 C₀ d √m`.
+  actual-adjoint selection of the programs of any `m ≥ 1` contraction targets, cost `2 C₀ d √m`.
 * `Root.sampFamily_card`: from `TowerCounts`, for some `q₀` and `C₀` and every `D` with
-  `q₀ ≤ |D|` and the schedule properties `(Sq |D|).OK`, the same for the programmes of arbitrary
+  `q₀ ≤ |D|` and the schedule properties `(Sq |D|).OK`, the same for the programs of arbitrary
   samples with admissible words, for every choice `τ` of the clip thresholds (from
   `Root.sampFamily_of_counts`), cost `C₀ d √m`, and `Count.sampFamily_card` with the tower counts.
 
 The proof of `Count.graded_uniform` does not depend on this file.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -83,9 +86,9 @@ lemma sqrt_two_pow_padWidth_le {m : ℕ} (hm : 1 ≤ m) :
 end Root
 
 open Root in
-/-- **Lemma 11.3 for every finite `m ≥ 1`**, forward and actual-adjoint modes, for
+/-- **Proposition 7.6 for every finite `m ≥ 1`**, forward and actual-adjoint modes, for
 any interface `F` and data register `D` with `F.q₀ ≤ Fintype.card D` (`hq`; dimension
-`d = 2^|D| ≥ 2^F.q₀`): the programmes of any `m` contraction targets, padded to `2^⌈log₂ m⌉` labels (the
+`d = 2^|D| ≥ 2^F.q₀`): the programs of any `m` contraction targets, padded to `2^⌈log₂ m⌉` labels (the
 label `padLabel m i` selects target `i`, `padIdx_padLabel`; every other label selects one of the
 given targets), are selected coherently with worst-record non-Clifford count and total width at
 most `2 C₀ d √m`. -/
@@ -120,10 +123,10 @@ namespace Root
 
 open Prog Sec4 Sec4.Sched
 
-/-- **Lemma 11.3 for every finite `m ≥ 1`, for arbitrary samples, from the tower bounds.** For
-some `q₀` and `C₀`, every data register `D` with `q₀ ≤ Fintype.card D` (dimension
+/-- **Proposition 7.6 for every finite `m ≥ 1`, for arbitrary samples, from the tower bounds.**
+For some `q₀` and `C₀`, every data register `D` with `q₀ ≤ Fintype.card D` (dimension
 `d = 2^|D| ≥ 2^q₀`) and the schedule properties `hS : (Sq (Fintype.card D)).OK`, every choice `τ`
-of the clip thresholds and any `m ≥ 1` contraction targets, admissible word choices and samples, the selected programme unitaries of
+of the clip thresholds and any `m ≥ 1` contraction targets, admissible word choices and samples, the selected program unitaries of
 the padded family (label `padLabel m i` selects index `i`) are implemented, forward and actual
 adjoint, with worst-record non-Clifford count and total width `O(d √m)`. -/
 theorem sampFamily_card (hC : TowerCounts) :
@@ -170,8 +173,8 @@ namespace Count
 
 open Prog Sec4 Sec4.Sched
 
-/-- `Root.sampFamily_card` with the tower counts (`towerCounts`): Lemma 11.3 for every finite
-`m ≥ 1`, forward and actual adjoint, for the programmes of arbitrary samples with admissible
+/-- `Root.sampFamily_card` with the tower counts (`towerCounts`): Proposition 7.6 for every finite
+`m ≥ 1`, forward and actual adjoint, for the programs of arbitrary samples with admissible
 words. -/
 theorem sampFamily_card :
     ∃ (q₀ : ℕ) (C₀ : ℝ), ∀ (D : Type) [Fintype D] [DecidableEq D], q₀ ≤ Fintype.card D →

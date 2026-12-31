@@ -2,11 +2,11 @@ import GradedSynthesis.Semantics.Teleport
 import GradedSynthesis.Semantics.Pauli
 
 /-!
-# Descriptions of adaptive circuits (Theorem 1.2: the returned description)
+# Descriptions of adaptive circuits (Theorem 2.2: the returned description)
 
 A circuit `Circ ι` of this project is a decision tree: it branches on every measurement outcome,
 so writing it out costs a separate gate list for every measurement record. The compiler of
-Theorem 1.2 returns instead a **description** (`Desc ι`): a straight-line program of
+Theorem 2.2 returns instead a **description** (`Desc ι`): a straight-line program of
 
 * gate lists (`Desc.gates`),
 * teleportation steps with a **correction rule** (`Desc.tele m a r o cs`): the Bell measurement
@@ -22,8 +22,7 @@ the existing teleportation lemmas.
 
 `Desc.size` counts gates, register wires, conditional gates and the monomials of their
 polynomials; each is one symbol of `O(log |ι| + log m)` bits. The description contains the
-correction rules, not their values on every record (manuscript, Section 12, "Writing the
-description").
+correction rules, not their values on every record (Section 8.3).
 
 `Describes c s`: a description of size at most `s` whose semantics is the circuit `c` (data, so that the compiler's description is an explicit term). It is built by the circuit
 combinators (`ofList`, `seq`, `map`, `teleport` with a correction rule given by binary

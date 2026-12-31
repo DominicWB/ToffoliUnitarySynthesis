@@ -4,20 +4,23 @@ import Mathlib.Data.Nat.Log
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# The manuscript's schedule (Section 4)
+# The explicit schedule
 
-* **Prefix** (Eq. (8)): `e_0 = e₀` (the lattice point `u₀ = e₀ ln 2`) and
+This is the schedule of the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
+
+* **Prefix**: `e_0 = e₀` (the lattice point `u₀ = e₀ ln 2`) and
   `e_{j+1} = ⌊3e_j/2⌋`. This runs until the first `J` with `2^{e_J} ≥ n²` (`u_J ≥ 2 ln n`),
   and also for the step leaving `J`.
-* **Extension** (Lemma 9.5, `Sec4/Fit.lean`): `k` levels `extL x t i` with `x = e_{J+1}`. They
-  end at `z_{L−1} = 2^{⌈(5/8)(n−1)⌉}`. The count `k` and the ratio `t` are the canonical ones
-  (`kt`: `kFit`, `tFit`), determined by comparisons of rational numbers; the levels are integer
-  parts of rational numbers. The schedule is therefore an explicit function of `n`.
+* **Extension** (the dimension fit, `Sec4/Fit.lean`): `k` levels `extL x t i` with
+  `x = e_{J+1}`. They end at `z_{L−1} = 2^{⌈(5/8)(n−1)⌉}`. The count `k` and the ratio `t` are the
+  canonical ones (`kt`: `kFit`, `tFit`), determined by comparisons of rational numbers; the levels
+  are integer parts of rational numbers. The schedule is therefore an explicit function of `n`.
 * **Final split** to the leaf `b = 2^{⌈log₂ n⁵⌉}`.
 * **Colours**: `f_j = pσ + ⌈(77/100) e_j⌉` for `j ≤ J`, and `pσ + ⌈e_j/2⌉` thereafter.
 
 `sched_OK`: for `e₀ ≥ 179` the schedule satisfies `Sched.OK` for all large `n`. `sched_fit`
-records the conclusions of Lemma 9.5 for it.
+records the conclusions of the dimension fit for it.
 -/
 
 open Finset Filter
@@ -198,7 +201,7 @@ lemma prefix_bounds (e₀ : ℕ) (he : 3 ≤ e₀) :
 
 /-! ### The schedule -/
 
-/-- **The choice `k, t` of Lemma 9.5 for the prefix**: the canonical count `kFit` (the least
+/-- **The choice `k, t` of the dimension fit for the prefix**: the canonical count `kFit` (the least
 `k ≥ 33` with `Tint n − P ≤ x S_k(11/4)`) and the canonical ratio `tFit` (the least point of the
 grid `8/3 + m/(12·2^N)`, `N = ⌈5 log₂ n⌉`, with `Tint n − P ≤ x S_k(t)`). Both are determined by
 comparisons of rational numbers (`Sec4/Fit.lean`); nothing is chosen by an existence
@@ -236,7 +239,7 @@ lemma eC_last {e₀ n : ℕ} : eC e₀ n (Jn e₀ n + 2 + (kt e₀ n).1) = zexp 
   unfold eC
   rw [if_neg (by omega), if_neg (by omega)]
 
-/-- **The schedule satisfies `Sched.OK`** for all large `n`, together with Lemma 9.5. -/
+/-- **The schedule satisfies `Sched.OK`** for all large `n`, together with the dimension fit. -/
 theorem sched_OK (e₀ : ℕ) (he : 179 ≤ e₀) :
     ∀ᶠ n : ℕ in atTop, (sched e₀ n).OK ∧
       FitSpec n (Pn e₀ n) (xn e₀ n) (kt e₀ n).1 (kt e₀ n).2 8 := by

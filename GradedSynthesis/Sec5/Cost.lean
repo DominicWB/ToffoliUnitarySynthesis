@@ -2,9 +2,9 @@ import GradedSynthesis.Sec5.Prop51
 import GradedSynthesis.Analysis.TracePower
 
 /-!
-# The classical work of the sampler: expected and worst-case numbers of trials (Section 5)
+# The classical work of the sampler: expected and worst-case numbers of trials
 
-A programme sample `ω : Samp sh k` records every trial that the sampler of Section 5 ran to
+A program sample `ω : Samp sh k` records every trial that the sampler ran to
 produce it: at a node of height `k + 1` the `K` discarded pilots (each a full sample of all the
 children) and the kept trial. The pilots are classical: they never enter the circuit.
 
@@ -25,7 +25,10 @@ height `k + 1`, excluding its children), `cost cw k ω` is the total work of gen
 
 This file counts trials with prescribed charges. `Exact/Cost.lean` supplies a bit profile,
 and `Compile/LazyOneRun.lean` bounds the expected stage charges for the lazy compiler.
-Section 12 relates these charges to the work of the implementation.
+The description of the compiler relates these charges to the work of the implementation.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -35,7 +38,7 @@ namespace Graded.Sec5
 
 variable {sh : Shape}
 
-/-- The work of generating a programme sample: `cw 0` per leaf; at a node of height `k + 1`,
+/-- The work of generating a program sample: `cw 0` per leaf; at a node of height `k + 1`,
 `cw (k + 1)` for each of its trials (the kept one and the pilots) plus the work of all the
 children's samples of all its trials. -/
 noncomputable def cost (cw : ℕ → ℝ) : (k : ℕ) → Samp sh k → ℝ
@@ -214,13 +217,13 @@ theorem wcost_le {cw : ℕ → ℝ} (hcw : ∀ h, 0 ≤ cw h) (k : ℕ) :
 
 /-! ### Retries at the root -/
 
-/-- **The Las Vegas loop with a computable root test.** Let `acc` be any decidable acceptance
-test on samples that is *complete* at the margin of Proposition 5.1: it accepts every sample
-whose root block is within `7c/40` of the target. Then one attempt is rejected with probability
-at most `e^{-n²}`; the expected work of at most `m` attempts, stopped at the first accepted one,
-is at most `2 · ecost`; and all `m` attempts are rejected with probability at most `2^{-m}`.
-(*Soundness* — an accepted sample is accurate — is a property of the test alone and is not used
-here; see `retry_gaptest`.) -/
+/-- **The Las Vegas loop with a computable root test.** Let `acc` be any decidable acceptance test
+on samples that is *complete* at the margin of the fixed-error proposition: it accepts every sample
+whose root block is within `7c/40` of the target. Then one attempt is rejected with probability at
+most `e^{-n²}`; the expected work of at most `m` attempts, stopped at the first accepted one, is at
+most `2 · ecost`; and all `m` attempts are rejected with probability at most `2^{-m}`. (*Soundness*
+— an accepted sample is accurate — is a property of the test alone and is not used here; see
+`retry_gaptest`.) -/
 theorem retry_test {D : Data sh} {P : Par sh} (hP : Hyp D P) (X : Mat sh P.L) (hX : ‖X‖ ≤ 1)
     (acc : Samp sh P.L → Prop) [DecidablePred acc]
     (hcomp : ∀ ω, ‖blk D P.L (((P.c : ℝ) : ℂ) • X) ω - ((P.c : ℝ) : ℂ) • X‖ ≤ 7 * P.c / 40 →
@@ -269,7 +272,7 @@ theorem retry_block {D : Data sh} {P : Par sh} (hP : Hyp D P) (X : Mat sh P.L) (
     (fun ω => ‖blk D P.L (((P.c : ℝ) : ℂ) • X) ω - ((P.c : ℝ) : ℂ) • X‖ ≤ P.c / 4)
     (fun ω hω => hω.trans (by linarith))).2 hcw m
 
-/-- **The root test of the compiler** (Section 12). Let `accM` be a norm test with the gap
+/-- **The root test of the compiler**. Let `accM` be a norm test with the gap
 `[7c/40, c/4]` on error matrices (`GapTest`) — for instance the exact trace-power comparison
 `Tr ((ỸᴴỸ)^p) ≤ τ` of `Analysis/TracePower.lean` (`gapTest_tpow`). Applied to the error
 `Y = C_root − cX` of a sample it is

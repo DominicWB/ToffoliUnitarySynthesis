@@ -1,9 +1,9 @@
 import GradedSynthesis.Prob.Sampler
 
 /-!
-# Accepted proposals: the law of the first passing draw (Section 12, "Basis words")
+# Accepted proposals: the law of the first passing draw (Section 8.1)
 
-The compiler of Section 12 draws a pair of basis words from a finite law `μ` and keeps drawing until
+The compiler of Section 8 draws a pair of basis words from a finite law `μ` and keeps drawing until
 a pair passes its tests (`acc`). This file identifies the outcome with a finite law, so that the
 probability analysis never has to carry unbounded histories of rejected proposals.
 
@@ -17,8 +17,9 @@ probability analysis never has to carry unbounded histories of rejected proposal
   For `p > 0`, among `m` attempts and for `k < m`, this is the joint mass of `k` rejections
   followed by the accepted value `ω`; hence, conditional on a pass among them (`m ≥ 1`), the
   number of rejected attempts and the accepted value are independent, the former with weights
-  `q^k p/(1 − q^m)` (`k < m`) and the latter distributed by `condLaw μ acc`. This is the manuscript's formula
-  `P(D = m, B = w) = (1 − p)^{m−1} ν(w) 1_E(w)`.
+  `q^k p/(1 − q^m)` (`k < m`) and the latter distributed by `condLaw μ acc`. This is the law
+  `P(D = m, B = w) = (1 − p)^{m−1} ν(w) 1_E(w)` of the draw number `D` and the accepted value `B`
+  of the repeated draws of Section 8.1.
 * `P_firstAcc_none`: no attempt is accepted with probability exactly `q^m`.
 * `E_attempts_le`: for `p > 0` and every cap `m`, the expected number of attempts among at most
   `m`, stopped earlier at the first accepted one, is at most `1/p` (at most `2` when `p ≥ 1/2`).

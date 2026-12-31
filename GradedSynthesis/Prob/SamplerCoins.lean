@@ -24,8 +24,11 @@ manuscript's sampler produces exactly these weights and this law.
   data has the law `pilLaw` (`E_runLaw_pil`) and the virtual birth of the coin process has mean
   exactly zero (`EM_vterm_coins`).
 * **Every node above the leaves** (`Sec5.E_law_succ_coins`): `Sec5.law D (k + 1) A` is this
-  law with the node's kernel of trials, so the programme sample at every node of height `k + 1`
+  law with the node's kernel of trials, so the program sample at every node of height `k + 1`
   has the law of what the coin rule keeps.
+
+Section, lemma and equation numbers in this module refer to the description of the construction
+with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md), not to the paper.
 -/
 
 open Matrix
@@ -198,14 +201,14 @@ theorem EM_vterm_coins :
 
 end Process
 
-/-! ### Every node of the programme law above the leaves -/
+/-! ### Every node of the program law above the leaves -/
 
 namespace Sec5
 
 variable {sh : Shape} (D : Data sh)
 
-/-- **The programme law at a node is the law of the coin process.** At a node of height `k + 1`
-with prescribed target `A`, the programme sample (pilot data, then the kept trial's children)
+/-- **The program law at a node is the law of the coin process.** At a node of height `k + 1`
+with prescribed target `A`, the program sample (pilot data, then the kept trial's children)
 has the law of what the coin rule keeps, with the node's kernel of trials `kernW` and remainder
 `remW` and `sh.H k` allowed pilots. -/
 theorem E_law_succ_coins (k : ℕ) (A : Mat sh (k + 1)) (f : Samp sh (k + 1) → ℝ) :

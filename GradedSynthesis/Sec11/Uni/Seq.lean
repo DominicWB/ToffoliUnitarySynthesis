@@ -1,29 +1,33 @@
 import GradedSynthesis.Sec11.Uni.Block
 
 /-!
-# The coin-selected family of a sequence of programmes (Lemmas 11.4–11.5 for a compiler run)
+# The coin-selected family of a sequence of programs (the graded endgame for a compiler run)
 
-A run of the compiler of Theorem 1.2 compiles its programmes one after the other: the programme
+A run of the compiler of the construction with a cubic amplification step (a fixed-error form of
+Theorem 2.2) compiles its programs one after the other: the program
 of stage `j` is compiled for the residual target `X_j` (`X₀` the scaled input,
 `X_{j+1} = 2 (X_j − B_j / c)` with the actual block `B_j` of stage `j`). Each stage has its own
-programme, even when two targets coincide, so the programmes form a sequence `pr j`, not a
+program, even when two targets coincide, so the programs form a sequence `pr j`, not a
 function of the target as in `Sec11/Uni/Block.lean`.
 
-* `cblk`: the clean block of a programme; `residS c B X₀`: the residual targets of the blocks
+* `cblk`: the clean block of a program; `residS c B X₀`: the residual targets of the blocks
   `B j`;
 * `residS_sum`: `∑_{j<Q} 2^{−j−1} B_j = (c/2)(X₀ − 2^{−Q} X_Q)` for every `Q` (an identity of the
   recursion);
 * `residS_contr`: if `‖B_j − c X_j‖ ≤ c/4` for `j ≤ P`, the targets `X_j`, `j ≤ P + 1`, are
   contractions and `‖X_{j+1}‖ ≤ 1/2`;
-* `labW pr P L x = pr (min (labelDec x) P)`: label `j ≤ P` selects the programme of stage `j`;
+* `labW pr P L x = pr (min (labelDec x) P)`: label `j ≤ P` selects the program of stage `j`;
   the coin string `s` selects `pr (firstOne P s)` (`labW_binEnc`);
 * **`block_closeS`**: the clean block of the coin selection is within `(c/2) 2^{−P}` of
   `(c/2) X₀`: it is `(c/2)(X₀ − 2^{−P} X_P) + 2^{−P} B_P`, and
   `‖B_P − (c/2) X_P‖ ≤ c/4 + c/4`.
 
-**Terminal target.** In this compiler the all-zero coin string selects the programme
-for the full residual `X_P`. Section 12 uses the half residual `X_P/2` and records this
-difference. The zero-matrix terminal is treated separately in `Sec11/Uni/Block.lean`.
+**Terminal target.** In this compiler the all-zero coin string selects the program
+for the full residual `X_P`. The compiler of the description uses the half residual `X_P/2` and
+records this difference. The zero-matrix terminal is treated separately in `Sec11/Uni/Block.lean`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -35,7 +39,7 @@ namespace Layout
 
 variable {k a : ℕ}
 
-/-- The clean block of a programme on `Q k a`. -/
+/-- The clean block of a program on `Q k a`. -/
 noncomputable def cblk (pr : Op (Q k a)) : Op (Fin k) := ιQᴴ * pr * ιQ
 
 /-- **The residual targets of a sequence of blocks**: `X₀`, `X_{j+1} = 2 (X_j − B_j / c)`. -/
@@ -75,7 +79,8 @@ lemma residS_step {c : ℝ} (hc : 0 < c) {X B : Op (Fin k)}
   calc 2 * c⁻¹ * ‖B - ((c : ℝ) : ℂ) • X‖ ≤ 2 * c⁻¹ * (c / 4) := by gcongr
     _ = 1 / 2 := by field_simp; ring
 
-/-- **The residuals of accurate blocks are contractions** (Lemma 11.4 for a sequence). -/
+/-- **The residuals of accurate blocks are contractions** (the residual bound of Section 3.1, for a
+sequence). -/
 theorem residS_contr {c : ℝ} (hc : 0 < c) (B : ℕ → Op (Fin k)) {X₀ : Op (Fin k)}
     (hX₀ : ‖X₀‖ ≤ 1) {P : ℕ}
     (hB : ∀ j ≤ P, ‖B j - ((c : ℝ) : ℂ) • residS c B X₀ j‖ ≤ c / 4) :
@@ -86,7 +91,7 @@ theorem residS_contr {c : ℝ} (hc : 0 < c) (B : ℕ → Op (Fin k)) {X₀ : Op 
   · exact hX₀
   · exact (half j (by omega)).trans (by norm_num)
 
-/-- **The programme selected by a label**: the programme of stage `min (labelDec x) P`. -/
+/-- **The program selected by a label**: the program of stage `min (labelDec x) P`. -/
 noncomputable def labW (pr : ℕ → Op (Q k a)) (P L : ℕ) (x : Bits (Fin L)) : Op (Q k a) :=
   pr (min (labelDec x) P)
 
@@ -120,9 +125,9 @@ theorem block_formulaS {pr : ℕ → Op (Q k a)} {P L : ℕ} (hPL : P < 2 ^ L) :
   rw [hm', hm, pow_add, one_div, inv_pow, inv_pow, mul_assoc,
     inv_mul_cancel₀ (pow_ne_zero m (two_ne_zero : (2 : ℂ) ≠ 0)), mul_one]
 
-/-- **The coin selection of a run is within `(c/2) 2^{−P}` of `(c/2) X₀`** (Lemmas 11.4–11.5 for
-a sequence of programmes, and the bound after Lemma 11.5 with the terminal `X_P` in place of
-`X_P/2`): if every stage `j ≤ P` has an accurate block, `‖B_j − c X_j‖ ≤ c/4`. -/
+/-- **The coin selection of a run is within `(c/2) 2^{−P}` of `(c/2) X₀`** (the residual bound and
+the first-one weights for a sequence of programs, with the terminal `X_P` in place of the `X_P/2`
+of the description): if every stage `j ≤ P` has an accurate block, `‖B_j − c X_j‖ ≤ c/4`. -/
 theorem block_closeS {c : ℝ} (hc : 0 < c) {pr : ℕ → Op (Q k a)} {X₀ : Op (Fin k)}
     (hX₀ : ‖X₀‖ ≤ 1) {P L : ℕ} (hP : 1 ≤ P) (hPL : P < 2 ^ L)
     (hB : ∀ j ≤ P, ‖cblk (pr j) - ((c : ℝ) : ℂ) • residS c (fun j => cblk (pr j)) X₀ j‖ ≤ c / 4) :

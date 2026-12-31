@@ -1,17 +1,20 @@
 import GradedSynthesis.Sec5.LateTail
 
 /-!
-# Assembly lemmas for the failure bound of Proposition 5.1
+# Assembly lemmas for the failure bound of the fixed-error proposition
 
 * `norm_birth_le_of_goodS`: on a good input `‖Y_v‖ ≤ 5δ`;
 * `P_pi_apply`: the marginal of a product law;
 * `P_bad_le_of_IH`: the bad-input probability of a node, averaged over its pilot data, is at most
-  `p(h)` (the induction hypothesis "for each fixed kept trial" persists on mixing);
+  `p(h)` (the induction hypothesis "for each fixed value of the pilot data" persists on mixing);
 * `P_pos_bad`: the same for the node at a position below, after averaging over the pilot data
   above it (depth split);
 * `P_pos_forced`: at a late height, the node at a position below keeps its last allowed trial
   with probability at most `e^{-2n²}`;
 * `sum_gap_reflect`: reindexing sums over gaps `g < k` by the heights `h = k - g`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

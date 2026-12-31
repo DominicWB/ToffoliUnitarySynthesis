@@ -2,7 +2,7 @@ import GradedSynthesis.Exact.Ring
 import GradedSynthesis.Sec2.Node
 
 /-!
-# Matrices over `ℤ[ζ, 1/2]` and their sizes (Section 12, "Arithmetic" and "Bit lengths")
+# Matrices over `ℤ[ζ, 1/2]` and their sizes (the compiler, "Arithmetic" and "Bit lengths")
 
 `MatRE e w M`: every entry of `M` has a representation at the common exponent `e` with
 coordinates of bit length at most `w` (`InRE`). Closure, with the growth of the exponent and of the
@@ -12,14 +12,17 @@ width:
   `2 + ⌈log₂ z⌉` for the inner dimension `z`), scalar multiples, dyadic scaling, conjugate
   transposes, reindexing, blocks (`fromBlocks`, `toBlocks₁₂`), masks (colour parts), the identity,
   and products of lists (`MatRE.listProd`);
-* **Section 2**: the dilation `H(B)`, `P(Y) = (I + iY)(I − Y²/2)` (`Pp_mem`), the ordered product
-  over the `2^h` colours (`oProd_mem`) and the graded map `𝓕` (`Fmap_mem`): for `B̂` at exponent
-  `e` and width `w ≥ e`, `𝓕(B̂)` has exponent `2^h (3e + 1)` and width
-  `2^h (3w + 3⌈log₂ 2z⌉ + 11) + 4` — the degree bound `3s` of the manuscript;
-* **Section 5**: cells and assembled arrays (`blkOf_mem`, `asm_mem`);
+* **Section 4 of the paper**: the dilation `H(B)`, `P(Y) = (I + iY)(I − Y²/2)` (`Pp_mem`), the
+  ordered product over the `2^h` colours (`oProd_mem`) and the graded map `𝓕` (`Fmap_mem`): for `B̂`
+  at exponent `e` and width `w ≥ e`, `𝓕(B̂)` has exponent `2^h (3e + 1)` and width
+  `2^h (3w + 3⌈log₂ 2z⌉ + 11) + 4` — the degree bound `3s` of the description;
+* **the fixed-error analysis**: cells and assembled arrays (`blkOf_mem`, `asm_mem`);
 * **gate words** (`gateOp_mem`, `listOp_mem`, `listOp_mem_pad`): every gate of the library has
   entries in `{0, ±1, ±i, ζ, ζ̄, ±1/√2}`, so a word of length at most `ℓ` padded to the public
   exponent `ℓ` has width at most `ℓ (⌈log₂ z⌉ + 5) + 1`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -137,7 +140,7 @@ lemma listProd [Fintype α] [DecidableEq α] {l : List (Matrix α α ℂ)}
 
 end MatRE
 
-/-! ### Section 2: the graded map -/
+/-! ### Section 4 of the paper: the graded map -/
 
 section Sec2
 
@@ -205,7 +208,8 @@ lemma oProd_mem {h : ℕ} (γ : α → Col h) {Y : Matrix α α ℂ} (hY : MatRE
   convert this using 2
   ring
 
-/-- **The graded map `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁`** (Eq. (1)): degree `3s` in `B`. -/
+/-- **The graded map `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁`** (Eq. (60) of the paper):
+degree `3s` in `B`. -/
 lemma Fmap_mem {h : ℕ} (γ : α → Col h) {B : Matrix α α ℂ} (hB : MatRE e w B) (hew : e ≤ w) :
     MatRE (2 ^ h * (3 * e + 1))
       (2 ^ h * (3 * w + 3 * Nat.clog 2 (2 * Fintype.card α) + 11) + 4) (Fmap γ B) := by
@@ -219,7 +223,7 @@ lemma Fmap_mem {h : ℕ} (γ : α → Col h) {B : Matrix α α ℂ} (hB : MatRE 
 
 end Sec2
 
-/-! ### Section 5: cells and assembled arrays -/
+/-! ### Cells and assembled arrays of the fixed-error analysis -/
 
 section Sec5
 

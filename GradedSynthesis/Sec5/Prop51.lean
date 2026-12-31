@@ -1,26 +1,29 @@
 import GradedSynthesis.Sec5.Fail
 
 /-!
-# Proposition 5.1
+# The fixed-error proposition
 
-The programme laws of Section 5 are produced by the sampler of `Prob/Sampler.lean`: no mean of a
-clean block is computed and no convex weights are chosen. For these laws:
+The program laws of the fixed-error analysis are produced by the sampler of `Prob/Sampler.lean`:
+no mean of a clean block is computed and no convex weights are chosen. For these laws:
 
 * the virtual births are **exactly centred** given the prescribed targets (`E_vbirth`);
 * for every admissible target at height `j + 1` and **each fixed** pilot data of the kept trial,
   the input failure probability is at most `p(j + 1)` (`fail_all`);
-* a programme drawn for an admissible target at height `H` has
+* a program drawn for an admissible target at height `H` has
   `‖C - A‖ ≤ 5δ + 41βλ` except with probability `p(H)` (`node_fail`);
-* at the root, for every `‖X‖ ≤ 1`, a programme drawn for the target `cX` satisfies
-  `‖C_root - cX‖ ≤ 7c/40` as in Eq. (21) with failure probability at most `e^{-n²}`
+* at the root, for every `‖X‖ ≤ 1`, a program drawn for the target `cX` satisfies
+  `‖C_root - cX‖ ≤ 7c/40` with failure probability at most `e^{-n²}`
   (`root_fail_strong`). The proof gives this bound from the root budget `5δ₀ + 41βλ₀ ≤ 7c/40`
   (`Hyp.root_budget`; for the schedule `λ₀ = c` and `5δ₀ + 41βc ≤ 83c/512`,
-  `Sec4.Sched.hyp_root_budget`, not the split `c/8 + c/20` of the manuscript). Since
+  `Sec4.Sched.hyp_root_budget`, not the split `c/8 + c/20` of the description). Since
   `7/40 < 1/(4√2)`, the computable trace-power test at radius `c/4`
   (`Analysis/TracePower.lean`), which can overestimate a norm by the factor `√2`, accepts every
   such root. The weaker `‖C_root - cX‖ ≤ c/4` (`root_fail`) is what the circuit
-  uses; in particular at least one realised programme (of positive weight) satisfies it
+  uses; in particular at least one realised program (of positive weight) satisfies it
   (`centred_tree`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -58,7 +61,7 @@ lemma norm_blk_sub_le_of_good (hP : Hyp D P) {j : ℕ} (hj : j < P.L) {A : Mat s
         ‖(D.V j (cand D j A κ))ᴴ * inErr D j A κ ω * D.W j (cand D j A κ)‖ := norm_add_le _ _
     _ ≤ 5 * D.δ (j + 1) + 41 * P.β * P.lam (j + 1) := by linarith
 
-/-- **The failure probability of a drawn programme**: for an admissible target at an internal
+/-- **The failure probability of a drawn program**: for an admissible target at an internal
 height `H`, `‖C - A‖ ≤ 5δ + 41βλ` except with probability `p(H)`. -/
 theorem node_fail (hP : Hyp D P) : ∀ H, 1 ≤ H → H ≤ P.L → ∀ A : Mat sh H, P.Adm H A →
     (law D H A).P {ω | 5 * D.δ H + 41 * P.β * P.lam H < ‖blk D H A ω - A‖} ≤ pf P H
@@ -78,7 +81,7 @@ lemma c_pos (hP : Hyp D P) : 0 < P.c := by
   have := hP.root_budget
   linarith
 
-/-- **The root, with the margin needed by a computable test**: a programme drawn for the root
+/-- **The root, with the margin needed by a computable test**: a program drawn for the root
 target `cX` misses `‖C_root - cX‖ ≤ 7c/40` with probability at most `e^{-n²}`. -/
 theorem root_fail_strong (hP : Hyp D P) (X : Mat sh P.L) (hX : ‖X‖ ≤ 1) :
     (law D P.L (((P.c : ℝ) : ℂ) • X)).P
@@ -89,8 +92,9 @@ theorem root_fail_strong (hP : Hyp D P) (X : Mat sh P.L) (hX : ‖X‖ ≤ 1) :
   intro ω hω
   exact lt_of_le_of_lt hP.root_budget hω
 
-/-- **Root error at the circuit tolerance.** By Eq. (21), a draw for the target `cX` misses
-`‖C_root - cX‖ ≤ c/4` with probability at most `e^{-n²}`. -/
+/-- **Root error at the circuit tolerance.** By the failure bound of the fixed-error proposition
+(`root_fail_strong`), a draw for the target `cX` misses `‖C_root - cX‖ ≤ c/4` with probability at
+most `e^{-n²}`. -/
 theorem root_fail (hP : Hyp D P) (X : Mat sh P.L) (hX : ‖X‖ ≤ 1) :
     (law D P.L (((P.c : ℝ) : ℂ) • X)).P
         {ω | P.c / 4 < ‖blk D P.L (((P.c : ℝ) : ℂ) • X) ω - ((P.c : ℝ) : ℂ) • X‖} ≤
@@ -102,7 +106,7 @@ theorem root_fail (hP : Hyp D P) (X : Mat sh P.L) (hX : ‖X‖ ≤ 1) :
   show 7 * P.c / 40 < ‖blk D P.L (((P.c : ℝ) : ℂ) • X) ω - ((P.c : ℝ) : ℂ) • X‖
   linarith
 
-/-- **Proposition 5.1** (including Eq. (21)). -/
+/-- **The fixed-error proposition** (including its failure bound). -/
 theorem centred_tree (hP : Hyp D P) :
     (∀ (h : ℕ) (A : Mat sh h), (law D h A).EM (vbirth D h A) = 0) ∧
     (∀ j < P.L, ∀ A : Mat sh (j + 1), P.Adm (j + 1) A → ∀ κ,

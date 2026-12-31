@@ -5,11 +5,18 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Nat.Log
 
 /-!
-# The endpoint: Theorem 1.1 and the circuit witness of the graded construction
+# Circuit witnesses and the two-resource endpoint of the cubic construction
+
+Theorem 1.1 here follows `docs/CUBIC_CONSTRUCTION.md`. The current simultaneous
+resource bounds are expressed by `SimBounds` in `Endpoint/Counts.lean`.
 
 The circuit model is the one of `GradedSynthesis/Semantics` (finite adaptive circuits over
 `{H, S, S†, X, Z, CNOT, CZ}` (free) and `{T, T†, Toffoli}` (cost 1), with mid-circuit
-measurements).
+measurements). The elementary circuits of the main results (`Circ.Elem`) use the single-qubit
+Clifford gates `H, X, Z, S, S†`, CNOT and Toffoli. The circuit model of Section 2.1 allows any
+single-qubit Clifford gate at unit cost; each is, up to a global phase, a product of a bounded
+number of `H` and `S` gates, so the counts differ by at most a constant factor and the asymptotic
+statements are the same.
 
 **The graded witness** (`GradedWitness`). The final theorem is stated about a witness that carries
 exactly the data whose resources were counted:
@@ -59,7 +66,7 @@ def Synthesizes (N : ℕ) (U : Matrix (Fin N) (Fin N) ℂ) (ε B : ℝ) : Prop :
     DiamondLE (V * dataEmb N n A) (dataEmb N n A * U) ε ∧
     (c.tcount : ℝ) ≤ B ∧ (Fintype.card ((Fin n ⊕ A) ⊕ T) : ℝ) ≤ B
 
-/-- **Theorem 1.1 (uniform unitary synthesis)**. -/
+/-- For `N ≥ 2`, unitary targets and `0 < ε ≤ 1/2`, Theorem 1.1 in the cubic notes bounds both resources by `C (N √ℓ + ℓ)`. -/
 def UniformSynthesisStatement : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 2 ≤ N → ∀ U ∈ Matrix.unitaryGroup (Fin N) ℂ,
     ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 →
@@ -125,7 +132,7 @@ theorem synthesizes {B : ℝ} (hT : (w.tcount : ℝ) ≤ B) (hW : (w.width : ℝ
 
 end GradedWitness
 
-/-- **Theorem 1.1 for the graded construction**: one constant bounds the counted resources of
+/-- **The graded witness for Theorem 1.1 of the cubic notes**: for `N ≥ 2`, unitary targets and `0 < ε ≤ 1/2`, one constant bounds the counted resources of
 the graded witness. -/
 def GradedUniformStatement : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 2 ≤ N → ∀ U ∈ Matrix.unitaryGroup (Fin N) ℂ,

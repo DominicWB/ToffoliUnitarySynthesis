@@ -2,10 +2,11 @@ import GradedSynthesis.Haar.Net
 import Mathlib.Analysis.CStarAlgebra.Matrix
 
 /-!
-# The trace-power test for the operator norm (Section 12, "Arithmetic")
+# The trace-power test for the operator norm (the arithmetic of the compiler)
 
-The compiler of Section 12 never computes an operator norm. For a square matrix `Y` of order `z`
-and `p = 2^j` it computes the trace power `Tr (Yᴴ Y)^p` (by `j` squarings of `Yᴴ Y`) and uses
+The compiler of the construction with a cubic amplification step never computes an operator
+norm. For a square matrix `Y` of order `z` and `p = 2^j` it computes the trace power
+`Tr (Yᴴ Y)^p` (by `j` squarings of `Yᴴ Y`) and uses
 
 `‖Y‖^{2p} ≤ Tr (Yᴴ Y)^p ≤ z ‖Y‖^{2p}`     (`norm_pow_le_tpow`, `tpow_le`).
 
@@ -25,8 +26,8 @@ The proof needs no spectral theorem: `(Yᴴ Y)^{2^{j+1}} = Bᴴ B` with the Herm
   (`card_mul_pow_root`, the root test), and for `ρ = 1/2` and `θ = 2^{-p}`
   (`card_mul_pow_half`, the clipping).
 * `GapTest r' r acc`: a **norm test with a gap**: `acc` accepts only if `‖Y‖ ≤ r` and accepts
-  whenever `‖Y‖ ≤ r'`. Section 5's retry analysis uses nothing else of the root test, with
-  `r = c/4` and `r' = 7c/40` (the bound exported by Proposition 5.1; `7/10 < 1/√2`).
+  whenever `‖Y‖ ≤ r'`. The retry analysis of the program sampler uses nothing else of the root
+  test, with `r = c/4` and `r' = 7c/40` (the accuracy bound of the sampler; `7/10 < 1/√2`).
   Trace-power tests are norm tests with a gap (`TPTest.gapTest`, `TPTest.gapTest_root`).
   `gapTest_tpow`: so is the exact comparison `Tr (((Y+E)ᴴ(Y+E))^p) ≤ τ` on a perturbed matrix,
   `‖E‖ ≤ η`, for every threshold `τ ∈ [z (r' + η)^{2p}, (r − η)^{2p}]`; `root_window`: this
@@ -36,7 +37,10 @@ The proof needs no spectral theorem: `(Yᴴ Y)^{2^{j+1}} = Bᴴ B` with the Herm
   `[z (δ/2)^{2p}, δ^{2p}]`, so that the rule is defined for every real `τ` and is the plain
   comparison with `τ` for `τ` in the window (`tpThr_of_mem`). Always `‖tpClip R‖ ≤ δ`
   (`norm_tpClip_le`), and `tpClip R = R` whenever `‖R‖ ≤ δ/2` and `z ≤ 4^p` (`tpClip_eq`). These
-  are the two properties of a clipping rule that Section 5 uses (`Sec5.Hyp.clip_le`, `clip_eq`).
+  are the two properties of a clipping rule that the program sampler uses (`Sec5.Hyp.clip_le`,
+  `clip_eq`).
+
+The construction with a cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -168,7 +172,7 @@ lemma card_mul_pow_half {z : ℝ} {p : ℕ} (hz : z ≤ 2 ^ p) :
 
 /-- A **norm test with a gap**: `acc` accepts only matrices of norm at most `r` (soundness), and
 accepts every matrix of norm at most `r'` (completeness). This is all that the retry analysis of
-Section 5 uses of the root test, with `r = c/4` and `r' = 7c/40`. -/
+the program sampler uses of the root test, with `r = c/4` and `r' = 7c/40`. -/
 structure GapTest (r' r : ℝ) (acc : Matrix n n ℂ → Prop) : Prop where
   sound : ∀ Y, acc Y → ‖Y‖ ≤ r
   complete : ∀ Y, ‖Y‖ ≤ r' → acc Y
@@ -179,8 +183,8 @@ theorem TPTest.gapTest {j : ℕ} {r θ : ℝ} {acc : Matrix n n ℂ → Prop} (h
     (hr : 0 ≤ r) {ρ : ℝ} (hθ : Fintype.card n * ρ ^ (2 * 2 ^ j) ≤ θ) : GapTest (ρ * r) r acc :=
   ⟨fun _ hY => h.norm_le hr hY, fun _ hY => h.accept hr hθ hY⟩
 
-/-- **The root test accepts at the margin of Proposition 5.1.** A trace-power test at radius
-`c/4` with `p = 2^j ≥ log₂ z` and slack `θ ≥ (49/50)^p` is a norm test with the gap
+/-- **The root test accepts at the margin `7c/40` of the program sampler.** A trace-power test
+at radius `c/4` with `p = 2^j ≥ log₂ z` and slack `θ ≥ (49/50)^p` is a norm test with the gap
 `[7c/40, c/4]`. -/
 theorem TPTest.gapTest_root {j : ℕ} {c θ : ℝ} {acc : Matrix n n ℂ → Prop}
     (h : TPTest j (c / 4) θ acc) (hc : 0 ≤ c) (hz : Fintype.card n ≤ 2 ^ 2 ^ j)

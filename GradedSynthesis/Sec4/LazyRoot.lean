@@ -5,7 +5,7 @@ import Mathlib.Data.Set.Finite.List
 /-!
 # The lazy root attempt
 
-One root attempt of the compiler with **lazily sampled words**: Section 5's sampler as a random
+One root attempt of the compiler with **lazily sampled words**: the sampler as a random
 reader of the words (`Sec5/Reader.lean`), the words at a key drawn at its first query — the
 accepted pair of the proposals, `wordLaw` — and stored in a cache that the pilots and all
 descendants of the attempt share. There is no table: no key is drawn unless it is read, and no
@@ -20,13 +20,16 @@ attempts never share entries.
   at the keys outside the table.
 * **`lz_eq_root`**: for every finite set `K` of keys containing all keys the reader can ask,
   the lazy attempt has the law of `rootLaw K` for the sample, the actual block (returned by the
-  reader) and the number of queries (the number of trials of Section 5).
+  reader) and the number of queries (the number of trials of the sampler).
 * **`lz_supp`**: on every lazy outcome the returned block is the actual block for the words of
   the final cache (`wcOf`: the cache, completed by the canonical words), and every cached pair has
   positive weight; **`wordsOK_wcOf`**: the final word choice is admissible.
-* **`root_words_lazy`**: Section 12's root analysis for the lazy attempt (rejection at most
+* **`root_words_lazy`**: the root analysis of the compiler for the lazy attempt (rejection at most
   `e^{−n²}`, expected work at most `4n ∑_h (d/z_h)² cw_h`, the same bound for the queries with
   one unit per trial, and the consistency of the outcomes), for all large `n`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Finset Filter
@@ -192,7 +195,7 @@ lemma tabWC_eq_extend (K : Finset S.Key) (T : S.Tab K) :
   · simp only [dif_pos h]
   · simp only [dif_neg h]
 
-/-- **The lazy root attempt** at the root target `A`: the expectation functional of Section 5's
+/-- **The lazy root attempt** at the root target `A`: the expectation functional of the sampler's
 reader with the words drawn at the first query of each key, from the empty cache. -/
 noncomputable def lzE (A : Mat S.shape S.L)
     (G : Samp S.shape S.L × Mat S.shape S.L → Cache S.Key (fun v => S.BW v.1 × S.BW v.1) →
@@ -271,12 +274,13 @@ theorem wordsOK_wcOf {c' : Cache S.Key (fun v => S.BW v.1 × S.BW v.1)}
     · exact h0 k hk A hA A' hA'
 
 /-- **The root analysis for the lazy attempt, for one schedule.** If the canonical words are
-admissible, every admissible word choice satisfies the hypotheses of Proposition 5.1, and the
-expected number of trials per node is at most `B` in product, then for every contraction `X` and
-every root test with the gap `[7c/40, c/4]`, the lazy root attempt at `cX` is rejected with
+admissible, every admissible word choice satisfies the hypotheses of the fixed-error proposition,
+and the expected number of trials per node is at most `B` in product, then for every contraction
+`X` and every root test with the gap `[7c/40, c/4]`, the lazy root attempt at `cX` is rejected with
 probability at most `e^{−n²}`, has expected work at most `B ∑_h (d/z_h)² cw_h`, makes at most
 `B ∑_h (d/z_h)²` queries in expectation, and on every outcome returns the actual block for the
-words of its final cache, which are admissible and satisfy the hypotheses of Proposition 5.1. -/
+words of its final cache, which are admissible and satisfy the hypotheses of the fixed-error
+proposition. -/
 theorem lazy_root_facts (h0 : S.WordsOK σf (S.wc0 σf) c)
     (hW : ∀ θ : S.WC, S.WordsOK σf θ c → Hyp (S.dataW σf θ c) (S.par c)) {B : ℝ}
     (hTP : trialProd S.shape S.L ≤ B) (X : Mat S.shape S.L) (hX : ‖X‖ ≤ 1)
@@ -345,15 +349,17 @@ end Lazy
 end Sched
 
 open Classical in
-/-- **The root analysis for the lazy attempt** (Section 12, "Basis words", with the words sampled
-at their first query). For all large `n`, every choice of word tests and public data, every
-contraction `X` and every root test with the gap `[7c/40, c/4]`, the lazy root attempt at `cX`:
+/-- **The root analysis for the lazy attempt** (the basis-word tests of the compiler in the
+description, with the words sampled at their first query). For all large `n`, every choice of word
+tests and public data, every contraction `X` and every root test with the gap `[7c/40, c/4]`, the
+lazy root attempt at `cX`:
 
 * is rejected with probability at most `e^{−n²}`;
 * has expected work at most `4n ∑_h (d/z_h)² cw_h` for every nonnegative work profile `cw`;
 * makes at most `4n ∑_h (d/z_h)²` queries in expectation (one per trial);
 * on every outcome returns the actual block of its sample for the words of its final cache, and
-  these words are an admissible word choice (so Proposition 5.1's hypotheses hold for them). -/
+  these words are an admissible word choice (so the hypotheses of the fixed-error proposition
+  hold for them). -/
 theorem root_words_lazy {e₀ k : ℕ} (he : 179 ≤ e₀) (hk : 12 ≤ k)
     (hck : 600 * ((e₀ : ℝ) + 41) * cAmp k ≤ 1) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ (σf : (sched e₀ n).SigmaF) (wt : (sched e₀ n).WordTests (cAmp k))

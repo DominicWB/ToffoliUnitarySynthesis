@@ -29,6 +29,9 @@ matrix-square bound `H_v² ≼ A_v²` with `∑ A_v² = a² I` (here, `tropp_rec
 
 `tropp_rect` is the rectangular corollary via the Hermitian dilation
 `dil M = [[0, M], [Mᴴ, 0]]`, whose largest eigenvalue is `‖M‖`.
+
+Section, lemma and equation numbers in this module refer to the description of the construction
+with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md), not to the paper.
 -/
 
 open Matrix

@@ -2,7 +2,7 @@ import GradedSynthesis.Exact.Matrix
 import GradedSynthesis.Analysis.TracePower
 
 /-!
-# Exact comparisons (Section 12, "Arithmetic")
+# Exact comparisons (the compiler, "Arithmetic")
 
 A real element of `ℤ[ζ, 1/2]` is `(u + v√2)/2^e` with integers `u, v` (`InRE.re_eq`: the
 imaginary coordinates vanish by the linear independence of `1, ζ, ζ², ζ³`). Its sign is decided
@@ -14,6 +14,9 @@ exponent `e` and width `w`, the trace power `Tr ((YᴴY)^{2^j})` (`tpow_exact`) 
 Frobenius norm `‖Y‖_F² = Tr (YᴴY)` (`fnormSq_exact`), with explicit exponents and widths. So the
 trace-power tests of the clipping rule and of the word and root tests, with dyadic thresholds,
 and the Frobenius tests are exact comparisons (`tpow_le_dyadic_iff`, `fnormSq_le_dyadic_iff`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

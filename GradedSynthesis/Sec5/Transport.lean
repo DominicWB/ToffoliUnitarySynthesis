@@ -1,17 +1,17 @@
 import GradedSynthesis.Sec5.Expand
 
 /-!
-# Transport facts (Section 5, Eqs. (16), (18) and (19))
+# Transport facts (Section 5.5)
 
 For the transports `L_p = trL …`, `R_p = trR …` of the positions at gap `g ≤ k` below a node of
 height `k + 1` (with unitary basis words):
 
 * `sum_trL_mul_conj`, `sum_trR_mul_conj`: `∑_p L_p L_pᴴ = m₀ I` and `∑_p R_p R_pᴴ = m₀ I`
-  (Eq. (18): at a single split each row projection occurs `D` times and the distinct row
+  (at a single split each row projection occurs `D` times and the distinct row
   projections sum to `I`; the basis changes do not matter);
 * `sum_sumSq_trL_trR`: `∑_p ‖L_pᴴ v‖² ‖R_pᴴ w‖² = ‖v‖² ‖w‖²` (the transport is a Frobenius
   isometry onto the ancestor's matrix space);
-* `norm_sum_tr_le`: `‖∑_p L_p X_p R_pᴴ‖ ≤ m₀ · max_p ‖X_p‖` (Eq. (19)).
+* `norm_sum_tr_le`: `‖∑_p L_p X_p R_pᴴ‖ ≤ m₀ · max_p ‖X_p‖` (Section 5.2).
 -/
 
 open Matrix

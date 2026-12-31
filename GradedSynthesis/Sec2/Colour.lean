@@ -1,18 +1,18 @@
 import GradedSynthesis.Prob.RandMat
 
 /-!
-# Colours, characters and colour parts (Section 2)
+# Colours, characters and colour parts (Section 4)
 
 The `D` block indices are divided into `s = 2^h` groups; `g(i) ∈ 𝔽₂^h` is the group of index `i`
 and the **colour** of a cell `(i, j)` is `g(i) + g(j)` (bitwise XOR). Here colours are `h`-bit
 strings `Col h = Fin h → Bool`; a matrix on an index type `α` is coloured through a group map
-`γ : α → Col h`, and `cpart γ t M` keeps the entries of colour `t` (the manuscript's `M_t`).
+`γ : α → Col h`, and `cpart γ t M` keeps the entries of colour `t` (`C_t` in Section 4.1).
 
 Characters `χ_λ(t) = (-1)^{λ·t}` (`chi`) are multiplicative in `t` and satisfy
 `∑_λ χ_λ(t) = 2^h [t = 0]` (`sum_chi`). The weighted colour sum with a character is a diagonal
 sign conjugation, `∑_t χ_λ(t) M_t = S_λ M S_λ` (`sum_chi_cpart`), so colour parts are averages of
 unitary conjugates (`cpart_eq_avg`) and `‖M_t‖ ≤ ‖M‖` (`norm_cpart_le`). This is the
-character identity of the proof of Lemma 2.1.
+character identity of the proof of Lemma 4.1 (Eq. (80)).
 -/
 
 open Matrix

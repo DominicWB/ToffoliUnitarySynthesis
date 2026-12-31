@@ -1,22 +1,25 @@
 import GradedSynthesis.Compile.Endgame
 
 /-!
-# Theorem 1.2: the assembly of the fixed-error circuit from its family circuits
+# Theorem 2.2: the assembly of the fixed-error circuit from its family circuits
 
-The last step of "The programmes of the circuit" (Section 12), separated from the choice of the
-programmes: from forward and adjoint family circuits for a label selection `W` of programmes on
+The last step of the proof of Theorem 2.2 (Section 9), separated from the choice of the
+programs: from forward and adjoint family circuits for a label selection `W` of programs on
 `q` data qubits, whose coin selection has clean block within `(c/2) 2^{−P}` of `(c/2) X₀`, and an
 input `X₀` within `δ ≤ (ε₀/2) 16^{−k}` of every padded unitary within `ρ` of `M`:
 
 * **`assemble_fixed`**: the relabelled amplified circuit implements the **explicit** logical
-  unitary `liftOp relabel (Vn V₀ k)`, `V₀ = Hc · select(W ∘ coins) · Hc` (Section 11), with
+  unitary `liftOp relabel (Vn V₀ k)`, `V₀ = Hc · select(W ∘ coins) · Hc` (Section 9.2), with
   worst-record non-Clifford count and width at most `CfixG · N`, a description of size at most
   `CdescG · N⁴`, and full-output channel `ε₀`-close to the ideal clean output of every unitary
   `U` with `‖M − U‖ ≤ ρ`.
 
-`Compile.compile_construction` is the same assembly for the programmes of a fixed-accuracy
-compiler (a function of the target); `Compile/Run.lean` uses this one for the programmes of one
+`Compile.compile_construction` is the same assembly for the programs of a fixed-accuracy
+compiler (a function of the target); `Compile/Run.lean` uses this one for the programs of one
 run of the compiler (a sequence of stages).
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -60,8 +63,8 @@ noncomputable def CdescG (kk : ℕ) (C₀ Cd : ℝ) (q₀ : ℕ) (ε₀ : ℝ) :
     4 * max C₀ 1 * (2 + 2 ^ q₀) * Real.sqrt (ell (ε₀ / 2)))
 
 set_option maxHeartbeats 2000000 in
-/-- **The assembly of the fixed-error circuit, explicit** (Theorem 1.2, "The programmes of the
-circuit"): the circuit is `(ampC hP2 cf ca k).1` relabelled, the `k`-fold cubic amplification of
+/-- **The assembly of the fixed-error circuit, explicit** (Theorem 2.2; its proof in Section 9):
+the circuit is `(ampC hP2 cf ca k).1` relabelled, the `k`-fold cubic amplification of
 the combination circuits of the two family circuits; its logical unitary is the `k`-fold
 amplification of `Hc · select(W ∘ coins) · Hc`, relabelled. -/
 theorem assemble_fixedC {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {kk : ℕ} (hk1 : 1 ≤ kk)
@@ -361,7 +364,7 @@ theorem assemble_fixedC {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2)
     have := mul_le_mul_of_nonneg_left hsum hk3
     linarith only [this]
 
-/-- **The assembly of the fixed-error circuit** (Theorem 1.2, "The programmes of the circuit").
+/-- **The assembly of the fixed-error circuit** (Theorem 2.2; its proof in Section 9).
 The logical unitary is explicit: the `k`-fold amplification of `Hc · select(W ∘ coins) · Hc`,
 relabelled. -/
 theorem assemble_fixed {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {kk : ℕ} (hk1 : 1 ≤ kk)

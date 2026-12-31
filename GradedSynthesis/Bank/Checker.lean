@@ -1,7 +1,7 @@
 import GradedSynthesis.Bank.RouteDraw
 
 /-!
-# The routing checker of a bank (Lemma 9.3, Section 12)
+# The routing checker of a bank (the routing checks of the compiler, Section 8)
 
 The compiler tests a drawn routing graph by bipartite matching on the two destination lists of
 every alternative of the bank, and keeps the links that it finds:
@@ -19,6 +19,9 @@ every alternative of the bank, and keeps the links that it finds:
 * **`E_checkCost_le`**: the expected checker cost of the draws of one bank, up to the first
   accepted graph (among at most `n`), is at most `70/61` times the cost of one check
   (`E_draws_le`).
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset

@@ -4,17 +4,17 @@ import GradedSynthesis.GNode.Level
 /-!
 # The large-leaf level
 
-The large leaf is a graded node (Section 2) whose children are microleaves: programmes are
-graded node programmes `GProg h j (Fin bexp) (Bits (Fin K)) nb` whose child table holds unary
-microleaf programme strings, with child semantics `Micro.csemL` (Section 4).
+The large leaf is a graded node (Section 4 of the paper) whose children are microleaves: programs
+are graded node programs `GProg h j (Fin bexp) (Bits (Fin K)) nb` whose child table holds unary
+microleaf program strings, with child semantics `Micro.csemL` (Section 5.4).
 
-**Fed calls.** The caller label is split, `Lz ⊕ Lw` (Lemma 11.3's reads): `Lz` is never decoded
-jointly with anything. Once per invocation the two parts are decoded *separately* into one-hot
-indicator wires (`2^{|Lz|} + 2^{|Lw|}` wires, `KI`) and the two mode bits are loaded (`smloadI`);
-the node's child table is then the **bilinear** table
+**Fed calls.** The caller label is split, `Lz ⊕ Lw` (the reads of Section 7.5): `Lz` is never
+decoded jointly with anything. Once per invocation the two parts are decoded *separately* into
+one-hot indicator wires (`2^{|Lz|} + 2^{|Lw|}` wires, `KI`) and the two mode bits are loaded
+(`smloadI`); the node's child table is then the **bilinear** table
 `kidsL y = ⊕_{c,a} y(zi c) y(g a) kids(c, a)` of the indicators (`kidsB`), and every child call
 is a fed large-leaf call (`LCallB.callAt`), valid for every label value. On the computed
-indicators the bilinear table is the programme's table (`kidsB_oneHot`).
+indicators the bilinear table is the program's table (`kidsB_oneHot`).
 
 * `leafConsume`: the consumption circuit of one large-leaf invocation, in `LCons` form;
 * `leafLevel`: the large leaf as a `LevelImpl` (events `Fin |cs| × (Fin 3 × Fin 2)`: per piece
@@ -22,6 +22,9 @@ indicators the bilinear table is the programme's table (`kidsB_oneHot`).
   the pooled alternatives of the colour);
 * `leafLevel_triple`: its triple structure (the three executions of a piece consume events with
   the same matrix).
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -454,7 +457,7 @@ end Consume
 
 /-! ### The large-leaf level -/
 
-/-- **The large leaf as a recursion level**: graded node programmes over microleaf programme
+/-- **The large leaf as a recursion level**: graded node programs over microleaf program
 strings, fed calls, events `Fin |cs| × (Fin 3 × Fin 2)` of width `wd ah al K`. -/
 noncomputable def leafLevel (bexp m K h j : ℕ) (cs : List (Fin h → Bool)) {Mc : ℕ}
     (eA : AltG h j ≃ Fin Mc) (nb ah al : ℕ) (eAd : AdG h j ≃ Fin ah ⊕ Fin al) : LevelImpl where

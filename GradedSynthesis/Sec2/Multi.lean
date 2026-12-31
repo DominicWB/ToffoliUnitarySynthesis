@@ -1,7 +1,7 @@
 import GradedSynthesis.Sec2.Oprod
 
 /-!
-# Multilinear maps of matrix tuples (tools for Lemma 2.1)
+# Multilinear maps of matrix tuples (tools for Lemma 4.1)
 
 `IsML p Φ` says that the `p`-ary matrix map `Φ` is multilinear, in expanded form: substituting
 a linear combination in every slot expands into the sum over all choices of one term per slot.
@@ -13,7 +13,7 @@ a linear combination in every slot expands into the sum over all choices of one 
 * **The one-bit affine restriction** (`pinch`). For a Boolean label `σ` of the indices, let
   `M^{(v)}` keep the entries `(a, b)` with `σ a ⊕ σ b = v` (`tpB`). If `‖Φ(B)‖ ≤ K ∏ ‖B_j‖`, then
   `‖Φ(A^{(1)}) + Φ(A^{(0)})‖ ≤ K ∏ ‖A_j‖`. This is the sum over the colour words whose labels
-  `σ` are all equal. As in the proof of Lemma 2.1, the indicator of this affine restriction is
+  `σ` are all equal. As in the proof of Lemma 4.1, the indicator of this affine restriction is
   an average of characters, and each character turns `M^{(v)}` into a sign conjugation
   `S M S` (`S = diag(±1)`).
 -/
@@ -229,7 +229,7 @@ lemma norm_gB_le (σ : α → Bool) (e : Bool) (M : Matrix α α ℂ) : ‖gB σ
   · exact norm_sgnM_conj_le σ M
   · exact le_rfl
 
-/-- **The one-bit affine restriction** (the character average in the proof of Lemma 2.1). -/
+/-- **The one-bit affine restriction** (the character average in the proof of Lemma 4.1). -/
 theorem pinch {p : ℕ} (hp : 1 ≤ p) {Φ : (Fin p → Matrix α α ℂ) → Matrix α α ℂ} (hΦ : IsML p Φ)
     {K : ℝ} (hK : 0 ≤ K) (hb : ∀ B : Fin p → Matrix α α ℂ, ‖Φ B‖ ≤ K * ∏ j, ‖B j‖)
     (σ : α → Bool) (A : Fin p → Matrix α α ℂ) :

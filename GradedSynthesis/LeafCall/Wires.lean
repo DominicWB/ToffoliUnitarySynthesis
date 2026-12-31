@@ -6,19 +6,19 @@ import GradedSynthesis.GNode.SCore
 /-!
 # Fed large-leaf calls II: wires, registers and the resource layout
 
-One call of the large leaf executes the selection core `sCoreG` (Section 2) with microleaf
-children: on the cell label `(k, g, p, r)` it runs the microleaf programme of the alternative
+One call of the large leaf executes the selection core `sCoreG` (Section 4.1) with microleaf
+children: on the cell label `(k, g, p, r)` it runs the microleaf program of the alternative
 `(p, r_intra)` of the table `tabB y`, forward on grade one, as its actual adjoint on grade zero,
 enabled by `k`.
 
 The call reads its caller label `y` (wires `LC`) only through *fed indicator wires*: column
 indicators `zi c`, decoded indicators `g a` and one mode wire `wa`. Its table is bilinear in them
-(`tabB y = ⊕_{c,a} y(zi c) y(g a) P c a (y wa)`, bitwise XOR of programme strings), so the call is
-valid for every label value; at one-hot indicators it is the programme table of the label.
+(`tabB y = ⊕_{c,a} y(zi c) y(g a) P c a (y wa)`, bitwise XOR of program strings), so the call is
+valid for every label value; at one-hot indicators it is the program table of the label.
 
 Persistent wires `(LC ⊕ PSG) ⊕ Q` (label, cell label, microleaf wires `Q = (address ⊕ flag) ⊕
 data`); temporaries `LTB`: indicators of the two address parts, the table registers and the
-padding of the module register, the programme register, the interpreter scratch, the flags
+padding of the module register, the program register, the interpreter scratch, the flags
 `fw = k ∧ g`, `bw = k ∧ ¬g`, the control ancilla, the three bilinear-load wires and the two
 resource events (load, unload). The module register has width `w = max (2^ah) (2^al K)`; of the
 `2^al K` wires `padA` and the `2^ah` wires `padB` only the first `w - 2^ah` and `w - 2^al K` are
@@ -156,8 +156,8 @@ end LTB
 /-! ### One family of fed calls -/
 
 /-- **The data of one family of fed large-leaf calls**: the microleaf parameters (data `bexp`,
-address `m`, programme length `K`), the node shape `(h, j)`, the address split, the caller label
-with its fed indicator and mode wires, and the programme tables `P c a mode`. -/
+address `m`, program length `K`), the node shape `(h, j)`, the address split, the caller label
+with its fed indicator and mode wires, and the program tables `P c a mode`. -/
 structure LCallB where
   bexp : ℕ
   m : ℕ
@@ -290,7 +290,7 @@ noncomputable def bpart (i : Fin G.w) : G.Wire :=
 /-- The module register (teleported through the resources). -/
 noncomputable def a0 : Fin (G.w + G.w) → G.Wire := Fin.append G.apart G.bpart
 
-/-- The interpreter wires inside all wires: programme register, microleaf wires, scratch. -/
+/-- The interpreter wires inside all wires: program register, microleaf wires, scratch. -/
 def ιI : Micro.IWm G.bexp G.m G.K → G.Wire
   | .inl j => .inr (.prog j)
   | .inr (.inl q) => .inl (.inr q)

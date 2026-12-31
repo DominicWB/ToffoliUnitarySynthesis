@@ -3,7 +3,7 @@ import GradedSynthesis.Bank.Checker
 import GradedSynthesis.Exact.Matrix
 
 /-!
-# The cost of the routing checks of a tower (Lemma 9.3, Section 12)
+# The cost of the routing checks of a tower (the routing lemma and the compiler)
 
 Every coded level of a tower description tests its drawn graphs with the bank checker
 (`Bank.BatchW.checkBank`, bipartite matching on both destination lists of every alternative), and
@@ -19,6 +19,9 @@ the run accepts at every level the first draw that the checker accepts (`graphOK
   `Φ(W) = 60 W (W + 1)^4 (2W + 2)`, for the width cost `W` of one invocation of the tower at
   any label sizes: every coded level contributes its bank side, its tiles, its shared ancillas
   (at least `2^k`) and its groups to the width (`wcost_node_ge`, `tower_wcost_nonneg`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

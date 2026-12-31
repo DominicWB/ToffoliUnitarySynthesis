@@ -2,7 +2,10 @@ import GradedSynthesis.Haar.Block
 import GradedSynthesis.Haar.Transfer
 
 /-!
-# Haar estimates for the two tests of Lemma 3.1
+# Haar estimates for the two tests of the balancing lemma
+
+The balancing lemma here is that of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 
 Let `V` be Haar distributed on `U(z)`, `z = |X| ≥ 4`.
 
@@ -12,7 +15,7 @@ Let `V` be Haar distributed on `U(z)`, `z = |X| ≥ 4`.
   `𝔼 q^m ≤ (1+θ)^{2m} (b/z)^m + 3 (1 + 1/θ)^{2m} (96 m/z)^m`.
   The second term comes from the concentration of the `1`-Lipschitz function `‖P_S V x‖`
   (`HaarM.haar_moment_le`, from the published input `meckes_concentration`). This replaces the
-  exact beta moments `(b)_m/(z)_m` of the manuscript.
+  exact beta moments `(b)_m/(z)_m` of its description.
 * **Subspace test** (`haar_sub_moment`). For `Π = U diag(1_T) Uᴴ` (`U` unitary, `|T| ≤ b`), right
   invariance replaces `V U` by `V`. `P_S V diag(1_T)` is then dominated by a `b × b` block of `V`,
   and `Net.haar_block_moment` gives `𝔼 ‖P_S V Π‖^{2k} ≤ 7 (C_net (b + k)/z)^k`.

@@ -1,7 +1,7 @@
 import GradedSynthesis.GNode.Piece
 
 /-!
-# Time slots and the timestamped product of a graded node (Lemma 2.3)
+# Time slots and the timestamped product of a graded node (Section 4.4)
 
 The graded timestamp product (`Prog/Timestamp`) applies each piece **unconditionally** on the
 system and then, controlled on non-clean signal work, transposes the timestamp values `0` and

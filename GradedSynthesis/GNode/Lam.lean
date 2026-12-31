@@ -1,7 +1,7 @@
 import GradedSynthesis.GNode.Q
 
 /-!
-# One execution of the four-branch average `Λ` in mode `(m, e)` (Lemma 2.2)
+# One execution of the four-branch average `Λ` in mode `(m, e)` (Section 4.2)
 
 * `QT_hermitian`: `Q_t` is Hermitian (it is unitary and self-inverse), so `Λᴴ` differs from `Λ`
   only by the phase of the branch `iQ` (`execOp_avgOp`).

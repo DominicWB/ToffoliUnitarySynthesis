@@ -3,9 +3,10 @@ import GradedSynthesis.Phys.Compose
 /-!
 # Padding a level's template with zero-width events
 
-Proposition 11.1 bounds the number of outer coefficient events by an absolute constant.
+The number of outer coefficient events is bounded by an absolute constant (the `O(1)` root
+matrices of Section 7.5).
 To pad a shorter template to a prescribed length, `LevelImpl.pad I m` adds `m` events of
-width zero. The programmes, semantics, costs and consumption circuits are unchanged.
+width zero. The programs, semantics, costs and consumption circuits are unchanged.
 The extra events have empty Bell blocks and contribute no selected phase, so the resource
 input is also unchanged (`resEmb_pad`). The root family in `Root/FamilyG.lean` can use an
 arbitrary finite event type directly.

@@ -3,7 +3,7 @@ import GradedSynthesis.Exact.Round
 import GradedSynthesis.Sec4.Words
 
 /-!
-# Bit costs of the compiler (Section 12, "Bit lengths", "One trial", "Numbers of trials")
+# Bit costs of the compiler ("Bit lengths", "One trial", "Numbers of trials")
 
 **The cost model.** A ring element is represented by four integer coordinates and an exponent
 (`RQ`). One ring operation (sum, difference, product, conjugation, dyadic scaling, or the sign
@@ -30,14 +30,17 @@ drawn digits, whose expected cost is bounded by `lazy_cost` and `sum_sq_div_two_
 * `lazy_cost`, `leaf_digits_cost`: the expected cost of the lazily drawn digits of one coordinate;
 * **`expected_bits`**: for the compiler with sampled basis words (`Sec4.root_words`), independent
   root attempts stopped at the first accepted one cost at most `8n (n + 1) 4^n BitsMax` bit
-  operations in expectation for the trials of the programme sampler, with the expected word
+  operations in expectation for the trials of the program sampler, with the expected word
   proposals (two per trial) and digits included in the profile.
 
-**Scope.** Section 12 justifies the arithmetic charges and combines conditional expected
-proposal and digit costs with the trial counts. The statements here use the resulting
+**Scope.** The description of the compiler justifies the arithmetic charges and combines conditional
+expected proposal and digit costs with the trial counts. The statements here use the resulting
 profile. The equality in law of on-demand words and a table drawn in advance is proved in
 `Sec4/LazyRoot.lean` (`Sec4.Sched.lz_eq_root`). The stage bound including query charges is in
 `Compile/LazyOneRun.lean` (`Compile.las_vegas_lazy`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter
@@ -368,10 +371,10 @@ lemma sum_bitProfile_le (hS : S.OK) (c : ℝ) (eR wR : ℕ) :
       ≤ ((S.n : ℝ) + 1) * (4 ^ S.n * BitsMax S c eR wR) := mul_le_mul_of_nonneg_right this h0
     _ = ((S.n : ℝ) + 1) * 4 ^ S.n * BitsMax S c eR wR := by ring
 
-/-- **The expected bit cost of the compiler with sampled basis words** (Section 12).
+/-- **The expected bit cost of the compiler with sampled basis words**.
 For all large `n`, every root target of sizes `eR, wR`, all public data, word tests and key sets,
 every contraction `X` and every root test with the gap `[7c/40, c/4]`: independent root attempts
-(a table of accepted pairs, then the programme sample) stopped at the first accepted one cost at
+(a table of accepted pairs, then the program sample) stopped at the first accepted one cost at
 most `8n (n + 1) 4^n BitsMax` bit operations in expectation, for the bit profile `bitProfile`
 (the arithmetic of every trial, two word proposals per trial, and the leaves with their expected
 digits). `BitsMax` is a polynomial in `2^n = 2d` and the root sizes (`BitsMax`, `Bnd`). -/

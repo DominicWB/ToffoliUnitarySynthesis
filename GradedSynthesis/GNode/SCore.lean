@@ -6,16 +6,16 @@ import GradedSynthesis.Prog.Node
 
 **Pooled alternatives.** A colour piece of colour `t` calls only the children of the ordered
 cells `(p, r)` of colour `t`. There are `D²/s = 2^{h+2j}` of them, indexed by `AltG h j =
-(p, intra bits of r)`; `altsG kids t` is the table of their programmes (`altsG_altG`: at a cell
-of colour `t` it is the programme of that cell).
+(p, intra bits of r)`; `altsG kids t` is the table of their programs (`altsG_altG`: at a cell
+of colour `t` it is the program of that cell).
 
 **The selection core** (`sCoreG`) acts on the wires `XSG = (k ⊕ (g ⊕ (p ⊕ r))) ⊕ (CW ⊕ CD)`: on
 control `k = 1` and label `(g, p, r)` it applies the child of the table at `(p, r)`, forward on
 grade one and as its actual adjoint on grade zero; on `k = 0` the identity. It is exactly one
 coherently selected child call of a call provider (`sCoreG_cons`): local label `(k, g, p, r)`,
 alternative `altG p r`, adjoint flag `¬g`, enable `k`. The grade is part of the label, so it is
-unchanged during the call (Section 2: "the grade is preserved during the one selected child
-call, which uses it as a direction bit").
+unchanged during the call (Section 4.1: the sector selects the direction and is flipped after the
+selected call).
 -/
 
 open Matrix

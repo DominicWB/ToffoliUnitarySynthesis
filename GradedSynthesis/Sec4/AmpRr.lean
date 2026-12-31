@@ -1,11 +1,12 @@
 import GradedSynthesis.Sec4.Sched
 
 /-!
-# The decrease of `a_j r_j` (Section 4)
+# The decrease of `a_j r_j` along the schedule
 
-The paragraph “Choosing the dimensions and summing the errors” in Section 4 states: "Also choose `σ_base > 4K_a`. Then `a_j r_j`
-strictly decreases over `0 ≤ j < L`, because its successive ratio is at most `4 K_a/σ_base < 1`."
-Here `a_j = S.amp c j` (Eq. (4), `a_0 = c > 0`,
+The schedule of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md)
+states, in the paragraph “Choosing the dimensions and summing the errors”: "Also choose
+`σ_base > 4K_a`. Then `a_j r_j` strictly decreases over `0 ≤ j < L`, because its successive ratio
+is at most `4 K_a/σ_base < 1`." Here `a_j = S.amp c j` (the amplitude step, `a_0 = c > 0`,
 `a_{j+1} = (K_a/σ_j) a_j`), `r_j = S.rr j = 1 + log₂ s_j`, `K_a = Ka` and `σ_base = 2^{pσ}`.
 For a schedule with `S.OK` and an amplitude `0 < c`, this file states the ratio bound
 (`amp_rr_succ_le`, for `j + 1 < L`) and the decrease, strict (`amp_rr_strictAntiOn`) and non-strict
@@ -16,18 +17,18 @@ For a schedule with `S.OK` and an amplitude `0 < c`, this file states the ratio 
 `4K < σ_base`, `0 < a_j` and `0 < r_j` for `j < L`, and the other three premises for `j + 1 < L`.
 `amp_rr_succ_le` and `amp_rr_strictAntiOn` are their instances at `K = K_a = 8·10⁶`,
 `σ_base = 2^{40}`, `a = S.amp c`, `r = S.rr`, `σ = S.σ`; `amp_rr_antitoneOn` follows from the
-strict form. It is not imported by
-any file on the proof of Theorem 1.1; `Sched.amp_rr_le` (`a_j r_j ≤ a_0 r_0` for `S.OK`, `0 < c`
-and `j < L`) is the form used there.
+strict form. It is not imported by any file on this construction's proof of Theorem 1.1
+(`Count.graded_uniform`); `Sched.amp_rr_le` (`a_j r_j ≤ a_0 r_0` for `S.OK`, `0 < c` and `j < L`)
+is the form used there.
 -/
 
 namespace Graded.Sec4
 
-/-- **Successive ratio for the amplitude recurrence, any constants** (Eq. (4))
+/-- **Successive ratio for the amplitude recurrence, any constants**
 for reals `K`, `σb` and sequences `a r σ : ℕ → ℝ`, at a level `j` with
 `0 ≤ K`, `0 < σb`, `σb ≤ σ j`, `0 ≤ a j`, `0 ≤ r (j + 1)`, `r (j + 1) ≤ 4 * r j` and
 `a (j + 1) = a j * (K / σ j)`, one has `a (j + 1) * r (j + 1) ≤ 4 * K / σb * (a j * r j)`.
-This is the manuscript's "its successive ratio is at most `4K_a/σ_base`" for any `K_a` and
+This is the quoted claim "its successive ratio is at most `4K_a/σ_base`" for any `K_a` and
 `σ_base`; `Sched.amp_rr_succ_le` is the instance `K = K_a = 8·10⁶`, `σb = 2^{pσ} = 2^{40}`,
 `a = S.amp c`, `r = S.rr`, `σ = S.σ`. -/
 lemma rec_rr_succ_le {K σb : ℝ} {a r σ : ℕ → ℝ} {j : ℕ} (hK : 0 ≤ K) (hσb : 0 < σb)
@@ -42,11 +43,11 @@ lemma rec_rr_succ_le {K σb : ℝ} {a r σ : ℕ → ℝ} {j : ℕ} (hK : 0 ≤ 
           (mul_nonneg ha (div_nonneg hK hσb.le))
     _ = 4 * K / σb * (a j * r j) := by ring
 
-/-- **Strict decrease for the amplitude recurrence, any constants** (Eq. (4))
+/-- **Strict decrease for the amplitude recurrence, any constants**
 for reals `K`, `σb`, a level count `L` and sequences `a r σ : ℕ → ℝ` with
 `0 ≤ K`, `4 * K < σb`, `0 < a j` and `0 < r j` for `j < L`, and `σb ≤ σ j`,
 `r (j + 1) ≤ 4 * r j` and `a (j + 1) = a j * (K / σ j)` for `j + 1 < L`, the map
-`j ↦ a j * r j` is strictly antitone on `{j | j < L}`. This is the manuscript's "`a_j r_j`
+`j ↦ a j * r j` is strictly antitone on `{j | j < L}`. This is the quoted claim "`a_j r_j`
 strictly decreases over `0 ≤ j < L`" for any `K_a` and `σ_base > 4K_a`;
 `Sched.amp_rr_strictAntiOn` is the instance `K = K_a = 8·10⁶`, `σb = 2^{pσ} = 2^{40}`,
 `a = S.amp c`, `r = S.rr`, `σ = S.σ`. -/
@@ -84,9 +85,9 @@ namespace Sched
 
 variable {S : Sched}
 
-/-- **Successive ratio of `a_j r_j`** (Section 4): for a schedule with `S.OK`,
+/-- **Successive ratio of `a_j r_j`**: for a schedule with `S.OK`,
 an amplitude `0 < c` and a level `j` with `j + 1 < L`,
-`a_{j+1} r_{j+1} ≤ (4 K_a/σ_base) a_j r_j`, with `σ_base = 2^{pσ}`. This is the manuscript's
+`a_{j+1} r_{j+1} ≤ (4 K_a/σ_base) a_j r_j`, with `σ_base = 2^{pσ}`. This is the quoted claim
 "its successive ratio is at most `4K_a/σ_base`". -/
 lemma amp_rr_succ_le (hS : S.OK) {c : ℝ} (hc : 0 < c) (j : ℕ) (hj : j + 1 < S.L) :
     S.amp c (j + 1) * S.rr (j + 1) ≤ 4 * Ka / (2 : ℝ) ^ pσ * (S.amp c j * S.rr j) := by
@@ -105,9 +106,9 @@ lemma amp_rr_succ_le (hS : S.OK) {c : ℝ} (hc : 0 < c) (j : ℕ) (hj : j + 1 < 
           (mul_nonneg ha.le (div_nonneg Ka_pos.le (by positivity)))
     _ = 4 * Ka / (2 : ℝ) ^ pσ * (S.amp c j * S.rr j) := by ring
 
-/-- **`a_j r_j` decreases strictly** (Section 4): for a schedule with `S.OK` and
+/-- **`a_j r_j` decreases strictly**: for a schedule with `S.OK` and
 an amplitude `0 < c`, the map `j ↦ a_j r_j` is strictly antitone on the internal levels
-`{j | j < L}`. This is the manuscript's "`a_j r_j` strictly decreases over `0 ≤ j < L`"
+`{j | j < L}`. This is the quoted claim "`a_j r_j` strictly decreases over `0 ≤ j < L`"
 (successive ratio at most `4 K_a/σ_base < 1`, `amp_rr_succ_le`). -/
 lemma amp_rr_strictAntiOn (hS : S.OK) {c : ℝ} (hc : 0 < c) :
     StrictAntiOn (fun j => S.amp c j * S.rr j) (Set.Iio S.L) := by
@@ -132,7 +133,7 @@ lemma amp_rr_strictAntiOn (hS : S.OK) {c : ℝ} (hc : 0 < c) :
   obtain ⟨k, rfl⟩ : ∃ k, j = i + k + 1 := ⟨j - i - 1, by omega⟩
   exact key i k hj
 
-/-- **`a_j r_j` is non-increasing** (Section 4): for a schedule with `S.OK` and
+/-- **`a_j r_j` is non-increasing**: for a schedule with `S.OK` and
 an amplitude `0 < c`, the map `j ↦ a_j r_j` is antitone on the internal levels `{j | j < L}`
 (the non-strict form of `amp_rr_strictAntiOn`). -/
 lemma amp_rr_antitoneOn (hS : S.OK) {c : ℝ} (hc : 0 < c) :

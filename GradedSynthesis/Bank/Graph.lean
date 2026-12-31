@@ -6,24 +6,25 @@ import Mathlib.Tactic
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Near-minimal induced-matching banks (Lemma 9.1)
+# Near-minimal induced-matching banks (Lemma 6.2)
 
 A *bank* with `R` vertices on each side stores `M` alternatives, each with `h` tiles. Alternative
 `x` places its tile `k` at the bipartite edge `m x k : Fin R × Fin R`.
 
-The bank is correct for the coherent-selection construction (Lemma 9.4) when
+The bank is correct for the coherent-selection construction (Section 6.4) when
 
 * the `h` edges of one alternative have distinct left endpoints and distinct right endpoints;
 * different alternatives use different edges (edge-disjointness);
 * a *cross pair* `((m x k).1, (m x k').2)` with `k ≠ k'` is never an edge of any alternative
   (inducedness in the union graph).
 
-`exists_bank_sharp` is Lemma 9.1 as stated in the manuscript: for fixed `0 < θ < 1` and
+`exists_bank_sharp` is the packing statement of Lemma 6.2: for fixed `0 < θ < 1` and
 `M, h ≥ 1`, under
-`θ ln (M h) ≤ ln (M / h)` with `Q = √(M h)` above a threshold, there is a bank with
-`Q ≤ R ≤ (1 + A Q^{-γ}) Q` and `R / h ≥ Q^θ`, the threshold, `γ > 0` and `A > 0` depending only
-on `θ`; `exists_bank_sharp_both` adds its last sentence for the same bank (relative error
-`O(Λ^{-2})`, `Λ = ln Q`), and `exists_bank_sharp_sq` states that sentence alone. `exists_bank`
+`θ ln (M h) ≤ ln (M / h)` (equivalently `h ≤ Q^{1-θ}`) with `Q = √(M h)` above a threshold, there
+is a bank with `Q ≤ R ≤ (1 + A Q^{-γ}) Q` (Eq. (175)) and `R / h ≥ Q^θ`, the threshold, `γ > 0`
+and `A > 0` depending only on `θ`; `exists_bank_sharp_both` adds, for the same bank, the relative
+error `O(Λ^{-2})`, `Λ = ln Q`, of the bank lemma of the construction with a cubic amplification
+step (docs/CUBIC_CONSTRUCTION.md), and `exists_bank_sharp_sq` states that bound alone. `exists_bank`
 is the form used downstream: for `0 < c` and `M, h ≥ 1`, under a linear margin
 `c Λ ≤ log (M / h)`, with
 `Λ = log (M h) / 2` above a threshold, the side `R` exceeds the trivial lower bound `√(M h)`
@@ -49,7 +50,8 @@ structure IsBank {R M h : ℕ} (m : Fin M → Fin h → Fin R × Fin R) : Prop w
   disjoint : ∀ x k x' k', m x k = m x' k' → x = x'
   induced : ∀ x k k' x' k'', k ≠ k' → m x' k'' ≠ ((m x k).1, (m x k').2)
 
-/-- **Lemma 9.1 (uniform near-minimal bank), in the form used downstream**, a consequence of
+/-- **The uniform near-minimal bank, in the form used downstream** (a weaker form of the packing
+bound of Lemma 6.2), a consequence of
 `exists_bank_sharp` (`exists_bank_of_sharp`, the same type); its own proof below (`bank_main`)
 does not use `exists_bank_sharp`, and `Count` uses this proof. -/
 theorem exists_bank (c : ℝ) (hc : 0 < c) :
@@ -143,11 +145,11 @@ theorem exists_bank (c : ℝ) (hc : 0 < c) :
   rw [hsqrt]
   exact hR
 
-/-! ### Lemma 9.1 as stated in the manuscript -/
+/-! ### The packing statement of Lemma 6.2 -/
 
 /-! The Lean route builds the bank on one exact sphere of a lattice box (`bank_of_params`), as
-for `exists_bank`, in place of the cube distance graph of the manuscript's proof. The helpers
-below follow the manuscript's steps at a polynomial rate `τ = Q^{-γ}`: concentration of the bad
+for `exists_bank`, in place of the cube distance graph of the proof of Lemma C.1. The helpers
+below follow the steps of that proof at a polynomial rate `τ = Q^{-γ}`: concentration of the bad
 pairs (`card_bad_lin`, threshold `T` linear in `d`), colour and sum counts (`ineq_K_rate`), the
 fit of `R` (`exists_R_rate`), the losses (`bank_main_rate`), the thresholds
 (`sharp_thresholds`), the margin (`margin_sharp`) and the width clause (`width_sharp`). -/
@@ -504,8 +506,8 @@ theorem sharp_thresholds (ε μ γ : ℝ) (q : ℕ) (hε : 0 < ε) (hε8 : ε �
           congr 1
           ring
 
-/-- The margin (Eq. (41)) makes `M` large: `M ≥ Q^{1 + 4ε}` when
-`0 ≤ 4ε ≤ θ` and `M, h ≥ 1` (`Q = √(M h)`). -/
+/-- The margin `ln (M/h) ≥ θ ln (M h)` (that is, `h ≤ Q^{1-θ}`) makes `M` large: `M ≥ Q^{1 + 4ε}`
+when `0 ≤ 4ε ≤ θ` and `M, h ≥ 1` (`Q = √(M h)`). -/
 theorem margin_sharp (θ ε : ℝ) (_hε : 0 ≤ ε) (hεθ : 4 * ε ≤ θ) (M h : ℕ) (hM : 0 < M)
     (hh : 0 < h) (hθ : θ * Real.log ((M : ℝ) * h) ≤ Real.log ((M : ℝ) / h)) :
     Real.exp ((1 + 4 * ε) * Real.log (Real.sqrt ((M : ℝ) * h))) ≤ M := by
@@ -555,12 +557,12 @@ theorem width_sharp (θ : ℝ) (M h R : ℕ) (hM : 0 < M) (hh : 0 < h)
       _ = Real.sqrt ((M : ℝ) * h) := Real.exp_log hQpos
   linarith
 
-/-- **Lemma 9.1, the manuscript's statement.** Fix `0 < θ < 1`. There are
+/-- **Lemma 6.2, the packing statement.** Fix `0 < θ < 1`. There are
 a threshold `Q₀`, an exponent `γ > 0` and a constant `A > 0` (the implied constant of the
-manuscript's `O(Q^{-γ})`, made explicit), depending only on `θ`, such that for all `M, h ≥ 1` with
-`Q = √(M h) ≥ Q₀` and `ln (M/h) ≥ θ ln (M h)` (Eq. (41)) there is a bank of `M`
-edge-disjoint induced matchings of exactly `h` edges on `R` vertices per side with
-`Q ≤ R ≤ (1 + A Q^{-γ}) Q` and `R/h ≥ Q^θ` (Eq. (42)). -/
+`O(Q^{-γ})` of Eq. (175), made explicit), depending only on `θ`, such that for all `M, h ≥ 1` with
+`Q = √(M h) ≥ Q₀` and `ln (M/h) ≥ θ ln (M h)` (equivalently `h ≤ Q^{1-θ}`) there is a bank of
+`M` edge-disjoint induced matchings of exactly `h` edges on `R` vertices per side with
+`Q ≤ R ≤ (1 + A Q^{-γ}) Q` (Eq. (175)) and `R/h ≥ Q^θ`. -/
 theorem exists_bank_sharp (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) :
     ∃ Q₀ γ A : ℝ, 0 < γ ∧ 0 < A ∧ ∀ M h : ℕ, 0 < M → 0 < h →
       Q₀ ≤ Real.sqrt ((M : ℝ) * h) →
@@ -620,12 +622,12 @@ theorem exists_bank_sharp (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) :
   calc (R : ℝ) ≤ (1 + 2 * Real.exp (-(γ * Λ))) * Real.exp Λ := hRhi
     _ = (1 + 2 * Real.exp (-(γ * Λ))) * Q := by rw [← hQe]
 
-/-- **Lemma 9.1, last sentence**: for fixed `0 < θ < 1` and all `M, h ≥ 1` with `Q = √(M h)`
-above a threshold and `ln (M/h) ≥ θ ln (M h)`, the relative error in `R` is `O(Λ^{-2})`,
-`Λ = ln Q`. The
-statement binds its own bank; the proof takes the bank of `exists_bank_sharp`, whose
-`A Q^{-γ}` is at most `(2A/γ²)/Λ²` once `Q ≥ 2`. `exists_bank_sharp_both` states both
-bounds for one bank. -/
+/-- **The relative error `O(Λ^{-2})`** (the last sentence of the bank lemma of the construction with
+a cubic amplification step, docs/CUBIC_CONSTRUCTION.md): for fixed `0 < θ < 1` and all `M, h ≥ 1`
+with `Q = √(M h)` above a threshold and `ln (M/h) ≥ θ ln (M h)`, the relative error in `R` is
+`O(Λ^{-2})`, `Λ = ln Q`. The statement binds its own bank; the proof takes the bank of
+`exists_bank_sharp`, whose `A Q^{-γ}` is at most `(2A/γ²)/Λ²` once `Q ≥ 2`. `exists_bank_sharp_both`
+states both bounds for one bank. -/
 theorem exists_bank_sharp_sq (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) :
     ∃ Q₀ C : ℝ, 0 < C ∧ ∀ M h : ℕ, 0 < M → 0 < h →
       Q₀ ≤ Real.sqrt ((M : ℝ) * h) →
@@ -660,7 +662,7 @@ theorem exists_bank_sharp_sq (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) :
       _ = 2 * A := by ring
   gcongr
 
-/-- **Lemma 9.1 with its last sentence, for one bank.** Under the hypotheses of
+/-- **The packing bound with the relative error `O(Λ^{-2})`, for one bank.** Under the hypotheses of
 `exists_bank_sharp` there are a threshold `Q₀`, an exponent `γ > 0` and constants `A, C > 0`,
 depending only on `θ`, such that for all `M, h ≥ 1` with `Q = √(M h) ≥ Q₀` and
 `ln (M/h) ≥ θ ln (M h)` one bank of `M` edge-disjoint induced matchings of exactly `h` edges on

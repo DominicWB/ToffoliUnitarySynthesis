@@ -1,12 +1,12 @@
 import GradedSynthesis.Prob.RandMat
 
 /-!
-# The pilot sampler: a centred correction from discarded trials (Section 5)
+# The pilot sampler: a centred correction from discarded trials
 
-Section 5 needs, at a node, a random correction `S` of the prescribed target whose mean cancels
-the mean of the node's local nonlinear remainder. The remainder of a trial can be computed from the
-trial itself, so its mean need not be known: the sampler runs trials one after the other and stops
-by a capped fair-coin rule.
+The construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md) needs, at a node, a
+random correction `S` of the prescribed target whose mean cancels the mean of the node's local
+nonlinear remainder. The remainder of a trial can be computed from the trial itself, so its mean
+need not be known: the sampler runs trials one after the other and stops by a capped fair-coin rule.
 
 * A **trial** at correction `S` draws a sample `ω ∼ kern S` and has (clipped) remainder
   `rem S ω`.

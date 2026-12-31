@@ -1,40 +1,41 @@
 import GradedSynthesis.Sec5.Transport
 
 /-!
-# The inputs of Section 5 from Sections 2–4
+# The inputs of the fixed-error analysis
 
-Proposition 5.1 is proved for any node data `D` and public parameters `P` satisfying the
-hypotheses collected in `Hyp D P`. Each field is a statement proved elsewhere in the manuscript
-(Sections 2–4) for the actual construction; the proofs of those sections discharge them.
+The fixed-error proposition of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md) is proved for any node data `D` and public parameters `P` satisfying
+the hypotheses collected in `Hyp D P`. Each field is a statement proved elsewhere for the actual
+construction, and those proofs discharge them.
 None of them is an axiom. Heights count from the leaves (`H = L - j` for depth `j`).
 
-Node maps (Section 2 and the choice of `K₁` in Section 4):
+Node maps (the graded map and the choice of `K₁`):
 * `F_contr`: the actual block `F(B̂)` of a node is a contraction whenever all children blocks are
-  (the clean block of a unitary; end of Section 2);
+  (the clean block of a unitary);
 * `F_rem`: on `‖B̂‖ ≤ 3a`, the odd remainder `‖F(B̂) - B̂‖` is at most `δ/2`
-  (Lemma 2.1 with `δ = K₁ r² a³`, `3ra ≤ 1/2`).
+  (the cubic remainder bound of `Sec2/Graded.lean` with `δ = K₁ r² a³`, `3ra ≤ 1/2`).
 
-Basis words (Lemma 3.1 and Eq. (7)): `unit` (the basis words are unitary), and the
+Basis words (the balancing lemma) and admissibility: `unit` (the basis words are unitary), and the
 admissibility envelope `adm_norm`, `adm_child` (every child target of an admissible target and of
-any candidate of the sampler is admissible). Leaves (Eq. (10)): `leaf_contr`, every rounded
+any candidate of the sampler is admissible). Leaves (Section 5.4): `leaf_contr`, every rounded
 admissible leaf target is a contraction (it is the exact block of the leaf circuit).
 
-Schedule (Section 4, Eqs. (4), (5) and (9), the grid `g`, `min λ ≥ n^{-C₃}` and
-"sufficiently large `d`"): `g_le` (`g p_{wL} ≤ βλ_w/√z_w`), `early_sum` and `late_sum` (the two
-sums of Eq. (9), in units of `βλ_w`), `pil_small` (at a late height the pilot allowance `H`
-satisfies `2^{-H} ≤ e^{-2n²}`: the last allowed trial is kept with negligible probability),
-`pf_small` (`p_h ≤ e^{-n²}`), and the root budget `root_budget` (`5δ₀ + C₇βλ₀ ≤ 7c/40` at the
-root, Lean height `L`; the margin below `c/4` is what a computable root test needs).
+Schedule (the scales, the grid `g`, `min λ ≥ n^{-C₃}` and a sufficiently large `d`): `g_le`
+(`g p_{wL} ≤ βλ_w/√z_w`, as in Eq. (143)), `early_sum` and `late_sum` (the two sums of the error
+budget of that construction's schedule, in units of `βλ_w`), `pil_small` (at a late height the pilot
+allowance `H` satisfies `2^{-H} ≤ e^{-2n²}`: the last allowed trial is kept with negligible
+probability), `pf_small` (`p_h ≤ e^{-n²}`), and the root budget `root_budget` (`5δ₀ + C₇βλ₀ ≤ 7c/40`
+at the root, Lean height `L`; the margin below `c/4` is what a computable root test needs).
 The absolute constants of the proof are fixed here: `C₅ = 40` (leaf tail), `C₆ = 6` (late tail),
 `K = 5` (early bound), `C₇ = 41` (`C₅` plus `1` for the early and late sums, `sum_gapB_le`).
-These differ from the manuscript's proof of Proposition 5.1, which takes `C₇ > C₅ + 2` and
+These differ from the proof in that construction's description, which takes `C₇ > C₅ + 2` and
 `C₇β ≤ 1/8` and splits the root budget as `c/8 + c/20`. For the schedule, `β = 1/256` gives
 `C₇β = 41/256 > 1/8`, while `λ₀ = c` and `t₀ ≤ β/10` give `5δ₀ = 5t₀c ≤ c/512`, so
 `5δ₀ + 41βc ≤ 83c/512 ≤ 7c/40` (`Sec4.Sched.hyp_root_budget`).
 
-Clipping (Section 12): `clip_le`, `clip_eq` — the clipping rule of the data returns matrices
-of norm at most `δ` and is the identity on remainders of norm at most `δ/2`. Nothing else about
-the rule is used, so that it may be decided by an exactly computable test.
+Clipping (the clipping rule of that construction): `clip_le`, `clip_eq` — the clipping rule of the
+data returns matrices of norm at most `δ` and is the identity on remainders of norm at most `δ/2`.
+Nothing else about the rule is used, so that it may be decided by an exactly computable test.
 -/
 
 open Matrix
@@ -44,10 +45,10 @@ namespace Graded.Sec5
 
 variable (sh : Shape)
 
-/-- Public parameters of Section 5: root height `L`, `n = 1 + log₂ d`, the operator and Frobenius
-scales `a`, `λ` (indexed by height), the rounding constant `β`, the height `hE` from which on the
-levels belong to the prefix (Eq. (9): depths `j ≤ J`), the root amplitude `c`, and the
-admissibility predicate (`‖A‖ ≤ a` and `τ(A) ≤ μλ`, Eq. (7)). -/
+/-- Public parameters of the fixed-error analysis: root height `L`, `n = 1 + log₂ d`, the operator
+and Frobenius scales `a`, `λ` (indexed by height), the rounding constant `β`, the height `hE` from
+which on the levels belong to the prefix (depths `j ≤ J`), the root amplitude `c`, and the
+admissibility predicate (`‖A‖ ≤ a` and `τ(A) ≤ μλ`, as in Eqs. (99) and (100)). -/
 structure Par where
   L : ℕ
   n : ℕ
@@ -60,14 +61,14 @@ structure Par where
 
 variable {sh}
 
-/-- The path scalar from height `H` down to height `h`: `∏_{h < i ≤ H} ς_i` (Eq. (16)). -/
+/-- The path scalar from height `H` down to height `h`: `∏_{h < i ≤ H} ς_i` (Eq. (142)). -/
 noncomputable def scal (D : Data sh) (H h : ℕ) : ℝ := ∏ i ∈ Finset.Ioc h H, D.ς i
 
 variable (sh) in
 /-- The multiplicity from height `H` down to height `h`: `∏_{h ≤ i < H} R_i = z_H / z_h`. -/
 def mult (H h : ℕ) : ℕ := ∏ i ∈ Finset.Ico h H, sh.R i
 
-/-- **The hypotheses of Proposition 5.1** (statements of Sections 2–4). -/
+/-- **The hypotheses of the fixed-error proposition** (statements proved for the construction). -/
 structure Hyp (D : Data sh) (P : Par sh) : Prop where
   L_pos : 1 ≤ P.L
   unit : Unitaries D
@@ -181,7 +182,7 @@ lemma sc_le_one (hς : ∀ k, 0 < D.ς (k + 1)) {L : ℕ} (h1 : ∀ k < L, D.ς 
 
 /-! ### The failure bounds `p_h` -/
 
-/-- The failure bound for a node of height `H` (the manuscript's `p_{H-1}`, here with base
+/-- The failure bound for a node of height `H` (that construction's `p_{H-1}`, here with base
 `2Ld² + 2` in place of `3d⁴`): `p(H) = (2Ld² + 2)^H e^{-2n²}`. -/
 noncomputable def pf (P : Par sh) (H : ℕ) : ℝ :=
   (2 * P.L * (sh.dim P.L : ℝ) ^ 2 + 2) ^ H * Real.exp (-2 * (P.n : ℝ) ^ 2)

@@ -1,46 +1,50 @@
 import GradedSynthesis.Sec4.Node
 
 /-!
-# Discharging the hypotheses of Proposition 5.1 (Sections 2–4)
+# Discharging the hypotheses of the fixed-error proposition
 
 `Sched.hypW` proves every field of `Sec5.Hyp (S.dataW σf θ c) (S.par c)` for a schedule satisfying
 `Sched.OK` and an **admissible word choice** `θ` (`WordsOK`: the words of every candidate within
 `2δ` of an admissible target give admissible child targets). `Sched.hyp` is the case of the
-canonical words, which are admissible by Lemma 3.1 (`wordsOK_wc0`). It assumes:
+canonical words, which are admissible by the balancing lemma (`wordsOK_wc0`). It assumes:
 
 * conditions on the root amplitude `c` (`0 < c`, `t₀ = K₁ r₀² c² ≤ β/10`, `3 r₀ c ≤ 1/2`, `c ≤ 1`);
 * one numerical condition on `n`: `t_{J+1} ≤ β/(480 n)`, which holds for large `n`
   (`Sec4/Final.lean`);
-* the conclusion of Lemma 3.1 at this `n` (`h31`).
+* the conclusion of the balancing lemma at this `n` (`h31`).
 
 Field by field:
-* `F_contr`, `F_rem`: Section 2 in node form (`Sec2.nodeF_contr`, `Sec2.nodeF_rem`), with the
-  balanced colouring `grp` and `ς (D/s) = 1/2`.
+* `F_contr`, `F_rem`: the bounds for the graded map `𝓕` of Section 4.2 in node form
+  (`Sec2.nodeF_contr`, `Sec2.nodeF_rem`), with the balanced colouring `grp` and `ς (D/s) = 1/2`.
 * `adm_child`: from `WordsOK` (`hyp_adm_childW`), since every correction has norm at most `2δ`.
-  For words satisfying Lemma 3.1 at a candidate within `2δ` (`child_bounds_of_flat`):
+  For words satisfying the balancing bounds at a candidate within `2δ` (`child_bounds_of_flat`):
   `‖T‖ ≤ 3 C_op a/σ = (3/4) a'` and `τ(T) ≤ (1 + 1/n)(μ + 2t) λ'`, below the envelopes `a'` and
-  `(1 + 1/n)(μ + 4t) λ' = μ' λ'` of Eq. (7) (`pairOK_of_flat`). With `5δ ≤ a` the
-  operator bound sharpens to `‖T‖ ≤ (14/5) C_op a/σ = (7/10) a'`, the radius of the word tests
-  in the manuscript
-  (`child_bounds_of_flat_sharp`, used by `accepts_of_flat` in `Sec4/Words.lean` for tests of
-  every operator radius `ρ ≥ 7/10`, the compiler's `3/4` included; `child_bounds_of_flat` is its
-  relaxation to the radius `(3/4) a'`).
-  On the manuscript's range `4δ`, with `4δ ≤ a`, the envelopes `‖T‖ ≤ a'` and `τ(T) ≤ μ' λ'`
-  hold as stated (`child_bounds_of_flat_wide`, `pairOK_of_flat_wide`; the canonical words:
-  `pairOK_wc0_wide`), in `Sec4/DischargeWide.lean`, imported only by the root module.
+  `(1 + 1/n)(μ + 4t) λ' = μ' λ'` of the envelope recursion (`pairOK_of_flat`). With `5δ ≤ a`
+  the operator bound sharpens to `‖T‖ ≤ (14/5) C_op a/σ = (7/10) a'`, the radius of the word
+  tests in the description (`child_bounds_of_flat_sharp`, used by `accepts_of_flat` in
+  `Sec4/Words.lean` for tests of every operator radius `ρ ≥ 7/10`, the compiler's `3/4` included;
+  `child_bounds_of_flat` is its relaxation to the radius `(3/4) a'`).
+  On the range `4δ` of the description, with `4δ ≤ a`, the envelopes `‖T‖ ≤ a'` and
+  `τ(T) ≤ μ' λ'` hold as stated (`child_bounds_of_flat_wide`, `pairOK_of_flat_wide`; the
+  canonical words: `pairOK_wc0_wide`), in `Sec4/DischargeWide.lean`, imported only by the root
+  module.
 * `leaf_contr`: the rounded leaf target is a contraction. Here `τ_b(A) ≤ 2λ_L` and
-  `g ≤ βλ_L/√b` give `‖C‖ ≤ ‖A‖_F + 2bg ≤ 3√b λ_L ≤ 1`, directly. The manuscript obtains it
-  from Eq. (10) (the intervals fit, so `C` is the clean block of a unitary); Lean proves that fit
-  separately, for `c ≤ 10^{−5}` and `μ_L ≤ 2` (`Prog.tot_le_of_mass`, `Prog.leaf_mass`).
-* `g_le`, `early_sum`, `late_sum`: the identity `λ_H = (∏ς)√(z_H/z_h) λ_h` (from Eq. (4)) and the
-  decay of `t` (Eq. (9)). `early_sum` bounds the prefix terms one by one (`tt_mult_height`);
-  `late_sum` uses only `t_{J+1} ≤ β/(480 n)` (`tt_J_small`), weaker than the second bound of
-  Eq. (9). The two bounds themselves are `Sched.sum_early_le` and `late_sum_sq_tendsto`
-  (`Sec4/LateSum.lean`).
+  `g ≤ βλ_L/√b` give `‖C‖ ≤ ‖A‖_F + 2bg ≤ 3√b λ_L ≤ 1`, directly. The description obtains it
+  from its leaf mass bound (the intervals fit, as in Eq. (135), so `C` is the clean block of a
+  unitary); Lean proves that fit separately, for `c ≤ 10^{−5}` and `μ_L ≤ 2`
+  (`Prog.tot_le_of_mass`, `Prog.leaf_mass`).
+* `g_le`, `early_sum`, `late_sum`: the identity `λ_H = (∏ς)√(z_H/z_h) λ_h` (from the steps of the
+  scales) and the decay of `t` (the early-sum and late-sum bounds of the schedule). `early_sum`
+  bounds the prefix terms one by one (`tt_mult_height`); `late_sum` uses only
+  `t_{J+1} ≤ β/(480 n)` (`tt_J_small`), weaker than the late-sum bound. The two bounds themselves
+  are `Sched.sum_early_le` and `late_sum_sq_tendsto` (`Sec4/LateSum.lean`).
 * `pil_small`: the pilot allowance `H = 3n²` of the late depths gives `2^{-H} ≤ e^{-2n²}`.
 * `clip_le`, `clip_eq`: the trace-power clipping rule of the data (`Sec4/Node.lean`,
   `norm_data_clp_le`, `data_clp_eq`), for every choice of thresholds.
 * `root_budget`: `5δ₀ + 41βc ≤ 83c/512 ≤ 7c/40`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Finset
@@ -247,7 +251,7 @@ lemma two_pow_le_exp (m : ℕ) : (2 : ℝ) ^ m ≤ Real.exp m := by
   calc (2 : ℝ) ^ m ≤ Real.exp 1 ^ m := pow_le_pow_left₀ (by norm_num) h m
     _ = Real.exp m := by rw [← Real.exp_nat_mul, mul_one]
 
-/-! ### The hypotheses of Proposition 5.1 -/
+/-! ### The hypotheses of the fixed-error proposition -/
 
 /-! ### Admissible word choices -/
 
@@ -257,14 +261,14 @@ def PairOK (σf : S.SigmaF) (c : ℝ) (k : ℕ) (A' : Mat S.shape (k + 1)) (p : 
     Prop :=
   ∀ cc, (S.par c).Adm k (S.ctgtP σf k A' p cc)
 
-/-- **Admissible word choices** (Eq. (7) for every candidate within `2δ`, the norm of
+/-- **Admissible word choices** (the envelopes for every candidate within `2δ`, the norm of
 every correction, `norm_shift_le`): for every admissible
 target `A` at height `k + 1` and every candidate `A'` with `‖A' − A‖ ≤ 2δ`, the words of `θ` at
-`A'` are admissible. The canonical words are admissible by Lemma 3.1 (`wordsOK_wc0`); so is a word
-choice built from proposals accepted by the compiler's tests (`Sec4/Words.lean`). On the
-manuscript's range `4δ` the canonical words are admissible too, for `S.OK`, `0 < c`,
-`K₁ r₀² c² ≤ 1/4` and the conclusion of Lemma 3.1 at `n` (`pairOK_wc0_wide_of_le`; the case
-`K₁ r₀² c² ≤ β/10` is `pairOK_wc0_wide`; both in `Sec4/DischargeWide.lean`). -/
+`A'` are admissible. The canonical words are admissible by the balancing lemma (`wordsOK_wc0`); so
+is a word choice built from proposals accepted by the compiler's tests (`Sec4/Words.lean`). On
+the range `4δ` of the description the canonical words are admissible too, for `S.OK`, `0 < c`,
+`K₁ r₀² c² ≤ 1/4` and the conclusion of the balancing lemma at `n` (`pairOK_wc0_wide_of_le`; the
+case `K₁ r₀² c² ≤ β/10` is `pairOK_wc0_wide`; both in `Sec4/DischargeWide.lean`). -/
 def WordsOK (σf : S.SigmaF) (θ : S.WC) (c : ℝ) : Prop :=
   ∀ k < S.L, ∀ A : Mat S.shape (k + 1), (S.par c).Adm (k + 1) A →
     ∀ A' : Mat S.shape (k + 1), ‖A' - A‖ ≤ 2 * S.del c (S.L - (k + 1)) →
@@ -284,18 +288,18 @@ lemma hyp_adm_childW {c : ℝ} (hc : 0 < c) (hW : S.WordsOK σf θ c) :
     rw [cand_sub]; exact hsh
   exact hW k hk A hA _ hA' cc
 
-/-- **Child targets of flat words, with the radius of the word tests** (Section 12, "Basis
-words", of the manuscript). For `S.OK`,
+/-- **Child targets of flat words, with the radius of the word tests** (the basis-word tests of
+the compiler in the description). For `S.OK`,
 `0 < c`, `K₁ r₀² c² ≤ β/10` and `k < L`, let `A` be admissible at height `k + 1`,
 `‖A' − A‖ ≤ 2δ`, and let the words `p` satisfy
-the conclusion of Lemma 3.1 at `A'`. Then every child target `T` has
+the balancing bounds at `A'`. Then every child target `T` has
 `‖T‖ ≤ (7/10) a_{j+1}` and `τ(T) ≤ (1 + 1/n)(μ_j + 2t_j) λ_{j+1}` (`j = L − 1 − k` the depth of
-the parent). Here `(7/10) a_{j+1} = 14 C_op a_j/(5σ_j)` is the manuscript's radius
+the parent). Here `(7/10) a_{j+1} = 14 C_op a_j/(5σ_j)` is the radius of the description
 `r'_{j+1} = 14 C a_j/(5σ_j)` at Lean's constants `C_op = 2·10⁶` and `K_a = 4 C_op`: from
 `5δ_j ≤ a_j` (which follows from `K₁ r₀² c² ≤ β/10`), `‖A'‖ ≤ (7/5) a_j`. These bounds give the
 completeness of the word tests `WordTestsAt ρ` for every operator radius `ρ ≥ 7/10`
-(`accepts_of_flat`; the manuscript's tests `WordTestsSharp` have `ρ = 7/10`, the compiler's
-`WordTests` have `ρ = 3/4`) at the lower end of their Frobenius gap. -/
+(`accepts_of_flat`; the tests of the description, `WordTestsSharp`, have `ρ = 7/10`, the
+compiler's `WordTests` have `ρ = 3/4`) at the lower end of their Frobenius gap. -/
 lemma child_bounds_of_flat_sharp (hS : S.OK) {c : ℝ} (hc : 0 < c)
     (ht0 : K₁ * S.rr 0 ^ 2 * c ^ 2 ≤ β / 10) {k : ℕ} (hk : k < S.L)
     {A A' : Mat S.shape (k + 1)} (hA : (S.par c).Adm (k + 1) A)
@@ -402,14 +406,15 @@ lemma child_bounds_of_flat_sharp (hS : S.OK) {c : ℝ} (hc : 0 < c)
           gcongr
       _ = (1 + 1 / (S.n : ℝ)) * (S.μ c j + 2 * S.tt c j) * (S.lam c j * (2 / S.σ j)) := by ring
 
-/-- **Child targets of flat words** (the bounds behind Eq. (7), with the corrections'
-`2δ`). For `S.OK`, `0 < c`, `K₁ r₀² c² ≤ β/10` and `k < L`, let `A` be admissible at height
-`k + 1`, `‖A' − A‖ ≤ 2δ`, and let the words `p` satisfy the conclusion of Lemma 3.1 at `A'`.
+/-- **Child targets of flat words** (the bounds behind the envelope recursion, with the
+corrections' `2δ`). For `S.OK`, `0 < c`, `K₁ r₀² c² ≤ β/10` and `k < L`, let `A` be admissible at
+height `k + 1`, `‖A' − A‖ ≤ 2δ`, and let the words `p` satisfy the balancing bounds at `A'`.
 Then every child target `T` has `‖T‖ ≤ (3/4) a_{j+1}` and
 `τ(T) ≤ (1 + 1/n)(μ_j + 2t_j) λ_{j+1}` (`j = L − 1 − k` the depth of the parent): the bounds of
 `child_bounds_of_flat_sharp`, with the operator radius `(7/10) a_{j+1}` relaxed to
 `(3/4) a_{j+1}`. These bounds have room below the envelopes `a_{j+1}` and `μ_{j+1} λ_{j+1}`, as
-Eq. (7) needs. For every candidate within the manuscript's `4δ` and `4δ ≤ a`, the
+the envelope recursion needs. For every candidate within the range `4δ` of the description and
+`4δ ≤ a`, the
 envelopes `‖T‖ ≤ a_{j+1}` and `τ(T) ≤ μ_{j+1} λ_{j+1}` themselves are `child_bounds_of_flat_wide`
 (`Sec4/DischargeWide.lean`). -/
 lemma child_bounds_of_flat (hS : S.OK) {c : ℝ} (hc : 0 < c)
@@ -477,7 +482,7 @@ lemma card_qk (hS : S.OK) {k : ℕ} (hk : k < S.L) :
     Fintype.card_prod, Fintype.card_fin, card_Ix]
   rfl
 
-/-- **The range of Lemma 3.1** at height `k + 1`, for `S.OK` and `k < L`:
+/-- **The range of the balancing lemma** at height `k + 1`, for `S.OK` and `k < L`:
 `(5/8)(n − 1) ≤ q + 2 ≤ n` and `b ≥ n⁵`. -/
 lemma range_qk (hS : S.OK) {k : ℕ} (hk : k < S.L) :
     5 / 8 * ((S.n : ℝ) - 1) ≤ (S.qk k : ℝ) + 2 ∧ S.qk k + 2 ≤ S.n ∧
@@ -497,8 +502,8 @@ lemma range_qk (hS : S.OK) {k : ℕ} (hk : k < S.L) :
   · rw [card_Ix, S.dim_eq k (by omega)]
     exact_mod_cast hS.b_lo.trans (Nat.pow_le_pow_right (by norm_num) (S.bexp_le_hexp k))
 
-/-- **The canonical words are admissible** (Lemma 3.1 at every candidate), for `S.OK`, `0 < c`,
-`K₁ r₀² c² ≤ β/10` and the conclusion of Lemma 3.1 at this `n` (`h31`). -/
+/-- **The canonical words are admissible** (the balancing lemma at every candidate), for `S.OK`,
+`0 < c`, `K₁ r₀² c² ≤ β/10` and the conclusion of the balancing lemma at this `n` (`h31`). -/
 lemma wordsOK_wc0 (hS : S.OK) {c : ℝ} (hc : 0 < c) (ht0 : K₁ * S.rr 0 ^ 2 * c ^ 2 ≤ β / 10)
     (h31 : ∀ (q' D : ℕ) (Y : Type) [Fintype Y] [DecidableEq Y]
       (σ : Bits (Fin (q' + 2)) ≃ Fin D × Y),
@@ -951,8 +956,9 @@ lemma hyp_root_budget (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1)
   rw [hβ] at h1 ⊢
   nlinarith
 
-/-- **Sections 2–4 discharge the hypotheses of Proposition 5.1** for `S.OK`, `0 < c ≤ 1`,
-`K₁ r₀² c² ≤ β/10`, `3 r₀ c ≤ 1/2`, `t_{J+1} ≤ β/(480 n)` and admissible words (`WordsOK`). -/
+/-- **The hypotheses of the fixed-error proposition are discharged** (by the graded map, the
+balancing lemma and the schedule) for `S.OK`, `0 < c ≤ 1`, `K₁ r₀² c² ≤ β/10`, `3 r₀ c ≤ 1/2`,
+`t_{J+1} ≤ β/(480 n)` and admissible words (`WordsOK`). -/
 theorem hypW (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1)
     (ht0 : K₁ * S.rr 0 ^ 2 * c ^ 2 ≤ β / 10) (hr0 : 3 * S.rr 0 * c ≤ 1 / 2)
     (hJ : S.tt c (S.J + 1) ≤ β / (480 * S.n)) (hW : S.WordsOK σf θ c) :
@@ -1079,8 +1085,8 @@ theorem hypW (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1)
       root_adm := hyp_root_adm hS hc hc1 ht0 hr0
       root_budget := hyp_root_budget hS hc hc1 ht0 hr0 }
 
-/-- **Sections 2–4 discharge the hypotheses of Proposition 5.1** for the canonical words of
-Lemma 3.1 (`h31` is the conclusion of Lemma 3.1 at this `n`). -/
+/-- **The hypotheses of the fixed-error proposition are discharged** for the canonical words of
+the balancing lemma (`h31` is the conclusion of the balancing lemma at this `n`). -/
 theorem hyp (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1)
     (ht0 : K₁ * S.rr 0 ^ 2 * c ^ 2 ≤ β / 10) (hr0 : 3 * S.rr 0 * c ≤ 1 / 2)
     (hJ : S.tt c (S.J + 1) ≤ β / (480 * S.n))

@@ -137,7 +137,7 @@ lemma length_loads_le : (loads (K := K) τ m rt).length ≤ 2 * (h * q) + ancN r
   unfold loads Circ.xorInto
   rw [List.length_flatMap]
   simp only [List.length_map]
-  rw [Finset.sum_map_toList, ← sum_nCtl (H := H) (w := w) (M := M) (R := R) (q := q) (h := h)
+  rw [Enum.sum_map_elems, ← sum_nCtl (H := H) (w := w) (M := M) (R := R) (q := q) (h := h)
     (K := K) (ng := ancN rt.k R)]
   exact Finset.sum_le_sum fun v _ => length_ctrls_le τ m rt v
 

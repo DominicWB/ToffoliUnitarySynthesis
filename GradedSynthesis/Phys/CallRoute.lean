@@ -1,9 +1,10 @@
 import GradedSynthesis.Phys.CallMain
 
 /-!
-# Child calls with the routing scatter (Lemma 9.3)
+# Child calls with the routing scatter (Lemma 6.2)
 
-* `exists_router`: routing data (`Bank.Router R h`, Lemma 9.3's graph with Hall's condition)
+* `exists_router`: routing data (`Bank.Router R h`, a three-neighbour graph with Hall's condition,
+  `Bank/RouteGraph.lean`)
   exist for `2^k` intermediate positions whenever `30 R h ≤ 4^k` and `h ≤ 2^k`.
 * `ancN_le`: the bank event's shared ancillas number `ancN k R ≤ 8R` when `2^k (k+1) ≤ R`; the
   constant `scC = 8` of the coded-level counts.

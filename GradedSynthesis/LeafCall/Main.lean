@@ -22,7 +22,7 @@ One call (`circ`); no label is decoded:
 
 `transfers`: the record identity, valid for **every** value of the caller label (the module and
 its corrections are bilinear in the fed wires; at one-hot indicators the table `tabB y` is the
-programme table of the label). `callAt`: the call as a `CallAt` over the caller label (events
+program table of the label). `callAt`: the call as a `CallAt` over the caller label (events
 `Fin 2`, width `wd ah al K`, coefficient `tableMatI eAd (tab ∘ eA ∘ altOf)`), with explicit
 non-Clifford count `tcB` and width `wcB`.
 -/

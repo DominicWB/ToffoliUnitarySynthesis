@@ -4,7 +4,7 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
-# Spectral facts for the two choices of Lemma 3.1
+# Spectral facts for the two choices of Lemma 5.2
 
 For a positive semidefinite `M = U diag(λ) Uᴴ` (Mathlib's spectral theorem):
 

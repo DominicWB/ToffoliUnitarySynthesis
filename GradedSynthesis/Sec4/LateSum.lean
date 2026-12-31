@@ -1,25 +1,27 @@
 import GradedSynthesis.Sec4.Concrete
 
 /-!
-# The two bounds of Eq. (9)
+# The early-sum and late-sum bounds of the schedule
 
-For every schedule with the schedule properties (`S.OK`), every `c > 0` and every `w ≤ J`:
+These are the two sum bounds of the schedule of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md). For every schedule with the schedule properties (`S.OK`), every
+`c > 0` and every `w ≤ J`:
 
-* `Sched.sum_early_le`: `∑_{j=w}^{J} √(z_w/z_j) t_j ≤ 2 t_w`, the first bound of Eq. (9)
+* `Sched.sum_early_le`: `∑_{j=w}^{J} √(z_w/z_j) t_j ≤ 2 t_w`, the early-sum bound
   (`z_w/z_j = ∏_{w≤i<j} D_i`, `D_i = 2^{e_i}`).
 
-For the manuscript's schedule (`sched e₀ n`, `e₀ ≥ 179`) and every fixed `c > 0`:
+For the explicit schedule (`sched e₀ n`, `e₀ ≥ 179`) and every fixed `c > 0`:
 
 * `rr_J_sched_le`: `r_{J+1} ≤ 4 ln n` for all large `n` (`r_{J+1} = O(ln n)`);
 * `tt_J_sched_pow`: `t_{J+1}^{50} n^{162} ≤ (K₁ c²)^{50} (4 ln n)^{100} 2^{54 e₀}` for all large
   `n`, that is `t_{J+1} = O(n^{−12κ} ln² n)` with `12κ = 162/50 = 3.24`;
-* `late_sum_sq_tendsto`: `n² ∑_{J<j<L} t_j → 0` as `n → ∞`, the second bound
-  `n² ∑_{j>J}^{L−1} t_j = o(1)` of Eq. (9).
+* `late_sum_sq_tendsto`: `n² ∑_{J<j<L} t_j → 0` as `n → ∞`, the late-sum bound
+  `n² ∑_{j>J}^{L−1} t_j = o(1)`.
 
-Section 5 does not use these. Its two sum hypotheses (`Sec5.Hyp.early_sum`, `Sec5.Hyp.late_sum`)
-are discharged directly: the early one from the termwise prefix bound (`Sched.tt_mult_height`,
-`Sched.hyp_early_sum`), the late one from the weaker `t_{J+1} ≤ β/(480 n)` (`tt_J_small`,
-`Sched.hyp_late_sum`).
+The fixed-error analysis does not use these. Its two sum hypotheses (`Sec5.Hyp.early_sum`,
+`Sec5.Hyp.late_sum`) are discharged directly: the early one from the termwise prefix bound
+(`Sched.tt_mult_height`, `Sched.hyp_early_sum`), the late one from the weaker
+`t_{J+1} ≤ β/(480 n)` (`tt_J_small`, `Sched.hyp_late_sum`).
 -/
 
 open Finset Filter Topology
@@ -52,7 +54,7 @@ lemma sum_late_le (S : Sched) (hS : S.OK) {c : ℝ} (hc : 0 < c) :
   have := tt_pos (S := S) hc (S.J + 1 + (S.L - S.J - 2))
   linarith
 
-/-- **The first bound of Eq. (9)**: for `S.OK`, `0 < c` and `w ≤ J`,
+/-- **The early-sum bound**: for `S.OK`, `0 < c` and `w ≤ J`,
 `∑_{j=w}^{J} √(z_w/z_j) t_j ≤ 2 t_w`, with `z_w/z_j = ∏_{w≤i<j} D_i` and `D_i = 2^{e_i}`
 (from the prefix decay `√D_j t_{j+1} ≤ t_j/2` for `j < J`, `decay_pre`). -/
 lemma sum_early_le (S : Sched) (hS : S.OK) {c : ℝ} (hc : 0 < c) {w : ℕ} (hw : w ≤ S.J) :
@@ -137,7 +139,7 @@ lemma tt_J_sched_pow {e₀ : ℕ} (he : 179 ≤ e₀) {c : ℝ} (hc : 0 < c) :
     gcongr
   exact h.trans (mul_le_mul_of_nonneg_right h2 (by positivity))
 
-/-- **The second bound of Eq. (9)**: for the schedule and each fixed `c > 0`,
+/-- **The late-sum bound**: for the schedule and each fixed `c > 0`,
 `n² ∑_{J<j<L} t_j → 0` as `n → ∞`. -/
 theorem late_sum_sq_tendsto {e₀ : ℕ} (he : 179 ≤ e₀) {c : ℝ} (hc : 0 < c) :
     Tendsto (fun n : ℕ => (n : ℝ) ^ 2 *

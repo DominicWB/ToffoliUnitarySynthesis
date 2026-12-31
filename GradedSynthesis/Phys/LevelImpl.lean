@@ -14,7 +14,7 @@ selected program's events (prepared by the parent before the call; they do not d
 adjoint and enable flags); it implements `Σ_x |x⟩⟨x| ⊗ execOp (sem p_x) adj_x en_x` with nonnegative,
 label-independent record amplitudes (`Transfers`). The actual adjoint uses direction-dependent
 routing. In the tower, each parent passes the enable flag down to the microleaf interpreter.
-Resources are supplied unconditionally. The masked-port construction of Lemma 8.1 is proved
+Resources are supplied unconditionally. The masked-port construction of Section 6.2 is proved
 separately in `Semantics/MaskedPort.lean`.
 
 The resource layout `ResLayoutG` generalises `ResLayout` (Phys/Template.lean) from `Fin H` to an
@@ -121,7 +121,7 @@ end Node
 
 /-- One level of the recursive construction with its resource-consuming implementation. Labels
 live on a split label wire type `Lz ⊕ Lw`: the *undecoded* part `Lz` (the column index of the
-external label, Lemma 11.3) is only ever read by split loads, the part `Lw` (the external row
+external label, Section 7.5) is only ever read by split loads, the part `Lw` (the external row
 index together with the internal address) may be decoded into one-hot indicators. The costs are
 functions of `|Lz|` and `|Lw|`. -/
 structure LevelImpl : Type 1 where

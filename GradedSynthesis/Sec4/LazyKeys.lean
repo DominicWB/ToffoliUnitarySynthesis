@@ -17,7 +17,7 @@ length, injective on the keys that can be asked:
   cache was in the initial cache or in `s`, provided every answer of positive weight satisfies
   `Acc`.
 * **`lawR_HT`**: for the schedule, with `Acc` = the words are admissible at their candidate, every
-  key asked by Section 5's reader at an admissible target of the public sizes `(TE, TW)` lies in
+  key asked by the sampler's reader at an admissible target of the public sizes `(TE, TW)` lies in
   `GoodK`: height `k < L` and candidate in `ℤ[ζ, 1/2]` at the **public exponent**
   `KE k = max (TE (k + 1)) (Er k)` with width at most `WB` (the parent target from
   `targets_exact`'s rules, the correction from `shiftSeq_mem`'s, aligned and added as in
@@ -30,6 +30,9 @@ length, injective on the keys that can be asked:
   `n + 1 + 4 (WB + 1) Z²`, which is `keyLen` (`Compile/LazyKeys.lean`).
 * `RepresentsOn`, **`representsOn_insert`**: a trie keyed by an encoding injective on a set of keys
   represents the functional cache on that set, through insertions of keys of the set.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -505,7 +508,7 @@ lemma chainR_HT (hS : S.OK) (hc : 0 < c) {e₀ w₀ k : ℕ} (hk : k < S.L)
     exact HT.seq (trialR_HT hS hk hrec hA hA0 hπS.1 hπS.2)
       fun pτ hpτ => HT.ret' (corr_mem hc hk t pτ.1 hpτ)
 
-/-- **Section 5's reader asks only keys of public size**: at an admissible target of the public
+/-- **The sampler's reader asks only keys of public size**: at an admissible target of the public
 sizes of its height, every key asked (when every answer read is admissible at its key) lies in
 `GoodK`, and the returned block has the sizes `(Eb, Wb)`. -/
 theorem lawR_HT (hS : S.OK) (hc : 0 < c) (hc1 : c ≤ 1) (e₀ w₀ : ℕ) :

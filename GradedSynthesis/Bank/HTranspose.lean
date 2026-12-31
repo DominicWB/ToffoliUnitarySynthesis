@@ -3,7 +3,7 @@ import GradedSynthesis.Semantics.Control
 import GradedSynthesis.Semantics.Pauli
 
 /-!
-# Basis-state actions and the Hadamard transpose (Lemmas 9.3 and 9.4)
+# Basis-state actions and the Hadamard transpose (Lemma 6.2 and Section 6.4)
 
 * `Circ.ActsAs gs P φ`: on every basis state `z` with `P z`, the gate list `gs` (which may contain
   Hadamard gates) maps `|z⟩` to the basis state `|φ z⟩`. Composition (`ActsAs.append`), transport

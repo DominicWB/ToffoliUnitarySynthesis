@@ -3,22 +3,22 @@ import GradedSynthesis.Sec2.Words
 import GradedSynthesis.Sec2.Poly
 
 /-!
-# The node programme (Section 2: three calls per colour, timestamp product, odd block)
+# The node program (Sections 4.2 and 4.4: three calls per colour, timestamp product, odd block)
 
 Wires of a node: `NW = Fin (h+1) ⊕ (WN ⊕ DQ)`, the timestamp, the piece signal
 `WN = Fin 2 ⊕ (Unit ⊕ (FW ⊕ CW))` (two branch qubits, the flag, the second address register and
 the child work) and the graded data `DQ = Unit ⊕ (FW ⊕ CD)` (grade, block index, child data).
 
-* `pieceW U t`: Lemma 2.2 applied to `Q_t` (four-branch average of `I, I, iQ_t, X_f`, then
+* `pieceW U t`: Eq. (58) applied to `Q_t` (four-branch average of `I, I, iQ_t, X_f`, then
   `-V S Vᴴ S V`), relabelled to signal ⊕ graded data. Its clean block is `P(Y_t)`,
   `Y_t = Ygr U t = H(B̂)_t` (`pieceW_block`).
-* `tsOp U`: Lemma 2.3, the timestamped product of the pieces in increasing colour order
+* `tsOp U`: Section 4.4, the timestamped product of the pieces in increasing colour order
   (`kap t = 1·t` are the timestamp values). Its clean block on the graded data is
   `P(Y_{s-1}) ⋯ P(Y_0)` (`tsOp_block`).
 * `nodeOp U Vb Wb = Vbᴴ · (phase -i on grade 0) · tsOp · (grade flip) · Wb`, with the basis
   words acting on the data wires only. Its clean block (all signal, the grade and the timestamp
   clean) is `Vbᴴ (-i [P(Y_{s-1}) ⋯ P(Y_0)]₀₁) Wb` (`nodeOp_block`), for **every** family of
-  unitary child programmes.
+  unitary child programs.
 -/
 
 open Matrix
@@ -135,7 +135,7 @@ lemma Ygr_hermitian (hU : ∀ p r, U p r ∈ Matrix.unitaryGroup (Bits (CW ⊕ C
   rw [hs] at h2
   exact smul_right_injective _ (two_ne_zero : (2 : ℂ) ≠ 0) h2
 
-/-- **Lemma 2.2 at a node**: the clean block of the piece is `P(Y_t)`. -/
+/-- **Eq. (58) at a node**: the clean block of the piece is `P(Y_t)`. -/
 theorem pieceW_block (hU : ∀ p r, U p r ∈ Matrix.unitaryGroup (Bits (CW ⊕ CD)) ℂ)
     (t : Fin h → Bool) :
     (Jw (WN h j CW) (DQ h j CD))ᴴ * pieceW U t * Jw (WN h j CW) (DQ h j CD) =
@@ -173,7 +173,7 @@ noncomputable def tsList (U : Bits (FW h j) → Bits (FW h j) → Op (CW ⊕ CD)
     List (Bits (Fin (h + 1)) × Op (WN h j CW ⊕ DQ h j CD)) :=
   ((Sec2.colList h).reverse).map fun t => (kap t, pieceW U t)
 
-/-- **The timestamp product of the pieces** (Lemma 2.3). -/
+/-- **The timestamp product of the pieces** (Section 4.4). -/
 noncomputable def tsOp (U : Bits (FW h j) → Bits (FW h j) → Op (CW ⊕ CD)) : Op (NW h j CW CD) :=
   tsProd (tsList U)
 
@@ -236,7 +236,7 @@ noncomputable def XG : Op (NW h j CW CD) := mono (xFun gN) fun _ => 1
 /-- The phase `-i` on grade zero (`X diag(1, -i) X` on the grade). -/
 noncomputable def PhG : Op (NW h j CW CD) := mono id fun z => if z gN then 1 else -Complex.I
 
-/-- **The node programme**: basis change `Wb`, grade one, the timestamped pieces, the phase `-i`
+/-- **The node program**: basis change `Wb`, grade one, the timestamped pieces, the phase `-i`
 on grade zero, and the inverse basis change `Vbᴴ`. -/
 noncomputable def nodeOp (U : Bits (FW h j) → Bits (FW h j) → Op (CW ⊕ CD))
     (Vb Wb : Op (FW h j ⊕ CD)) : Op (NW h j CW CD) :=
@@ -313,7 +313,7 @@ lemma Jn_liftOp_dN (M : Op (FW h j ⊕ CD)) :
     conjTranspose_conjTranspose] at h'
   exact h'
 
-/-- **The clean block of the node programme**: `Vbᴴ (-i [P(Y_{s-1}) ⋯ P(Y_0)]₀₁) Wb`. -/
+/-- **The clean block of the node program**: `Vbᴴ (-i [P(Y_{s-1}) ⋯ P(Y_0)]₀₁) Wb`. -/
 theorem nodeOp_block (hU : ∀ p r, U p r ∈ Matrix.unitaryGroup (Bits (CW ⊕ CD)) ℂ)
     (Vb Wb : Op (FW h j ⊕ CD)) :
     (Jn : Matrix (Bits (NW h j CW CD)) (Bits (FW h j ⊕ CD)) ℂ)ᴴ * nodeOp U Vb Wb * Jn =

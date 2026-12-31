@@ -1,27 +1,28 @@
 import GradedSynthesis.Count.Tower
 
 /-!
-# Lemma 8.3: the address count and the address work, for every tower
+# The address lemma: the address count and the address work, for every tower
 
-Lemma 8.3 for every tower `D : TD K hc jc H T w`, with arbitrary colour
+The address lemma of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md),
+for every tower `D : TD K hc jc H T w`, with arbitrary colour
 bits `h_i = hc i` and intra bits `j_i = jc i` per level (`s_i = 2^{h_i}` colours,
 `D_i = 2^{h_i + j_i}` fine blocks), without the schedule hypotheses of `LInv`. Indices are
 heights: the large leaf is at height `1` (depth `H − 1` from the top), and the node level at
 height `i + 1` has shape `(hc i, jc i)`; the leaf's own shape is not counted, as in the lemma.
 
-* **Address count** (Eq. (38), `C = 16`). A node level with shape `(h, j)`,
+* **Address count** (`C = 16`). A node level with shape `(h, j)`,
   called with `lw` decoded label wires, evaluates its child's cost at `lw + 2(h + j) + 4` wires
   (`tower_node_tcost_child`, `tower_node_wcost_child`; `childLabel_eq`). Following these
   labels down, the level at depth `k < H` receives `lw + addrBits hc jc (Ico (H − k) H)` wires
   (`depthLabel`, `depthLabel_eq`), and `2^{depthLabel} = 2^{lw} · 16^k ∏ D_i^2` over the `k`
   levels above it (`two_pow_depthLabel`, from `two_pow_addrBits`): `I_k = 16^k (d/z_k)^2`.
-* **Address work** (Eq. (39), `C = 64/3`). The indicator coefficients `b` (of
+* **Address work** (`C = 64/3`). The indicator coefficients `b` (of
   `2^lw`) of the affine bounds on the non-Clifford cost and width of a tower of height `H` satisfy
   `b + 3 ≤ 41 · 2^{addrExp hc jc H} = 41 ∏_{1 ≤ i < H} 64 s_i D_i^2` (`towerAffT_b_le`,
   `towerAffW_b_le`, `two_pow_addrExp`; `addrExp_eq_addrBits` splits the exponent into the
   address count and `h_i + 2` per level). With `E_j = 3^j ∏ s_i` invocations at the depth
-  `j = H − 1` of the large leaf this is `41 (64/3)^j E_j (d/z_j)^2`, one term of the sum in
-  Eq. (39). The coefficient `b` accumulates the indicators of the decoded label
+  `j = H − 1` of the large leaf this is `41 (64/3)^j E_j (d/z_j)^2`, one term of the sum in the
+  address work. The coefficient `b` accumulates the indicators of the decoded label
   part at every level.
 * **Selection decoder and group indicators.** Each coded child call also copies its slot label of
   `P = |PSG h j|` wires into a selection register (`CodedCall.gCopy`), decodes that register
@@ -37,7 +38,7 @@ height `i + 1` has shape `(hc i, jc i)`; the leaf's own shape is not counted, as
   and the same for `b + selDecW D` (`towerAffT_b_selDecT_le`, `towerAffW_b_selDecW_le`; the
   group indicators through `nGrp M q ≤ 2^P`, `nGrp_le_two_pow_PSG`). So the decoded-part
   indicators, the selection decoder and the group indicators together are one term of the sum
-  in Eq. (39) with `C = 64/3`, and as `16 ≤ 64/3`, both displays hold with
+  in the address work with `C = 64/3`, and as `16 ≤ 64/3`, both displays hold with
   `C = 64/3` for these charges. The other terms of `c` (among them the per-slot constants
   `stepK`, `wstepK` and the base `leafBase` of the large leaf) are not bounded here.
 
@@ -46,7 +47,7 @@ exponent `Bs` of `LInv`
 (`addrExp_sched`), so the bounds take the form of `LInv.indT`, `LInv.indW`
 (`towerAffT_b_le_sched`, `towerAffW_b_le_sched`, `towerAffT_b_selDecT_le_sched`,
 `towerAffW_b_selDecW_le_sched`); `Count.Bs_le_hexp` bounds `Bs` at the root.
-The unary decoder (`2^k − 1` Toffoli gates) and the parity load in Eq. (40) are
+The unary decoder (`2^k − 1` Toffoli gates) and the parity load of the description are
 `Circ.cost_decoder` and `Circ.listFn_parityLoad`.
 -/
 
@@ -71,7 +72,7 @@ lemma childLabel_eq (h j lw : ℕ) : lw + 2 + Fintype.card (PSG h j) = lw + (2 *
 /-- The decoded label wires added over a set `s` of levels. -/
 def addrBits (hc jc : ℕ → ℕ) (s : Finset ℕ) : ℕ := ∑ i ∈ s, (2 * (hc i + jc i) + 4)
 
-/-- **The address count** (Eq. (38), `C = 16`): the label wires added over a set
+/-- **The address count** (`C = 16`): the label wires added over a set
 of `k` levels carry exactly `16^k (∏ D_i)^2` values, `D_i = 2^{h_i + j_i}`. -/
 theorem two_pow_addrBits (hc jc : ℕ → ℕ) (s : Finset ℕ) :
     (2 : ℝ) ^ addrBits hc jc s = 16 ^ s.card * (∏ i ∈ s, (2 : ℝ) ^ (hc i + jc i)) ^ 2 := by
@@ -180,7 +181,7 @@ theorem depthLabel_eq : ∀ {H T w : ℕ} (D : TD K hc jc H T w) {k : ℕ} (_ : 
     rw [Finset.sum_Ico_succ_top (by omega)]
     ring
 
-/-- **The address count** (Eq. (38), `C = 16`) at depth `k < H` of a tower
+/-- **The address count** (`C = 16`) at depth `k < H` of a tower
 of height `H`:
 `2^{label} = 2^{lw} · 16^k ∏_{i} D_i^2` over the `k` levels above, `D_i = 2^{h_i + j_i}`. -/
 theorem two_pow_depthLabel {H T w : ℕ} (D : TD K hc jc H T w) {k : ℕ} (hk : k < H) (lw : ℕ) :
@@ -217,9 +218,8 @@ lemma addrExp_succ {H : ℕ} (hH : 1 ≤ H) :
   rw [Finset.sum_Ico_succ_top hH]
   ring
 
-/-- **The indicator coefficient of the address work of every tower** (Eq. (39),
-non-Clifford count): `b + 3 ≤ 41 ∏_{1 ≤ i < H} 64 s_i D_i^2` (with the selection decoder:
-`towerAffT_b_selDecT_le`). -/
+/-- **The indicator coefficient of the address work of every tower** (non-Clifford count):
+`b + 3 ≤ 41 ∏_{1 ≤ i < H} 64 s_i D_i^2` (with the selection decoder: `towerAffT_b_selDecT_le`). -/
 theorem towerAffT_b_le : ∀ {H T w : ℕ} (D : TD K hc jc H T w),
     (towerAffT bexp m nb D).b + 3 ≤ 41 * 2 ^ addrExp hc jc H
   | _, _, _, .leaf _ _ _ => by
@@ -259,8 +259,8 @@ lemma towerAffW_b_nonneg : ∀ {H T w : ℕ} (D : TD K hc jc H T w), 0 ≤ (towe
     have : (0 : ℝ) ≤ (csOf (hc H)).length := Nat.cast_nonneg _
     positivity
 
-/-- **The indicator coefficient of the address work of every tower** (Eq. (39),
-width; with the selection decoder and group indicators: `towerAffW_b_selDecW_le`). -/
+/-- **The indicator coefficient of the address work of every tower** (width; with the selection
+decoder and group indicators: `towerAffW_b_selDecW_le`). -/
 theorem towerAffW_b_le : ∀ {H T w : ℕ} (D : TD K hc jc H T w),
     (towerAffW bexp m nb D).b + 3 ≤ 41 * 2 ^ addrExp hc jc H
   | _, _, _, .leaf _ _ _ => by
@@ -335,11 +335,11 @@ theorem towerAffW_b_le_sched {S : Sched} (hS : S.OK) {H T w : ℕ} (hH : H ≤ S
 /-! ### The selection decoder and the group indicators, for every tower -/
 
 /-- The constant part `stepK` of one time slot is nonnegative. -/
-lemma stepK_nonneg (h j : ℕ) (CW : Type) [Fintype CW] [DecidableEq CW] : 0 ≤ stepK h j CW := by
+private lemma stepK_nonneg (h j : ℕ) (CW : Type) [Fintype CW] [DecidableEq CW] : 0 ≤ stepK h j CW := by
   unfold stepK tcLam; positivity
 
 /-- The constant part `wstepK` of one time slot is nonnegative. -/
-lemma wstepK_nonneg (h j : ℕ) (CW : Type) [Fintype CW] [DecidableEq CW] :
+private lemma wstepK_nonneg (h j : ℕ) (CW : Type) [Fintype CW] [DecidableEq CW] :
     0 ≤ wstepK h j CW := by
   unfold wstepK wcLam; positivity
 
@@ -466,9 +466,9 @@ theorem selDecW_le_c : ∀ {H T w : ℕ} (D : TD K hc jc H T w),
     have hk := mul_le_mul_of_nonneg_left key (by positivity : (0 : ℝ) ≤ 3 * (csOf (hc H)).length)
     nlinarith [mul_nonneg hn h1]
 
-/-- **The address work of every tower with the selection decoder** (Eq. (39),
-non-Clifford count): the indicator coefficient of `towerAffT` plus the selection decoder charge
-`selDecT D` (which `selDecT_le_c` places in the constant coefficient) satisfies
+/-- **The address work of every tower with the selection decoder** (non-Clifford count): the
+indicator coefficient of `towerAffT` plus the selection decoder charge `selDecT D` (which
+`selDecT_le_c` places in the constant coefficient) satisfies
 `b + selDecT D + 3 ≤ 41 ∏_{1 ≤ i < H} 64 s_i D_i^2`. -/
 theorem towerAffT_b_selDecT_le : ∀ {H T w : ℕ} (D : TD K hc jc H T w),
     (towerAffT bexp m nb D).b + selDecT D + 3 ≤ 41 * 2 ^ addrExp hc jc H
@@ -501,11 +501,10 @@ theorem towerAffT_b_selDecT_le : ∀ {H T w : ℕ} (D : TD K hc jc H T w),
     have hm := mul_le_mul_of_nonneg_left ih (show (0 : ℝ) ≤ n * Y by linarith)
     nlinarith
 
-/-- **The address work of every tower with the selection decoder and the group indicators**
-(Eq. (39), width): the indicator coefficient of `towerAffW` plus the
-selection-indicator, selection-register and group-indicator charge `selDecW D` (which
-`selDecW_le_c` places in the constant coefficient) satisfies
-`b + selDecW D + 3 ≤ 41 ∏_{1 ≤ i < H} 64 s_i D_i^2`. -/
+/-- **The address work of every tower with the selection decoder and the group indicators** (width):
+the indicator coefficient of `towerAffW` plus the selection-indicator, selection-register and
+group-indicator charge `selDecW D` (which `selDecW_le_c` places in the constant coefficient)
+satisfies `b + selDecW D + 3 ≤ 41 ∏_{1 ≤ i < H} 64 s_i D_i^2`. -/
 theorem towerAffW_b_selDecW_le : ∀ {H T w : ℕ} (D : TD K hc jc H T w),
     (towerAffW bexp m nb D).b + selDecW D + 3 ≤ 41 * 2 ^ addrExp hc jc H
   | _, _, _, .leaf _ _ _ => by

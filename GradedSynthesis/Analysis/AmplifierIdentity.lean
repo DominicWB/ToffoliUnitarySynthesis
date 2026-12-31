@@ -1,13 +1,14 @@
 import GradedSynthesis.Analysis.Amplifier
 
 /-!
-# The output identity of the cubic amplifier (Lemma 11.6, Eq. (66))
+# The output identity of the cubic amplifier
 
-Lemma 11.6 states, for an isometric clean embedding
+The cubic amplification lemma of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md) states, for an isometric clean embedding
 `J` (`Jᴴ J = 1`), a unitary `V` on the persistent space, `F = Jᴴ V J`, `S = 1 - 2 J Jᴴ`
 (`cleanRefl J`) and `A = -V S Vᴴ S V` (`ampWord V J`), the identity
-`A J = 2 J F + V J (1 - 4 Fᴴ F)` (equation (66)).
-As in the manuscript, the unitary `U` on the input enters only the approximation clause
+`A J = 2 J F + V J (1 - 4 Fᴴ F)`.
+As in that lemma, the unitary `U` on the input enters only the approximation clause
 (`ampWord_close`), so it is not a premise here.
 -/
 
@@ -17,7 +18,7 @@ namespace Graded
 
 variable {m k : Type*} [Fintype m] [Fintype k] [DecidableEq m] [DecidableEq k]
 
-/-- **Lemma 11.6, identity (66)**.
+/-- **The output identity of the cubic amplifier**.
 Premises: `V : Matrix m m ℂ` is unitary on the persistent space
 (`hV : V ∈ Matrix.unitaryGroup m ℂ`), and `J : Matrix m k ℂ` is an isometric embedding
 (`hJ : Jᴴ * J = 1`). With `F = Jᴴ * V * J`, `S = cleanRefl J = 1 - 2 J Jᴴ` and

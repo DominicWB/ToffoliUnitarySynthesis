@@ -1,26 +1,26 @@
 import GradedSynthesis.Sec5.Split
 
 /-!
-# Transport of errors: the expansion of the input error over all depths (Section 5)
+# Transport of errors: the expansion of the input error over all depths (Section 5.2)
 
 For a node of height `k + 1` with children targets `T`, the input error `B̂ - B = ς [C_c - T_c]`
-(`errK`) expands, by iterating the exact decomposition in Eq. (12)
+(`errK`) expands, by iterating the exact decomposition in Eq. (106)
 `Δ_v = 𝒯_v((Δ_{il})) + Y_v`, into transported birth terms of all proper descendants:
 
 `errK k T ω = ∑_{g ≤ k} ∑_{p ∈ Pos g k} p_g · L_p · Y_p · R_pᴴ`
 
 (`errK_expand`), where `Y_p = birth (k - g) …` is the birth term of the node at position `p` (the
 rounding error at a leaf), `p_g = sc g k` is the product of the weights `ς` along the path
-(Eq. (16)), and `L_p`, `R_p` (`trL`, `trR`) are the products of coordinate embeddings and the
+(Eq. (142)), and `L_p`, `R_p` (`trL`, `trR`) are the products of coordinate embeddings and the
 adjoint basis words of the intermediate nodes. Each `L_p` depends only on the pilot data strictly
 above the position (the top part of the split).
 
 Transport facts (all proved here, under unitarity of the basis words):
-* `trL_isometry`: `L_pᴴ L_p = 1` (Eq. (16): products of isometries);
-* `sum_trL_mul_conj`: `∑_p L_p L_pᴴ = m₀ I` (Eq. (18)), likewise for `R`;
+* `trL_isometry`: `L_pᴴ L_p = 1` (products of isometries);
+* `sum_trL_mul_conj`: `∑_p L_p L_pᴴ = m₀ I` (`Sec5/Transport.lean`), likewise for `R`;
 * `sum_sumSq_trL_trR`: `∑_p ‖L_pᴴ x‖² ‖R_pᴴ y‖² = ‖x‖² ‖y‖²` (the Frobenius isometry used for the
   leaf Hoeffding bound: a unit test has coefficient vector of norm one);
-* `norm_sum_tr_le`: `‖∑_p L_p X_p R_pᴴ‖ ≤ m₀ max ‖X_p‖` (iterated block-row bound, Eq. (19)).
+* `norm_sum_tr_le`: `‖∑_p L_p X_p R_pᴴ‖ ≤ m₀ max ‖X_p‖` (iterated block-row bound, Section 5.2).
 -/
 
 open Matrix
@@ -117,7 +117,7 @@ lemma bhat_sub_bmat (k : ℕ) (hς : D.ς (k + 1) ≠ 0) (A : Mat sh (k + 1)) (�
   unfold inErr bhat
   rw [asm_sub, smul_sub]
 
-/-- **The exact one-node decomposition** (Eq. (12)): `C_v - A_v = Y_v + Vᴴ (B̂ - B) W`. -/
+/-- **The exact one-node decomposition** (Eq. (106)): `C_v - A_v = Y_v + Vᴴ (B̂ - B) W`. -/
 lemma blk_sub_eq (hU : Unitaries D) (k : ℕ) (hς : D.ς (k + 1) ≠ 0) (A : Mat sh (k + 1))
     (κ : PIx sh k) (ω : Cell sh k → Samp sh k) :
     blk D (k + 1) A (κ, ω) - A = birth D (k + 1) A (κ, ω) +

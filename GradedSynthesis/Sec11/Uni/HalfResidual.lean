@@ -2,17 +2,17 @@ import GradedSynthesis.Sec11.Uni.Block
 import GradedSynthesis.Sec11.Uni.StageCost
 
 /-!
-# The half-residual terminal programme (the construction after Lemma 11.5)
+# The half-residual terminal program (the terminal choice of the description)
 
-The first-one selector of Section 11 (`Sec11/Uni/Block.lean`) assigns to label `q < P` the
-programme compiled for the residual `X_q`. Three rules for the remaining labels (in particular
+The first-one selector of the graded endgame (`Sec11/Uni/Block.lean`) assigns to label `q < P` the
+program compiled for the residual `X_q`. Three rules for the remaining labels (in particular
 the all-zero coin string, of weight `2^{-P}`) occur in this project:
 
-| construction | target of the terminal programme | bound |
+| construction | target of the terminal program | bound |
 |---|---|---|
 | `Layout.tgt` (`Block.lean`, the existence proof) | the zero matrix | `(c/2) 2^{-P}`, `P ≥ 1` |
 | `Layout.block_closeS` (`Seq.lean`, the compiler) | the full residual `X_P` | `(c/2) 2^{-P}`, `P ≥ 1` |
-| **`Layout.HalfResidual.tgt`** (this file; the manuscript) | `X_P/2` | `(c/4) 2^{-P}`, also `P = 0` |
+| **`Layout.HalfResidual.tgt`** (this file; the description) | `X_P/2` | `(c/4) 2^{-P}`, `P ≥ 0` |
 
 This construction uses the embedding `ιQ`, the actual clean block `blk`, the
 residuals `Xr` and the first-one law `sum_firstOne`, and defines the half-target selector `tgt`,
@@ -21,16 +21,19 @@ its selected family `Ms`, the label blocks `gq` and the closing residual `Xc`:
 * `block_formula`: `F = ∑_{q<P} 2^{-q-1} B_q + 2^{-P} B'_P` for `P < 2^L` (`B'_P` the actual block
   for `X_P/2`);
 * `Xc_eq`: `X'_P = X_P − (2/c) B'_P`;
-* `block_exact`: for `0 < c`, `‖Ū‖ ≤ 1` and programmes with `‖blk X − c X‖ ≤ c/4` on contractions,
+* `block_exact`: for `0 < c`, `‖Ū‖ ≤ 1` and programs with `‖blk X − c X‖ ≤ c/4` on contractions,
   `F = (c/2)(Ū − 2^{-P} X'_P)` with `‖X'_P‖ ≤ 1/2`;
 * `block_close`: `‖F − (c/2) Ū‖ ≤ (c/4) 2^{-P}`;
-* `P = 0` (`Ms_zero`, `block_close_zero`): the single programme for `Ū/2`, within `c/4`;
+* `P = 0` (`Ms_zero`, `block_close_zero`): the single program for `Ū/2`, within `c/4`;
 * `cV_cost`: the forward and actual-adjoint circuits of the combination unitary for these targets
   and their costs (`Layout.cV_cost`, which needs `P ≥ 1`);
-* `uniform_construction`, `graded_uniform_of_compiler`: the Section 11 endgame with this terminal
+* `uniform_construction`, `graded_uniform_of_compiler`: the graded endgame with this terminal
   (the proof with `block_close` replaced).
 
 The eager and lazy compilers do not return the half-target circuit.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -52,7 +55,7 @@ variable (c : ℝ) (Ub : Op (Fin k)) (P L : ℕ)
 noncomputable def tgt (x : Bits (Fin L)) : Op (Fin k) :=
   if labelDec x < P then Xr prog c Ub (labelDec x) else (1 / 2 : ℂ) • Xr prog c Ub P
 
-/-- The programme selected by the coin string `s`. -/
+/-- The program selected by the coin string `s`. -/
 noncomputable def Ms (s : Bits (Fin P)) : Op (Q k a) :=
   prog (tgt prog c Ub P L (binEnc L (firstOne P s)))
 
@@ -61,7 +64,7 @@ noncomputable def gq (q : ℕ) : Op (Fin k) :=
   if q < P then blk prog (Xr prog c Ub q) else blk prog ((1 / 2 : ℂ) • Xr prog c Ub P)
 
 /-- The closing residual `X'_P = 2 (X_P/2 − B'_P/c) = X_P − 2 B'_P/c`, where `B'_P` is the actual
-block of the programme for `X_P/2`. -/
+block of the program for `X_P/2`. -/
 noncomputable def Xc : Op (Fin k) := resid c (blk prog) ((1 / 2 : ℂ) • Xr prog c Ub P) 1
 
 variable {prog c Ub P L}
@@ -72,7 +75,7 @@ lemma block_Ms (hPL : P < 2 ^ L) (s : Bits (Fin P)) :
   simp only [Ms, tgt, gq, labelDec_binEnc hq]
   split_ifs <;> rfl
 
-/-- The targets are contractions, for `0 < c`, `‖Ū‖ ≤ 1` and programmes with
+/-- The targets are contractions, for `0 < c`, `‖Ū‖ ≤ 1` and programs with
 `‖blk X − c X‖ ≤ c/4` whenever `‖X‖ ≤ 1`. -/
 lemma norm_tgt_le (hc : 0 < c) (hprog : ∀ X : Op (Fin k), ‖X‖ ≤ 1 →
       ‖blk prog X - ((c : ℝ) : ℂ) • X‖ ≤ c / 4) (hUb : ‖Ub‖ ≤ 1) (x : Bits (Fin L)) :
@@ -109,7 +112,7 @@ theorem block_formula (hPL : P < 2 ^ L) :
   rw [hm', hm, pow_add, one_div, inv_pow, inv_pow, mul_assoc,
     inv_mul_cancel₀ (pow_ne_zero m (two_ne_zero : (2 : ℂ) ≠ 0)), mul_one]
 
-/-- **The exact block identity.** For `0 < c`, `‖Ū‖ ≤ 1`, `P < 2^L` and programmes with
+/-- **The exact block identity.** For `0 < c`, `‖Ū‖ ≤ 1`, `P < 2^L` and programs with
 `‖blk X − c X‖ ≤ c/4` whenever `‖X‖ ≤ 1`, the clean block is `(c/2)(Ū − 2^{-P} X'_P)` with
 `‖X'_P‖ ≤ 1/2`. -/
 theorem block_exact (hc : 0 < c)
@@ -142,7 +145,7 @@ theorem block_exact (hc : 0 < c)
   module
 
 /-- **The block is within `(c/4) 2^{-P}` of `(c/2) Ū`** for `0 < c`, `‖Ū‖ ≤ 1`, `P < 2^L` and
-programmes with `‖blk X − c X‖ ≤ c/4` whenever `‖X‖ ≤ 1`. -/
+programs with `‖blk X − c X‖ ≤ c/4` whenever `‖X‖ ≤ 1`. -/
 theorem block_close (hc : 0 < c)
     (hprog : ∀ X : Op (Fin k), ‖X‖ ≤ 1 → ‖blk prog X - ((c : ℝ) : ℂ) • X‖ ≤ c / 4)
     (hUb : ‖Ub‖ ≤ 1) (hPL : P < 2 ^ L) :
@@ -172,13 +175,13 @@ lemma Xc_eq : Xc prog c Ub P =
   push_cast
   norm_num
 
-/-- **`P = 0`**: every coin string (there is one) selects the programme for `Ū/2`. -/
+/-- **`P = 0`**: every coin string (there is one) selects the program for `Ū/2`. -/
 lemma Ms_zero (s : Bits (Fin 0)) : Ms prog c Ub 0 L s = prog ((1 / 2 : ℂ) • Ub) := by
   simp only [Ms, tgt, firstOne, labelDec_binEnc (Nat.pow_pos (by norm_num) : 0 < 2 ^ L),
     lt_irrefl, if_false]
   rfl
 
-/-- **`P = 0`**: the block of the single programme for `Ū/2` is within `c/4` of `(c/2) Ū`. -/
+/-- **`P = 0`**: the block of the single program for `Ū/2` is within `c/4` of `(c/2) Ū`. -/
 theorem block_close_zero (hc : 0 < c)
     (hprog : ∀ X : Op (Fin k), ‖X‖ ≤ 1 → ‖blk prog X - ((c : ℝ) : ℂ) • X‖ ≤ c / 4)
     (hUb : ‖Ub‖ ≤ 1) :

@@ -1,4 +1,5 @@
 import GradedSynthesis.GNode.SCore
+import GradedSynthesis.Semantics.Enum
 
 /-!
 # The neighbour preparation of `Q_t` as gates
@@ -150,7 +151,7 @@ variable {Lw : Type} [Fintype Lw] [DecidableEq Lw]
 
 /-- The controlled swap of the two address registers, as Fredkin gates. -/
 noncomputable def cswapG : List (Gate (XQ h j CW CD)) :=
-  cswapL gW ((Finset.univ.toList : List (FW h j)).map fun v => (pW v, rW v))
+  cswapL gW ((Enum.elems : List (FW h j)).map fun v => (pW v, rW v))
 
 lemma pW_injective : Function.Injective (pW : FW h j → XQ h j CW CD) := by
   intro a b hab; simpa [pW] using hab
@@ -169,18 +170,18 @@ lemma listFn_cswapG (z : Bits (XQ h j CW CD)) :
     by_cases hg : z gW
     · rw [if_pos hg, if_pos hg]
       obtain ⟨h1, h2, h3⟩ := listFn_swapL pW_injective rW_injective pW_ne_rW
-        (Finset.univ.toList : List (FW h j)) (Finset.nodup_toList _) z
+        (Enum.elems : List (FW h j)) Enum.nodup_elems z
       funext w
       rcases w with (v | c) | (u | (v | d))
       · show _ = z (pW v)
-        exact h2 v (Finset.mem_toList.2 (Finset.mem_univ v))
+        exact h2 v (Enum.mem_elems v)
       · rw [h3 _ (fun v _ => ⟨by simp [pW, cwW], by simp [rW, cwW]⟩)]
         rfl
       · rw [h3 _ (fun v _ => ⟨by simp [pW], by simp [rW]⟩)]
         show z gW = true
         exact hg
       · show _ = z (rW v)
-        exact h1 v (Finset.mem_toList.2 (Finset.mem_univ v))
+        exact h1 v (Enum.mem_elems v)
       · rw [h3 _ (fun v _ => ⟨by simp [pW, cdW], by simp [rW, cdW]⟩)]
         rfl
     · rw [if_neg hg, if_neg hg]
@@ -200,13 +201,13 @@ lemma listOp_cswapG : Circ.listOp (cswapG (h := h) (j := j) (CW := CW) (CD := CD
 lemma length_cswapG :
     (cswapG (h := h) (j := j) (CW := CW) (CD := CD)).length = 3 * (h + j) := by
   unfold cswapG
-  rw [length_cswapL, List.length_map, Finset.length_toList, Finset.card_univ, Fintype.card_sum,
+  rw [length_cswapL, List.length_map, Enum.length_elems, Fintype.card_sum,
     Fintype.card_fin, Fintype.card_fin]
 
 lemma cost_cswapG :
     ((cswapG (h := h) (j := j) (CW := CW) (CD := CD)).map Gate.cost).sum = h + j := by
   unfold cswapG
-  rw [cost_cswapL, List.length_map, Finset.length_toList, Finset.card_univ, Fintype.card_sum,
+  rw [cost_cswapL, List.length_map, Enum.length_elems, Fintype.card_sum,
     Fintype.card_fin, Fintype.card_fin]
 
 /-- **The controlled swap** as a resource-free step. -/

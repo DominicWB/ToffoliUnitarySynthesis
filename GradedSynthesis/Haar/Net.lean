@@ -4,7 +4,10 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
-# Nets and block operator norms (Lemma 3.1)
+# Nets and block operator norms
+
+These serve the balancing lemma of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 
 * A `1/4`-net of the unit ball of `ℂ^β` with at most `13068^β` points of norm `≤ 5/4`
   (`net_spec`): the rounding of `4s·v` to the integer lattice (`s² ≥ β`), counted with a Chernoff

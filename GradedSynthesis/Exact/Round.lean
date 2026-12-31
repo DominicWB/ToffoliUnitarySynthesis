@@ -1,7 +1,7 @@
 import GradedSynthesis.Sec5.Tree
 
 /-!
-# The lazily sampled leaf rounding (Section 12, "One trial")
+# The lazily sampled leaf rounding (the compiler, "One trial")
 
 At a leaf the compiler rounds a real coordinate `x` of the target to the grid `g`: it draws the
 binary digits of a uniform `u ∈ [0, 1)` one at a time until `⌊x/g + u⌋` is determined. With
@@ -16,10 +16,13 @@ binary digits of a uniform `u ∈ [0, 1)` one at a time until `⌊x/g + u⌋` is
 * **The law** (`lazy_law`): after `m` digits the probability of "up" is at most `φ`, the
   probability of "undetermined" at most `2^{−m}`, and the two together at least `φ`; so the
   probability of "up" tends to `φ` (`lazy_tendsto`): the lazy rounding has exactly the law
-  `bern φ` of Section 5's leaf rounding (`leafLaw`).
+  `bern φ` of the leaf rounding of the sampler (`leafLaw`).
 * **Digits** (`lazy_digits`): the number of digits drawn, capped at any `M`, has expectation at
   most `2` (the undetermined prefix at level `m` is unique, and the prefixes of a uniform `k` are
   uniform, `P_prefix`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter Topology
@@ -228,7 +231,7 @@ theorem lazy_tendsto {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ 1) :
   dsimp only
   linarith
 
-/-- **The rounding of the manuscript**: `⌊y + u⌋ = ⌊y⌋ + [u ≥ 1 − frac y]` for `u ∈ [0, 1)`; the
+/-- **The rounding of the description**: `⌊y + u⌋ = ⌊y⌋ + [u ≥ 1 − frac y]` for `u ∈ [0, 1)`; the
 lazy decisions decide `[u ≥ t]` with `t = 1 − frac (x/g)`. -/
 lemma floor_add_unif (y u : ℝ) (hu0 : 0 ≤ u) (hu1 : u < 1) :
     ⌊y + u⌋ = ⌊y⌋ + if 1 - Int.fract y ≤ u then 1 else 0 := by
@@ -238,8 +241,8 @@ lemma floor_add_unif (y u : ℝ) (hu0 : 0 ≤ u) (hu1 : u < 1) :
   rw [Int.floor_eq_iff]
   split_ifs with h <;> push_cast <;> constructor <;> linarith
 
-/-- **The lazy leaf rounding has the law of Section 5's leaf rounding**: for the coordinate `x`
-and the grid `g`, the probability of rounding up after `m` digits tends to the weight of `true`
+/-- **The lazy leaf rounding has the law of the leaf rounding of the sampler**: for the coordinate
+`x` and the grid `g`, the probability of rounding up after `m` digits tends to the weight of `true`
 in `bern (frac (x/g))` (`Sec5.leafLaw`). -/
 theorem lazy_leaf_law (x g : ℝ) :
     Tendsto (fun m => (unifLaw m).P {k | lazyOut (1 - Int.fract (x / g)) m k = some true}) atTop

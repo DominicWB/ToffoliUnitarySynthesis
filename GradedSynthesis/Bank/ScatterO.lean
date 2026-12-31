@@ -2,12 +2,13 @@ import GradedSynthesis.Phys.CallRoute
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# The O-form of Lemma 9.3
+# The O-form of the routing bound (the counts of Lemma 6.2)
 
 `exists_router` and `Router.cost_route` give the routing scatter with exact counts for every `k`
 with `30 R h ≤ 4^k` and `h ≤ 2^k`. This file states the lemma's O-form: for every fixed
 `0 < δ < 1` there is a constant `C` such that for all `R ≥ 1` and `h ≤ R^{1-δ}` some routing data
-have, for every word length `q`,
+satisfy Hall's condition for every set of at most `h` bank positions (`HallTo`) and have, for
+every word length `q`,
 
 * `cost_route ≤ C q R` Toffoli gates (forward circuit, and the reversed circuit, its inverse:
   `Router.cost_route_reverse`, `Router.route_reverse_apply`);
@@ -19,8 +20,9 @@ have, for every word length `q`,
 The route: `k = 0` if `h = 0`; for `h ≥ 1`, `k = ⌈log₄ (30 R h)⌉` (`Nat.clog`), so
 `4^k < 120 R h ≤ 120 R^{2-δ}`, hence
 `2^k ≤ 11 R^{1-δ/2}` and `k ≤ (20 + 4/δ) R^{δ/2}` (`Real.log_le_rpow_div`), and
-`(k+1) 2^k ≤ 11 (21 + 4/δ) R`. This theorem is the manuscript's Lemma 9.3(b), whose proof takes
-the same `k` and chain of bounds; part (a) is `exists_router` with the exact counts `cost_route`,
+`(k+1) 2^k ≤ 11 (21 + 4/δ) R`. This theorem is part (b) of the routing lemma of the
+construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md), whose proof takes the
+same `k` and chain of bounds; part (a) is `exists_router` with the exact counts `cost_route`,
 `cost_route_reverse` and `card_RtW`.
 No threshold on `R` is needed. This file is not used by the endpoint
 `Count.graded_uniform`, whose coded levels use the explicit form (`Count/Spec.lean`).
@@ -135,14 +137,16 @@ lemma card_RtW (R h q k : ℕ) :
     Fintype.card_bool, card_SwI]
   ring
 
-/-- **Lemma 9.3, O-form**: for fixed `0 < δ < 1` there is `C` such that for
-all `R ≥ 1` and `h ≤ R^{1-δ}` some routing data `rt : Router R h` (whose scatter acts as
-`|x,a,z⟩ ↦ |x,a,z ⊕ S_xᵀ a⟩`: `Router.actsAs_route`, `Router.routeFn_bank_of_set`) use, for
-every word length `q`, at most `C q R` Toffoli gates, at most `C R` switch settings and link
-enables, at most `C R` temporary wires and at most `C (q+1) R` wires in all. -/
+/-- **The routing bound, O-form** (the counts of Lemma 6.2): for fixed `0 < δ < 1` there is `C` such
+that for all `R ≥ 1` and `h ≤ R^{1-δ}` some routing data `rt : Router R h` satisfy Hall's condition
+up to `h`, so they serve every list of `h` distinct bank positions (`Router.asg_of_hall`; the
+scatter then acts as `|x,a,z⟩ ↦ |x,a,z ⊕ S_xᵀ a⟩`: `Router.actsAs_route`,
+`Router.routeFn_bank_of_set`), and use, for every word length `q`, at most `C q R` Toffoli gates, at
+most `C R` switch settings and link enables, at most `C R` temporary wires and at most `C (q+1) R`
+wires in all. -/
 theorem exists_router_scatter {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
     ∃ C : ℕ, ∀ R h : ℕ, 1 ≤ R → (h : ℝ) ≤ (R : ℝ) ^ (1 - δ) →
-      ∃ rt : Router R h,
+      ∃ rt : Router R h, HallTo h rt.nbr ∧
         (∀ q, ((rt.route (q := q)).map Gate.cost).sum ≤ C * (q * R)) ∧
         Fintype.card (SwI rt.k ⊕ Fin R × Fin 3) ≤ C * R ∧
         Fintype.card ((Fin rt.k → Bool) ⊕ SwI rt.k ⊕ Fin R × Fin 3) ≤ C * R ∧
@@ -160,11 +164,12 @@ theorem exists_router_scatter {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
         _ = R := Real.rpow_one _
     exact_mod_cast this
   -- the routing data and the size bound `(k+1) 2^k ≤ A R`
-  obtain ⟨rt, hkey⟩ : ∃ rt : Router R h, (rt.k + 1) * 2 ^ rt.k ≤ A * R := by
+  obtain ⟨rt, hall, hkey⟩ : ∃ rt : Router R h,
+      HallTo h rt.nbr ∧ (rt.k + 1) * 2 ^ rt.k ≤ A * R := by
     rcases Nat.eq_zero_or_pos h with h0 | hpos
     · subst h0
-      obtain ⟨rt, hrt, -⟩ := exists_router R 0 0 (by simp) (by simp)
-      refine ⟨rt, ?_⟩
+      obtain ⟨rt, hrt, hn⟩ := exists_router R 0 0 (by simp) (by simp)
+      refine ⟨rt, hn, ?_⟩
       rw [hrt]
       simpa using Nat.mul_le_mul hA1 hR
     · set k := Nat.clog 4 (30 * R * h) with hk_def
@@ -192,8 +197,8 @@ theorem exists_router_scatter {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
         have e : 120 * R * h = 4 * (30 * R * h) := by ring
         rw [this, e]
         omega
-      obtain ⟨rt, hrt, -⟩ := exists_router R h k hk hh2
-      refine ⟨rt, ?_⟩
+      obtain ⟨rt, hrt, hn⟩ := exists_router R h k hk hh2
+      refine ⟨rt, hn, ?_⟩
       rw [hrt]
       have hreal := succ_mul_two_pow_le hδ0 hδ1 R h k hR hh h120
       have : (((k + 1) * 2 ^ k : ℕ) : ℝ) ≤ ((A * R : ℕ) : ℝ) := by
@@ -205,7 +210,7 @@ theorem exists_router_scatter {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
     rw [← Nat.succ_mul]
     exact hkey
   have hAR : A * R ≤ (2 * A + 5) * R := Nat.mul_le_mul_right _ (by omega)
-  refine ⟨rt, fun q => ?_, ?_, ?_, fun q => ?_⟩
+  refine ⟨rt, hall, fun q => ?_, ?_, ?_, fun q => ?_⟩
   · rw [Router.cost_route]
     have : 2 * (rt.k * 2 ^ rt.k) + 3 * R ≤ (2 * A + 5) * R := by
       have e : (2 * A + 5) * R = 2 * (A * R) + 5 * R := by ring

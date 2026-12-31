@@ -3,9 +3,9 @@ import GradedSynthesis.Compile.RunG
 import GradedSynthesis.Tower.Draws
 
 /-!
-# Theorem 1.2: one run of the compiler, with the routing graphs that it accepts
+# Theorem 2.2: one run of the compiler, with the routing graphs that it accepts
 
-One run of the compiler of Theorem 1.2 on a dyadic input `M`, including its routing graphs, is one
+One run of the compiler of Theorem 2.2 on a dyadic input `M`, including its routing graphs, is one
 finite law `runGLaw`: the graph draws of the run's tower description `runD N` (`m` independent
 uniform draws at every coded level, `Tower.drawLaw`), independent of the `P + 1` dependent stages
 of `runLaw` (`Compile/OneRun.lean`). From an outcome `p`:
@@ -19,7 +19,7 @@ of `runLaw` (`Compile/OneRun.lean`). From an outcome `p`:
   graph of its level, `Call.codedCallsD_c`), the explicit family circuits and the amplified
   circuit.
 
-**`one_run_graphs`** (Theorem 1.2 for one run): for every `N ≥ 2`, every dyadic `M` (exponent
+**`one_run_graphs`** (Theorem 2.2 for one run): for every `N ≥ 2`, every dyadic `M` (exponent
 `eM`, width `wM`) within `ρ₀` of a unitary, all public data and every gap root test, the **same**
 law satisfies
 
@@ -30,7 +30,7 @@ law satisfies
 3. its expected number of graph draws is at most `nLev · 70/61` (`nLev` coded levels);
 4. every visited root target `c Y` has exponent `runE` and width at most `runW`;
 5. on **every** returned outcome `p`, with accepted graphs `ρ`: the targets of the stage
-   programmes are those visited by the run, each stage uses the words and sample of its accepted
+   programs are those visited by the run, each stage uses the words and sample of its accepted
    attempt, and the circuit **`runCircG … ρ`** implements `Vrun (runθ p.2) (runω p.2)` exactly,
    with `T, W ≤ CrunTG ε₀ · N`, the emitted description `emitOut` (decoding to it, size at most
    `CrunDG ε₀ · N⁴`), and full-output
@@ -93,7 +93,7 @@ noncomputable def emitOut (p : Draws m (runD N) × RunOut ε₀ (N := N) K m)
 end RunGraphs
 
 set_option maxHeartbeats 2000000 in
-/-- **Theorem 1.2 for one run of the compiler, with its routing graphs.** For every
+/-- **Theorem 2.2 for one run of the compiler, with its routing graphs.** For every
 `ε₀ ∈ (0, 1/2]`, every `N ≥ 2`, every `N × N` matrix `M` with dyadic coordinates (exponent `eM`,
 width `wM`) within the dyadic radius `ρ₀` of a unitary, all public data (`τ`, `wt`, `K`), every
 root test with the gap `[7c/40, c/4]` and every cap `m` on the attempts, the law `runGLaw`
@@ -101,7 +101,7 @@ satisfies: failure to return with probability at most `(P + 1) 2^{−m} + nLev �
 expected bit cost at most `(P + 1) · 8n(n + 1) 4^n BitsMax(runE, runW)` (`n = qRun N + 1`);
 expected number of graph draws at most `nLev · 70/61`; every visited root target of size
 `(runE, runW)`; and on every returned outcome, with accepted graphs `ρ`, the identification of the
-stage programmes with the run and the properties of the explicit circuit
+stage programs with the run and the properties of the explicit circuit
 `runCircOut … p ρ = runCircG ε₀ M τ (runθ p.2) (runω p.2) ρ`. -/
 theorem one_run_graphs {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {N : ℕ} (hN : 2 ≤ N)
     {eM wM : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (hMd : MatRE eM wM M)

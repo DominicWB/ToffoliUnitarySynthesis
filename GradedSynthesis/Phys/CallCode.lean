@@ -70,7 +70,7 @@ def encMats (hT : C.Triple) (q : ℕ) {M : ℕ} (progs : Fin M → C.Prog) (g : 
 
 /-- Parameters of a coded child call: parity side `q`, tile size `qt`, alternatives `M`, a tiling
 of the encoded group template into `h` tiles, a bank of side `R` for the `⌈M/q²⌉` groups and
-routing data for the coherent scatter (Lemma 9.3) that has passed the tests of the bank's lists. -/
+routing data for the coherent scatter (Lemma 6.2) that has passed the tests of the bank's lists. -/
 structure CodedSpec (C : LevelImpl) (hT : C.Triple) where
   q : ℕ
   qt : ℕ

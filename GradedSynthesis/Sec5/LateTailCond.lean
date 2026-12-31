@@ -1,18 +1,19 @@
 import GradedSynthesis.Sec5.LateTail
 
 /-!
-# The conditional late-depth tail (Eq. (20), as the manuscript states it)
+# The conditional late-depth tail, as the description states it
 
-Eq. (20) with `C₆ = 6`, under `Hyp D P` and for `g < k < L`. Fix the pilot data strictly above
-the birth height: the top part `τ`
-at gap `g`. Given `τ`, the transports `L_p, R_p` are fixed and the data below has the law
-`subLaw D g k T τ` (the product of the subtree laws, `Sec5/Split.lean`). For every `K ≥ 0` and
-every family `Z_p`, one per position, of functions of that data which is independent and
-centred under `subLaw D g k T τ` and has `‖Z_p‖ ≤ Kδ`, the transported sum satisfies
+The late-depth tail of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md), with `C₆ = 6`, under `Hyp D P` and for `g < k < L`. Fix the pilot data
+strictly above the birth height: the top part `τ` at gap `g`. Given `τ`, the transports `L_p, R_p`
+are fixed and the data below has the law `subLaw D g k T τ` (the product of the subtree laws,
+`Sec5/Split.lean`). For every `K ≥ 0` and every family `Z_p`, one per position, of functions of that
+data which is independent and centred under `subLaw D g k T τ` and has `‖Z_p‖ ≤ Kδ`, the transported
+sum satisfies
 `ℙ{‖S‖ > 6n · K p √m₀ δ | τ} ≤ e^{-3n²}` (`late_tail_cond`).
 
 The proof is Tropp's matrix Hoeffding inequality (`tropp_rect`, proved from the
-published input `tropp_hoeffding`), not the manuscript's Gaussian trace moments.
+published input `tropp_hoeffding`), not the Gaussian trace moments of the description.
 `late_tail` is the average of this bound over `τ` for the
 virtual births of the sampler (functions of the disjoint subtrees, `K = 10`):
 `late_tail_of_cond` derives the statement of `late_tail` from `late_tail_cond` in this way.
@@ -25,7 +26,7 @@ namespace Graded.Sec5
 
 variable {sh : Shape} {D : Data sh} {P : Par sh}
 
-/-- **Conditional late tail** (Eq. (20), `C₆ = 6`): under `Hyp D P` and for `g < k < L`, given
+/-- **Conditional late tail** (`C₆ = 6`): under `Hyp D P` and for `g < k < L`, given
 the pilot data `τ` strictly above the birth height and for every `K ≥ 0`, any family `Z_p`
 of matrices that is independent and centred under the law
 given `τ` and has `‖Z_p‖ ≤ Kδ` has transported sum above `6n · K p √m₀ δ` with probability at

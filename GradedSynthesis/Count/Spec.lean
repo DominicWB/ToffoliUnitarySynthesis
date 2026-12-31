@@ -2,25 +2,28 @@ import GradedSynthesis.Count.Start
 import GradedSynthesis.Tower.Base
 
 /-!
-# Section 10. The bank specification of one coded level
+# The tower counts: the bank specification of one coded level
 
 For a coded graded node level with `h` colour bits and `j` intra-group bits (`e = h + j`,
 `M = 2^{h+2j} = D²/s` alternatives) over a child with `Tc` triples of constant width `wc`
-(compare Eqs. (53), (55) and (56)):
+(compare the tile displays, the bank condition and the area factor of the tower counts):
 
 * the parity code has `q = e` (`(1 + 2/q)` area loss, `Σ_j 1/e_j` bounded);
 * the tile size is `qt = ⌈wc/e⌉`, so every event is cut into at most `e × e` tiles
   (`(1 + 1/e)²` area loss);
 * groups of `e²` alternatives, `M' = ⌈M/e²⌉ = nGrp M e` groups;
-* the bank of Lemma 9.1 (`bank_exists`, margin `1/100`) for `M'` alternatives with `h'` tiles,
+* the bank of the bank lemma (`bank_exists`, margin `1/200`) for `M'` alternatives with `h'` tiles,
   whose conditions hold by the gap `2e − h − f' ≥ e/20 − 82` (`f'` the child's colour exponent).
 
-**`exists_levelSpec`** collects what Section 10 uses: the exact lower bound
+**`exists_levelSpec`** collects what the tower counts use: the exact lower bound
 `M Tc wc² ≤ (R qt)²` (`R² ≥ M' h'` because the bank's edges are distinct), the upper bound
-`(R qt)² ≤ exp(K_γ/e) M Tc wc²`, and the sizes `qt h' ≤ 6e³ Tc wc`, `h' ≤ 3e⁴ Tc`,
-`⌈log₂ R⌉ ≤ 3e`, `ng ≤ scC (R + h' (3e)³)`, `M' e² ≤ 2M`. The routing data of the scatter
-(Lemma 9.3) use `2^k` intermediate positions with `k = ⌈log₄ (30 R h')⌉`; the bank condition gives
+`(R qt)² ≤ exp(K_γ/e) M Tc wc²`, and the sizes `qt h' ≤ 6e³ Tc wc`, `h' ≤ 3e⁴ Tc`, `⌈log₂ R⌉ ≤ 3e`,
+`ng ≤ scC (R + h' (3e)³)`, `M' e² ≤ 2M`. The routing data of the scatter (the routing lemma at one
+bank) use `2^k` intermediate positions with `k = ⌈log₄ (30 R h')⌉`; the bank condition gives
 `R ≥ 120 (3e+5)² h'`, hence `2^k (k+1) ≤ R` and `ng ≤ 8R`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Filter
@@ -110,8 +113,8 @@ lemma bank_conds {E A F lm lt : ℝ} (hE : 10 ^ 9 ≤ E) (hlog : Real.log E ≤ 
   refine ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
 
 
-/-- **The bank conditions with the manuscript's margin**: the hypotheses
-of `bank_conds`, and the second conjunct is Eq. (55) with the text's constant,
+/-- **The bank conditions with the margin of the description**: the hypotheses of `bank_conds`, and
+the second conjunct is the bank condition with the constant of the description,
 `ln(M'/h') ≥ (1/100) ln(M'h')` (`lm = ln M'`, `lt = ln h'`), twice the margin of `bank_conds`
 (`(1/100) ln(M'h')/2`), which `exists_levelSpec` uses. -/
 lemma bank_conds_sharp {E A F lm lt : ℝ} (hE : 10 ^ 9 ≤ E) (hlog : Real.log E ≤ E / 10 ^ 6)
@@ -364,7 +367,7 @@ theorem exists_levelSpec {Tc wc h j f' : ℕ} (hBig : BigE (h + j))
       have := log_two_lo
       nlinarith
     exact_mod_cast h1
-  -- the routing data (Lemma 9.3): `R ≥ 120 (3e+5)² h'`
+  -- the routing data (the routing lemma at one bank): `R ≥ 120 (3e+5)² h'`
   have hRH : (120 * (3 * E + 5) ^ 2 * H' : ℝ) ≤ R := by
     have hMH : ((M' * H' : ℕ) : ℝ) ≤ ((R * R : ℕ) : ℝ) := by exact_mod_cast isBank_card_le hm
     push_cast at hMH

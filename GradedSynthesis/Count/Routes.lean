@@ -2,11 +2,11 @@ import GradedSynthesis.Count.Final
 import GradedSynthesis.Tower.Reroute
 
 /-!
-# Section 10 for every choice of tested routing graphs
+# The tower counts for every choice of tested routing graphs
 
 The tower descriptions of `Count.towerCounts` carry, at every coded level, a routing graph chosen
-by the counting proof of Lemma 9.3. The compiler instead uses the graphs it draws, once their
-tests have passed (Section 12). The bounds of Section 10 hold for every such choice:
+by the counting proof of the routing lemma at one bank. The compiler instead uses the graphs it
+draws, once their tests have passed. The bounds of the tower counts hold for every such choice:
 
 * `TowerBoundD q C D`: the bounds of `Root.TowerBound` for one tower description `D`
   (`towerBound_iff`).
@@ -17,6 +17,9 @@ tests have passed (Section 12). The bounds of Section 10 hold for every such cho
   whose levels satisfy the bounds of `TowerBound`, with one constant, **for every choice of
   tested routing graphs**; at every coded level a random graph passes the tests with probability
   at least `61/70` (`Tower.SpecW.P_graph_ge`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter
@@ -30,7 +33,7 @@ namespace Root
 
 open Prog Tower Sec4 Sec4.Sched
 
-/-- **The bounds of `TowerBound` for one tower description** `D` of the programmes on `q` data
+/-- **The bounds of `TowerBound` for one tower description** `D` of the programs on `q` data
 qubits. -/
 def TowerBoundD (q : ℕ) (C : ℝ) {T w : ℕ} (D : TDq q T w) : Prop :=
   (∀ lz lw, (towq D).tcost lz lw ≤ C * 2 ^ q * (2 ^ lz + 2 ^ lw)) ∧
@@ -56,7 +59,7 @@ namespace Count
 
 open Root Tower Prog Sec4
 
-/-- **Section 10 for every choice of tested routing graphs**: for all large `q`, the schedule
+/-- **The tower counts for every choice of tested routing graphs**: for all large `q`, the schedule
 `Sq q` has a tower description `D` such that, for every choice `ρ` of graphs passing the tests of
 its coded levels, the tower `D.reroute ρ` satisfies the bounds of `TowerBound` (one constant). -/
 theorem towerCounts_routes : ∃ (q₀ : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ q, q₀ ≤ q → (Sq q).OK →

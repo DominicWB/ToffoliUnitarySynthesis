@@ -1,7 +1,7 @@
 import GradedSynthesis.Sec5.Induction
 
 /-!
-# The fixed-trial failure bound (Proposition 5.1, the probability of input failure)
+# The fixed-trial failure bound (the fixed-error proposition, the probability of input failure)
 
 `fail_step`: given the fixed-trial bounds at heights `≤ k`, for every admissible target at height
 `k + 1` and **each fixed** pilot data `κ` of the kept trial,
@@ -13,6 +13,9 @@ keeps its last allowed trial, that the leaf contribution is at most `40βλ` and
 of virtual births is below its threshold, the input is good (`gapB`, `sum_gapB_le`: the prefix
 sums and the late thresholds total at most `βλ`). The complement has probability at most
 `L d² p(k) + L d² e^{-2n²} + e^{-20n²} + k e^{-3n²} ≤ p(k+1)`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -27,7 +30,8 @@ variable (D P) in
 noncomputable def gapB (g k : ℕ) : ℝ :=
   if P.hE ≤ bh g k then sc D g k * m0 sh g k * (5 * D.δ (bh g k)) else lateThr D P g k
 
-/-- **The budget at one node** (Eq. (9)): the gap bounds total at most `βλ`. -/
+/-- **The budget at one node** (the error budget of the schedule): the gap bounds total at most
+`βλ`. -/
 lemma sum_gapB_le (hP : Hyp D P) {k : ℕ} (hk : k < P.L) :
     ∑ g ∈ Finset.range k, gapB D P g k ≤ P.β * P.lam (k + 1) := by
   classical
@@ -124,7 +128,7 @@ lemma pf_step (hP : Hyp D P) {k : ℕ} (hk : k < P.L) {N₁ N₂ : ℝ}
     rw [hKp]; ring
   linarith
 
-/-- **The fixed-trial failure bound** (Proposition 5.1). -/
+/-- **The fixed-trial failure bound** (the fixed-error proposition). -/
 theorem fail_step (hP : Hyp D P) {k : ℕ} (hk : k < P.L)
     (IHF : ∀ j < k, ∀ A : Mat sh (j + 1), P.Adm (j + 1) A → ∀ κ,
       (kidsLaw D j (tgt D j A κ)).P {ω | ¬ Good D P j A κ ω} ≤ pf P (j + 1))

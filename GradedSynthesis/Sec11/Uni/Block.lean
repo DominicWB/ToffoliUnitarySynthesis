@@ -2,20 +2,22 @@ import GradedSynthesis.Sec11.Uni.Collapse
 import GradedSynthesis.Sec11.Interface
 
 /-!
-# The clean block of the coin-selected family (Lemmas 11.4–11.5)
+# The clean block of the coin-selected family
 
-Labels are binary encodings of `q ∈ {0, …, P}`. Label `q < P` selects the programme compiled for
-the residual target `X_q` of Lemma 11.4 (`X₀ = Ū`, `X_{q+1} = 2(X_q − B_q/c)` with the *actual*
-blocks `B_q`). Every other label, in particular the all-zero coin string `q = P`, selects the
-programme compiled for the zero matrix. With the coin weights of Lemma 11.5 the clean block is
+This is the block of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md).
+Labels are binary encodings of `q ∈ {0, …, P}`. Label `q < P` selects the program compiled for the
+residual target `X_q` of Eq. (30) with `R_q = c X_q` (`X₀ = Ū`, `X_{q+1} = 2(X_q − B_q/c)` with the
+*actual* blocks `B_q`). Every other label, in particular the all-zero coin string `q = P`, selects
+the program compiled for the zero matrix. With the first-one coin weights (Section 9.2) the clean
+block is
 
 `F = ∑_{q<P} 2^{-q-1} B_q + 2^{-P} B_⋆ = (c/2)(Ū − 2^{-P} X_P) + 2^{-P} B_⋆`,
 
 where `‖B_⋆‖ ≤ c/4` and `‖X_P‖ ≤ 1/2`. Hence `‖F − (c/2) Ū‖ ≤ (c/2) 2^{-P}`, the bound of
-Section 11.
+that construction.
 
-**Terminal target.** This construction selects the programme for zero on the all-zero coin
-string. Section 11 uses the target `X_P/2`, formalised in `Sec11/Uni/HalfResidual.lean`.
+**Terminal target.** This construction selects the program for zero on the all-zero coin
+string. Its description uses the target `X_P/2`, formalised in `Sec11/Uni/HalfResidual.lean`.
 Its block error bound is `(c/4) 2^{-P}`, including at `P = 0`.
 -/
 
@@ -58,19 +60,19 @@ lemma ιQ_isometry :
 
 variable (prog : Op (Fin k) → Op (Q k a))
 
-/-- The actual clean block of the programme compiled for `X`. -/
+/-- The actual clean block of the program compiled for `X`. -/
 noncomputable def blk (X : Op (Fin k)) : Op (Fin k) := ιQᴴ * prog X * ιQ
 
 variable (c : ℝ) (Ub : Op (Fin k)) (P L : ℕ)
 
-/-- The residual targets `X_q` of Lemma 11.4. -/
+/-- The residual targets `X_q` (Eq. (30) with `R_q = c X_q`). -/
 noncomputable def Xr (q : ℕ) : Op (Fin k) := resid c (blk prog) Ub q
 
 /-- The target assigned to a label: `X_q` for `q < P`, the zero matrix otherwise. -/
 noncomputable def tgt (x : Bits (Fin L)) : Op (Fin k) :=
   if labelDec x < P then Xr prog c Ub (labelDec x) else 0
 
-/-- The programme selected by the coin string `s`. -/
+/-- The program selected by the coin string `s`. -/
 noncomputable def Ms (s : Bits (Fin P)) : Op (Q k a) :=
   prog (tgt prog c Ub P L (binEnc L (firstOne P s)))
 

@@ -2,15 +2,16 @@ import GradedSynthesis.Count.Final
 import GradedSynthesis.Exact.Sched
 
 /-!
-# The sharp indicator bound of Lemma 8.3 for the schedule of Section 4
+# The sharp indicator bound of the address lemma for the explicit schedule
 
 The indicator volume of one root invocation of the tower (the coefficient `b` of `2^{l_w}` in
 `towerAffT` and `towerAffW`, `Count/Affine`) satisfies `b + 3 ≤ 41 · 2^B` with the root exponent
 `B = Bs S S.L = Σ_{j ≤ L−2} (f_j + 2e_j + 6)` (`LInv.indT`, `LInv.indW`). This file proves the
-manuscript's bound `d^{15/16} poly(n) = o(d)` for it (Lemma 8.3's proof, Section 10), `d = 2^{n−1}`:
+bound `d^{15/16} poly(n) = o(d)` of the description for it (the proof of the address lemma and
+the tower counts), `d = 2^{n−1}`:
 
 * `Bs_le_sharp`: `16 B ≤ 15 (n − 1) + 744 L + 8 Σ_{j ≤ J} e_j` for every schedule with `S.OK`;
-* `Bs_sched_sharp`: `(2^B)^{16} ≤ d^{15} n^{3816}` for the schedule of Section 4 with prefix start
+* `Bs_sched_sharp`: `(2^B)^{16} ≤ d^{15} n^{3816}` for the explicit schedule with prefix start
   `e₀ ≥ 179` and all large `n`
   (`2^L ≤ n⁵`, `2^{Σ_{j ≤ J} e_j} ≤ n^{12}`);
 * **`towerVolumes_ind`**: for one `C` and all `q ≥ q₀`, some tower of `Sq q` (`d = 2^q`; in the
@@ -23,6 +24,9 @@ and `b + 3 ≤ 41 d`), which
 `Count/Final` proves on its own, from `S.OK`, the ratio facts `SchedRatios` and
 `744 L + 8 P + 1 ≤ n` for a bound `P` on `Σ_{j ≤ J} e_j`.
 The proof of `graded_uniform` does not use the sharper estimate proved here.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter
@@ -77,7 +81,7 @@ lemma Bs_le_sharp (hS : S.OK) :
   omega
 
 set_option exponentiation.threshold 4000 in
-/-- **The indicator exponent of the root of the schedule of Section 4 is `d^{15/16} poly(n)`**:
+/-- **The indicator exponent of the root of the explicit schedule is `d^{15/16} poly(n)`**:
 for `e₀ ≥ 179` and all large `n`, `(2^B)^{16} ≤ d^{15} n^{3816}` with `B = Bs S S.L` and
 `d = 2^{n−1}`; so the indicator volume `41 · 2^B` is `o(d)`. -/
 theorem Bs_sched_sharp {e₀ : ℕ} (he : 179 ≤ e₀) :
@@ -139,10 +143,10 @@ lemma ind_pow_le {b Y : ℝ} {B : ℕ} (hb : 0 ≤ b) (h : b + 3 ≤ 41 * 2 ^ B)
     _ = 41 ^ 16 * ((2 : ℝ) ^ B) ^ 16 := mul_pow _ _ _
     _ ≤ 41 ^ 16 * Y := mul_le_mul_of_nonneg_left hB (by norm_num)
 
-/-- **Proposition 11.1's counts with the sharp indicator bound of Lemma 8.3**: for one constant
-`C` and every `q ≥ q₀`, `TowerVolumesInd q C` holds (some tower of `Sq q`; in the proof, the
-concrete tower): both
-indicator coefficients satisfy `b + 3 ≤ 41 · 2^B` and `(b + 3)^{16} ≤ 41^{16} d^{15} (q + 1)^{3816}`. -/
+/-- **The counts of the fixed-accuracy proposition with the sharp indicator bound of the address
+lemma**: for one constant `C` and every `q ≥ q₀`, `TowerVolumesInd q C` holds (some tower of `Sq q`;
+in the proof, the concrete tower): both indicator coefficients satisfy `b + 3 ≤ 41 · 2^B` and
+`(b + 3)^{16} ≤ 41^{16} d^{15} (q + 1)^{3816}`. -/
 theorem towerVolumes_ind : ∃ (q₀ : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ q, q₀ ≤ q → TowerVolumesInd q C := by
   obtain ⟨Mc, hMc⟩ := exists_pow_lt_of_lt_one (cAmp_pos kStart) (by norm_num : (1 / 2 : ℝ) < 1)
   have hcC : 0 < cC := cAmp_pos kStart

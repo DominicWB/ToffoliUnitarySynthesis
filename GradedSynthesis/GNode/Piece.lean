@@ -14,7 +14,7 @@ gives
 
 with the colour `t` and the adjoint flag `a` read from the same label wire. The reflection tests
 every persistent signal wire, including those whose cleanliness is guaranteed only after
-compression (the child work), as Proposition 8.2 requires.
+compression (the child work), as Section 7.2 (Appendix D) requires.
 -/
 
 open Matrix

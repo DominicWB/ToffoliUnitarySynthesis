@@ -1,16 +1,18 @@
 import GradedSynthesis.Prog.Compiler
 
 /-!
-# The clean block of a sampled programme is the actual block of its sample
+# The clean block of a sampled program is the actual block of its sample
 
 `Prog.sampProg_block` identifies the *errors* `‖J†(prog)J − cX‖` and `‖blk − cX'‖`; a run of the
 compiler needs the blocks themselves, since its next target is computed from the actual block
-of the accepted sample (`Compile.nextTgt`) and the circuit uses the clean block of the programme:
+of the accepted sample (`Compile.nextTgt`) and the circuit uses the clean block of the program:
 
 * **`sampProg_block_eq`**: for `|D| ≥ q₀`, every admissible word choice, every contraction `X`
-  and every sample `ω`, the clean block of the programme `sampProg D hS τ θ X ω`, transported to
-  the data index of Section 5 (`Xt`), **is** the actual block `blk (data) L (c Xt X) ω` of the
-  tree.
+  and every sample `ω`, the clean block of the program `sampProg D hS τ θ X ω`, transported to
+  the data index of the program sampler (`Xt`), **is** the actual block `blk (data) L (c Xt X) ω`
+  of the tree.
+
+The construction with a cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Finset Filter
@@ -22,7 +24,7 @@ namespace Prog
 
 open Sec4 Sec4.Sched Logical
 
-/-- **The clean block of a sampled programme is the actual block of its sample.** -/
+/-- **The clean block of a sampled program is the actual block of its sample.** -/
 theorem sampProg_block_eq : ∃ q₀ : ℕ, ∀ (D : Type) [Fintype D] [DecidableEq D],
     q₀ ≤ Fintype.card D → ∀ (hS : (Sq (Fintype.card D)).OK) (τ : ℕ → ℝ)
       (θ : (Sq (Fintype.card D)).WC), (Sq (Fintype.card D)).WordsOK (σC hS τ) θ cC →
@@ -51,7 +53,7 @@ theorem sampProg_block_eq : ∃ q₀ : ℕ, ∀ (D : Type) [Fintype D] [Decidabl
   have hμ := μ_le_two hS hc ht (Sq (Fintype.card D)).L le_rfl
   have hM := massOK_of_adm hS hc hcs hμ hP (Sq (Fintype.card D)).L le_rfl
     (((cC : ℝ) : ℂ) • X') ω (by exact hP.root_adm X' hX'1)
-  -- the clean block of the programme unitary is the actual block
+  -- the clean block of the program unitary is the actual block
   have hblk := progU_block (m := (Sq (Fintype.card D)).gexp cC)
     (enc0S (Sq (Fintype.card D))) (encBS hS) (Sq (Fintype.card D)).L (Sq (Fintype.card D)).grp
     (fun k hk p => grp_encBS hS hk p) (fun k _ => rfl) (fun k hk => data_ς_jc hS cC hk) rfl

@@ -2,16 +2,18 @@ import GradedSynthesis.Sec11.Uni.Block
 import GradedSynthesis.Analysis.Amplifier
 
 /-!
-# Assembly of the uniform-precision circuit (Section 11)
+# Assembly of the uniform-precision circuit
 
-From the fixed-accuracy family we build, on the wires `G = Pers ⊕ Tmp`:
+This is the circuit of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md). From the fixed-accuracy family we build, on the wires
+`G = Pers ⊕ Tmp`:
 
-* `cV cf`: Hadamards on the coins, label computation, the label-selected programme, label
-  uncomputation, Hadamards. It implements `𝒱₀ = Hc · (∑_s |s⟩⟨s| ⊗ W_{q(s)}) · Hc`
-  (Lemma 11.5); with the actual-adjoint family `cV ca` implements `𝒱₀ᴴ`.
+* `cV cf`: Hadamards on the coins, label computation, the label-selected program, label
+  uncomputation, Hadamards. It implements `𝒱₀ = Hc · (∑_s |s⟩⟨s| ⊗ W_{q(s)}) · Hc` (the first-one
+  selector of `Sec11/Uni/Coins.lean`); with the actual-adjoint family `cV ca` implements `𝒱₀ᴴ`.
 * `cR`: the reflection `R = 1 - 2 J Jᴴ` about the clean subspace (all coins and work wires `0`).
 * `ampC j`: `j` rounds of the cubic amplifier `𝒱_{i+1} = -𝒱_i R 𝒱_iᴴ R 𝒱_i`, forward and adjoint
-  (Lemma 11.6 and the proof of Theorem 1.1).
+  (the cubic amplification of `Analysis/Amplifier.lean`).
 
 Accuracy (`amp_close`): the clean blocks satisfy `B_{i+1} = f(B_i)` with `f(B) = 3B - 4BBᴴB`
 (`Bn_succ`), `f` is `15`-Lipschitz on contractions (`norm_cubicM_sub`) and maps the ideal block
@@ -201,7 +203,7 @@ def cN (hP : 2 ≤ P) : Circ (G k P L t a) :=
 
 variable {k P L t a}
 
-/-- The combination circuit, given the selected-programme circuit `cf`. -/
+/-- The combination circuit, given the selected-program circuit `cf`. -/
 def cV (cf : Circ ((Fin L ⊕ Q k a) ⊕ Fin t)) : Circ (G k P L t a) :=
   (cH k P L t a).seq (((cLab k P L t a).seq ((cf.map fFam).seq (cLab k P L t a))).seq
     (cH k P L t a))

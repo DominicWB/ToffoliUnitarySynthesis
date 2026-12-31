@@ -1,7 +1,7 @@
 import GradedSynthesis.Semantics.SelTeleport
 
 /-!
-# Split loads and teleportation through a module selected by a split label (Lemma 11.3)
+# Split loads and teleportation through a module selected by a split label
 
 A preserved label of `Lz + Lh` wires is split into a *low* part (`Lz` wires, the external
 label's column index) and a *high* part (`Lh` wires: the external label's row index together
@@ -11,11 +11,12 @@ part has separate indicators `ez` (`2^{Lz}` wires). A table bit `f(x)` is loaded
 `⊕_{a : f(c, a) = 1} eh_a` into one clean scratch wire `s` (CNOTs), XOR `ez_c ∧ s` into `t`
 (one Toffoli), and erase the candidate. On every input whose indicators are correct and whose
 scratch is clean this XORs exactly `f(x)` into `t`. It uses `2^{Lz}` Toffoli gates, one scratch
-wire, and no indicator array of the whole label (manuscript, proof of Lemma 11.3: "We do not
-include `j` in these flags").
+wire, and no indicator array of the whole label (as in Section 7.5, the flags
+`g_ab = [i=a][y=b]` of Eq. (220) do not include the column index `j`). Split loads are used by the
+construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md).
 
 `selCorrS` is the exact correction of a teleportation through the selected module with all
-correction bits loaded by split loads, and `RecordsAre.teleportSelectedS` is Lemma 8.1 in this
+correction bits loaded by split loads, and `RecordsAre.teleportSelectedS` is Eq. (159) in this
 form: every record has amplitude `2^{-m}`, independently of the label.
 -/
 
@@ -504,7 +505,7 @@ lemma selCorrS_exact (W : SelTeleWiresS a r o lab ez eh s t)
     linear_combination (sgn (zquad (Q (z ∘ lab)) (bxor (z ∘ a) u)) * sgn (zquad (Q (z ∘ lab)) u) *
       sgn (zdot (matVecBits (Q (z ∘ lab) + (Q (z ∘ lab))ᵀ) u) (bxor (z ∘ a) u))) * h2
 
-/-- **Lemma 8.1 (selected form, split-loaded corrections).** Teleporting the register `a`
+/-- **Section 6.2 (selected form, split-loaded corrections).** Teleporting the register `a`
 through the resource of the selected module `Σ_x |x⟩⟨x| ⊗ D_{Q_x}`, with exact corrections
 loaded by split loads, applies the selected module to `a`; all `2^{2m}` records have amplitude
 `2^{-m}`. -/

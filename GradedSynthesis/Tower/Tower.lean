@@ -4,8 +4,8 @@ import GradedSynthesis.Prog.Tree
 /-!
 # The tower over the heights of a schedule
 
-All levels of one fixed-accuracy programme, from the shapes `(hc H, jc H)` of the nodes at the
-heights `H + 1` (Section 4's schedule; the large leaf at height `1`, the root at the top):
+All levels of one fixed-accuracy program, from the shapes `(hc H, jc H)` of the nodes at the
+heights `H + 1` (the schedule; the large leaf at height `1`, the root at the top):
 
 * `TD K hc jc H T w`: the per-level parameters (an inductive family). `leaf ah al eAd` is the
   large leaf at height `1` (`leafLevel`, address split `eAd`); `node D S hM` is the coded graded
@@ -14,10 +14,13 @@ heights `H + 1` (Section 4's schedule; the large leaf at height `1`, the root at
   the triple count and the constant event width of the level (`|cs|·2`, `wd ah al K` for the
   leaf; `|cs|`, `R·qt` for coded node levels), so that the parent's spec can be stated before the
   child level exists.
-* `towerAux D`: the level as a `LevelOn (WW m hc jc H) (DW bexp hc jc H)` (the programme's work
-  and data wires of Section 5's tree, `Prog/Tree.lean`) together with its triple structure;
+* `towerAux D`: the level as a `LevelOn (WW m hc jc H) (DW bexp hc jc H)` (the program's work
+  and data wires of the sampler's tree, `Prog/Tree.lean`) together with its triple structure;
   `tower D` its `LevelImpl`: `(tower D).W = WW m hc jc H` and `(tower D).Dw = DW bexp hc jc H`
   hold by `rfl`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -92,12 +95,12 @@ lemma tower_node {H Tc wc : ℕ} (D : TD K hc jc H Tc wc) (S : SpecW Tc wc)
       gnodeLevelCoded (tower bexp m nb D) (towerTriple bexp m nb D).toTriple
         (S.toCoded (towerTriple bexp m nb D)) (hc H) (jc H) hM nb := rfl
 
-/-- The programmes of the leaf level: graded node programmes over microleaf strings. -/
+/-- The programs of the leaf level: graded node programs over microleaf strings. -/
 lemma tower_leaf_Prog (ah al : ℕ) (eAd : AdG (hc 0) (jc 0) ≃ Fin ah ⊕ Fin al) :
     (tower bexp m nb (TD.leaf (K := K) (hc := hc) (jc := jc) ah al eAd)).Prog =
       GProg (hc 0) (jc 0) (Fin bexp) (Bits (Fin K)) nb := rfl
 
-/-- The programmes of a node level: graded node programmes over the child level's programmes. -/
+/-- The programs of a node level: graded node programs over the child level's programs. -/
 lemma tower_node_Prog {H Tc wc : ℕ} (D : TD K hc jc H Tc wc) (S : SpecW Tc wc)
     (hM : S.M = Fintype.card (AltG (hc H) (jc H))) :
     (tower bexp m nb (TD.node D S hM)).Prog =

@@ -2,10 +2,10 @@ import GradedSynthesis.Sec5.LeafTail
 import Mathlib.Probability.Moments.SubGaussian
 
 /-!
-# The sharp leaf estimates of Section 5 (manuscript form)
+# The sharp leaf estimates of Section 5.5
 
-The manuscript's set-up of the leaf rounding states that each rounding error is centred and
-belongs to an interval of length `g`, and uses Hoeffding's lemma in its sharp form: a centred
+The set-up of the leaf rounding in Sections 5.4 and 5.5 states that each rounding error is centred
+and belongs to an interval of length `g`, and uses Hoeffding's lemma in its sharp form: a centred
 variable supported on an interval of length `g` has moment generating function at most
 `e^{t² g² / 8}`, so a linear form `∑_q c_q err_q` of the independent leaf errors has the two-sided
 tail `2 exp[-2u² / (g² p²)]` when `∑_q c_q² ≤ p²`, in particular each test `Re (x† X_w y)`,
@@ -23,14 +23,15 @@ package are finite, `FinLaw`), under the premises `hg : 0 < g`, `hp : 0 < p`, `h
   independent leaves, is sub-Gaussian with variance proxy `∑ (c_q g)² / 4`;
 * `leaf_form_tail_sharp`: for independent leaves and `∑ c_q² ≤ p²`, its two-sided tail at `u` is
   at most `2 exp[-2u² / (g² p²)]`;
-* `leaf_re_tail_sharp`, `leaf_im_tail_sharp`: the manuscript's tests, for the leaf contribution and
-  transports of `leaf_tail_generic`: the tail of `Re (x† X y)` and of `Im (x† X y)`, `x, y` unit, at
-  `u` is at most `2 exp[-2u² / (g² s²)]`, `s` the manuscript's `p_{wL}`.
+* `leaf_re_tail_sharp`, `leaf_im_tail_sharp`: the tests of Appendix B.2, for the leaf contribution
+  and transports of `leaf_tail_generic`: the tail of `Re (x† X y)` and of `Im (x† X y)`, `x, y`
+  unit, at `u` is at most `2 exp[-2u² / (g² s²)]`, `s` the path product `ζ_w` of Eq. (142).
 
-Route: the proof of Eq. (17) used by Theorem 1.1 (`leaf_tail_generic`; averaged over the pilot
-data in `leaf_tail`) does not go through this file. It uses `|rv g x b - x| ≤ g`
-(`abs_rv_sub_le`), Hoeffding's lemma with `|X| ≤ M` (`SubG.of_bdd`, variance proxy `M²`) and a
-`1/8`-net with at most `2^{20z}` points, which gives `C₅ = 40`, `c₅ = 20`.
+Route: the leaf tail of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md; `leaf_tail_generic`, averaged over the pilot data in `leaf_tail`) does
+not go through this file. It uses `|rv g x b - x| ≤ g` (`abs_rv_sub_le`), Hoeffding's lemma with
+`|X| ≤ M` (`SubG.of_bdd`, variance proxy `M²`) and a `1/8`-net with at most `2^{20z}` points, which
+gives `C₅ = 40`, `c₅ = 20`.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -144,10 +145,10 @@ lemma leaf_form_tail_sharp {ι : Type*} [Fintype ι] [DecidableEq ι] {g : ℝ} 
   ring
 
 open Matrix in
-/-- The manuscript's tests, real part: for the leaf contribution
-`X = ∑_p s L_p (rnd - A_p) R_pᴴ` of independent leaf roundings, with the transports of
-`leaf_tail_generic` (premises `hg`, `hs`, `hfrob`), and unit `x, y`, the two-sided tail of
-`Re (x† X y)` at `u ≥ 0` is at most `2 exp[-2u² / (g² s²)]` (`s` is the manuscript's `p_{wL}`). -/
+/-- The tests of Appendix B.2, real part: for the leaf contribution `X = ∑_p s L_p (rnd - A_p) R_pᴴ`
+of independent leaf roundings, with the transports of `leaf_tail_generic` (premises `hg`, `hs`,
+`hfrob`), and unit `x, y`, the two-sided tail of `Re (x† X y)` at `u ≥ 0` is at most
+`2 exp[-2u² / (g² s²)]` (`s` is the path product `ζ_w` of Eq. (142)). -/
 theorem leaf_re_tail_sharp {ι N : Type} [Fintype ι] [DecidableEq ι] [Fintype N] [DecidableEq N]
     {g : ℝ} (hg : 0 < g) (A : ι → Mat sh 0)
     (Lp Rp : ι → Matrix N (Ix sh 0) ℂ) {s : ℝ} (hs : 0 < s)
@@ -174,7 +175,7 @@ theorem leaf_re_tail_sharp {ι N : Type} [Fintype ι] [DecidableEq ι] [Fintype 
   exact h
 
 open Matrix in
-/-- The manuscript's tests, imaginary part: under the same premises, the same tail for
+/-- The tests of Appendix B.2, imaginary part: under the same premises, the same tail for
 `Im (x† X y)`. -/
 theorem leaf_im_tail_sharp {ι N : Type} [Fintype ι] [DecidableEq ι] [Fintype N] [DecidableEq N]
     {g : ℝ} (hg : 0 < g) (A : ι → Mat sh 0)

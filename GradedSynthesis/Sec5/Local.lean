@@ -1,13 +1,16 @@
 import GradedSynthesis.Sec5.Hyp
 
 /-!
-# One-node facts of Proposition 5.1
+# One-node facts of the fixed-error analysis
+
+The analysis is that of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 
 * `blk_contr`: every actual block of an admissible target is a contraction (by `F_contr` and the
   unitary basis words; leaves by `leaf_contr`).
 * `norm_cand_sub_le`, `exists_cand_eq`: every candidate of the sampler is within `2δ ≤ 4δ` of the
   prescribed target.
-* `Good`: the good-input event `‖B̂ - B‖ ≤ C₇βλ` (Eq. (22), `C₇ = 41`); on it `‖B̂‖ ≤ 3a`, the
+* `Good`: the good-input event `‖B̂ - B‖ ≤ C₇βλ` (`C₇ = 41`); on it `‖B̂‖ ≤ 3a`, the
   local remainder is at most `δ/2` (`norm_rem_le_of_good`) and `‖Y_v‖ ≤ 5δ`
   (`norm_birth_le_of_good`).
 * `vbirth_eq_birth_of_good`: on a good input, when the kept trial is not the last allowed one, the
@@ -103,7 +106,7 @@ lemma norm_bhat_le (hP : Hyp D P) {k : ℕ} (hk : k < P.L) (C : Cell sh k → Ma
 /-! ### Good inputs -/
 
 variable (D P) in
-/-- The good-input event at a node of height `k + 1` with pilot data `κ` (Eq. (22)). -/
+/-- The good-input event at a node of height `k + 1` with pilot data `κ`. -/
 def Good (k : ℕ) (A : Mat sh (k + 1)) (κ : PIx sh k) (ω : Cell sh k → Samp sh k) : Prop :=
   ‖inErr D k A κ ω‖ ≤ 41 * P.β * P.lam (k + 1)
 

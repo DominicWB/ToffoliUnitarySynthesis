@@ -6,33 +6,33 @@ import GradedSynthesis.Compile.OneRunG
 import GradedSynthesis.Compile.OneRunC
 
 /-!
-# Formalised parts of Theorem 1.2
+# The fixed-error compiler of Theorem 1.2 in the historical cubic construction
 
 **`compiler_theorem`**: for every accuracy `ε₀ ∈ (0, 1/2]` and every threshold `q₁` of the root
 tests, the conjunction of
 
 1. `ReturnedCircuits ε₀ q₁` (`compile_fixed_error`): there are `ρ₀ > 0`, `C₀ > 0` and `C₁` such
    that, for every selector passing the root test, every `N ≥ 2` and every `N × N` matrix `M`
-   within `ρ₀` of a unitary, the returned circuit has worst-record non-Clifford count and width at
+   within `ρ₀` of a unitary, there is a circuit with worst-record non-Clifford count and width at
    most `C₀ N`, a description (gates and binary-polynomial correction rules) of size at most
    `C₁ N⁴`, and full-output channel `ε₀`-close to the ideal clean output of every unitary `U`
    with `‖M − U‖ ≤ ρ₀`;
 2. `CompilerStages eStart kStart` (`compiler_stages` for the schedules `sched eStart n` of the
    construction, `Sq q = sched eStart (q + 1)`, and the amplitude `cC = cAmp kStart`): for all
-   large `n`, every gap root test, every number `P` of programmes, every cap `m` on the attempts
-   per programme and every starting contraction, the expected bit cost of the `P` stages is at
+   large `n`, every gap root test, every number `P` of programs, every cap `m` on the attempts
+   per program and every starting contraction, the expected bit cost of the `P` stages is at
    most `P · 8n(n+1) 4^n BitsMax`, the compiler fails to return with probability at most
    `P 2^{−m}`, and on every outcome every target is a contraction and every accepted block
    passes the root test `‖B − cX‖ ≤ c/4`;
-3. `RoutingGraphs` (Lemma 9.3, Section 12): for all large `q` the schedule `Sq q` has a tower
-   description whose levels satisfy the bounds of Section 10 for **every** choice of routing
-   graphs passing their tests (`Count.towerCounts_routes`), and at every coded level a uniformly
-   random graph passes the tests with probability at least `1/2`, the expected number of draws is
-   at most `2`, and `n` draws all fail with probability at most `2^{−n}`. The tests are decided
-   by the **routing checker** `Bank.BatchW.checkBank`: augmenting-path bipartite
-   matching on the two destination lists of every bank alternative, which succeeds iff the graph
-   passes the tests (`graphOK_iff_check`), returns valid links when it succeeds, and takes at most
-   `60 M (h + 1)^4` elementary operations (`checkOps_le`).
+3. `RoutingGraphs` (the routing checks of the compiler, Section 7): for all large `q` the
+   schedule `Sq q` has a tower description whose levels satisfy the bounds of Section 6 for
+   **every** choice of routing graphs passing their tests (`Count.towerCounts_routes`), and at
+   every coded level a uniformly random graph passes the tests with probability at least `1/2`,
+   the expected number of draws is at most `2`, and `n` draws all fail with probability at most
+   `2^{−n}`. The tests are decided by the **routing checker** `Bank.BatchW.checkBank`:
+   augmenting-path bipartite matching on the two destination lists of every bank alternative,
+   which succeeds iff the graph passes the tests (`graphOK_iff_check`), returns valid links when
+   it succeeds, and takes at most `60 M (h + 1)^4` elementary operations (`checkOps_le`).
 
 4. `RunStatement ε₀` (`one_run_graphs`): **one run** of the compiler on a dyadic
    input `M` (exponent `eM`, width `wM`) within the dyadic radius `ρ₀` of a unitary, **with its
@@ -59,7 +59,7 @@ tests, the conjunction of
 `OneRunStatement ε₀` (`one_run`) is the same statement without the graph draws and
 with an existential circuit; `one_run_graphs` is proved from it.
 
-**On paper** (not formalised). Lean has no model of computation: the bit cost is the cost model
+**On paper** (not formalised). This fixed-error argument uses a separate cost model: the bit cost is the cost model
 of `Exact/Cost.lean`, evaluated at operand sizes certified by `Exact.blocks_exact` and
 `Exact.targets_exact` for the run's own residuals, and the per-trial combination of the word
 proposals and leaf digits with the trial counts is on paper. The graph tests
@@ -68,6 +68,10 @@ times the word size `k + ⌈log₂ h⌉ + 2`; that this is the cost of running i
 definition (`LCons`, `LFree`, `Describes` are data), so the emitted description and the circuit
 are explicit functions of the run's choices; the time to write the description is not costed here. The public data of the run's tower description `runD N` (tilings, banks, sizes)
 are chosen from `towerCounts_routes`; that they are computed is on paper.
+
+All theorem, section, lemma and equation numbers here, including the routing and tower
+references, follow the historical cubic description in `docs/CUBIC_CONSTRUCTION.md`.
+For the current Theorem 2.2 see `Endpoint/Implemented.lean` and `Closures/OnlineBridge/Online.lean`.
 -/
 
 open Matrix Filter
@@ -81,8 +85,8 @@ namespace Compile
 
 open Prog Root Count Sec4 Sec4.Sched Sec5 Exact Tower Bank Layout
 
-/-- **Part 1 of `compiler_theorem`**: every returned circuit is correct, with linear counts and a
-description of size `O(N⁴)` (the statement of `compile_fixed_error`). -/
+/-- **Part 1 of `compiler_theorem`**: every selector of passing programs has a correct circuit,
+with linear counts and a description of size `O(N⁴)` (the statement of `compile_fixed_error`). -/
 def ReturnedCircuits (ε₀ : ℝ) (q₁ : ℕ) : Prop :=
   ∃ ρ₀ C₀ C₁ : ℝ, 0 < ρ₀ ∧ 0 < C₀ ∧ ∀ (sel : Selector), sel.Passes q₁ →
     ∀ {N : ℕ}, 2 ≤ N → ∀ M : Matrix (Fin N) (Fin N) ℂ,
@@ -121,7 +125,7 @@ def CompilerStages (e₀ k : ℕ) : Prop :=
           ‖accBlk σf wt K Y p.2 - ((cAmp k : ℝ) : ℂ) • Y‖ ≤ cAmp k / 4
 
 /-- **Part 3 of `compiler_theorem`**: the routing graphs. The towers of all large schedules satisfy the
-bounds of Section 10 for every choice of tested routing graphs, and at every coded level a random
+bounds of Section 6 for every choice of tested routing graphs, and at every coded level a random
 graph passes the tests with probability at least `1/2`, with at most `2` draws in expectation and
 `2^{−n}` probability that `n` draws all fail. A drawn graph passes the tests iff the routing
 checker (bipartite matching on both destination lists of every alternative, `checkBank`)
@@ -148,7 +152,7 @@ def RoutingGraphs : Prop :=
 /-- **One run of the compiler without its routing graphs** (`one_run`): one finite
 law of `P + 1` dependent stages, with its failure probability, its expected bit cost at the
 certified sizes of the residuals it visits, and, on every returned outcome, the identification of
-the circuit's programmes with the run's accepted attempts and the circuit itself (logical unitary
+the circuit's programs with the run's accepted attempts and the circuit itself (logical unitary
 `Vrun` of the outcome, `T, W ≤ CrunT ε₀ N`, description `≤ CrunD ε₀ N⁴`, `ε₀`-close to every
 admissible unitary). -/
 def OneRunStatement (ε₀ : ℝ) : Prop :=
@@ -206,7 +210,7 @@ graphs** (`one_run_graphs`). One finite law `runGLaw`: the graph draws of the ru
 tower description (`m` per coded level) and, independently, the `P + 1` dependent stages. Its
 failure probability, its expected bit cost at the certified sizes of the residuals it visits and
 its expected number of graph draws are bounded; and on every returned outcome `p`, with accepted
-graphs `ρ`, the stage programmes are identified with the run's accepted attempts and the
+graphs `ρ`, the stage programs are identified with the run's accepted attempts and the
 **explicit** circuit `runCircOut … p ρ = runCircG ε₀ M τ (runθ p.2) (runω p.2) ρ`, built from
 `ρ` and the accepted words and samples, implements `Vrun` with `T, W ≤ CrunTG ε₀ N` and
 full-output error `ε₀` for every admissible unitary, and the emitted description `emitOut … p ρ`

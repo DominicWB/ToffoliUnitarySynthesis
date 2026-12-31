@@ -3,14 +3,14 @@ import GradedSynthesis.Count.Size
 import GradedSynthesis.Root.Assemble
 
 /-!
-# Resource bounds for the tower (Section 10) and the proof of Theorem 1.1
+# Resource bounds for the tower (the tower counts) and the proof of Theorem 1.1
 
 * `PolyN Mc n = 10¹² (Mc + 100) (nbW n + 3) (n + 1)¹²` bounds every polynomial local term of the
   concrete tower (`poly_coded`, `poly_leaf`; `Mc` is any exponent with `2^{−Mc} ≤ c`, so that the
   leaf grid exponent is `m ≤ 2n + 8 + Mc`), and `PolyN⁴ ≤ 2^n` for all large `n` (`ev_polyN`).
 * `Bs_le_hexp`: for `S.OK` and `SchedRatios S e₀`, the indicator exponent of the root is at most
   `n − 1`, so `2^B ≤ 2^{n−1} = d` (with `b + 3 ≤ 41 · 2^B`, the `O(d)` indicator bound that the
-  endpoint uses; the manuscript's `d^{15/16} poly(n)` is `Count/IndSharp`), from
+  endpoint uses; the description's `d^{15/16} poly(n)` is `Count/IndSharp`), from
   `2 Σ_{j ≤ L−2} (f_j + 2e_j + 6) ≤ 5 (n − 1 − zexp n) + 93 L + Σ_{j ≤ J} e_j`, given
   `Σ_{j ≤ J} e_j ≤ P` and `744 L + 8 P + 1 ≤ n` (under the full hypotheses of
   `towerBound_sched` and `towerSched_root`, their proofs derive the last from `2 (8P + 1) ≤ n` and
@@ -20,17 +20,23 @@ import GradedSynthesis.Root.Assemble
   the concrete tower takes `F = Froot`.
 * `towerBound_sched`: the concrete tower of one large schedule satisfies them (for `S.OK`,
   `SchedRatios S eStart`, `S.e 0 = eStart` and the size premises listed there).
-* **`towerCounts : TowerCounts`** (Eq. (57) and Section 10.2; in place of
-  Eq. (60), which is not stated as record sums, the coefficient bounds of `LInv`).
-* **`towerVolumes`** (`TowerVolumes`): Eq. (62) and the split-label clause of Proposition 11.1 for a
-  tower, with the coefficients of `towerAffT` and `towerAffW` in `[0, C d]`; the record display
-  of Eq. (63) is not stated. `towerVolumes_exists`: the same with the six numbers only
-  asserted to exist. `TowerVolumes.towerBound` gives `TowerBound` (constant `2C`, for `0 ≤ C`).
+* **`towerCounts : TowerCounts`** (the area bound and the resource recurrence of the tower
+  counts; in place of their record bounds, which are not stated as record sums, the coefficient
+  bounds of `LInv`).
+* **`towerVolumes`** (`TowerVolumes`): the count display and the split-label clause of the
+  fixed-accuracy proposition for a tower, with the coefficients of `towerAffT` and `towerAffW` in
+  `[0, C d]`; the record display of that proposition is not stated. `towerVolumes_exists`: the same
+  with the six numbers only asserted to exist. `TowerVolumes.towerBound` gives `TowerBoundRes`
+  (constant `2C`, for `0 ≤ C`).
 * **`graded_uniform : GradedUniformStatement`**: the graded uniform synthesis theorem
   (Theorem 1.1), with the counted graded circuit as witness. No hypotheses; its axioms are the
   foundational ones and four published theorems (`checks/Axioms.lean`).
-* `selInterface`, `graded_uniform_selector`: the same through the programmes of any selector whose
-  word choices are admissible and whose samples pass the root test (`Prog.Selector.Passes`) (the certified output of the sampler of Section 5).
+* `selInterface`, `graded_uniform_selector`: the same through the programs of any selector whose
+  word choices are admissible and whose samples pass the root test (`Prog.Selector.Passes`) (the
+  certified output of the sampler).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter
@@ -636,11 +642,11 @@ theorem towerBound_sched (hS : S.OK) (hR : SchedRatios S eStart) {Mc : ℕ}
     fun lz lw => (tower_wcost_le S.bexp (S.gexp cC) (nbW S.n) D lz lw).trans (h2 lz lw), h3, h4,
     fun lz lw => root_size D hI hT hBZ he' lz lw⟩
 
-/-! ### Section 10 for the concrete towers -/
+/-! ### The tower counts for the concrete towers -/
 
-/-- **Section 10** (Eq. (57), Section 10.2; in place of Eq. (60), which is not stated
-as record sums, the coefficient bounds of `LInv`): the concrete towers of all
-large schedules `Sq q` satisfy the bounds of `TowerBound`, with one constant. -/
+/-- **The tower counts** (the area bound and the resource recurrence; in place of their record
+bounds, which are not stated as record sums, the coefficient bounds of `LInv`): the concrete towers
+of all large schedules `Sq q` satisfy the bounds of `TowerBound`, with one constant. -/
 theorem towerCounts : TowerCounts := by
   obtain ⟨Mc, hMc⟩ := exists_pow_lt_of_lt_one (cAmp_pos kStart) (by norm_num : (1 / 2 : ℝ) < 1)
   have hcC : 0 < cC := cAmp_pos kStart
@@ -707,24 +713,23 @@ theorem towerCounts : TowerCounts := by
       exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     linarith
 
-/-! ### Eq. (62) and the split-label clause of Proposition 11.1 -/
+/-! ### The count display and the split-label clause of the fixed-accuracy proposition -/
 
 /-- The three coefficients of the affine form `f` lie in `[0, B]`. -/
 def Aff.CoeffLe (f : Aff) (B : ℝ) : Prop :=
   0 ≤ f.a ∧ f.a ≤ B ∧ 0 ≤ f.b ∧ f.b ≤ B ∧ 0 ≤ f.c ∧ f.c ≤ B
 
-/-- **Eq. (62) and the split-label clause of Proposition 11.1 for a tower** (a clause of the manuscript; constant `C`, `d = 2^q`; the record
-display of Eq. (63) is not stated). A tower of the schedule `Sq q`
-whose top level has at most `C` outer events, all of the width `w` (`towerTriple`), of total
-area `∑ₑ wₑ² ≤ C d²`, and whose one invocation with a label split into `lz` undecoded and
-`lw` decoded wires costs, for all `lz lw` and apart from the preparation and storage of the
-top-level resources, at most
-`a 2^lz + b 2^lw + c` non-Clifford gates (`towerAffT`) and `a' 2^lz + b' 2^lw + c'` temporaries
-(`towerAffW`), with all six coefficients in `[0, C d]`. In both forms the first coefficient is
-the part paid once per value of the undecoded part, the second the part paid once per value of
-the decoded part, the third the rest; in the gate form the first includes the split loads of
-instruction bits and, at the large leaf, the bilinear correction loads, the second the decoded
-indicators (`Count/Affine`). -/
+/-- **The count display and the split-label clause of the fixed-accuracy proposition for a tower**
+(a clause of the description; constant `C`, `d = 2^q`; the record display is not stated). A tower of
+the schedule `Sq q` whose top level has at most `C` outer events, all of the width `w`
+(`towerTriple`), of total area `∑ₑ wₑ² ≤ C d²`, and whose one invocation with a label split into
+`lz` undecoded and `lw` decoded wires costs, for all `lz lw` and apart from the preparation and
+storage of the top-level resources, at most `a 2^lz + b 2^lw + c` non-Clifford gates (`towerAffT`)
+and `a' 2^lz + b' 2^lw + c'` temporaries (`towerAffW`), with all six coefficients in `[0, C d]`. In
+both forms the first coefficient is the part paid once per value of the undecoded part, the second
+the part paid once per value of the decoded part, the third the rest; in the gate form the first
+includes the split loads of instruction bits and, at the large leaf, the bilinear correction loads,
+the second the decoded indicators (`Count/Affine`). -/
 def TowerVolumes (q : ℕ) (C : ℝ) : Prop :=
   ∃ (T w : ℕ) (D : TDq q T w),
     AffLe (towq D).tcost (towerAffT (Sq q).bexp ((Sq q).gexp cC) (nbW (Sq q).n) D) ∧
@@ -806,9 +811,9 @@ lemma towerSched_root (hS : S.OK) (hR : SchedRatios S eStart) {Mc : ℕ}
   rw [hZ] at hI hBZ
   exact ⟨T, w, D, hT, hI, hBZ⟩
 
-/-- **Eq. (62) and the split-label clause of Proposition 11.1** (Eq. (57) and
-Section 10.2; in place of Eq. (60) the coefficient bounds of `LInv`; the record displays of
-Eqs. (60) and (63) are not stated): for one constant
+/-- **The count display and the split-label clause of the fixed-accuracy proposition** (the area
+bound and the resource recurrence of the tower counts; in place of their record bounds the
+coefficient bounds of `LInv`; the record displays are not stated): for one constant
 `C` and every `q ≥ q₀`, with no schedule premise, some tower of `Sq q` satisfies the bounds of
 `TowerVolumes q C` (in the proof, the concrete tower). -/
 theorem towerVolumes : ∃ (q₀ : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ q, q₀ ≤ q → TowerVolumes q C := by
@@ -857,9 +862,9 @@ theorem towerVolumes : ∃ (q₀ : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ q, q₀ ≤ q
   · rw [hcE]; exact h3
   · rw [hA]; exact h4
 
-/-- Eq. (62) and the split-label clause of Proposition 11.1 with the six numbers only asserted to
-exist (the manuscript's form); from `towerVolumes`, taking the coefficients of `towerAffT` and
-`towerAffW` as the numbers. -/
+/-- The count display and the split-label clause of the fixed-accuracy proposition with the six
+numbers only asserted to exist (the form of the description); from `towerVolumes`, taking the
+coefficients of `towerAffT` and `towerAffW` as the numbers. -/
 theorem towerVolumes_exists : ∃ (q₀ : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ q, q₀ ≤ q →
     ∃ (T w : ℕ) (D : TDq q T w) (f f' : Aff),
       AffLe (towq D).tcost f ∧ AffLe (towq D).wcost f' ∧
@@ -870,8 +875,8 @@ theorem towerVolumes_exists : ∃ (q₀ : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ q, q�
   obtain ⟨T, w, D, hT, hW, cT, cW, hE, hA⟩ := h q hq
   exact ⟨T, w, D, _, _, hT, hW, cT, cW, hE, hA⟩
 
-/-- **The resource part of `TowerBound`**: the counts, the number of
-triples and the area of one tower of `Sq q`, without the additional description-size clause of `TowerBound`. -/
+/-- **The resource part of `TowerBound`**: the counts, the number of triples and the area of one
+tower of `Sq q`, without the additional description-size clause of `TowerBound`. -/
 def TowerBoundRes (q : ℕ) (C : ℝ) : Prop :=
   ∃ (T w : ℕ) (D : TDq q T w),
     (∀ lz lw, (towq D).tcost lz lw ≤ C * 2 ^ q * (2 ^ lz + 2 ^ lw)) ∧
@@ -928,34 +933,32 @@ theorem towerCounts_of_volumes
 
 /-! ### The endpoint -/
 
-/-- **The graded uniform synthesis theorem** (Theorem 1.1 in the graded form of Section 11):
-for one constant `C`, every `U ∈ U(N)` (`N ≥ 2`) at every error `0 < ε ≤ 1/2` has a graded
-witness (a finite adaptive circuit with its corrected action on every measurement record and
-full-output diamond error at most `ε`) whose worst-record non-Clifford count and peak live
-width are at most `C (N √ℓ + ℓ)`, `ℓ = log₂ (1/ε)`. Proved through the graded compiler
-(`concCompiler`), the concrete family (`concFamily_of_counts`) and the tower counts of
-Section 10 (`towerCounts`). The count charges `T`, `T†` and Toffoli one unit each
-(`Gate.cost`); Theorem 1.1 in the Clifford+T library, with a witness whose circuit has no
-Toffoli gate, is `graded_uniform_cliffordT` (`Count/CliffordT.lean`). -/
+/-- **The graded uniform synthesis theorem** (Theorem 1.1 in graded form, by the graded endgame):
+for one constant `C`, every `U ∈ U(N)` (`N ≥ 2`) at every error `0 < ε ≤ 1/2` has a graded witness
+(a finite adaptive circuit with its corrected action on every measurement record and full-output
+diamond error at most `ε`) whose worst-record non-Clifford count and peak live width are at most
+`C (N √ℓ + ℓ)`, `ℓ = log₂ (1/ε)`. Proved through the graded compiler (`concCompiler`), the concrete
+family (`concFamily_of_counts`) and the tower counts (`towerCounts`). The count charges `T`, `T†`
+and Toffoli one unit each (`Gate.cost`); Theorem 1.1 for Clifford+T circuits, with a witness whose
+circuit has no Toffoli gate, is `graded_uniform_cliffordT` (`Count/CliffordT.lean`). -/
 theorem graded_uniform : GradedUniformStatement := graded_uniform_of_counts towerCounts
 
 /-! ### Certified output of the sampler -/
 
-/-- **The interface of Section 11 for sampled programmes.** For any selector of programmes whose
-word choices are admissible and whose samples pass the root test `‖blk − cX'‖ ≤ c/4` (a test on
-the classically computed actual block; `Prog.sampProg_block` identifies it with the circuit's
-clean block, and `Prog.sampProg_fail` shows that the sampler of Section 5 passes it with
-probability at least `1 − e^{−(q+1)²}`), the selected programmes satisfy everything Section 11
-uses, with the counts of Section 10. The correctness of the output therefore depends on the random
-choices of the compiler only through the tests that it performs. The norm need not be computed:
-by `Prog.sampProg_roottest` every sample accepted by a sound computable test passes (for instance
-the exact trace-power comparison of `Prog.sampProg_tptest`), and such a test still accepts a
-drawn sample with probability at least `1 − e^{−(q+1)²}`. **Sampled basis words** (Section 12):
-the words read from any table of accepted pairs are admissible (`Prog.wordsOK_tab_Sq`,
-`Prog.Selector.passes_of_tables`), and with the table drawn first the same root test accepts an
-attempt with probability at least `1 − e^{−(q+1)²}` (`Prog.tabProg_roottest`). A selector also
-fixes the public thresholds of the trace-power clipping rule inside the tree; they are
-arbitrary. -/
+/-- **The interface of the graded endgame for sampled programs.** For any selector of programs
+whose word choices are admissible and whose samples pass the root test `‖blk − cX'‖ ≤ c/4` (a test
+on the classically computed actual block; `Prog.sampProg_block` identifies it with the circuit's
+clean block, and `Prog.sampProg_fail` shows that the sampler passes it with probability at least
+`1 − e^{−(q+1)²}`), the selected programs satisfy everything the graded endgame uses, with the
+tower counts. The correctness of the output therefore depends on the random choices of the compiler
+only through the tests that it performs. The norm need not be computed: by `Prog.sampProg_roottest`
+every sample accepted by a sound computable test passes (for instance the exact trace-power
+comparison of `Prog.sampProg_tptest`), and such a test still accepts a drawn sample with probability
+at least `1 − e^{−(q+1)²}`. **Sampled basis words** (the compiler): the words read from any table of
+accepted pairs are admissible (`Prog.wordsOK_tab_Sq`, `Prog.Selector.passes_of_tables`), and with
+the table drawn first the same root test accepts an attempt with probability at least
+`1 − e^{−(q+1)²}` (`Prog.tabProg_roottest`). A selector also fixes the public thresholds of the
+trace-power clipping rule inside the tree; they are arbitrary. -/
 noncomputable def selInterface (sel : Prog.Selector) {q₁ : ℕ} (hsel : sel.Passes q₁) :
     FixedAccuracyCompiler :=
   Prog.selCompiler sel hsel (selFamily_of_counts towerCounts sel hsel)
@@ -966,10 +969,10 @@ lemma selInterface_prog (sel : Prog.Selector) {q₁ : ℕ} (hsel : sel.Passes q�
 lemma selInterface_k (sel : Prog.Selector) {q₁ : ℕ} (hsel : sel.Passes q₁) :
     (selInterface sel hsel).k = kStart := rfl
 
-/-- The graded uniform synthesis theorem through the programmes of an arbitrary selector with
+/-- The graded uniform synthesis theorem through the programs of an arbitrary selector with
 admissible words passing the root test (`Selector.Passes`; the same statement as `graded_uniform`,
 Theorem 1.1, the premise belonging to this route only; the witness is built from the selected
-programmes by `graded_uniform_of_compiler`). -/
+programs by `graded_uniform_of_compiler`). -/
 theorem graded_uniform_selector (sel : Prog.Selector) {q₁ : ℕ} (hsel : sel.Passes q₁) :
     GradedUniformStatement :=
   graded_uniform_of_compiler (selInterface sel hsel)

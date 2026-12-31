@@ -3,18 +3,19 @@ import GradedSynthesis.Prob.Accept
 import GradedSynthesis.Haar.Axioms
 
 /-!
-# A random routing graph works with probability above `0.9` (Lemma 9.3, Section 12)
+# A random routing graph works with probability above `0.9` (the routing lemma)
 
-The proof of Lemma 9.3(a) assigns to every one of the `R` bank
-positions three independently and uniformly drawn neighbours among the `B` intermediate positions,
-allowing repetitions. If a set of `l ≥ 2` positions fails Hall's condition, its neighbours lie in
-some set of `l` intermediate positions, and the union bound over both sets gives the term
+The proof of part (a) of the routing lemma of the construction with a cubic amplification step
+assigns to every one of the `R` bank positions three independently and uniformly drawn
+neighbours among the `B` intermediate positions, allowing repetitions. If a set of `l ≥ 2`
+positions fails Hall's condition, its neighbours lie in some set of `l` intermediate positions,
+and the union bound over both sets gives the term
 `C(R,l) C(B,l) (l/B)^{3l} ≤ [e² R l/B²]^l ≤ [e²/30]^l` for `R l ≤ R h ≤ B²/30`; the sum of these
-terms from `l = 2` to `h` is below `0.09`, for every `R`. Section 12 uses this failure bound: a
+terms from `l = 2` to `h` is below `0.09`, for every `R`. The compiler uses this failure bound: a
 random graph has the required property for all lists at once with probability above `0.9` at every
 size, so the expected number of draws is at most two.
 
-* `term_le_exp_two_mul`, `term_le_exp_two`: the manuscript's term bounds `[e² R l/B²]^l`
+* `term_le_exp_two_mul`, `term_le_exp_two`: the term bounds `[e² R l/B²]^l` of that proof
   (no premise) and `[e²/30]^l` (for `30 R l ≤ B²`), in counting form (multiplied by `B^{3l}`).
 * `sum_exp_two_div_lt`: the sum of the terms `[e²/30]^l` from `l = 2` to `h` is below `0.09`.
 * `hasSum_exp_two_div_lt`: the whole series from `l = 2` converges and is below `0.09`.
@@ -31,10 +32,12 @@ size, so the expected number of draws is at most two.
   list `L b` of `h` distinct bank positions (`L b` injective) and injective source positions
   `src b` in `β` for every label `b`, drawing until a graph has assignments (as in
   `exists_assign`) for every label, the mean number of draws is at most two (the draw-and-test of
-  Section 12).
+  the compiler).
 
 The proof of `graded_uniform` needs only the existence statement `exists_hallGraph`.
 The probability estimates here bound the expected number of draws in the compiler.
+
+The construction with a cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset
@@ -50,12 +53,12 @@ variable {R : ℕ} {β : Type*} [Fintype β] [DecidableEq β]
 /-- Hall's condition for every set of at most `h` bank positions (`HallTo h`) is decidable: it
 quantifies over the finitely many sets of bank positions. Premises: `R` and `h` are natural
 numbers and `β` has decidable equality (`β` need not be finite). Used to count and to test the
-drawn graphs of Lemma 9.3 and Section 12. -/
+drawn graphs of the routing lemma and of the compiler. -/
 instance decidablePredHallTo (h : ℕ) : DecidablePred (HallTo (R := R) (β := β) h) :=
   fun nbr => inferInstanceAs (Decidable (∀ s : Finset (Fin R), s.card ≤ h →
     s.card ≤ (nbhd nbr s).card))
 
-/-- **The sharper term bound of Lemma 9.3** (proof of part (a), the first
+/-- **The sharper term bound of the routing lemma** (proof of part (a), the first
 inequality `C(R,l) C(B,l) (l/B)^{3l} ≤ [e² R l/B²]^l` of the display), in counting form (both
 sides multiplied by `B^{3l}`): for all natural numbers `R, B, l`,
 `C(R,l) C(B,l) l^{3l} ≤ (e² R B l)^l`. No premise (the counting form also covers `B = 0`). -/
@@ -85,7 +88,7 @@ lemma term_le_exp_two_mul (B l : ℕ) :
         rw [he2, mul_pow, mul_pow, mul_pow, mul_pow]
         ring
 
-/-- **The term bound of Lemma 9.3** (proof of part (a), manuscript
+/-- **The term bound of the routing lemma** (proof of part (a), display
 `[e² R l/B²]^l ≤ [e²/30]^l`), in counting form: for natural numbers `R, B, l` with
 `30 R l ≤ B²`, `C(R,l) C(B,l) l^{3l} ≤ (e²/30)^l B^{3l}`. No other premise. -/
 lemma term_le_exp_two (B l : ℕ) (hl : 30 * R * l ≤ B ^ 2) :
@@ -125,9 +128,9 @@ lemma term_le_exp_two (B l : ℕ) (hl : 30 * R * l ≤ B ^ 2) :
     _ = (Real.exp 2 / 30 : ℝ) ^ l * (B : ℝ) ^ (3 * l) := by
         rw [mul_pow, ← pow_mul, mul_comm 3 l]
 
-/-- **The failure sum of Lemma 9.3 is below `0.09`** (proof of part (a): "the sum
+/-- **The failure sum of the routing lemma is below `0.09`** (proof of part (a): "the sum
 from `l = 2` to `h` is less than `0.09`, for every `R`"): for every natural number `h`,
-`∑_{l=2}^{h} (e²/30)^l < 9/100`. No premise. The whole series of Section 12 is
+`∑_{l=2}^{h} (e²/30)^l < 9/100`. No premise. The whole series used by the compiler is
 `hasSum_exp_two_div_lt`. -/
 lemma sum_exp_two_div_lt (h : ℕ) :
     ∑ l ∈ Icc 2 h, (Real.exp 2 / 30) ^ l < 9 / 100 := by
@@ -145,8 +148,8 @@ lemma sum_exp_two_div_lt (h : ℕ) :
   rw [div_lt_iff₀ (by linarith)]
   nlinarith
 
-/-- **The failure series of Lemma 9.3 is below `0.09`** (proof of part (a);
-Section 12: "the failure bound in the proof of that lemma, the sum of the terms
+/-- **The failure series of the routing lemma is below `0.09`** (proof of part (a);
+the compiler: "the failure bound in the proof of that lemma, the sum of the terms
 `[e²/30]^l` from `l = 2`, is below `0.09`"): the series `∑_{l ≥ 2} (e²/30)^l` converges and its
 sum `s` satisfies `s < 9/100`. No premise. -/
 lemma hasSum_exp_two_div_lt :
@@ -167,12 +170,13 @@ lemma hasSum_exp_two_div_lt :
     simpa only [pow_add, mul_comm] using this
 
 /-- **Fewer than `0.09 B^{3R}` three-neighbour graphs fail Hall's condition**
-(proof of Lemma 9.3(a) and Section 12). Premises: `β` is a nonempty finite type of `B = card β` intermediate positions with
-decidable equality, `R` and `h` are natural numbers, and `30 R h ≤ B²`. Conclusion: among the
-`B^{3R}` assignments `nbr : Fin R → Fin 3 → β` of three neighbours to every bank position
-(repetitions allowed), fewer than `(9/100) B^{3R}` fail `HallTo h nbr` (some set of at most `h`
-bank positions has fewer neighbours than elements). Lemma 9.3(a)'s premises `B = 2^k` and
-`h ≤ B` are not needed. -/
+(proof of part (a) of the routing lemma, and the compiler). Premises: `β` is a nonempty finite
+type of `B = card β` intermediate positions with decidable equality, `R` and `h` are natural
+numbers, and `30 R h ≤ B²`. Conclusion: among the `B^{3R}` assignments
+`nbr : Fin R → Fin 3 → β` of three neighbours to every bank position (repetitions allowed), fewer
+than `(9/100) B^{3R}` fail `HallTo h nbr` (some set of at most `h` bank positions has fewer
+neighbours than elements). The premises `B = 2^k` and `h ≤ B` of part (a) of the routing lemma
+are not needed. -/
 theorem card_not_hallTo_lt (h : ℕ) [Nonempty β] (hB : 30 * R * h ≤ Fintype.card β ^ 2) :
     ((univ.filter fun nbr : Fin R → Fin 3 → β => ¬ HallTo h nbr).card : ℝ) <
       9 / 100 * (Fintype.card β : ℝ) ^ (3 * R) := by
@@ -278,8 +282,8 @@ theorem card_not_hallTo_lt (h : ℕ) [Nonempty β] (hB : 30 * R * h ≤ Fintype.
     _ < 9 / 100 * (B : ℝ) ^ (3 * R) :=
         mul_lt_mul_of_pos_right (sum_exp_two_div_lt h) hBpos
 
-/-- **A uniformly drawn routing graph works with probability above `0.9`** (Section 12, on
-Lemma 9.3: "a random graph has the required property for all lists at once
+/-- **A uniformly drawn routing graph works with probability above `0.9`** (the compiler, on
+the routing lemma: "a random graph has the required property for all lists at once
 with probability above `0.9` at every size"). Premises: `β` is a nonempty finite type of
 `B = card β` intermediate positions with decidable equality, `R` and `h` are natural numbers, and
 `30 R h ≤ B²`. Conclusion: under the uniform law `unif` on the assignments
@@ -314,14 +318,15 @@ theorem unif_hallTo_gt (h : ℕ) [Nonempty β] (hB : 30 * R * h ≤ Fintype.card
 
 end Count
 
-/-- **The expected number of draws is at most two** (Section 12, Lemma 9.3). Premises: `β` is a
-nonempty finite type (in `Type`) of `B = card β` intermediate positions with decidable equality,
-`R` and `h` are natural numbers, and `30 R h ≤ B²`. Draw independent uniform assignments
-`nbr : Fin R → Fin 3 → β` (`attLaw (unif _)`) until one satisfies `HallTo h nbr` (`firstAcc`).
-Conclusion: the draw number `D` of the first such graph (`D = j + 1` when `firstAcc` returns the
-index `j`, among `j + 1` draws) has a mean `∑_{j ≥ 0} (j + 1) P(D = j + 1)` that converges, and
-its sum is at most `2`. This is the Hall stopping time; the compiler's test, assignments for the
-lists that occur, stops no later: `hasSum_draws_le_two_of_hallTo`, `hasSum_assignDraws_le_two`. -/
+/-- **The expected number of draws is at most two** (the compiler, on the routing lemma).
+Premises: `β` is a nonempty finite type (in `Type`) of `B = card β` intermediate positions with
+decidable equality, `R` and `h` are natural numbers, and `30 R h ≤ B²`. Draw independent uniform
+assignments `nbr : Fin R → Fin 3 → β` (`attLaw (unif _)`) until one satisfies `HallTo h nbr`
+(`firstAcc`). Conclusion: the draw number `D` of the first such graph (`D = j + 1` when
+`firstAcc` returns the index `j`, among `j + 1` draws) has a mean
+`∑_{j ≥ 0} (j + 1) P(D = j + 1)` that converges, and its sum is at most `2`. This is the Hall
+stopping time; the compiler's test, assignments for the lists that occur, stops no later:
+`hasSum_draws_le_two_of_hallTo`, `hasSum_assignDraws_le_two`. -/
 theorem hasSum_hallDraws_le_two {R : ℕ} {β : Type} [Fintype β] [DecidableEq β] (h : ℕ)
     [Nonempty β] (hB : 30 * R * h ≤ Fintype.card β ^ 2) :
     ∃ D : ℝ, D ≤ 2 ∧ HasSum (fun j : ℕ => ((j : ℝ) + 1) *
@@ -334,8 +339,8 @@ theorem hasSum_hallDraws_le_two {R : ℕ} {β : Type} [Fintype β] [DecidableEq 
   rw [div_le_iff₀ hp0]
   linarith
 
-/-- **Any test passed by every Hall graph stops within two draws in expectation** (Section 12,
-on Lemma 9.3: "so the expected number of draws is at most two").
+/-- **Any test passed by every Hall graph stops within two draws in expectation** (the compiler,
+on the routing lemma: "so the expected number of draws is at most two").
 Premises: `β` is a nonempty finite type (in `Type`) of `B = card β` intermediate positions with
 decidable equality, `R` and `h` are natural numbers, `30 R h ≤ B²`, and `acc` is a decidable test
 on the assignments `nbr : Fin R → Fin 3 → β` that holds for every `nbr` with `HallTo h nbr`.
@@ -359,7 +364,7 @@ theorem hasSum_draws_le_two_of_hallTo {R : ℕ} {β : Type} [Fintype β] [Decida
   rw [div_le_iff₀ hp0]
   linarith
 
-/-- **The draw-and-test of Section 12** (on Lemma 9.3: "draw the
+/-- **The draw-and-test of the compiler** (on the routing lemma: "draw the
 three neighbours of each bank position at random and look for the required assignments by
 bipartite matching, for the destination lists that actually occur ... so the expected number of
 draws is at most two. A graph is used only after all its assignments have been found").
@@ -371,7 +376,7 @@ Conclusion: drawing independent uniform assignments `nbr : Fin R → Fin 3 → �
 graph with an assignment for every label `b` (a permutation `σ` of `β` and links `lk` with
 `nbr (L b i) (lk i) = σ (src b i)` for all `i`, the conclusion of `exists_assign`), the mean
 `∑_{j ≥ 0} (j + 1) P(D = j + 1)` of the draw number `D` converges, and its sum is at most `2`.
-Lemma 9.3(a)'s premises `B = 2^k` and `h ≤ B` are not needed. -/
+The premises `B = 2^k` and `h ≤ B` of part (a) of the routing lemma are not needed. -/
 theorem hasSum_assignDraws_le_two {R : ℕ} {β : Type} [Fintype β] [DecidableEq β] (h : ℕ)
     [Nonempty β] (hB : 30 * R * h ≤ Fintype.card β ^ 2)
     {ι : Type*} [Fintype ι] (L : ι → Fin h → Fin R) (hL : ∀ a, Function.Injective (L a))

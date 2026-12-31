@@ -1,7 +1,7 @@
 import GradedSynthesis.Bank.Benes
 
 /-!
-# The routing checker: bipartite matching by augmenting paths (Lemma 9.3, Section 12)
+# The routing checker: bipartite matching by augmenting paths (Lemma 6.2 and Appendix C)
 
 The tested property of a destination list (`Router.Asg`) is a choice of one of three links for
 every destination with pairwise distinct neighbours: a matching of the destinations into the

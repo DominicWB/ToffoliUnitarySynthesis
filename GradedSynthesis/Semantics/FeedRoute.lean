@@ -2,9 +2,9 @@ import GradedSynthesis.Semantics.MaskedPort
 import GradedSynthesis.GNode.Route
 
 /-!
-# The coherent forward/reverse choice of Lemma 8.1 with resources prepared in advance
+# The coherent forward/reverse choice of Section 7.2 with resources prepared in advance
 
-Lemma 8.1 lets the resources of a sequence of selected feeds, all prepared before the
+Section 7.2 lets the resources of a sequence of selected feeds, all prepared before the
 computation, be consumed in a coherent choice between the fixed order and the exchange of the
 modules of mirrored slots, the gate lists `pre` and the registers staying in slot order (the
 reverse module order when at most one feed is unpaired). The
@@ -503,7 +503,7 @@ lemma route_selResAll {lab : Fin L → ι} {e : Bits (Fin L) → ι} {t : ι} (i
   simp only [Matrix.mul_assoc]
   rw [h3]
 
-/-- **Lemma 8.1, the coherent choice between the fixed order and the exchange of the modules of
+/-- **Section 7.2, the coherent choice between the fixed order and the exchange of the modules of
 mirrored slots** (the reverse module order when at most one feed is unpaired; the gate lists
 `pre` and the registers stay in slot order). Prepare the
 resources of all feeds in the fixed order `pairList ps mid` before the computation
@@ -997,7 +997,7 @@ lemma listOp_routeGates {ps : List (SelPair ι L)} {d : ι} (H : RouteIdxWires p
         exact h3 w fun v _ => hw v
   · rfl
 
-/-- **Lemma 8.1, the coherent choice between the fixed order and the exchange of the modules of
+/-- **Section 7.2, the coherent choice between the fixed order and the exchange of the modules of
 mirrored slots, by controlled swaps** (the reverse module order when at most one feed is
 unpaired). As `RecordsAre.feedSelSeq_route`, with the routing gate list the controlled swaps
 `routeGates (lab i₀) ps` of both halves of the two resources of every pair (`2 Σ m` Toffoli
@@ -1021,7 +1021,7 @@ theorem RecordsAre.feedSelSeq_cswap {lab : Fin L → ι} {e : Bits (Fin L) → �
   exact RecordsAre.feedSelSeq_route i₀ ps mid (routeτ_spec H) _ (listOp_routeGates H) hW hD hG
     hE hgood
 
-/-- **Lemma 8.1, the coherent choice between the fixed order and the exchange of the modules of
+/-- **Section 7.2, the coherent choice between the fixed order and the exchange of the modules of
 mirrored slots, for paired events of unequal widths** (the reverse module order when at most
 one feed is unpaired). Each pair `u : SelUPair` pads its narrow feed by `k` extra teleported wires with
 identity Bell pairs to the width `f.m + k` of its wide feed (`SelUPair.pair`). With the feeds'

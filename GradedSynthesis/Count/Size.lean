@@ -1,7 +1,7 @@
 import GradedSynthesis.Count.Step
 
 /-!
-# Section 10 for descriptions: the description size of the tower
+# The tower counts for descriptions: the description size of the tower
 
 With a split caller label of `lz` undecoded and `lw` decoded wires, the description size of one
 invocation of a tower level is at most `A · 2^lz · 2^lw` (`MulLe`): corrections and loads that
@@ -11,6 +11,9 @@ read the whole label are described per label value. This file computes `A` level
 per-level terms are polynomials in the parameters of the level, which are bounded by the cost
 coefficients of the level (`towerX`, monotone along the tower). Hence
 `A ≤ 1000 (X + 1)³ · b` with `X` and `b` the cost coefficients of the top level.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

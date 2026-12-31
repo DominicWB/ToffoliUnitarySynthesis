@@ -13,8 +13,9 @@ the enable and grade from their wires, and the table only through the bilinear m
   input `zc` it produces the state `s₁` (`τ₁` on the temporaries).
 * `Lmap` (the linear map `R ^= Fᵀ e_high`, `φL`) maps `s₁` to `s₂` (`τ₂`: the table rows of the
   high address loaded into the registers) and back.
-* `gCp` (Toffolis `prog ^= [low = β] ∧ R_β`; the manuscript uses the low-address swap tree) maps `s₂` to `s₃` (`τ₃`: the selected programme in
-  the programme register).
+* `gCp` (Toffolis `prog ^= [low = β] ∧ R_β`; the lookup lemma of the construction with a cubic
+  amplification step uses a low-address swap tree) maps `s₂` to `s₃` (`τ₃`: the selected
+  program in the program register).
 
 All states are `labSt τ`: the persistent wires carry an arbitrary value, the temporaries are
 determined by the selector value (caller label and cell label).
@@ -41,10 +42,10 @@ def enV (ℓ : Bits G.Sel) : Bool := ℓ G.enS
 /-- The grade of a selector value. -/
 def grV (ℓ : Bits G.Sel) : Bool := ℓ G.grS
 
-/-- The programme codes of all addresses at a caller-label value. -/
+/-- The program codes of all addresses at a caller-label value. -/
 def cs (y : Bits G.LC) : Bits (AdG G.h G.j) → Bits (Fin G.K) := fun ad => G.tabB y (altOf ad)
 
-/-- The selected programme. -/
+/-- The selected program. -/
 def pcode (ℓ : Bits G.Sel) : Bits (Fin G.K) := G.cs (ℓ ∘ Sum.inl) (G.adrS ℓ)
 
 /-- The table function of a caller-label value. -/
@@ -75,7 +76,7 @@ def τ₂ (ℓ : Bits G.Sel) : Bits G.Tmp
   | .reg b j => G.cs (ℓ ∘ Sum.inl) (adrMk G.eAd (adrHi G.eAd (G.adrS ℓ)) b) j
   | t => G.τ₁ ℓ t
 
-/-- The temporaries after the copy: the selected programme. -/
+/-- The temporaries after the copy: the selected program. -/
 def τ₃ (ℓ : Bits G.Sel) : Bits G.Tmp
   | .prog j => G.pcode ℓ j
   | t => G.τ₂ ℓ t
@@ -422,7 +423,7 @@ lemma Lmap_s₂ : (G.Lmap * bemb G.s₂ : Matrix (Bits G.Wire) (Bits G.Pers) ℂ
   funext p
   exact G.φL_s₂ p
 
-/-! ### The copy into the programme register -/
+/-! ### The copy into the program register -/
 
 /-- Toffoli triples `prog j ^= el β ∧ reg β j`. -/
 noncomputable def cps : List (G.Wire × G.Wire × G.Wire) :=

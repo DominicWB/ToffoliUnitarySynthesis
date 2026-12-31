@@ -2,19 +2,18 @@ import GradedSynthesis.Sec4.Final
 import GradedSynthesis.Prob.Accept
 
 /-!
-# Sampled basis words (Section 12, "Basis words")
+# Sampled basis words
 
-The compiler does not choose the basis words by existence. For a candidate `A'` at height `k + 1`
-it draws a pair of words from the design walk of Lemma 3.1 (`propLaw`: two independent random
-circuits of length `walkLen n`) and keeps drawing until the pair passes two tests on every child
-target (`Accepts`): an operator-norm test with the gap `[ρ a, a]` and a normalised Frobenius
-test with the gap `[(1 + 1/n)(μ + 2t) λ, μ' λ']` (`WordTestsAt ρ`). A pair is stored for its key
-`(k, A')` and reused if the key recurs.
-
+This is the paragraph "Basis words" of the compiler of the construction with a cubic amplification
+step (docs/CUBIC_CONSTRUCTION.md). The compiler does not choose the basis words by existence. For a
+candidate `A'` at height `k + 1` it draws a pair of words from the design walk of the balancing
+lemma (`propLaw`: two independent random circuits of length `walkLen n`) and keeps drawing until the
+pair passes two tests on every child target (`Accepts`): an operator-norm test with the gap
+`[ρ a, a]` and a normalised Frobenius test with the gap `[(1 + 1/n)(μ + 2t) λ, μ' λ']`
+(`WordTestsAt ρ`). A pair is stored for its key `(k, A')` and reused if the key recurs.
 * **One family of tests** (`WordTestsAt ρ c`): the completeness radius `ρ a` of the operator test
-  is a parameter. The compiler's tests are `WordTests c = WordTestsAt (3/4) c`; those of
-  the manuscript (radii
-  `14 C a_j/(5σ_j) = (7/10) a_{j+1}` at Lean's `K_a = 4 C_op`) are
+  is a parameter. The compiler's tests are `WordTests c = WordTestsAt (3/4) c`; those of the
+  description (radii `14 C a_j/(5σ_j) = (7/10) a_{j+1}` at Lean's `K_a = 4 C_op`) are
   `WordTestsSharp c = WordTestsAt (7/10) c`. Acceptance (`Accepts`), its probability (`pAcc`),
   the accepted-pair law (`accLaw`) and every lemma below are stated once, for every radius; the
   completeness lemmas need `ρ ≥ 7/10`, which a default argument proves for a numeral radius. A
@@ -23,16 +22,16 @@ test with the gap `[(1 + 1/n)(μ + 2t) λ, μ' λ']` (`WordTestsAt ρ`). A pair 
   `‖T‖_F² ≤ τ^F` are such tests for thresholds in the windows `z (ρa)^{2p} ≤ τ^{op} ≤ a^{2p}`
   (`exactTests_op_gap`) and `z ℓ² ≤ τ^F ≤ z u²` (`fr_window`; `fGapTest_fsq`). At the compiler's
   radius `3/4` the window is nonempty when `2n ≤ 2^j` (`op_window`; `tpWordTests`), at the
-  manuscript's radius `7/10` when `n ≤ 2^j`, the manuscript's `p ≥ n` (`op_window_dyadic`,
+  radius `7/10` of the description when `n ≤ 2^j`, its condition `p ≥ n` (`op_window_dyadic`,
   `op_window_sharp`; `tpWordTestsSharp`).
 * **Soundness** (`pairOK_of_accepts`): an accepted pair gives admissible children, whatever its
   probability.
-* **Completeness** (`accepts_of_flat`): a pair satisfying the conclusion of Lemma 3.1 at a
+* **Completeness** (`accepts_of_flat`): a pair satisfying the balancing bounds at a
   candidate within `2δ` of an admissible target is accepted (`child_bounds_of_flat_sharp`: the
   child targets have `‖T‖ ≤ (7/10) a`).
-* **Acceptance probability** (`pAcc_ge_exp`, `half_le_pAcc`, `pAcc_ge`): by the probability form
-  of Lemma 3.1 (`Sec3.two_sided_balancing_prob`) a proposal is accepted with probability at least
-  `1 − C_bal z³ d^{−9} > 1/2`.
+* **Acceptance probability** (`pAcc_ge_exp`, `half_le_pAcc`, `pAcc_ge`): by the probability form of
+  the balancing lemma (`Sec3.two_sided_balancing_prob`) a proposal is accepted with probability at
+  least `1 − C_bal z³ d^{−9} > 1/2`.
 * **The accepted pair** (`accLaw`, `proposals_key`, `proposals_key_exact`, `proposals_key_mean`):
   its law is the proposal law conditioned on acceptance (`FinLaw.condLaw`), and the first-passing
   algorithm produces it: the number of rejected proposals is geometric and independent of the
@@ -45,10 +44,11 @@ test with the gap `[(1 + 1/n)(μ + 2t) λ, μ' λ']` (`WordTestsAt ρ`). A pair 
   positive acceptance probability, `tabWC_eq`) and the canonical words elsewhere. Every table
   gives an admissible word choice (`wordsOK_tab`).
 * **One root attempt** (`rootLaw`): first the table, independently of the pilot and rounding
-  coins, then the programme sample of Section 5 with the words of the table. This is the
-  manuscript's conditioning on the whole table of accepted pairs. **Proposition 5.1 for this law**,
-  the **root test with both implications** and the **retries** (`root_words`) follow from
-  Section 5 for each fixed table by averaging (`FinLaw.P_bind_le`, `FinLaw.E_bind`).
+  coins, then the program sample of the sampler with the words of the table. This is the
+  conditioning of the description on the whole table of accepted pairs. **The fixed-error
+  proposition for this law**, the **root test with both implications** and the **retries**
+  (`root_words`) follow from the fixed-error analysis for each fixed table by averaging
+  (`FinLaw.P_bind_le`, `FinLaw.E_bind`).
 
 Lazy sampling (a pair is drawn only when its key is first requested, from fresh randomness) gives
 the same law as a table drawn in advance for a set `K` containing every key that can be
@@ -82,7 +82,7 @@ variable (S : Sched)
 operator-norm test with the gap `[ρ a, a]` and a normalised Frobenius test with the gap
 `[(1 + 1/n)(μ + 2t) λ', μ' λ']` (`j = L − 1 − k` the depth of the parent). The completeness radius
 `ρ a` of the operator test is the only parameter: the compiler's tests have `ρ = 3/4`
-(`WordTests`), those of the manuscript `ρ = 7/10` (`WordTestsSharp`). Instances with exact
+(`WordTests`), those of the description `ρ = 7/10` (`WordTestsSharp`). Instances with exact
 comparisons are `exactTests` and `tpTests`. -/
 structure WordTestsAt (ρ c : ℝ) where
   op : ∀ k, Mat S.shape k → Prop
@@ -96,15 +96,14 @@ structure WordTestsAt (ρ c : ℝ) where
 theorem takes tests of this type; an instance with exact comparisons is `tpWordTests`. -/
 abbrev WordTests (c : ℝ) : Type := S.WordTestsAt (3 / 4) c
 
-/-- **The manuscript's tests of child targets** (Section 12, "Basis words", of
-the manuscript): the operator gap `[(7/10) a, a]`, the radii
-`14 C a_j/(5σ_j) = (7/10) a_{j+1}` at Lean's `K_a = 4 C_op`. An instance with exact comparisons is
-`tpWordTestsSharp`. -/
+/-- **The tests of child targets of the description** (its compiler, "Basis words"): the operator
+gap `[(7/10) a, a]`, the radii `14 C a_j/(5σ_j) = (7/10) a_{j+1}` at Lean's `K_a = 4 C_op`. An
+instance with exact comparisons is `tpWordTestsSharp`. -/
 abbrev WordTestsSharp (c : ℝ) : Type := S.WordTestsAt (7 / 10) c
 
 /-- **A test of radius `ρ` is a test of every smaller radius `ρ' ≤ ρ`**, with the same predicates
-(`0 < c`, so the amplitudes are positive). For example the compiler's tests are tests at the
-manuscript's radius: `wt.mono S hc (by norm_num) : S.WordTestsSharp c` for `wt : S.WordTests c`.
+(`0 < c`, so the amplitudes are positive). For example the compiler's tests are tests at the radius
+of the description: `wt.mono S hc (by norm_num) : S.WordTestsSharp c` for `wt : S.WordTests c`.
 Acceptance and its probability are unchanged, by definition. -/
 def WordTestsAt.mono {ρ ρ' c : ℝ} (hc : 0 < c) (h : ρ' ≤ ρ) (wt : S.WordTestsAt ρ c) :
     S.WordTestsAt ρ' c where
@@ -132,8 +131,8 @@ lemma pairOK_of_accepts {ρ c : ℝ} (wt : S.WordTestsAt ρ c) {σf : S.SigmaF} 
 
 /-- **Completeness of the word tests**: for `S.OK`, `0 < c`, `K₁ r₀² c² ≤ β/10`, `k < L` and an
 operator radius `ρ ≥ 7/10` (the default argument proves this for a numeral radius, such as the
-compiler's `3/4`), words satisfying Lemma 3.1 at a candidate of height `k + 1` within `2δ` of an
-admissible target are accepted. The child targets have `‖T‖ ≤ (7/10) a`
+compiler's `3/4`), words satisfying the balancing bounds at a candidate of height `k + 1` within
+`2δ` of an admissible target are accepted. The child targets have `‖T‖ ≤ (7/10) a`
 (`child_bounds_of_flat_sharp`). -/
 lemma accepts_of_flat (hS : S.OK) {c : ℝ} (hc : 0 < c) (ht0 : K₁ * S.rr 0 ^ 2 * c ^ 2 ≤ β / 10)
     {ρ : ℝ} (wt : S.WordTestsAt ρ c) {σf : S.SigmaF} {k : ℕ} (hk : k < S.L)
@@ -208,10 +207,11 @@ lemma op_window (hS : S.OK) {k : ℕ} (hk : k ≤ S.L) {j : ℕ} (hj : 2 * S.n �
     _ ≤ 2 ^ S.n * (1 / 2) ^ S.n * a ^ (2 * 2 ^ j) := by gcongr
     _ = a ^ (2 * 2 ^ j) := by rw [h2, one_mul]
 
-/-- **The window of the operator test in the manuscript's form** (Section 12 of the manuscript, the norm tests):
-for `S.OK`, `0 ≤ a` and `n ≤ 2^j`, `2 z (7a/10)^{2p} ≤ (49/50)^p a^{2p}` (`p = 2^j`) at every
-height `k ≤ L`, since `2z ≤ 2^n ≤ 2^p` and `2^p (7/10)^{2p} = (49/50)^p` (`card_mul_pow_root`).
-This is the manuscript's `2z r'^{2p} ≤ (49/50)^p r^{2p}` with `r' = 7a/10`. -/
+/-- **The window of the operator test in the form of the description** (the norm tests of its
+compiler): for `S.OK`, `0 ≤ a` and `n ≤ 2^j`, `2 z (7a/10)^{2p} ≤ (49/50)^p a^{2p}` (`p = 2^j`) at
+every height `k ≤ L`, since `2z ≤ 2^n ≤ 2^p` and `2^p (7/10)^{2p} = (49/50)^p`
+(`card_mul_pow_root`). This is the window `2z r'^{2p} ≤ (49/50)^p r^{2p}` of the description with
+`r' = 7a/10`. -/
 lemma op_window_dyadic (hS : S.OK) {k : ℕ} (hk : k ≤ S.L) {j : ℕ} (hj : S.n ≤ 2 ^ j) {a : ℝ}
     (ha : 0 ≤ a) :
     2 * (Fintype.card (Ix S.shape k) : ℝ) * (7 / 10 * a) ^ (2 * 2 ^ j) ≤
@@ -229,8 +229,8 @@ lemma op_window_dyadic (hS : S.OK) {k : ℕ} (hk : k ≤ S.L) {j : ℕ} (hj : S.
   rw [mul_pow, ← mul_assoc]
   gcongr
 
-/-- **The window of the operator test at the manuscript's radius `7/10`** is nonempty when
-`n ≤ 2^j` (the manuscript's `p ≥ n`): `z (7a/10)^{2p} ≤ a^{2p}` (`p = 2^j`) at every height
+/-- **The window of the operator test at the radius `7/10` of the description** is nonempty when
+`n ≤ 2^j` (its condition `p ≥ n`): `z (7a/10)^{2p} ≤ a^{2p}` (`p = 2^j`) at every height
 `k ≤ L`, for `S.OK` and `0 ≤ a` (from `op_window_dyadic`, since `(49/50)^p ≤ 1`). -/
 lemma op_window_sharp (hS : S.OK) {k : ℕ} (hk : k ≤ S.L) {j : ℕ} (hj : S.n ≤ 2 ^ j) {a : ℝ}
     (ha : 0 ≤ a) :
@@ -281,7 +281,8 @@ lemma exactTests_op_gap {ρ c : ℝ} (hc : 0 < c) (j : ℕ) (τop : ℕ → ℝ)
   have := h.complete Y hY
   rwa [add_zero] at this
 
-/-- **The exact tests of a proposal** (Section 12, "Basis words"), at the operator radius `ρ`:
+/-- **The exact tests of a proposal** (the compiler of the description, "Basis words"), at the
+operator radius `ρ`:
 at the child height `k`, the trace-power comparison `Tr ((TᴴT)^{2^j}) ≤ τop k` and the Frobenius
 comparison `‖T‖_F² ≤ τfr k`, for `0 < c` and thresholds in the windows
 `z (ρa)^{2p} ≤ τop ≤ a^{2p}` (`p = 2^j`; `exactTests_op_gap`) and `z ℓ² ≤ τfr ≤ z u²` (`ℓ ≤ u` the
@@ -322,9 +323,9 @@ noncomputable def tpWordTests (hS : S.OK) {c : ℝ} (hc : 0 < c) {j : ℕ} (hj :
     S.WordTests c :=
   S.tpTests hc j fun _ hk => S.op_window hS hk.le hj (amp_pos (S := S) hc _).le
 
-/-- **Exact word tests at the manuscript's radius exist**: the tests `tpTests` at `ρ = 7/10`, for
-`S.OK`, `0 < c` and any `j` with `n ≤ 2^j` (the manuscript's `p ≥ n`, for example `j = pexp`,
-`n_le_two_pow_pexp`; `op_window_sharp`). -/
+/-- **Exact word tests at the radius of the description exist**: the tests `tpTests` at `ρ = 7/10`,
+for `S.OK`, `0 < c` and any `j` with `n ≤ 2^j` (the condition `p ≥ n` of the description, for
+example `j = pexp`, `n_le_two_pow_pexp`; `op_window_sharp`). -/
 noncomputable def tpWordTestsSharp (hS : S.OK) {c : ℝ} (hc : 0 < c) {j : ℕ} (hj : S.n ≤ 2 ^ j) :
     S.WordTestsSharp c :=
   S.tpTests hc j fun _ hk => S.op_window_sharp hS hk.le hj (amp_pos (S := S) hc _).le
@@ -336,7 +337,7 @@ abbrev PS (k : ℕ) : Type :=
   RCSamp (S.qk k) 10 (Sec3.walkLen S.n) × RCSamp (S.qk k) 10 (Sec3.walkLen S.n)
 
 /-- **The proposal law** at height `k + 1`: two independent words from the design walk of
-Lemma 3.1. -/
+the balancing lemma. -/
 noncomputable def propLaw (k : ℕ) : FinLaw (S.PS k) := Sec3.pairLaw (S.qk k) (Sec3.walkLen S.n)
 
 /-- The words of a proposal (the second circuit gives the `V`-word, the first the `W`-word). -/
@@ -349,11 +350,11 @@ noncomputable def pAcc {ρ c : ℝ} (wt : S.WordTestsAt ρ c) (σf : S.SigmaF) (
     (A' : Mat S.shape (k + 1)) : ℝ :=
   (S.propLaw k).P {x | S.Accepts wt σf k A' (S.propW k x)}
 
-/-- **The acceptance probability with the failure bound of Lemma 3.1**: for `S.OK`, `0 < c`,
-`K₁ r₀² c² ≤ β/10`, `n ≥ nBal (5/8)`, `k < L` and an operator radius `ρ ≥ 7/10`, at every
-candidate of height `k + 1` within `2δ` of an admissible target,
-`pAcc ≥ 1 − 2·(2z³·8e^{−10n})` with `z = 2^{q+2}` the order of the candidate (the first bound of
-`Sec3.two_sided_balancing_prob`, through the completeness of the tests). -/
+/-- **The acceptance probability with the failure bound of the balancing lemma**: for `S.OK`,
+`0 < c`, `K₁ r₀² c² ≤ β/10`, `n ≥ nBal (5/8)`, `k < L` and an operator radius `ρ ≥ 7/10`, at every
+candidate of height `k + 1` within `2δ` of an admissible target, `pAcc ≥ 1 − 2·(2z³·8e^{−10n})` with
+`z = 2^{q+2}` the order of the candidate (the first bound of `Sec3.two_sided_balancing_prob`,
+through the completeness of the tests). -/
 theorem pAcc_ge_exp (hS : S.OK) {c : ℝ} (hc : 0 < c) (ht0 : K₁ * S.rr 0 ^ 2 * c ^ 2 ≤ β / 10)
     (hn : Sec3.nBal (5 / 8) ≤ S.n) {ρ : ℝ} (wt : S.WordTestsAt ρ c) (σf : S.SigmaF) {k : ℕ}
     (hk : k < S.L) {A A' : Mat S.shape (k + 1)} (hA : (S.par c).Adm (k + 1) A)
@@ -376,8 +377,8 @@ theorem pAcc_ge_exp (hS : S.OK) {c : ℝ} (hc : 0 < c) (ht0 : K₁ * S.rr 0 ^ 2 
   linarith
 
 /-- **A proposal is accepted with probability at least `1/2`** at every candidate within `2δ` of an
-admissible target, under the premises of `pAcc_ge_exp` (Lemma 3.1 in probability form, whose
-failure bound is at most `1/2`, and the completeness of the tests). -/
+admissible target, under the premises of `pAcc_ge_exp` (the balancing lemma in probability form,
+whose failure bound is at most `1/2`, and the completeness of the tests). -/
 theorem half_le_pAcc (hS : S.OK) {c : ℝ} (hc : 0 < c) (ht0 : K₁ * S.rr 0 ^ 2 * c ^ 2 ≤ β / 10)
     (hn : Sec3.nBal (5 / 8) ≤ S.n) {ρ : ℝ} (wt : S.WordTestsAt ρ c) (σf : S.SigmaF) {k : ℕ}
     (hk : k < S.L) {A A' : Mat S.shape (k + 1)} (hA : (S.par c).Adm (k + 1) A)
@@ -390,12 +391,12 @@ theorem half_le_pAcc (hS : S.OK) {c : ℝ} (hc : 0 < c) (ht0 : K₁ * S.rr 0 ^ 2
   have h1 := S.pAcc_ge_exp hS hc ht0 hn wt σf hk hA hA' hρ
   linarith
 
-/-- **The acceptance probability** (Section 12, "Basis words": `p_v ≥ 1 − C_bal z_j³ d^{−9} > 1/2`
-for every reachable key, after the fixed padding threshold), with `C_bal = Sec3.Cbal = 1/16`,
-`z_j = 2^{q+2}` the order of the candidate of height `k + 1` (`card_qk`) and `d = 2^{n−1}` the
-padded dimension (`S.shape.dim S.L`). The premises are those of `pAcc_ge_exp`: `S.OK`, `0 < c`,
-`K₁ r₀² c² ≤ β/10`, `n ≥ nBal (5/8)`, `k < L`, a radius `ρ ≥ 7/10` and a candidate within `2δ`
-of an admissible target. -/
+/-- **The acceptance probability** (the compiler of the description, "Basis words":
+`p_v ≥ 1 − C_bal z_j³ d^{−9} > 1/2` for every reachable key, after the fixed padding threshold),
+with `C_bal = Sec3.Cbal = 1/16`, `z_j = 2^{q+2}` the order of the candidate of height `k + 1`
+(`card_qk`) and `d = 2^{n−1}` the padded dimension (`S.shape.dim S.L`). The premises are those of
+`pAcc_ge_exp`: `S.OK`, `0 < c`, `K₁ r₀² c² ≤ β/10`, `n ≥ nBal (5/8)`, `k < L`, a radius `ρ ≥ 7/10`
+and a candidate within `2δ` of an admissible target. -/
 theorem pAcc_ge (hS : S.OK) {c : ℝ} (hc : 0 < c) (ht0 : K₁ * S.rr 0 ^ 2 * c ^ 2 ≤ β / 10)
     (hn : Sec3.nBal (5 / 8) ≤ S.n) {ρ : ℝ} (wt : S.WordTestsAt ρ c) (σf : S.SigmaF) {k : ℕ}
     (hk : k < S.L) {A A' : Mat S.shape (k + 1)} (hA : (S.par c).Adm (k + 1) A)
@@ -449,8 +450,9 @@ lemma accLaw_accepts {ρ c : ℝ} (wt : S.WordTestsAt ρ c) (σf : S.SigmaF) {k 
   @FinLaw.condLaw_acc _ _ (S.propLaw k) (fun x => S.Accepts wt σf k A' (S.propW k x))
     (Classical.decPred _) h x hx
 
-/-- **The first passing proposal at a key** (Section 12, "Basis words"). At every candidate within
-`2δ` of an admissible target, for `n ≥ nBal (5/8)` and an operator radius `ρ ≥ 7/10`:
+/-- **The first passing proposal at a key** (the compiler of the description, "Basis words"). At
+every candidate within `2δ` of an admissible target, for `n ≥ nBal (5/8)` and an operator radius
+`ρ ≥ 7/10`:
 * a proposal is accepted with probability `p ≥ 1/2`;
 * among `m` independent proposals, the first accepted one is the `j`-th and equals `x` with
   probability `((1 − p)^j p) · accLaw(x)`: the accepted pair has the law `accLaw`, independently
@@ -496,9 +498,9 @@ theorem proposals_key (hS : S.OK) {c : ℝ} (hc : 0 < c)
     exact pow_le_pow_left₀ (by linarith) (by linarith) m
   · exact S.pairOK_of_accepts wt hk (S.accLaw_accepts wt σf hp0 hx)
 
-/-- **The first passing proposal at a key, exactly** (Section 12, "Basis words"). Under the
-premises of `proposals_key`, at every candidate of height `k + 1` within `2δ` of an admissible
-target:
+/-- **The first passing proposal at a key, exactly** (the compiler of the description, "Basis
+words"). Under the premises of `proposals_key`, at every candidate of height `k + 1` within `2δ` of
+an admissible target:
 * a proposal is accepted with probability `p ≥ 1 − C_bal z³ d^{−9} > 1/2` (`pAcc_ge`), with
   `C_bal = Sec3.Cbal = 1/16`, `z = 2^{q+2}` the order of the candidate and `d = 2^{n−1}`;
 * among `m` independent proposals, for `j < m`, the first accepted one is the `(j+1)`-th and
@@ -547,9 +549,9 @@ theorem proposals_key_exact (hS : S.OK) {c : ℝ} (hc : 0 < c)
   · rw [div_lt_iff₀ hp0]
     linarith
 
-/-- **The mean number of draws at a key** (Section 12, "Basis words": the mean number of draws is
-`1/p_v < 2`). Under the premises of `proposals_key`, let `D` be the draw number of the first
-passing proposal at the key `(k, A')` and `p = pAcc`:
+/-- **The mean number of draws at a key** (the compiler of the description, "Basis words": the mean
+number of draws is `1/p_v < 2`). Under the premises of `proposals_key`, let `D` be the draw number
+of the first passing proposal at the key `(k, A')` and `p = pAcc`:
 * `P(D = j + 1) = (1 − p)^j p`, the sum over the pairs of the first-passing law of
   `proposals_key`, the same among every number `m > j` of proposals;
 * the mean of `D` is `1/p`: `∑_{j ≥ 0} (j + 1) · P(D = j + 1) = 1/p` (`hasSum_draws`), with
@@ -609,7 +611,7 @@ noncomputable def tabWC {c : ℝ} (wt : S.WordTests c) (σf : S.SigmaF) (K : Fin
   else S.wc0 σf k A'
 
 /-- **Every table gives an admissible word choice**: accepted entries by the soundness of the
-tests, the canonical words by Lemma 3.1. -/
+tests, the canonical words by the balancing lemma. -/
 lemma wordsOK_tab {c : ℝ} (wt : S.WordTests c) (σf : S.SigmaF) (K : Finset S.Key) (T : S.Tab K)
     (h0 : S.WordsOK σf (S.wc0 σf) c) : S.WordsOK σf (S.tabWC wt σf K T) c := by
   intro k hk A hA A' hA'
@@ -638,17 +640,16 @@ lemma tabWC_eq {c : ℝ} (wt : S.WordTests c) (σf : S.SigmaF) {K : Finset S.Key
   rw [dif_pos hv, if_pos hacc]
 
 /-- **One root attempt with sampled words**: the table first, independently of the pilot and
-rounding coins, then the programme sample of Section 5 with the words of the table. -/
+rounding coins, then the program sample of the sampler with the words of the table. -/
 noncomputable def rootLaw {c : ℝ} (wt : S.WordTests c) (σf : S.SigmaF) (K : Finset S.Key)
     (A : Mat S.shape S.L) : FinLaw (S.Tab K × Samp S.shape S.L) :=
   (S.tabLaw wt σf K).bind (fun T => law (S.dataW σf (S.tabWC wt σf K T) c) S.L A)
 
-/-- **The root analysis with sampled words, for one schedule.** If the hypotheses of
-Proposition 5.1 hold for the words of every table, then for every contraction `X` and every root
-test `accM` with the gap `[7c/40, c/4]`, one root attempt (`rootLaw`) is rejected with
-probability at most `e^{−n²}`, and independent attempts stopped at the first accepted one cost at
-most `2 · ecost` in expectation, while `m` attempts are all rejected with probability at most
-`2^{−m}`. -/
+/-- **The root analysis with sampled words, for one schedule.** If the hypotheses of the fixed-error
+proposition hold for the words of every table, then for every contraction `X` and every root test
+`accM` with the gap `[7c/40, c/4]`, one root attempt (`rootLaw`) is rejected with probability at
+most `e^{−n²}`, and independent attempts stopped at the first accepted one cost at most `2 · ecost`
+in expectation, while `m` attempts are all rejected with probability at most `2^{−m}`. -/
 theorem rootLaw_test {c : ℝ} (wt : S.WordTests c) (σf : S.SigmaF) (K : Finset S.Key)
     (hP : ∀ T : S.Tab K, Hyp (S.dataW σf (S.tabWC wt σf K T) c) (S.par c))
     (X : Mat S.shape S.L) (hX : ‖X‖ ≤ 1) (accM : Mat S.shape S.L → Prop) [DecidablePred accM]
@@ -702,11 +703,11 @@ end Sched
 /-! ### The schedule with sampled words -/
 
 open Classical in
-/-- **The compiled block with sampled basis words** (Section 12, "Basis words" and "The root test
-and retries"). For all large `n`, every finite set `K` of keys, every choice of word tests `wt`
-and of public data `σf`, every contraction `X` and every root test `accM` with the gap
-`[7c/40, c/4]`, for one root attempt with sampled words (`rootLaw`: a table of accepted pairs,
-then the programme sample with its words):
+/-- **The compiled block with sampled basis words** (the compiler of the description, "Basis words"
+and "The root test and retries"). For all large `n`, every finite set `K` of keys, every choice of
+word tests `wt` and of public data `σf`, every contraction `X` and every root test `accM` with the
+gap `[7c/40, c/4]`, for one root attempt with sampled words (`rootLaw`: a table of accepted pairs,
+then the program sample with its words):
 
 * **soundness**: every accepted attempt has `‖C − cX‖ ≤ c/4`, for every table and sample;
 * **completeness**: every attempt with `‖C − cX‖ ≤ 7c/40` is accepted;

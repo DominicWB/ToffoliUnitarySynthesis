@@ -2,13 +2,13 @@ import GradedSynthesis.Compile.LazyRun
 import GradedSynthesis.Compile.StageBound
 
 /-!
-# Theorem 1.2 for one run with lazy root attempts
+# Theorem 2.2 for one run with lazy root attempts
 
-**`one_run_lazy`**: the run of the compiler in which every root attempt is Section 5's reader
-with its basis words drawn at the first query of each key (`Sec4/LazyRoot.lean`) and stored in a
-cache shared by the pilots and descendants of the attempt; every attempt starts from the empty
-cache. **No table of words and no set of keys is an input** (compare `one_run`, which takes a
-finite set `K` of keys and draws a table on all of `K`).
+**`one_run_lazy`**: the run of the compiler in which every root attempt is the reader of the
+program sampler with its basis words drawn at the first query of each key
+(`Sec4/LazyRoot.lean`) and stored in a cache shared by the pilots and descendants of the attempt;
+every attempt starts from the empty cache. **No table of words and no set of keys is an input**
+(compare `one_run`, which takes a finite set `K` of keys and draws a table on all of `K`).
 
 For every `ε₀ ∈ (0, 1/2]`, every `N ≥ 2`, every dyadic `M` of exponent `eM` and width `wM`
 within `ρ₀` of a unitary, all clip thresholds `τ`, word tests `wt`, every gap root test and every
@@ -20,13 +20,15 @@ cap `m` on the attempts per stage:
    included) — is at most `(P + 1) · 8n (n + 1) 4^n (BitsMax + qCost)`, which is polynomial in
    `N, eM, wM` (`lazy_cost_poly`);
 3. on every outcome of positive weight (`LzOut`; stated as: the run vanishes on every
-   continuation that vanishes on the outcomes satisfying `LzOut`): every visited target is a
-   contraction whose root target has exponent `runE` and width at most `runW`; and if the run
-   returned, the circuit assembled
-   from the accepted samples and the words of the accepted attempts' final caches (`θL`, `ωL`)
-   implements `Vrun` exactly, has worst-record non-Clifford count and width at most `CrunT ε₀ · N`,
+   continuation that vanishes on the outcomes satisfying `LzOut`): the target of every
+   accepted stage is a contraction whose root target has exponent `runE` and width at most `runW`
+   (a stage that uses up its attempts leaves no record); and if the run
+   returned, there is a circuit that
+   implements `Vrun`, for the accepted samples `ωL` and the words `θL` of the accepted attempts'
+   final caches, exactly, has worst-record non-Clifford count and width at most `CrunT ε₀ · N`,
    a description of size at most `CrunD ε₀ · N⁴`, and is `ε₀`-close to the ideal clean output of
-   every unitary within `ρ₀` of `M`.
+   every unitary within `ρ₀` of `M`. For routing graphs that pass the checker,
+   `lazy_public_circuit` gives such a circuit explicitly, with its own constants.
 
 The cost of a query is `2 (keyLen + 1)`: a key `(k, A')` is written with `n + 1` bits for the
 height and `4 (WB + 1)` bits for each of the at most `Z²` entries of the candidate (`WB` bounds the
@@ -35,6 +37,9 @@ step per bit. That every key an attempt asks has an exact code of this length, i
 asked keys, is `lz_keys_keyLen` (`Compile/LazyKeys.lean`). The expected cost of drawing the words
 of a new key is charged per trial in `bitProfile` (two proposals and their tests), as in
 `one_run`.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Finset Filter
@@ -166,15 +171,15 @@ lemma wcOf_none {S : Sched} (σf : S.SigmaF) : S.wcOf σf (fun _ => none) = S.wc
 /-! ### The circuit of a returned lazy run -/
 
 /-- The property of the accepted records of the lazy run: the block returned is the actual block
-of the sample for the words of the final cache, and these words satisfy Proposition 5.1's
-hypotheses. -/
+of the sample for the words of the final cache, and these words satisfy the hypotheses of the
+program sampler (`Hyp`). -/
 def GoodLz (S : Sched) (σf : S.SigmaF) (Y : Mat S.shape S.L) (R : LRec S) : Prop :=
   R.B = blk (S.dataW σf (S.wcOf σf R.cache) cC) S.L (((cC : ℝ) : ℂ) • Y) R.ω ∧
     S.WordsOK σf (S.wcOf σf R.cache) cC ∧ Hyp (S.dataW σf (S.wcOf σf R.cache) cC) (S.par cC)
 
 set_option maxHeartbeats 1000000 in
-/-- **The identification of a good chain with the circuit's programmes**: for every stage
-`j` of a good chain of records from `Xt X₀`, the target of the circuit's programme `j` (with the
+/-- **The identification of a good chain with the circuit's programs**: for every stage
+`j` of a good chain of records from `Xt X₀`, the target of the circuit's program `j` (with the
 words and samples of the records) is the target of the chain, and its clean block passes
 `‖B_j − c X_j‖ ≤ c/4`. -/
 theorem lazy_identify {q : ℕ} (hS : (Sq (Fintype.card (Fin q))).OK)
@@ -191,7 +196,7 @@ theorem lazy_identify {q : ℕ} (hS : (Sq (Fintype.card (Fin q))).OK)
   have hc : 0 < cC := cAmp_pos kStart
   have hBE := sampProg_block_eq.choose_spec (Fin q) hqb hS τ
   have hat := goodL_at (c := cC) (accM := accM) (GoodLz _ (σC hS τ)) l (Xt hS X₀) hl
-  -- the clean block of the stage programme is the record's block
+  -- the clean block of the stage program is the record's block
   have hblk : ∀ j < l.length,
       Xt hS (runX hS τ (θL (σC hS τ) l) (ωL l) X₀ j) = tgtAt cC (Xt hS X₀) l j →
       Xt hS (cblk (runProg hS τ (θL (σC hS τ) l) (ωL l) X₀ j)) = (recAt l j).B := by
@@ -239,9 +244,9 @@ section Theorem
 
 variable (ε₀ : ℝ) {N : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (τ : ℕ → ℝ) (eM wM : ℕ)
 
-/-- **The outcome property of the lazy run**: every visited target is a contraction with the
-public root sizes; a returned run has admissible words (`θL`) whose stage programmes pass the root
-test (the hypotheses of `compile_run`, `compile_runG`), and gives the certified circuit. -/
+/-- **The outcome property of the lazy run**: the target of every accepted stage is a contraction
+with the public root sizes; a returned run has admissible words (`θL`) whose stage programs are within
+`c/4` of their targets (the hypotheses of `compile_run`, `compile_runG`), and gives the certified circuit. -/
 def LzOut (l : List (LRec (𝕊 N))) (ok : Bool) : Prop :=
   (∀ j < l.length, ‖tgtAt cC (runY0 ε₀ M) l j‖ ≤ 1 ∧
     MatRE (runE ε₀ (N := N) eM) (runW ε₀ (N := N) eM wM)
@@ -273,10 +278,10 @@ end Theorem
 
 open Classical in
 set_option maxHeartbeats 4000000 in
-/-- **Theorem 1.2 for one run with lazy root attempts**. See the module
+/-- **Theorem 2.2 for one run with lazy root attempts**. See the module
 documentation: failure at most `(P + 1) 2^{−m}`, expected cost (bits and queries) at most
-`(P + 1) · 8n (n + 1) 4^n (BitsMax + qCost)`, and on every outcome the sizes of the visited targets
-and, for a returned run, the certified circuit with the words of the final caches. No table of
+`(P + 1) · 8n (n + 1) 4^n (BitsMax + qCost)`, and on every outcome the sizes of the targets of the
+accepted stages and, for a returned run, the certified circuit with the words of the final caches. No table of
 words and no set of keys is an input. -/
 theorem one_run_lazy {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {N : ℕ} (hN : 2 ≤ N)
     {eM wM : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (hMd : MatRE eM wM M)

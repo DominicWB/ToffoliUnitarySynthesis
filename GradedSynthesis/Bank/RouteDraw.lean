@@ -2,7 +2,7 @@ import GradedSynthesis.Bank.Batch
 import GradedSynthesis.Prob.Accept
 
 /-!
-# Drawing the routing graphs (Lemma 9.3; Section 12, "Routing graphs")
+# Drawing the routing graphs (the public data of the compiler)
 
 The compiler draws the routing graph of a bank event at random: three neighbours, uniformly and
 independently, for every bank position, among the `2^k` intermediate positions. It then tests the
@@ -13,13 +13,16 @@ is the only hypothesis on the graph in `bank_event`, `bankTele_transfers` and th
 
 * `graphLaw R k`: the uniform law on the graphs `Fin R → Fin 3 → (Fin k → Bool)`.
 * `P_hall_ge`: a random graph satisfies Hall's condition up to `h` with probability at least
-  `61/70` when `30 R h ≤ 4^k` (the counting proof of Lemma 9.3, `card_badG_le`).
+  `61/70` when `30 R h ≤ 4^k` (the counting argument for the random routing graph,
+  `card_badG_le`).
 * **`P_tests_ge`**: a random graph passes the tests of any bank (`IsBank m`) with probability at
   least `61/70`, in particular at least `1/2` (`P_tests_half`).
 * **`E_draws_le`**: the expected number of draws until the tests pass, among at most `n` draws,
   is at most `70/61 < 2`.
 * **`P_draws_fail`**: all of `n` independent draws fail with probability at most
   `(9/70)^n ≤ 2^{-n}`; the first accepted draw passes the tests (`acc_of_firstAcc`).
+
+The construction with a cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset
@@ -56,7 +59,7 @@ lemma card_bool_fun_sq (k : ℕ) : Fintype.card (Fin k → Bool) ^ 2 = 4 ^ k := 
   norm_num
 
 /-- **A random graph fails Hall's condition with probability at most `9/70`** when
-`30 R h ≤ 4^k` (the counting proof of Lemma 9.3). -/
+`30 R h ≤ 4^k` (the counting argument for the random routing graph). -/
 theorem P_not_hall_le (R h k : ℕ) (hk : 30 * R * h ≤ 4 ^ k) :
     (graphLaw R k).P {nbr | ¬ HallTo h nbr} ≤ 9 / 70 := by
   classical
@@ -115,7 +118,7 @@ noncomputable instance {k : ℕ} (m : Fin M → Fin h → Fin R × Fin R) (hh : 
   fun _ => Classical.dec _
 
 /-- **A random graph passes the routing tests of a bank with probability at least `61/70`**
-(Lemma 9.3: `30 R h ≤ 4^k` for `h` tiles per bank and `2^k` intermediate positions). -/
+(the counting argument: `30 R h ≤ 4^k` for `h` tiles per bank and `2^k` intermediate positions). -/
 theorem P_tests_ge {k : ℕ} (m : Fin M → Fin h → Fin R × Fin R) (hm : IsBank m)
     (hk : 30 * R * h ≤ 4 ^ k) (hh : h ≤ 2 ^ k) :
     61 / 70 ≤ (graphLaw R k).P {nbr | GraphOK m hh nbr} := by

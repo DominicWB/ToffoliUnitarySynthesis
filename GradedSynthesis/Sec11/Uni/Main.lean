@@ -2,23 +2,24 @@ import GradedSynthesis.Sec11.Uni.Endgame
 import GradedSynthesis.Sec11.Uni.Params
 
 /-!
-# Theorem 1.1 for the graded construction, from the fixed-accuracy compiler (Section 11)
+# Theorem 1.1 for the graded construction, from the fixed-accuracy compiler
 
 `graded_uniform_of_compiler F` proves `GradedUniformStatement` from a
-`F : FixedAccuracyCompiler` (the accuracy and work clauses of Proposition 11.1 and the
-forward and actual-adjoint modes of Lemma 11.3). The witness is the circuit assembled in this directory, following the proof of
-Theorem 1.1 in Section 11:
+`F : FixedAccuracyCompiler` (the accuracy and work clauses of the fixed-accuracy proposition of the
+construction with a cubic amplification step, docs/CUBIC_CONSTRUCTION.md, and the forward and
+actual-adjoint modes of its coherent selection). The witness is the circuit assembled in this
+directory, following that construction's proof of Theorem 1.1 (the graded endgame):
 
 * data: `q = max ⌈log₂ N⌉ q₀` qubits, so `d = 2^q ≥ max(N, d₀)`; the target is extended by the
   identity on the extra basis states (`padU`);
 * coins: `P = ⌈ℓ⌉ + q_*` with `q_* = 4k`, so that `16 · 15^{k-1} (c/2) 2^{-q_*} ≤ 1`;
-* labels: `L = ⌈log₂ (P + 1)⌉` bits; label `q < P` selects the programme for the residual
-  `X_q` of the actual blocks (Lemma 11.4), the other labels select a **terminal programme**. The
+* labels: `L = ⌈log₂ (P + 1)⌉` bits; label `q < P` selects the program for the residual
+  `X_q` of the actual blocks (as in Eq. (30)), the other labels select a **terminal program**. The
   endgame is proved once, for every terminal choice `T : Layout.Terminal` (a label-to-target
   map, its contraction proof and its block-error estimate `(c/2) 2^{−P}`):
   `uniform_construction_of T`. The construction `uniform_construction` takes the zero
   matrix (`Layout.zeroTerminal`; see `Block.lean` for this deviation on the all-zero coin
-  string); the manuscript's `X_P/2` is `Layout.HalfResidual.terminal`
+  string); the description's `X_P/2` is `Layout.HalfResidual.terminal`
   (`Sec11/Uni/HalfResidualMain.lean`);
 * `k` rounds of the cubic amplifier: `3^k` calls of the combination unitary or its adjoint, and
   reflections about the clean subspace.
@@ -28,8 +29,8 @@ action on every record (`Implements`) and the full-output diamond bound `ε`. It
 non-Clifford count and its width are at most `Cunif F · (N √ℓ + ℓ)`, where `Cunif F` depends
 only on `F` (on `k`, `q₀` and `C₀`).
 
-There is no regime split: the label gadget costs `O(P)` (Lemma 11.5), so `P = O(ℓ)` is
-admissible for every `ε`.
+There is no regime split: the label gadget costs `O(P)` (`Sec11/Uni/LabelGadget.lean`), so
+`P = O(ℓ)` is admissible for every `ε`.
 -/
 
 open Matrix
@@ -118,13 +119,13 @@ noncomputable def mkWitness {N : ℕ} {U : Matrix (Fin N) (Fin N) ℂ} {ε : ℝ
 
 namespace Layout
 
-/-- **A terminal choice for the first-one selector** (Section 11, the combination unitary): the
-target `tgt prog c Ū P L x` of every label `x` (in the constructions, `X_q` for the labels
-`q < P`, and the terminal target for the others), for every programme family `prog`, accuracy
+/-- **A terminal choice for the first-one selector** (the combination unitary of the graded
+endgame): the target `tgt prog c Ū P L x` of every label `x` (in the constructions, `X_q` for the
+labels `q < P`, and the terminal target for the others), for every program family `prog`, accuracy
 `c`, padded target `Ū`, coin number `P` and label width `L`. Under the hypotheses of the
-endgame (`0 < c`, programmes with `‖blk X − c X‖ ≤ c/4` on contractions, `‖Ū‖ ≤ 1`):
+endgame (`0 < c`, programs with `‖blk X − c X‖ ≤ c/4` on contractions, `‖Ū‖ ≤ 1`):
 * `norm_tgt_le`: every target is a contraction (so that the fixed-accuracy compiler's family
-  selects their programmes coherently, Lemma 11.3);
+  selects their programs coherently);
 * `block_close`: for `1 ≤ P < 2^L`, the clean block of the selection
   `2^{−P} ∑_s prog (tgt (binEnc L (firstOne P s)))` is within `(c/2) 2^{−P}` of `(c/2) Ū`.
 The two choices are `zeroTerminal` (zero matrix) and `HalfResidual.terminal` (`X_P/2`). -/
@@ -141,7 +142,7 @@ structure Terminal where
         prog (tgt prog c Ub P L (binEnc L (firstOne P s)))) * ιQ) - ((c / 2 : ℝ) : ℂ) • Ub‖ ≤
       c / 2 * (1 / 2) ^ P
 
-/-- **The terminal**: the labels `q ≥ P` select the programme for the zero matrix
+/-- **The terminal**: the labels `q ≥ P` select the program for the zero matrix
 (`Layout.tgt`; contraction `norm_tgt_le`, block error `block_close`). -/
 noncomputable def zeroTerminal : Terminal where
   tgt prog c Ub P L := tgt prog c Ub P L
@@ -151,9 +152,9 @@ noncomputable def zeroTerminal : Terminal where
 end Layout
 
 /-- **The uniform-precision construction for a terminal choice `T`**: the graded witness with its
-counted resources. The circuit is the one described at the top of this file, with the programmes
+counted resources. The circuit is the one described at the top of this file, with the programs
 of the labels selected by `T.tgt`; its accuracy uses only `T.block_close`, and the family of
-programmes only `T.norm_tgt_le`. -/
+programs only `T.norm_tgt_le`. -/
 theorem uniform_construction_of (T : Layout.Terminal) (F : FixedAccuracyCompiler) {N : ℕ}
     (hN : 2 ≤ N) {U : Matrix (Fin N) (Fin N) ℂ} (hU : U ∈ Matrix.unitaryGroup (Fin N) ℂ) {ε : ℝ}
     (hε0 : 0 < ε) (hε : ε ≤ 1 / 2) :
@@ -180,7 +181,7 @@ theorem uniform_construction_of (T : Layout.Terminal) (F : FixedAccuracyCompiler
   have hP1 : 1 ≤ P := by omega
   obtain ⟨hPL, hLP⟩ := Params.label_facts hP1
   set L := Nat.clog 2 (P + 1) with hLdef
-  -- the programmes of the fixed-accuracy compiler
+  -- the programs of the fixed-accuracy compiler
   set a := F.work (Fintype.card (Fin q)) with ha
   set Ub := padU q U with hUbdef
   have hUb : Ub ∈ Matrix.unitaryGroup (Bits (Fin q)) ℂ := padU_mem_unitaryGroup hNq hU
@@ -190,7 +191,7 @@ theorem uniform_construction_of (T : Layout.Terminal) (F : FixedAccuracyCompiler
   have hprog : ∀ X : Op (Fin q), ‖X‖ ≤ 1 →
       ‖blk (F.prog (Fin q)) X - ((c : ℝ) : ℂ) • X‖ ≤ c / 4 :=
     fun X hX => F.prog_close (Fin q) hq₀ X hX
-  -- Lemma 11.3: coherent selection of the residual programmes
+  -- the coherent selection of the interface: the residual programs
   obtain ⟨t, cf, ca, hcf, hca, htf, hta, hw⟩ :=
     F.family (Fin q) hq₀ L (T.tgt (F.prog (Fin q)) c Ub P L)
       (fun x => T.norm_tgt_le hc hprog hUb1 x)

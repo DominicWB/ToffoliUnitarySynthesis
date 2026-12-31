@@ -4,11 +4,11 @@ import GradedSynthesis.Prog.Leaf
 /-!
 # The microleaf decoder as a Boolean program
 
-The leaf programme of integer coefficients `n_q` is stored in unary (Section 4, "Rounding each
-complex entry"): one block `[sign] 1^{|n_q|} [0]` per coordinate in the public order
+The leaf program of integer coefficients `n_q` is stored in unary (Section 5.4, the leaf
+strings): one block `[sign] 1^{|n_q|} [0]` per coordinate in the public order
 (`Prog.coordOf`), padded with zeros to the common length `K` (`encL`).
 
-The decoder is a Boolean straight-line program with inputs the `K` programme bits and the `m`
+The decoder is a Boolean straight-line program with inputs the `K` program bits and the `m`
 address bits: two constants, then the decoder scan `lookB` (`Micro/Scan.lean`) with `B = 0`
 remainder bits (pure unary blocks), `k2 = 2 bexp + 1` coordinate index bits and an `m`-bit counter
 started at the address value. Its outputs are the found flag, the coordinate index bits and the
@@ -16,8 +16,9 @@ sign (`DecO`).
 
 * `decP_eval`: the outputs encode (`decOut`) the lookup state `decL p a` of the abstract scan;
 * `decL_encL`: on the unary encoding of coefficients that fits into `K` bits, the scan's lookup
-  state is the leaf circuit's address decoder `Prog.asg` (Section 4: "reversibly decode an
-  address into a tuple ... computed from the preserved programme and address alone").
+  state is the leaf circuit's address decoder `Prog.asg` (Section 5.4: a single reversible
+  scan of the program bits computes, from the index and the program, either an unused-index
+  indicator or a row, a column and a phase).
 -/
 
 namespace Graded
@@ -33,7 +34,7 @@ variable (bexp m K : ℕ)
 /-- Decoder outputs: found flag, coordinate index bits, sign. -/
 abbrev DecO (bexp : ℕ) := Unit ⊕ (Fin (Prog.k2 bexp) ⊕ Unit)
 
-/-- The scan of the programme bits (signals `0, …, K-1`) for the address (signals
+/-- The scan of the program bits (signals `0, …, K-1`) for the address (signals
 `K, …, K+m-1`), placed after the two constants (signals `K+m`, `K+m+1`). -/
 def decLook : List G × SS :=
   lookB 0 (Prog.k2 bexp) m 0 K (K + m) (K + m + 1) (fun _ => 0) (fun i => i) (fun j => K + j)
@@ -95,15 +96,15 @@ lemma decOutIdx_lt (o : DecO bexp) :
 def decP : BProg (Fin (K + m)) (decGates bexp m K).length (DecO bexp) :=
   toBProg (K + m) (decGates bexp m K) (decOutIdx bexp m K) (decOutIdx_lt bexp m K)
 
-/-- The decoder inputs: programme bits, then address bits. -/
+/-- The decoder inputs: program bits, then address bits. -/
 def decIn (p : Bits (Fin K)) (a : Bits (Fin m)) : Bits (Fin (K + m)) :=
   fun i => Fin.addCases (motive := fun _ => Bool) p a i
 
-/-- The programme bits as a list. -/
+/-- The program bits as a list. -/
 def pbits (p : Bits (Fin K)) : List Bool :=
   (List.range K).map fun i => if h : i < K then p ⟨i, h⟩ else false
 
-/-- **The lookup state decoded from a programme and an address** (the abstract scan). -/
+/-- **The lookup state decoded from a program and an address** (the abstract scan). -/
 def decL (p : Bits (Fin K)) (a : Bits (Fin m)) : LSt :=
   (frun 0 (2 ^ Prog.k2 bexp) ⟨0, 0, false, .rem (Prog.aval a)⟩ (pbits K p)).L
 
@@ -183,7 +184,7 @@ in the public order. -/
 def encList : List Bool :=
   blocks 0 (Prog.sgnL nq) (fun _ => 0) (Prog.mag nq) (2 ^ Prog.k2 bexp)
 
-/-- The encoded programme, padded with zeros to `K` bits. -/
+/-- The encoded program, padded with zeros to `K` bits. -/
 def encL : Bits (Fin K) := fun i => (encList bexp nq).getD i false
 
 lemma length_blocks (B : ℕ) (s : ℕ → Bool) (r q : ℕ → ℕ) (N : ℕ) :

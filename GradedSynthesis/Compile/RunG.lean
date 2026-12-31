@@ -1,13 +1,13 @@
 import GradedSynthesis.Compile.Run
 
 /-!
-# Theorem 1.2: the circuit of one run, built from the routing graphs that it accepted
+# Theorem 2.2: the circuit of one run, built from the routing graphs that it accepted
 
 `Compile.compile_run` states that the circuit of a run **exists**. Here it is an explicit
 function of the run's data, including the routing graphs:
 
-* `runD N`: the tower description of the programmes on `qRun N` data qubits (public data, from
-  `Count.towerCounts_routes`); `runD_spec`: the bounds of Section 10 hold for `(runD N).reroute ρ`
+* `runD N`: the tower description of the programs on `qRun N` data qubits (public data, from
+  `Count.towerCounts_routes`); `runD_spec`: the bounds of Section 7 hold for `(runD N).reroute ρ`
   for **every** choice `ρ` of tested routing graphs;
 * `runCF`, `runCA`: the explicit family circuits of a run (`Root.famCF`, `Root.famCA`) on the
   tower `(runD N).reroute ρ`, whose level circuits are `Tower.towerCons` of that tower: every
@@ -18,6 +18,9 @@ function of the run's data, including the routing graphs:
   with `T, W ≤ CrunTG ε₀ · N`, the emitted description `emitRun` (it decodes to the
   circuit and has size at most `CrunDG ε₀ · N⁴`), and full-output
   error `ε₀` for every unitary within `ρ₀` of `M`.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Filter
@@ -56,7 +59,7 @@ accepts. -/
 noncomputable def runD (N : ℕ) : TDq (Fintype.card (Fin (qRun N))) (runTT N) (runTW N) :=
   (routes_spec _ (QtG_le N) (hSrun N)).choose_spec.choose_spec.choose
 
-/-- **The bounds of Section 10 for every choice of tested routing graphs.** -/
+/-- **The bounds of Section 7 for every choice of tested routing graphs.** -/
 lemma runD_spec (N : ℕ) (ρ : RouteChoice (runD N)) :
     TowerBoundD (Fintype.card (Fin (qRun N))) CtG ((runD N).reroute ρ) :=
   (routes_spec _ (QtG_le N) (hSrun N)).choose_spec.choose_spec.choose_spec ρ
@@ -139,8 +142,8 @@ variable (ε₀ : ℝ) {N : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (τ : ℕ → 
     (Sq (Fintype.card (Fin (qRun N)))).L)
   (ρ : RouteChoice (runD N))
 
-/-- The description bound of the family circuits of a run (Lemma 11.3 for the tower bounds
-of `runD N`). -/
+/-- The description bound of the family circuits of a run (additional to Proposition 7.6, for the
+tower bounds of `runD N`). -/
 lemma runFam_desc_le :
     prepSz (LofG kStart ε₀) (towq (q := Fintype.card (Fin (qRun N))) ((runD N).reroute ρ)).width +
         (towq (q := Fintype.card (Fin (qRun N))) ((runD N).reroute ρ)).scost (LofG kStart ε₀ / 2)
@@ -153,8 +156,8 @@ lemma runFam_desc_le :
   exact h
 
 set_option maxHeartbeats 1000000 in
-/-- **The description of the forward family circuit of a run** (`famDescF`), with the bound
-of Lemma 11.3 for the tower bounds of `runD N`. -/
+/-- **The description of the forward family circuit of a run** (`famDescF`), with its
+description bound for the tower bounds of `runD N`. -/
 noncomputable def runDF :
     Describes (runCF ε₀ M τ θ ω ρ) (CdG * (2 ^ qRun N) ^ 4 * 2 ^ LofG kStart ε₀) :=
   Describes.mono (c := runCF ε₀ M τ θ ω ρ)
@@ -188,10 +191,10 @@ theorem emitRun_circ : (emitRun ε₀ M τ θ ω ρ).circ = runCircG ε₀ M τ 
 
 end Emit
 
-/-! ### Theorem 1.2 for the circuit of a run -/
+/-! ### Theorem 2.2 for the circuit of a run -/
 
 set_option maxHeartbeats 1000000 in
-/-- **The circuit of a returned run, built from its accepted routing graphs** (Theorem 1.2). For
+/-- **The circuit of a returned run, built from its accepted routing graphs** (Theorem 2.2). For
 every `N ≥ 2`, every `N × N` matrix `M` within the dyadic radius `ρ₀` of a unitary, all stage
 data `(θ, ω)` on `qRun N` data qubits with admissible word choices whose `P + 1` clean blocks pass
 `‖B_j − c X_j‖ ≤ c/4`, and **every** choice `ρ` of routing graphs passing the tests of the coded

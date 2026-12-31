@@ -1,18 +1,17 @@
 import GradedSynthesis.Root.FamilyCard
 
 /-!
-# Lemma 11.3 in all its modes: a direction and an enable chosen by the label
+# Proposition 7.6 in all its modes: a direction and an enable chosen by the label
 
-Lemma 11.3 states its bound, with one number of temporary wires for all modes, when
-the programme at each label is applied forward, as its actual adjoint or not at all, as chosen by
+Proposition 7.6 states its bound, with one number of temporary wires for all modes, when
+the program at each label is applied forward, as its actual adjoint or not at all, as chosen by
 the label, among them the coherently enabled mode, whose enable occupies one further label wire.
-Its template is invoked with "a programme of the template with a direction and an enable chosen
-by `x`" at each label value `x` (Proposition 11.1), and the proof of Lemma 11.3
-applies "the identical selection construction to the specified enable and actual-adjoint
-templates".
+Its template is invoked with a program, a direction and an enable chosen by the label value `x`
+(Lemma 7.1: the program, its adjoint or the identity), and the proof of Proposition 7.6 applies
+Lemma 7.1 with the program index included in the preserved label.
 
 Here the mode is a function `md : Bits (Fin L) → Bool × Bool` of the label: at the label value `x`
-the selected operation is `execOp U (md x).1 (md x).2` (`Phys/LevelImpl.lean`): the programme
+the selected operation is `execOp U (md x).1 (md x).2` (`Phys/LevelImpl.lean`): the program
 unitary `U`, its actual adjoint `Uᴴ` (direction `true`), or the identity (enable `false`). The
 constant modes `(false, true)` and `(true, true)` are the forward and actual-adjoint modes of
 `Root.sampFamily_of_counts`; an enable read from one label wire is the coherently enabled mode
@@ -30,8 +29,8 @@ is chosen.
 
 * `family_mode_md`: `Root.family_mode` with a label-dependent direction and enable.
 * `sampFamily_modes_of_counts`, `concFamily_modes_of_counts`, `selFamily_modes_of_counts`:
-  `m = 2^L` labels, for arbitrary samples with admissible words, for the concrete programmes and
-  for the programmes of a selector with `sel.Passes`, from `TowerCounts`, cost `C₀ d √(2^L)`.
+  `m = 2^L` labels, for arbitrary samples with admissible words, for the concrete programs and
+  for the programs of a selector with `sel.Passes`, from `TowerCounts`, cost `C₀ d √(2^L)`.
 * `sampFamily_enabled_of_counts`, `concFamily_enabled_of_counts`: the coherently enabled mode, the
   enable on label wire `0` and a direction chosen by the remaining `L` label wires.
 * `sampFamily_modes_card`, `concFamily_modes_card` and their `Count` instances: every finite
@@ -41,8 +40,11 @@ is chosen.
   `⌈log₂ m⌉` padded label wires, cost `C₀ d √m`.
 
 `Root.family_mode`, `Root.sampFamily_of_counts`, `Prog.ConcFamily`, `Root.concFamily_of_counts` and
-`FixedAccuracyCompiler` use the two-mode interface of Section 11. The proof of
+`FixedAccuracyCompiler` use the two-mode form of the interface of Proposition 3.1. The proof of
 `Count.graded_uniform` does not depend on this file.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -57,11 +59,11 @@ namespace Root
 
 open Prog Tower Sec4 Sec4.Sched Node FamilyBuild
 
-/-- **One mode-selected family circuit** (helper for Lemma 11.3, in all modes):
+/-- **One mode-selected family circuit** (helper for Proposition 7.6, in all modes):
 `Root.family_mode` with the constant direction `adj` replaced by a label-dependent direction and
 enable `md x = (adj, en)`. Premises: a data register `D` (finite, decidable equality) with the
 schedule properties `hS : (Sq |D|).OK`, a tower description `Dt : TDq |D| T w`, a label width `L`,
-programmes `P x` of the tower at the label values `x`, and the mode
+programs `P x` of the tower at the label values `x`, and the mode
 `md : Bits (Fin L) → Bool × Bool`. Conclusion: a circuit with `t` temporaries implementing the
 selection of `liftOp (wE hS) (execOp ((towq Dt).sem (P x)) (md x).1 (md x).2)` on the clean
 embedding, with the same non-Clifford and temporary bounds as `Root.family_mode` (they do not
@@ -108,17 +110,17 @@ theorem family_mode_md (D : Type) [Fintype D] [DecidableEq D] (hS : (Sq (Fintype
     push_cast at h1' hwc ⊢
     linarith
 
-/-- **Lemma 11.3 in all modes, for arbitrary samples, from the tower bounds**
-(`TowerCounts`): a direction and an enable chosen by the label (Proposition 11.1: "a programme of
-the template with a direction and an enable chosen by `x`"; Lemma 11.3: "applied forward, as its
-actual adjoint or not at all, as chosen by the label"). For some `q₀` and `C₀`, every data register
-`D` (finite, decidable equality) with `q₀ ≤ |D|` and the schedule properties
-`hS : (Sq |D|).OK`, every choice `τ` of the clip thresholds, every label width `L`, every family
-`tgt` of contractions (`‖tgt x‖ ≤ 1`), every assignment `θ` of admissible word choices
-(`WordsOK (σC hS τ) (θ x) cC`) and every assignment `ω` of samples of Section 5's tree, there is
-one temporary count `t` such that for **every** mode `md : Bits (Fin L) → Bool × Bool` the
-selection of `execOp (sampProg D hS τ (θ x) (tgt x) (ω x)) (md x).1 (md x).2` (the programme, its
-actual adjoint, or the identity, by label) is implemented on the clean embedding with
+/-- **Proposition 7.6 in all modes, for arbitrary samples, from the tower bounds**
+(`TowerCounts`): a direction and an enable chosen by the label (Lemma 7.1 and Proposition 7.6:
+the program, its actual adjoint or the identity, as chosen by the label, as in Eq. (40)). For
+some `q₀` and `C₀`, every data register `D` (finite, decidable equality) with `q₀ ≤ |D|` and the
+schedule properties `hS : (Sq |D|).OK`, every choice `τ` of the clip thresholds, every label
+width `L`, every family `tgt` of contractions (`‖tgt x‖ ≤ 1`), every assignment `θ` of admissible
+word choices (`WordsOK (σC hS τ) (θ x) cC`) and every assignment `ω` of samples of the program
+sampler's tree, there is one temporary count `t` such that for **every** mode
+`md : Bits (Fin L) → Bool × Bool` the selection of
+`execOp (sampProg D hS τ (θ x) (tgt x) (ω x)) (md x).1 (md x).2` (the program, its actual
+adjoint, or the identity, by label) is implemented on the clean embedding with
 worst-record non-Clifford count and total width at most `C₀ d √(2^L)` (`d = 2^|D|`). The modes
 `md ≡ (false, true)` and `md ≡ (true, true)` are the two modes of `sampFamily_of_counts`. -/
 theorem sampFamily_modes_of_counts (hC : TowerCounts) :
@@ -271,8 +273,8 @@ theorem sampFamily_modes_of_counts (hC : TowerCounts) :
     rw [e2] at hf'
     linarith
 
-/-- **Lemma 11.3 in all modes for the concrete programmes, from the tower bounds**
-(`TowerCounts`): a direction and an enable chosen by the label (Proposition 11.1 and Lemma 11.3).
+/-- **Proposition 7.6 in all modes for the concrete programs, from the tower bounds**
+(`TowerCounts`): a direction and an enable chosen by the label (Lemma 7.1 and Proposition 7.6).
 For some `q₀` and `C₀`, every data register `D` (finite, decidable equality) with `q₀ ≤ |D|`,
 every label width `L` and every family `tgt` of contractions (`‖tgt x‖ ≤ 1`), there is one
 temporary count `t` such that for **every** mode `md : Bits (Fin L) → Bool × Bool` the selection
@@ -309,8 +311,9 @@ theorem concFamily_modes_of_counts (hC : TowerCounts) :
   rw [e]
   exact ht md
 
-/-- **Lemma 11.3 in all modes for the programmes of a selector, from the tower
-bounds** (`TowerCounts`): a direction and an enable chosen by the label (Proposition 11.1 and Lemma 11.3).
+/-- **Proposition 7.6 in all modes for the programs of a selector, from the tower
+bounds** (`TowerCounts`): a direction and an enable chosen by the label (Lemma 7.1 and
+Proposition 7.6).
 Premises: the tower bounds `hC`, a selector `sel` and `hsel : sel.Passes q₁`.
 For some `q₀` and `C₀`, every data register `D` (finite, decidable equality) with `q₀ ≤ |D|`,
 every label width `L` and every family `tgt` of contractions (`‖tgt x‖ ≤ 1`), there is one
@@ -344,7 +347,7 @@ theorem selFamily_modes_of_counts (hC : TowerCounts) (sel : Selector) {q₁ : �
   rw [e]
   exact ht md
 
-/-- Rescaling of a cost bound (helper for the enabled and padded forms of Lemma 11.3)
+/-- Rescaling of a cost bound (helper for the enabled and padded forms of Proposition 7.6)
 for real `C₀`, `d`, `a`, `b` with `0 ≤ d`, `0 ≤ a` and `a ≤ 2 b`,
 `C₀ (d a) ≤ 2 max(C₀, 0) (d b)`. -/
 private lemma mul_le_two_max_mul {C₀ d a b : ℝ} (hd : 0 ≤ d) (ha : 0 ≤ a) (hab : a ≤ 2 * b) :
@@ -356,7 +359,7 @@ private lemma mul_le_two_max_mul {C₀ d a b : ℝ} (hd : 0 ≤ d) (ha : 0 ≤ a
     _ = 2 * max C₀ 0 * (d * b) := by ring
 
 /-- One more label wire at most doubles the square-root cost (helper for the coherently enabled
-mode of Lemma 11.3): for every `L : ℕ`, `√(2^(L+1)) ≤ 2 √(2^L)`. -/
+mode of Proposition 7.6): for every `L : ℕ`, `√(2^(L+1)) ≤ 2 √(2^L)`. -/
 private lemma sqrt_two_pow_succ_le (L : ℕ) :
     Real.sqrt ((2 : ℝ) ^ (L + 1)) ≤ 2 * Real.sqrt (2 ^ L) := by
   rw [pow_succ, Real.sqrt_mul (by positivity)]
@@ -365,7 +368,7 @@ private lemma sqrt_two_pow_succ_le (L : ℕ) :
   have h0 : 0 ≤ Real.sqrt ((2 : ℝ) ^ L) := Real.sqrt_nonneg _
   nlinarith
 
-/-- **The coherently enabled mode of Lemma 11.3 for arbitrary samples, from the
+/-- **The coherently enabled mode of Proposition 7.6 for arbitrary samples, from the
 tower bounds** (`TowerCounts`). For some `q₀` and `C₀`, every data register `D` (finite,
 decidable equality) with `q₀ ≤ |D|` and the schedule properties `hS : (Sq |D|).OK`, every choice
 `τ` of the clip thresholds, every label width `L`, every family `tgt` of `2^L` contractions
@@ -373,9 +376,9 @@ decidable equality) with `q₀ ≤ |D|` and the schedule properties `hS : (Sq |D
 and every assignment `ω` of samples, there is one temporary count `t` such that for **every**
 direction `dir : Bits (Fin L) → Bool` the operation on `L + 1` label wires that applies, at the
 label value `y`, `execOp (sampProg D hS τ (θ x) (tgt x) (ω x)) (dir x) (y 0)` with `x = Fin.tail y`
-(the selected programme or its actual adjoint when the enable wire `y 0` is set, the identity when
+(the selected program or its actual adjoint when the enable wire `y 0` is set, the identity when
 it is clear) is implemented on the clean embedding with worst-record non-Clifford count and total
-width at most `C₀ d √(2^L)` (`d = 2^|D|`, `2^L` programmes). -/
+width at most `C₀ d √(2^L)` (`d = 2^|D|`, `2^L` programs). -/
 theorem sampFamily_enabled_of_counts (hC : TowerCounts) :
     ∃ (q₀ : ℕ) (C₀ : ℝ), ∀ (D : Type) [Fintype D] [DecidableEq D], q₀ ≤ Fintype.card D →
       ∀ (hS : (Sq (Fintype.card D)).OK) (τ : ℕ → ℝ) (L : ℕ)
@@ -402,14 +405,14 @@ theorem sampFamily_enabled_of_counts (hC : TowerCounts) :
     (Real.sqrt_nonneg _) (sqrt_two_pow_succ_le L)
   exact ⟨c, h1, h2.trans hb, h3.trans hb⟩
 
-/-- **The coherently enabled mode of Lemma 11.3 for the concrete programmes, from
+/-- **The coherently enabled mode of Proposition 7.6 for the concrete programs, from
 the tower bounds** (`TowerCounts`). For some `q₀` and `C₀`, every data register `D` (finite,
 decidable equality) with `q₀ ≤ |D|`, every label width `L` and every family `tgt` of `2^L`
 contractions (`‖tgt x‖ ≤ 1`), there is one temporary count `t` such that for **every** direction
 `dir : Bits (Fin L) → Bool` the operation on `L + 1` label wires that applies, at the label value
 `y`, `execOp (concProg D (tgt x)) (dir x) (y 0)` with `x = Fin.tail y` (enable wire `y 0`) is
 implemented on the clean embedding with worst-record non-Clifford count and total width at most
-`C₀ d √(2^L)` (`d = 2^|D|`, `2^L` programmes). -/
+`C₀ d √(2^L)` (`d = 2^|D|`, `2^L` programs). -/
 theorem concFamily_enabled_of_counts (hC : TowerCounts) :
     ∃ (q₀ : ℕ) (C₀ : ℝ), ∀ (D : Type) [Fintype D] [DecidableEq D], q₀ ≤ Fintype.card D →
       ∀ (L : ℕ) (tgt : Bits (Fin L) → Matrix (Bits D) (Bits D) ℂ), (∀ x, ‖tgt x‖ ≤ 1) →
@@ -430,7 +433,7 @@ theorem concFamily_enabled_of_counts (hC : TowerCounts) :
     (Real.sqrt_nonneg _) (sqrt_two_pow_succ_le L)
   exact ⟨c, h1, h2.trans hb, h3.trans hb⟩
 
-/-- **Lemma 11.3 in all modes for every finite `m ≥ 1`, for arbitrary samples, from
+/-- **Proposition 7.6 in all modes for every finite `m ≥ 1`, for arbitrary samples, from
 the tower bounds** (`TowerCounts`). For some `q₀` and `C₀`, every data register `D` (finite,
 decidable equality) with `q₀ ≤ |D|` and the schedule properties `hS : (Sq |D|).OK`, every choice
 `τ` of the clip thresholds, every `m ≥ 1` (`hm`), any `m` contraction targets `tgt i`
@@ -466,8 +469,8 @@ theorem sampFamily_modes_card (hC : TowerCounts) :
     (Real.sqrt_nonneg _) (sqrt_two_pow_padWidth_le hm)
   exact ⟨c, h1, h2.trans hb, h3.trans hb⟩
 
-/-- **Lemma 11.3 in all modes for every finite `m ≥ 1`, for the concrete
-programmes, from the tower bounds** (`TowerCounts`). For some `q₀` and `C₀`, every data register
+/-- **Proposition 7.6 in all modes for every finite `m ≥ 1`, for the concrete
+programs, from the tower bounds** (`TowerCounts`). For some `q₀` and `C₀`, every data register
 `D` (finite, decidable equality) with `q₀ ≤ |D|`, every `m ≥ 1` (`hm`) and any `m` contraction
 targets `tgt i` (`‖tgt i‖ ≤ 1`), padded to `2^⌈log₂ m⌉` labels (label `padLabel m i` selects
 index `i`, `padIdx_padLabel`; every other label selects one of the given indices), there is one
@@ -494,7 +497,7 @@ theorem concFamily_modes_card (hC : TowerCounts) :
     (Real.sqrt_nonneg _) (sqrt_two_pow_padWidth_le hm)
   exact ⟨c, h1, h2.trans hb, h3.trans hb⟩
 
-/-- **The coherently enabled mode of Lemma 11.3 for every finite `m ≥ 1`, for
+/-- **The coherently enabled mode of Proposition 7.6 for every finite `m ≥ 1`, for
 arbitrary samples, from the tower bounds** (`TowerCounts`). For some `q₀` and `C₀`, every data
 register `D` (finite, decidable equality) with `q₀ ≤ |D|` and the schedule properties
 `hS : (Sq |D|).OK`, every choice `τ` of the clip thresholds, every `m ≥ 1` (`hm`), any `m`
@@ -505,7 +508,7 @@ label selects one of the given indices), there is one temporary count `t` such t
 direction `dir : Bits (Fin (padWidth m)) → Bool` of the padded labels the operation on
 `padWidth m + 1` label wires that applies, at the label value `y`,
 `execOp (sampProg D hS τ (θ i) (tgt i) (ω i)) (dir x) (y 0)` with `x = Fin.tail y` and
-`i = padIdx hm x` (the selected programme or its actual adjoint when the enable wire `y 0` is set,
+`i = padIdx hm x` (the selected program or its actual adjoint when the enable wire `y 0` is set,
 the identity when it is clear) is implemented on the clean embedding with worst-record
 non-Clifford count and total width at most `C₀ d √m` (`d = 2^|D|`). -/
 theorem sampFamily_enabled_card (hC : TowerCounts) :
@@ -535,15 +538,15 @@ theorem sampFamily_enabled_card (hC : TowerCounts) :
     (Real.sqrt_nonneg _) (sqrt_two_pow_padWidth_le hm)
   exact ⟨c, h1, h2.trans hb, h3.trans hb⟩
 
-/-- **The coherently enabled mode of Lemma 11.3 for every finite `m ≥ 1`, for the
-concrete programmes, from the tower bounds** (`TowerCounts`). For some `q₀` and `C₀`, every data
+/-- **The coherently enabled mode of Proposition 7.6 for every finite `m ≥ 1`, for the
+concrete programs, from the tower bounds** (`TowerCounts`). For some `q₀` and `C₀`, every data
 register `D` (finite, decidable equality) with `q₀ ≤ |D|`, every `m ≥ 1` (`hm`) and any `m`
 contraction targets `tgt i` (`‖tgt i‖ ≤ 1`), padded to `2^⌈log₂ m⌉` labels (label `padLabel m i`
 selects index `i`, `padIdx_padLabel`; every other label selects one of the given indices), there
 is one temporary count `t` such that for **every** direction `dir : Bits (Fin (padWidth m)) → Bool`
 of the padded labels the operation on `padWidth m + 1` label wires that applies, at the label
 value `y`, `execOp (concProg D (tgt (padIdx hm x))) (dir x) (y 0)` with `x = Fin.tail y` (the
-selected programme or its actual adjoint when the enable wire `y 0` is set, the identity when it
+selected program or its actual adjoint when the enable wire `y 0` is set, the identity when it
 is clear) is implemented on the clean embedding with worst-record non-Clifford count and total
 width at most `C₀ d √m` (`d = 2^|D|`). -/
 theorem concFamily_enabled_card (hC : TowerCounts) :
@@ -573,7 +576,7 @@ namespace Count
 
 open Prog Sec4 Sec4.Sched
 
-/-- **Lemma 11.3 in all modes for every finite `m ≥ 1`, for arbitrary samples**
+/-- **Proposition 7.6 in all modes for every finite `m ≥ 1`, for arbitrary samples**
 (`Root.sampFamily_modes_card` with the tower counts `towerCounts`; no hypothesis `TowerCounts`).
 For some `q₀` and `C₀`, every data register `D` (finite, decidable equality) with `q₀ ≤ |D|` and
 the schedule properties `hS : (Sq |D|).OK`, every choice `τ` of the clip thresholds, every
@@ -583,7 +586,7 @@ the schedule properties `hS : (Sq |D|).OK`, every choice `τ` of the clip thresh
 indices), there is one temporary count `t` such that for **every** mode
 `md : Bits (Fin (padWidth m)) → Bool × Bool` of the padded labels the selection of
 `execOp (sampProg D hS τ (θ i) (tgt i) (ω i)) (md x).1 (md x).2` with `i = padIdx hm x` (the
-programme, its actual adjoint, or the identity, by label) is implemented on the clean embedding
+program, its actual adjoint, or the identity, by label) is implemented on the clean embedding
 with worst-record non-Clifford count and total width at most `C₀ d √m` (`d = 2^|D|`). -/
 theorem sampFamily_modes_card :
     ∃ (q₀ : ℕ) (C₀ : ℝ), ∀ (D : Type) [Fintype D] [DecidableEq D], q₀ ≤ Fintype.card D →
@@ -603,14 +606,14 @@ theorem sampFamily_modes_card :
           Fin t) : ℝ) ≤ C₀ * (2 ^ Fintype.card D * Real.sqrt m) :=
   Root.sampFamily_modes_card towerCounts
 
-/-- **Lemma 11.3 in all modes for every finite `m ≥ 1`, for the concrete
-programmes** (`Root.concFamily_modes_card` with the tower counts `towerCounts`; no hypothesis
+/-- **Proposition 7.6 in all modes for every finite `m ≥ 1`, for the concrete
+programs** (`Root.concFamily_modes_card` with the tower counts `towerCounts`; no hypothesis
 `TowerCounts`). For some `q₀` and `C₀`, every data register `D` (finite, decidable equality) with
 `q₀ ≤ |D|`, every `m ≥ 1` (`hm`) and any `m` contraction targets `tgt i` (`‖tgt i‖ ≤ 1`), padded
 to `2^⌈log₂ m⌉` labels (label `padLabel m i` selects index `i`, `padIdx_padLabel`; every other
 label selects one of the given indices), there is one temporary count `t` such that for **every**
 mode `md : Bits (Fin (padWidth m)) → Bool × Bool` of the padded labels the selection of
-`execOp (concProg D (tgt (padIdx hm x))) (md x).1 (md x).2` (the programme, its actual adjoint, or
+`execOp (concProg D (tgt (padIdx hm x))) (md x).1 (md x).2` (the program, its actual adjoint, or
 the identity, by label) is implemented on the clean embedding with worst-record non-Clifford count
 and total width at most `C₀ d √m` (`d = 2^|D|`). -/
 theorem concFamily_modes_card :
@@ -626,7 +629,7 @@ theorem concFamily_modes_card :
           Fin t) : ℝ) ≤ C₀ * (2 ^ Fintype.card D * Real.sqrt m) :=
   Root.concFamily_modes_card towerCounts
 
-/-- **The coherently enabled mode of Lemma 11.3 for every finite `m ≥ 1`, for
+/-- **The coherently enabled mode of Proposition 7.6 for every finite `m ≥ 1`, for
 arbitrary samples** (`Root.sampFamily_enabled_card` with the tower counts `towerCounts`; no
 hypothesis `TowerCounts`). For some `q₀` and `C₀`, every data register `D` (finite, decidable
 equality) with `q₀ ≤ |D|` and the schedule properties `hS : (Sq |D|).OK`, every choice `τ` of the
@@ -637,7 +640,7 @@ selects one of the given indices), there is one temporary count `t` such that fo
 direction `dir : Bits (Fin (padWidth m)) → Bool` of the padded labels the operation on
 `padWidth m + 1` label wires that applies, at the label value `y`,
 `execOp (sampProg D hS τ (θ i) (tgt i) (ω i)) (dir x) (y 0)` with `x = Fin.tail y` and
-`i = padIdx hm x` (the selected programme or its actual adjoint when the enable wire `y 0` is set,
+`i = padIdx hm x` (the selected program or its actual adjoint when the enable wire `y 0` is set,
 the identity when it is clear) is implemented on the clean embedding with worst-record
 non-Clifford count and total width at most `C₀ d √m` (`d = 2^|D|`). -/
 theorem sampFamily_enabled_card :
@@ -660,8 +663,8 @@ theorem sampFamily_enabled_card :
           Fin t) : ℝ) ≤ C₀ * (2 ^ Fintype.card D * Real.sqrt m) :=
   Root.sampFamily_enabled_card towerCounts
 
-/-- **The coherently enabled mode of Lemma 11.3 for every finite `m ≥ 1`, for the
-concrete programmes** (`Root.concFamily_enabled_card` with the tower counts `towerCounts`; no
+/-- **The coherently enabled mode of Proposition 7.6 for every finite `m ≥ 1`, for the
+concrete programs** (`Root.concFamily_enabled_card` with the tower counts `towerCounts`; no
 hypothesis `TowerCounts`). For some `q₀` and `C₀`, every data register `D` (finite, decidable
 equality) with `q₀ ≤ |D|`, every `m ≥ 1` (`hm`) and any `m` contraction targets `tgt i`
 (`‖tgt i‖ ≤ 1`), padded to `2^⌈log₂ m⌉` labels (label `padLabel m i` selects index `i`,
@@ -669,7 +672,7 @@ equality) with `q₀ ≤ |D|`, every `m ≥ 1` (`hm`) and any `m` contraction ta
 count `t` such that for **every** direction `dir : Bits (Fin (padWidth m)) → Bool` of the padded
 labels the operation on `padWidth m + 1` label wires that applies, at the label value `y`,
 `execOp (concProg D (tgt (padIdx hm x))) (dir x) (y 0)` with `x = Fin.tail y` (the selected
-programme or its actual adjoint when the enable wire `y 0` is set, the identity when it is clear)
+program or its actual adjoint when the enable wire `y 0` is set, the identity when it is clear)
 is implemented on the clean embedding with worst-record non-Clifford count and total width at
 most `C₀ d √m` (`d = 2^|D|`). -/
 theorem concFamily_enabled_card :

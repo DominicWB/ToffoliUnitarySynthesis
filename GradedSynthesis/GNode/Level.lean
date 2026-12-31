@@ -9,14 +9,14 @@ a call provider `Pv` (one selected child execution per execution of `Λ`):
 
 * `W = WNode h j C.W` (timestamp, piece signal, grade), `Dw = DNode h j C.Dw` (block index, child
   data);
-* programmes: graded node programmes with bounded words (`GProg … nb`), `sem p = gnodeSem cs C.sem p`;
+* programs: graded node programs with bounded words (`GProg … nb`), `sem p = gnodeSem cs C.sem p`;
 * events `Fin |cs| × (Fin 3 × Pv.Evc)`: one call per piece execution `(t, i, e)`, width
   `Pv.widthc`, coefficient `Pv.coeffc (altsG p.kids cs[t] ∘ eA.symm)` (the pooled alternatives of
-  colour `cs[t]`, independent of the execution `i`: the triple structure of Section 6);
+  colour `cs[t]`, independent of the execution `i`: the triple structure of Section 7);
 * `consume` from `nodeConsumeG`, costs `gnodeTcost`, `gnodeWcost`.
 
 `gnodeLevelCoded` instantiates the provider with the coded bank call of
-`Phys/Call*` (one event of width `R·qt` per piece execution) and the colour order of Section 2;
+`Phys/Call*` (one event of width `R·qt` per piece execution) and the colour order of Section 4.2;
 `gnodeLevelCoded_triple` is its triple structure.
 -/
 

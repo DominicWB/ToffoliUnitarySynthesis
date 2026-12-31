@@ -4,26 +4,29 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
-# Section 11: the fixed-accuracy compiler with the amplitude `c = 2 sin(π/(2·3^k))`
+# The fixed-accuracy compiler with the amplitude `c = 2 sin(π/(2·3^k))`
 
-**Amplitude and dimension threshold (Proposition 11.1).**
-The interface `FixedAccuracyCompiler` uses the accuracy and work clauses of the proposition.
-It specifies a **fixed integer `k ≥ 1`** and a **dyadic threshold `d₀ = 2^{q₀}`**,
-neither depending on the target or on the requested accuracy, such that for every dyadic
-`d ≥ d₀` and every contraction `X` the phase-specified programme `V_X` of the common public
-template satisfies `‖Jᴴ V_X J - cX‖ ≤ c/4` with `c = cAmp k = 2 sin(π/(2·3^k))`.
-Section 4 justifies this order of choices: `k` is chosen large enough that `c = cAmp k` meets the
-smallness conditions of the schedule (`cAmp_le`: `cAmp k ≤ π/3^k → 0`), and then `d₀`.
+This is the interface of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md); the corresponding statement of the paper is Proposition 3.1.
 
-The interface also records Lemma 11.3: the coherent selection of any finite family
-of these programmes, forward and actual adjoint, with cost `O(d√m)`.
+**Amplitude and dimension threshold.**
+The interface `FixedAccuracyCompiler` uses the accuracy and work clauses of that construction's
+fixed-accuracy proposition. It specifies a **fixed integer `k ≥ 1`** and a **dyadic threshold
+`d₀ = 2^{q₀}`**, neither depending on the target or on the requested accuracy, such that for every
+dyadic `d ≥ d₀` and every contraction `X` the phase-specified program `V_X` of the common public
+template satisfies `‖Jᴴ V_X J - cX‖ ≤ c/4` with `c = cAmp k = 2 sin(π/(2·3^k))`. The schedule of
+that construction justifies this order of choices: `k` is chosen large enough that `c = cAmp k`
+meets the smallness conditions of the schedule (`cAmp_le`: `cAmp k ≤ π/3^k → 0`), and then `d₀`.
+
+The interface also records the coherent selection of any finite family of these programs,
+forward and actual adjoint, with cost `O(d√m)` (as in Proposition 3.1, Eq. (42)).
 
 Proved here (independently of the construction):
 * `sin_iter`, `cubic_iter_cAmp`: `k` rounds of `f(x) = 3x - 4x³` take `c/2` to `1` exactly, and
   `k - 1` rounds take it to `1/2` (`f(sin θ) = sin 3θ`);
 * `cubic_unitary`: `f(sin θ · U) = sin 3θ · U` for unitary `U` (`f(B) = 3B - 4BBᴴB`);
-* `residual_telescope` (Lemma 11.4): the dyadic residuals of the *actual* blocks
-  telescope, `∑_{q<P} 2^{-q-1} B_q = (c/2)(U - 2^{-P} X_P)` with `‖X_P‖ ≤ 1/2`.
+* `residual_telescope` (Eqs. (30) and (32) with `R_q = c X_q`): the dyadic residuals of the *actual*
+  blocks telescope, `∑_{q<P} 2^{-q-1} B_q = (c/2)(U - 2^{-P} X_P)` with `‖X_P‖ ≤ 1/2`.
 -/
 
 open Matrix
@@ -106,7 +109,7 @@ theorem cubic_unitary {n : Type*} [Fintype n] [DecidableEq n] {U : Matrix n n �
   rw [hB, smul_smul, smul_smul, ← sub_smul]
   congr 1; push_cast; ring
 
-/-! ### Lemma 11.4: dyadic residuals of actual blocks -/
+/-! ### Eqs. (30) and (32): dyadic residuals of actual blocks -/
 
 /-- The residual sequence `X₀ = U`, `X_{q+1} = 2 (X_q - B_q / c)` of actual blocks
 `B_q = blkOf X_q`. -/
@@ -115,8 +118,9 @@ noncomputable def resid {n : Type*} [Fintype n] (c : ℝ) (blkOf : Matrix n n �
   | 0 => U
   | q + 1 => (2 : ℂ) • (resid c blkOf U q - ((c⁻¹ : ℝ) : ℂ) • blkOf (resid c blkOf U q))
 
-/-- **Lemma 11.4**: if every contraction `X` has a programme whose actual block
-is within `c/4` of `cX`, the residuals stay contractions and the actual blocks telescope. -/
+/-- **Eqs. (30) and (32)** (with `R_q = c X_q`): if every contraction `X` has a program whose
+actual block is within `c/4` of `cX`, the residuals stay contractions and the actual blocks
+telescope. -/
 theorem residual_telescope {n : Type*} [Fintype n] [DecidableEq n] {c : ℝ} (hc : 0 < c)
     (blkOf : Matrix n n ℂ → Matrix n n ℂ)
     (hblk : ∀ X : Matrix n n ℂ, ‖X‖ ≤ 1 → ‖blkOf X - ((c : ℝ) : ℂ) • X‖ ≤ c / 4)
@@ -160,14 +164,15 @@ theorem residual_telescope {n : Type*} [Fintype n] [DecidableEq n] {c : ℝ} (hc
 
 /-! ### The interface -/
 
-/-- **Accuracy and work from Proposition 11.1, with the two directions of Lemma 11.3.** There are a fixed `k ≥ 1` and a dyadic
-threshold `d₀ = 2^{q₀}` such that, with `c = cAmp k = 2 sin(π/(2·3^k))`:
+/-- **Accuracy and work, with the two directions of the coherent selection** (as in
+Proposition 3.1). There are a fixed `k ≥ 1` and a dyadic threshold `d₀ = 2^{q₀}` such that, with
+`c = cAmp k = 2 sin(π/(2·3^k))`:
 
 * for every data wire set `D` (dimension `d = 2^{|D|} ≥ d₀`) there is one public template of
   persistent work `work |D|` (fixed before any target is chosen), and for every contraction `X`
-  a phase-specified programme with logical unitary `prog D X`, whose actual clean block satisfies
-  `‖Jᴴ (prog D X) J - cX‖ ≤ c/4` (`prog_close`, Eq. (61));
-* (Lemma 11.3) for every label width `L` and every family of contraction targets,
+  a phase-specified program with logical unitary `prog D X`, whose actual clean block satisfies
+  `‖Jᴴ (prog D X) J - cX‖ ≤ c/4` (`prog_close`, as in Eq. (41));
+* (the coherent selection) for every label width `L` and every family of contraction targets,
   forward and actual-adjoint circuits implement the coherent selection `∑ₓ |x⟩⟨x| ⊗ prog D X_x`
   in the phase-specified sense, with worst-record non-Clifford count and total width at most
   `C₀ d √m` (`m = 2^L`).

@@ -2,19 +2,23 @@ import GradedSynthesis.Prog.Mass
 import GradedSynthesis.Sec4.Final
 
 /-!
-# The qubit layout of the manuscript's schedule
+# The qubit layout of the schedule
 
-For a schedule `S` (Section 4) with `S.OK`:
+For a schedule `S` (Section 5.3) with `S.OK`:
 
 * `jcS S k = e − f` intra-group bits at height `k + 1` (so `R k = 2^{hc k + jc k}`);
 * `enc0S`: the leaf index `Fin b = Fin 2^{bexp}` in binary;
-* `encBS S hS k`: the block index, whose first `hc k` bits are the group of Section 4's balanced
-  colouring (`grp_encBS`) and whose last `jc k` bits number the indices within the group;
+* `encBS S hS k`: the block index, whose first `hc k` bits are the group of the colouring of
+  Section 4.1 (`grp_encBS`) and whose last `jc k` bits number the indices within the group;
 * `data_ς_jc`: `ς_{k+1} = 2^{-(jc k + 1)}`;
 * `leaf_mass`: every rounding outcome of every admissible leaf target satisfies the interval
-  condition (Eq. (10)), and hence (`massOK_of_adm`) every sample of an admissible target;
+  condition (Eq. (135) of the paper), and hence (`massOK_of_adm`) every sample of an admissible
+  target;
 * `lam_ge`, `gexp_le`: `λ_L ≥ c 2^{-2n}` and the leaf address width is `O(n)`;
 * `card_DW`, `card_WW`: the numbers of data and work wires.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Finset
@@ -83,7 +87,7 @@ noncomputable def φW (hS : S.OK) (k : ℕ) (h : Fintype.card (Bits (Fin (S.qk k
 
 /-- **The canonical identifications** of the word qubits with the data index: the qubits are
 the data wires (`φW`), read through the circuit's encoding `encI`. With these, a basis word
-of Lemma 3.1 is a gate list on the data wires (`toIx_symm_word`). -/
+of the two-sided balancing lemma is a gate list on the data wires (`toIx_symm_word`). -/
 noncomputable def σCf (hS : S.OK) (k : ℕ) (h : Fintype.card (Bits (Fin (S.qk k + 2))) =
     Fintype.card (Fin (S.shape.R k) × Sec5.Ix S.shape k)) :
     Bits (Fin (S.qk k + 2)) ≃ Fin (S.shape.R k) × Sec5.Ix S.shape k :=
@@ -97,7 +101,7 @@ lemma σC_σ (hS : S.OK) (τ : ℕ → ℝ) : (σC hS τ).σ = σCf hS := rfl
 
 lemma σC_thr (hS : S.OK) (τ : ℕ → ℝ) : (σC hS τ).thr = τ := rfl
 
-/-- The clip thresholds used where a programme is chosen by existence (any choice would do). -/
+/-- The clip thresholds used where a program is chosen by existence (any choice would do). -/
 def thr0 : ℕ → ℝ := fun _ => 0
 
 /-- **A basis word through the canonical identification is a gate list on the data wires.** -/
@@ -166,7 +170,7 @@ lemma b3_lam2_le (hS : S.OK) {c : ℝ} (hc : 0 < c) (hcs : c ≤ 1 / 10 ^ 5) :
     _ ≤ 8 * c ^ 2 * 1 := by gcongr
     _ ≤ 1 / 16 := by nlinarith
 
-/-- **Eq. (10) at the leaves of the schedule.** -/
+/-- **Eq. (135) of the paper at the leaves of the schedule.** -/
 lemma leaf_mass (hS : S.OK) {σf : S.SigmaF} {θ : S.WC} {c : ℝ} (hc : 0 < c) (hcs : c ≤ 1 / 10 ^ 5)
     (hμ : S.μ c S.L ≤ 2) (A : Sec5.Mat S.shape 0) (hA : (S.par c).Adm 0 A) :
     Real.sqrt (Fintype.card (Sec5.LQ S.shape)) * fnorm A +
@@ -265,8 +269,9 @@ lemma grid_gt (hS : S.OK) {c : ℝ} (hc : 0 < c) (hcs : c ≤ 1 / 10 ^ 5) :
   rw [hm, e, e2]
   linarith
 
-/-- **Eq. (10) for the programme length**: the unary length of every leaf of an admissible
-target is at most `2^{k2 + 10} = 2048 b²` (`Σ|n_q| ≤ √(2b²)‖A‖_F/g + 2b² ≤ (4√2/β + 2) b²`). -/
+/-- **Eq. (135) of the paper for the program length**: the unary length of every leaf of an
+admissible target is at most `2^{k2 + 10} = 2048 b²`
+(`Σ|n_q| ≤ √(2b²)‖A‖_F/g + 2b² ≤ (4√2/β + 2) b²`). -/
 lemma leaf_massK (hS : S.OK) {σf : S.SigmaF} {θ : S.WC} {c : ℝ} (hc : 0 < c) (hcs : c ≤ 1 / 10 ^ 5)
     (hμ : S.μ c S.L ≤ 2) (A : Sec5.Mat S.shape 0) (hA : (S.par c).Adm 0 A)
     (ω : Sec5.LQ S.shape → Bool) :

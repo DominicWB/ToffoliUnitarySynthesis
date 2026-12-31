@@ -1,4 +1,5 @@
 import GradedSynthesis.Semantics.Decoder
+import GradedSynthesis.Semantics.Enum
 
 /-!
 # Boolean straight-line programs and their clean reversible compilation
@@ -73,7 +74,7 @@ abbrev BW (I : Type*) (ng : ℕ) (O : Type*) := I ⊕ Fin ng ⊕ O
 
 namespace BProg
 
-variable {I O : Type*} [Fintype I] [DecidableEq I] [Fintype O] [DecidableEq O] {ng : ℕ}
+variable {I O : Type*} [Fintype I] [DecidableEq I] [Fintype O] [DecidableEq O] [Enum O] {ng : ℕ}
 
 /-- The wire of a signal. -/
 def sigW : I ⊕ Fin ng → BW I ng O
@@ -92,12 +93,12 @@ def gateGates (P : BProg I ng O) (j : Fin ng) : List (Gate (BW I ng O)) :=
 /-- The forward computation of all gates. -/
 def fwd (P : BProg I ng O) : List (Gate (BW I ng O)) := (List.finRange ng).flatMap P.gateGates
 
-/-- XOR of the outputs into the output wires. -/
-noncomputable def copyOut (P : BProg I ng O) : List (Gate (BW I ng O)) :=
-  (Finset.univ.toList : List O).map fun o => Gate.cnot (sigW (P.out o)) (.inr (.inr o))
+/-- XOR of the outputs into the output wires, in the order of the enumeration of the outputs. -/
+def copyOut (P : BProg I ng O) : List (Gate (BW I ng O)) :=
+  (Enum.elems : List O).map fun o => Gate.cnot (sigW (P.out o)) (.inr (.inr o))
 
 /-- The clean reversible compilation. -/
-noncomputable def compile (P : BProg I ng O) : List (Gate (BW I ng O)) := P.fwd ++ P.copyOut ++ P.fwd.reverse
+def compile (P : BProg I ng O) : List (Gate (BW I ng O)) := P.fwd ++ P.copyOut ++ P.fwd.reverse
 
 /-! ### Correctness of the compilation -/
 
@@ -289,10 +290,10 @@ lemma listFn_copyList (P : BProg I ng O) (x : Bits I) (r : Bits (Fin ng)) :
 lemma listFn_copyOut (P : BProg I ng O) (x : Bits I) (r : Bits (Fin ng)) (y : Bits O) :
     Circ.listFn P.copyOut (st x r y) = st x r (fun o => xor (y o) (Sum.elim x r (P.out o))) := by
   unfold copyOut
-  rw [listFn_copyList P x r _ y (Finset.nodup_toList _)]
+  rw [listFn_copyList P x r _ y Enum.nodup_elems]
   congr 1
   funext o
-  simp
+  simp [Enum.mem_elems o]
 
 /-- **Correctness of the compilation**: on clean ancillas, the outputs are XOR-ed with the value
 of the program and everything else is restored. -/
@@ -366,7 +367,10 @@ theorem cost_compile (P : BProg I ng O) : (P.compile.map Gate.cost).sum = 2 * P.
   simp only [List.map_append, List.sum_append, List.map_reverse, List.sum_reverse, cost_fwd]
   have : (P.copyOut.map Gate.cost).sum = 0 := by
     unfold copyOut
-    simp [Gate.cost]
+    rw [List.map_map]
+    exact List.sum_eq_zero fun x hx => by
+      obtain ⟨o, -, rfl⟩ := List.mem_map.1 hx
+      rfl
   omega
 
 /-! ### The compilation on arbitrary ancillas -/
@@ -448,7 +452,7 @@ lemma length_compile_le (P : BProg I ng O) : P.compile.length ≤ 8 * ng + Finty
       _ = 4 * ng := by simp [mul_comm]
   have hc : P.copyOut.length = Fintype.card O := by
     unfold copyOut
-    simp
+    rw [List.length_map, Enum.length_elems]
   unfold compile
   simp only [List.length_append, List.length_reverse, hc]
   omega

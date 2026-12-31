@@ -4,9 +4,9 @@ import GradedSynthesis.Sec4.LazyRoot
 # Lazy stages and runs
 
 The stages and the run of the compiler with **lazy root attempts** (`Sec4/LazyRoot.lean`), in
-continuation form. An attempt is Section 5's reader with its words drawn at the first query of
-each key, from the **empty cache**: the pilots and descendants of an attempt share its cache,
-independent attempts share nothing, and no table or set of keys enters.
+continuation form. An attempt is the reader of the program sampler with its words drawn at the
+first query of each key, from the **empty cache**: the pilots and descendants of an attempt share
+its cache, independent attempts share nothing, and no table or set of keys enters.
 
 * `stgL Y m G`: at most `m` lazy attempts at the target `Y`, stopped at the first one whose
   returned block passes the root test; the continuation gets the accepted record `LRec` (target,
@@ -22,6 +22,8 @@ independent attempts share nothing, and no table or set of keys enters.
     target is a contraction, each record is accepted on its target and satisfies the property
     `Good` that holds on every outcome of a lazy attempt (`LAll`), each target is the residual
     of the previous record; it has at most `P` records, and exactly `P` if the run returned.
+
+The construction with a cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

@@ -1,26 +1,30 @@
 import GradedSynthesis.Exact.Sched
 
 /-!
-# The scales of the schedule of Section 4
+# The scales of the explicit schedule
 
-For the schedule of Section 4 (`sched e₀ n`, `e₀ ≥ 179`) and all large `n`:
+For the explicit schedule (`sched e₀ n`, `e₀ ≥ 179`) and all large `n`:
 
 * `amp_sched_le11`: `a_L ≤ c n^{−11}` for every `c > 0`: each level divides `a` by at least
   `σ_base/K_a ≥ 2^{17}` (`Sched.amp_le_pow`, for `Sched.OK`, `0 < c` and `j ≤ L`; here
   `Sec4.sched_OK` gives `Sched.OK`), and the `k + 1 ≥ log_{11/4}(n/(14 ln n))` late
   levels give `2^{34L} ≥ n^{22}`. Hence `a_L ≤ c n^{−10}` for every `c > 0` (`amp_sched_le`) and
-  the manuscript's `a_L ≤ n^{−10}` for each fixed `c > 0` (`amp_sched_le_fixed`).
+  the description's `a_L ≤ n^{−10}` for each fixed `c > 0` (`amp_sched_le_fixed`).
 * `b3_lam2_sched_le`: `b³ λ_L² ≤ 8 c² n^{−5}` for every `c > 0`, that is
-  `C_4 b^{3/2} λ_L = O(n^{−5/2})` in Eq. (10) (`b ≤ 2n⁵`, `λ_L ≤ a_L`).
+  `C_4 b^{3/2} λ_L = O(n^{−5/2})` in the description's leaf mass bound (`b ≤ 2n⁵`, `λ_L ≤ a_L`).
 * `lam_sched_ge`: `λ_j ≥ c n^{−211}` for every `c > 0` and all `j ≤ L`:
   `λ_L ∏_j σ_j = c 2^L ≥ c` and `∏_j σ_j² ≤ 2^{82L + e_0 + ⋯ + e_J} ≤ n^{422}`. Hence the
-  manuscript's `min_j λ_j ≥ n^{−C_3}` with `C_3 = 212` for each fixed `c > 0`
+  description's `min_j λ_j ≥ n^{−C_3}` with `C_3 = 212` for each fixed `c > 0`
   (`lam_sched_ge_fixed`).
 
-The proof of Theorem 1.1 does not use these: it uses `λ_L ≥ c 2^{−(n−1)}` (`Prog.lam_ge`), which
+The proof of Theorem 1.1 of the cubic notes does not use these: it uses
+`λ_L ≥ c 2^{−(n−1)}` (`Prog.lam_ge`), which
 gives `m ≤ 2n + 8 + M` for `2^{−M} ≤ c` (`Prog.gexp_le`), and `λ_L ≤ c 2^{−39L}`
 (`Sec4.Sched.lam_le_pow`), which with `n ≤ 16^L` gives `b³ λ_L² ≤ 1/16` for `0 < c ≤ 10^{−5}`
 (`Prog.b3_lam2_le`); these hold for every schedule with `Sched.OK` and `0 < c`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter
@@ -44,8 +48,8 @@ namespace Graded.Exact
 
 open Sec4
 
-/-- **`a_L ≤ c n^{−11}`** for the schedule of Section 4: for `e₀ ≥ 179`, all large `n` and every
-`c > 0` (Section 4). -/
+/-- **`a_L ≤ c n^{−11}`** for the explicit schedule: for `e₀ ≥ 179`, all large `n` and every
+`c > 0`. -/
 theorem amp_sched_le11 {e₀ : ℕ} (he : 179 ≤ e₀) :
     ∀ᶠ n : ℕ in atTop, ∀ c : ℝ, 0 < c →
       (sched e₀ n).amp c (sched e₀ n).L * (n : ℝ) ^ 11 ≤ c := by
@@ -114,7 +118,7 @@ theorem amp_sched_le11 {e₀ : ℕ} (he : 179 ≤ e₀) :
         mul_le_mul ha h9 (by positivity) (by positivity)
     _ = c := by rw [mul_assoc, ← mul_pow]; norm_num
 
-/-- **`a_L ≤ c n^{−10}`** for the schedule of Section 4: for `e₀ ≥ 179`, all large `n` and every
+/-- **`a_L ≤ c n^{−10}`** for the explicit schedule: for `e₀ ≥ 179`, all large `n` and every
 `c > 0` (from `amp_sched_le11`). -/
 theorem amp_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
     ∀ᶠ n : ℕ in atTop, ∀ c : ℝ, 0 < c →
@@ -126,7 +130,7 @@ theorem amp_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
   have : (n : ℝ) ^ 10 ≤ (n : ℝ) ^ 11 := pow_le_pow_right₀ hn1 (by norm_num)
   exact (mul_le_mul_of_nonneg_left this ha0.le).trans (h c hc)
 
-/-- **`a_L ≤ n^{−10}`** for the schedule of Section 4 with `e₀ ≥ 179` and each
+/-- **`a_L ≤ n^{−10}`** for the explicit schedule with `e₀ ≥ 179` and each
 fixed `c > 0`, for all large `n` (from `amp_sched_le11`, once `n ≥ c`). -/
 theorem amp_sched_le_fixed {e₀ : ℕ} (he : 179 ≤ e₀) {c : ℝ} (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, (sched e₀ n).amp c (sched e₀ n).L * (n : ℝ) ^ 10 ≤ 1 := by
@@ -141,8 +145,9 @@ theorem amp_sched_le_fixed {e₀ : ℕ} (he : 179 ≤ e₀) {c : ℝ} (hc : 0 < 
       _ ≤ 1 * n := by linarith
   exact le_of_mul_le_mul_right h2 hn0
 
-/-- **`b³ λ_L² ≤ 8 c² n^{−5}`** for the schedule of Section 4, that is
-`C_4 b^{3/2} λ_L = O(n^{−5/2})` in Eq. (10): for `e₀ ≥ 179`, all large `n` and every `c > 0`. -/
+/-- **`b³ λ_L² ≤ 8 c² n^{−5}`** for the explicit schedule, that is
+`C_4 b^{3/2} λ_L = O(n^{−5/2})` in the description's leaf mass bound: for `e₀ ≥ 179`, all large
+`n` and every `c > 0`. -/
 theorem b3_lam2_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
     ∀ᶠ n : ℕ in atTop, ∀ c : ℝ, 0 < c →
       ((2 : ℝ) ^ (sched e₀ n).bexp) ^ 3 * (sched e₀ n).lam c (sched e₀ n).L ^ 2 * (n : ℝ) ^ 5 ≤
@@ -160,8 +165,8 @@ theorem b3_lam2_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
     _ = 8 * (S.lam c S.L * (n : ℝ) ^ 10) ^ 2 := by ring
     _ ≤ 8 * c ^ 2 := by linarith
 
-/-- **`λ_j ≥ c n^{−211}`** for the schedule of Section 4: for `e₀ ≥ 179`, all large `n`, every
-`c > 0` and every `j ≤ L` (hence `min_j λ_j ≥ n^{−C_3}` of Section 4 with `C_3 = 212` once
+/-- **`λ_j ≥ c n^{−211}`** for the explicit schedule: for `e₀ ≥ 179`, all large `n`, every
+`c > 0` and every `j ≤ L` (hence the description's `min_j λ_j ≥ n^{−C_3}` with `C_3 = 212` once
 `n ≥ 1/c`, `lam_sched_ge_fixed`). -/
 theorem lam_sched_ge {e₀ : ℕ} (he : 179 ≤ e₀) :
     ∀ᶠ n : ℕ in atTop, ∀ c : ℝ, 0 < c → ∀ j ≤ (sched e₀ n).L,
@@ -219,7 +224,7 @@ theorem lam_sched_ge {e₀ : ℕ} (he : 179 ≤ e₀) :
   calc c ≤ S.lam c S.L * Q := hlam
     _ ≤ S.lam c j * (n : ℝ) ^ 211 := mul_le_mul hLj hQ hQ0.le (S.lam_pos hc j).le
 
-/-- **`min_j λ_j ≥ n^{−C_3}`** with `C_3 = 212` for the schedule of Section 4
+/-- **`min_j λ_j ≥ n^{−C_3}`** with `C_3 = 212` for the explicit schedule
 with `e₀ ≥ 179` and each fixed `c > 0`, for all large `n` and every `j ≤ L` (from `lam_sched_ge`,
 once `n ≥ 1/c`). -/
 theorem lam_sched_ge_fixed {e₀ : ℕ} (he : 179 ≤ e₀) {c : ℝ} (hc : 0 < c) :

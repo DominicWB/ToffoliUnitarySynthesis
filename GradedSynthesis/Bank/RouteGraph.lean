@@ -6,13 +6,13 @@ import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Data.Fintype.Powerset
 
 /-!
-# The routing graph of Lemma 9.3
+# A routing graph (construction with a cubic amplification step, docs/CUBIC_CONSTRUCTION.md)
 
 To each of the `R` bank positions assign three neighbours among the `B` intermediate positions.
 **`exists_hallGraph`**: if `30 R h ≤ B²`, some assignment satisfies Hall's condition for every set
 of at most `h` bank positions (`HallTo h nbr`: such a set has at least as many neighbours).
 
-Proof (the manuscript's union bound, in counting form). A singleton always has a neighbour. If a
+Proof (a union bound, in counting form). A singleton always has a neighbour. If a
 set `s` of `l ≥ 2` positions fails, its neighbours lie in some set `T` of `l` intermediate
 positions. For fixed `s, T` exactly `l^{3l} B^{3(R−l)}` of the `B^{3R}` assignments do this, so the
 failing assignments number at most `Σ_{l=2}^{h} C(R,l) C(B,l) l^{3l} B^{3(R−l)}`. With
@@ -107,7 +107,7 @@ lemma term_le (B : ℕ) (l : ℕ) (hl : 30 * R * l ≤ B ^ 2) :
 noncomputable def badG (h : ℕ) : Finset (Fin R → Fin 3 → β) := by
   classical exact (univ : Finset (Fin R → Fin 3 → β)).filter fun nbr => ¬ HallTo h nbr
 
-/-- **Few assignments fail** (proof of Lemma 9.3, the manuscript's union bound): if `30 R h ≤ B²`
+/-- **Few assignments fail** (the union bound): if `30 R h ≤ B²`
 for `B` intermediate positions, at most a fraction `9/70` of the assignments of three neighbours
 fail Hall's condition for some set of at most `h` positions. -/
 theorem card_badG_le (h : ℕ) [Nonempty β] (hB : 30 * R * h ≤ Fintype.card β ^ 2) :
@@ -228,7 +228,7 @@ theorem card_badG_le (h : ℕ) [Nonempty β] (hB : 30 * R * h ≤ Fintype.card �
   rw [← hall, card_univ] at hfin
   exact hfin
 
-/-- **The routing graph exists** (proof of Lemma 9.3): if `30 R h ≤ B²` for `B` intermediate
+/-- **The routing graph exists**: if `30 R h ≤ B²` for `B` intermediate
 positions, some assignment of three neighbours to every bank position satisfies Hall's condition
 for every set of at most `h` positions. -/
 theorem exists_hallGraph (h : ℕ) [Nonempty β] (hB : 30 * R * h ≤ Fintype.card β ^ 2) :

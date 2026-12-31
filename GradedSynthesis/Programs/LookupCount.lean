@@ -2,11 +2,12 @@ import GradedSynthesis.Programs.Lookup
 import GradedSynthesis.LeafCall.Table
 
 /-!
-# Lemma 7.1: temporary wires and the `O(√(MK) + K)` cost
+# The lookup lemma: temporary wires and the `O(√(MK) + K)` cost
 
 The lookup gadget `Circ.lookup f` of `Programs/Lookup.lean` acts on a table with `M = 2^(ah+al)`
 rows (the padded table) of `K` bits, split as `M/μ = 2^ah` high and `μ = 2^al` low address values.
-This file states the resource clauses of Lemma 7.1:
+This file states the resource clauses of the lookup lemma of the construction with a cubic
+amplification step (cf. the leaf lookup of Section 7.1):
 
 * `LookupW.card_isTemp`: the temporary wires (the indicators `eh`, `el` and the registers `reg`)
   number exactly `2^ah + 2^al + 2^al K`;
@@ -21,6 +22,9 @@ This file states the resource clauses of Lemma 7.1:
 
 All statements here are proved; the helpers `tempEquiv`, `card_isTemp_fine` and
 `cost_lookup_fine` are private.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 namespace Graded
@@ -29,7 +33,7 @@ namespace LookupW
 
 variable {ah al K : ℕ}
 
-/-- The temporary wires of the lookup gadget of Lemma 7.1: the high
+/-- The temporary wires of the lookup gadget of the lookup lemma: the high
 indicators `eh`, the low indicators `el` and the loaded registers `reg`; the address wires `xh`,
 `xl` and the output wires `out` are not temporaries. No premise. -/
 def IsTemp : LookupW ah al K → Prop
@@ -40,13 +44,13 @@ def IsTemp : LookupW ah al K → Prop
   | xl _ => False
   | out _ => False
 
-/-- `IsTemp` is decidable (Lemma 7.1), by cases on the wire constructor; it
+/-- `IsTemp` is decidable (the lookup lemma), by cases on the wire constructor; it
 makes the subtype of temporary wires a `Fintype`. No premise. -/
 instance : DecidablePred (IsTemp : LookupW ah al K → Prop) := fun w => by
   cases w <;> unfold IsTemp <;> infer_instance
 
 /-- The temporaries `IsTemp` are exactly the wires that `LookupW.Clean` requires to be zero
-(Lemma 7.1: the lookup is clean on its temporary wires). For every state
+(the lookup lemma: the lookup is clean on its temporary wires). For every state
 `z : Bits (LookupW ah al K)`; no other premise. -/
 lemma clean_iff (z : Bits (LookupW ah al K)) : Clean z ↔ ∀ w, IsTemp w → z w = false := by
   constructor
@@ -63,7 +67,7 @@ lemma clean_iff (z : Bits (LookupW ah al K)) : Clean z ↔ ∀ w, IsTemp w → z
 
 /-- The temporary wires of the lookup gadget are in bijection with
 `Bits (Fin ah) ⊕ Bits (Fin al) ⊕ (Bits (Fin al) × Fin K)` (high indicators, low indicators,
-registers); a helper for Lemma 7.1. No premise. -/
+registers); a helper for the lookup lemma. No premise. -/
 private def tempEquiv :
     {w : LookupW ah al K // IsTemp w} ≃
       Bits (Fin ah) ⊕ Bits (Fin al) ⊕ (Bits (Fin al) × Fin K) where
@@ -84,7 +88,7 @@ private def tempEquiv :
   right_inv x := by
     rcases x with a | b | ⟨b, k⟩ <;> rfl
 
-/-- **Lemma 7.1, temporary wires, exactly.** For all `ah al K : ℕ` (a padded
+/-- **The lookup lemma, temporary wires, exactly.** For all `ah al K : ℕ` (a padded
 table of `M = 2^(ah+al)` rows of `K` bits with `μ = 2^al` low address values), the temporary
 wires of the lookup gadget number `M/μ + μ + μK = 2^ah + 2^al + 2^al K`. No premise. -/
 theorem card_isTemp :
@@ -94,7 +98,7 @@ theorem card_isTemp :
     Fintype.card_fin]
   ring
 
-/-- **Lemma 7.1, temporary wires are `O(M/μ + μK)`.** For all `ah al K : ℕ`
+/-- **The lookup lemma, temporary wires are `O(M/μ + μK)`.** For all `ah al K : ℕ`
 with `1 ≤ K` (the lemma's `K ≥ 1`), with `M = 2^(ah+al)` (the padded table) and any dyadic
 `μ = 2^al ≤ M`, the temporary wires number at most `2 (M/μ + μK) = 2 (2^ah + 2^al K)`. -/
 theorem card_isTemp_le (hK : 1 ≤ K) :
@@ -103,7 +107,7 @@ theorem card_isTemp_le (hK : 1 ≤ K) :
   have : 2 ^ al ≤ 2 ^ al * K := Nat.le_mul_of_pos_right _ hK
   ring_nf; ring_nf at this; omega
 
-/-- Helper for Lemma 7.1: for `1 ≤ K`, the temporary wires number at most
+/-- Helper for the lookup lemma: for `1 ≤ K`, the temporary wires number at most
 `2^ah + 2 · 2^al K`. -/
 private lemma card_isTemp_fine (hK : 1 ≤ K) :
     Fintype.card {w : LookupW ah al K // IsTemp w} ≤ 2 ^ ah + 2 * (2 ^ al * K) := by
@@ -117,7 +121,7 @@ namespace Circ
 
 open LookupW
 
-/-- **Lemma 7.1, non-Clifford gates are `O(M/μ + μK)`.** For all
+/-- **The lookup lemma, non-Clifford gates are `O(M/μ + μK)`.** For all
 `ah al K : ℕ` with `1 ≤ K` (the lemma's `K ≥ 1`), with `M = 2^(ah+al)` (the padded table) and any
 dyadic `μ = 2^al ≤ M`, and for every table `f : Bits (Fin ah) → Bits (Fin al) → Bits (Fin K)`, the
 lookup uses at most `3 (M/μ + μK) = 3 (2^ah + 2^al K)` non-Clifford gates, the same bound for
@@ -131,7 +135,7 @@ theorem cost_lookup_le {ah al K : ℕ} (hK : 1 ≤ K)
   have : 2 ^ al ≤ 2 ^ al * K := Nat.le_mul_of_pos_right _ hK
   ring_nf; ring_nf at this h1 h2; omega
 
-/-- Helper for Lemma 7.1: for `1 ≤ K` and every table `f`, the lookup uses at
+/-- Helper for the lookup lemma: for `1 ≤ K` and every table `f`, the lookup uses at
 most `2 · 2^ah + 3 · 2^al K` non-Clifford gates. -/
 private lemma cost_lookup_fine {ah al K : ℕ} (hK : 1 ≤ K)
     (f : Bits (Fin ah) → Bits (Fin al) → Bits (Fin K)) :
@@ -142,7 +146,7 @@ private lemma cost_lookup_fine {ah al K : ℕ} (hK : 1 ≤ K)
   have : 2 ^ al ≤ 2 ^ al * K := Nat.le_mul_of_pos_right _ hK
   ring_nf; ring_nf at this h1 h2; omega
 
-/-- **Lemma 7.1, "in particular `O(√(MK) + K)`", padded table.** For all
+/-- **The lookup lemma, "in particular `O(√(MK) + K)`", padded table.** For all
 `n K : ℕ` with `1 ≤ K` (the lemma's `K ≥ 1`), a padded table of `M = 2^n` rows of `K` bits has a
 split `ah + al = n` (low part `μ = 2^al`) such that, for every table
 `f : Bits (Fin ah) → Bits (Fin al) → Bits (Fin K)`, the lookup uses at most
@@ -167,7 +171,7 @@ theorem exists_split_lookup_le (n K : ℕ) (hK : 1 ≤ K) :
       exact_mod_cast hc
     linarith
 
-/-- **Lemma 7.1, "in particular the cost is `O(√(MK) + K)`".** For all
+/-- **The lookup lemma, "in particular the cost is `O(√(MK) + K)`".** For all
 `M K : ℕ` with `1 ≤ K` (the lemma's `K ≥ 1`; no premise on `M`), padding
 `M` to `2^(ah+al)` with `ah + al = Nat.clog 2 M` (so `M ≤ 2^(ah+al)`, and every `M`-row table
 extends to a table `f` on the padded addresses), there is such a split such that, for every
@@ -214,7 +218,7 @@ theorem exists_split_lookup_le_sqrt (M K : ℕ) (hK : 1 ≤ K) :
       linarith
     · linarith
 
-/-- **Lemma 7.1, `O(M/μ + μK)` for an `M`-row table.** For all `M K al : ℕ`
+/-- **The lookup lemma, `O(M/μ + μK)` for an `M`-row table.** For all `M K al : ℕ`
 with `1 ≤ K` (the lemma's `K ≥ 1`) and `2^al ≤ M` (a dyadic `μ = 2^al` with the lemma's
 `1 ≤ μ ≤ M`, a condition on the original `M`), padding `M` to `2^(ah+al)` with
 `ah + al = Nat.clog 2 M` (so `M ≤ 2^(ah+al)`, and every `M`-row table extends to a table `f` on

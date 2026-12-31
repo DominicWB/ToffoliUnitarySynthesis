@@ -2,7 +2,7 @@ import GradedSynthesis.Sec2.Multi
 import GradedSynthesis.Sec2.Poly
 
 /-!
-# Colour words and the odd remainder (Lemma 2.1)
+# Colour words and the odd remainder (Lemma 4.1)
 
 **Colours and their order.** `Col h = 𝔽₂^h`. `colList h` lists the colours from the highest
 binary value to the lowest (`colList_cval`: the values are `2^h − 1, …, 1, 0`), each exactly
@@ -10,7 +10,7 @@ once (`mem_colList`, `colList_nodup`). Bits are added at the top: the colours wi
 come first (they are the later factors, i.e. further to the left in the product).
 
 **The ordered product.** `oProd h γ Y = P(Y_{s−1}) ⋯ P(Y_0)`, with `Y_t = cpart γ t Y` and the
-colours in increasing binary order from right to left (Eq. (1)). Splitting the top bit gives
+colours in increasing binary order from right to left (Eq. (60)). Splitting the top bit gives
 `oProd (h+1) γ Y = oProd h γ' (Y^{(1)}) · oProd h γ' (Y^{(0)})` (`oProd_succ`). Here `γ'` is the
 colouring by the lower bits, and `Y^{(v)}` keeps the entries whose top bits differ by `v`.
 
@@ -24,7 +24,7 @@ becomes one:
 
 * `oProd_eq_sum`: `oProd h γ Y = ∑_{p < 2^{h+2}} ML h γ p (Y, …, Y)`.
 * **`ML_norm`**: `‖ML h γ p A‖ ≤ (h+1)^{p−1} ∏ ‖A_j‖`. This is the bound `r^{p−1}‖B‖^p` of the
-  proof of Lemma 2.1, with `r = 1 + h = 1 + log₂ s`. In a degree-`p` word read from right to
+  proof of Lemma 4.1, with `r = 1 + h = 1 + log₂ s`. In a degree-`p` word read from right to
   left, each adjacency is either an equality or a strict increase with a specified highest
   differing bit. The recursion produces these patterns bit by bit. The terms `k = 0` and `k = p`
   are the words whose top bits are all equal. That affine restriction is bounded by the
@@ -33,8 +33,8 @@ becomes one:
 * `ML_one`: the degree-one part is `iA_0`. `ML_smul`: the degree-`p` part is homogeneous of
   degree `p` (used to discard the even parts).
 
-This is the proof of Lemma 2.1 organised by the highest differing bit; the manuscript's patterns
-and its affine-restriction bound appear as the recursion and `pinch`.
+This is the proof of Lemma 4.1 organised by the highest differing bit; the paper's sets of ordered
+colour sequences and its character-average bound for each set appear as the recursion and `pinch`.
 -/
 
 open Matrix Finset
@@ -139,7 +139,7 @@ lemma cpart_col0 (γ : α → Col 0) (t : Col 0) (M : Matrix α α ℂ) : cpart 
 
 /-! ### The ordered product -/
 
-/-- **The ordered product** `P(Y_{s−1}) ⋯ P(Y_0)` (Eq. (1)). -/
+/-- **The ordered product** `P(Y_{s−1}) ⋯ P(Y_0)` (Eq. (60)). -/
 noncomputable def oProd (h : ℕ) (γ : α → Col h) (Y : Matrix α α ℂ) : Matrix α α ℂ :=
   ((colList h).map fun t => Pp (cpart γ t Y)).prod
 

@@ -8,31 +8,36 @@ import GradedSynthesis.Root.FamilyD
 import GradedSynthesis.Sec4.LazyRoot
 
 /-!
-# Theorem 1.2: the circuit of one run of the compiler
+# Theorem 2.2: the circuit of one run of the compiler
 
-A run of the compiler of Theorem 1.2 (Section 12, "The programmes of the circuit") compiles the
-programmes of `P + 1` stages one after the other: stage `j` has a word choice `θ j` (read from a
-table of accepted pairs) and a sample `ω j` (an accepted root attempt), and its programme is
-compiled for the target `X_j`: `X₀ = A₀ / c` for the dyadic root target `A₀ = c̃ (1 − ρ₀) M̄`
-(`Compile/Input.lean`), and `X_{j+1} = 2 (X_j − B_j / c)` for the clean block `B_j` of the
-programme of stage `j`. The terminal stage here uses the full residual `X_P`. Section 12 uses
-`X_P / 2` to obtain a sharper error estimate.
+A run of the compiler of Theorem 2.2 (Proposition 8.2(i) and the proof of Theorem 2.2 in
+Section 9) compiles the programs of `P + 1` stages one after the other: stage `j` has a word
+choice `θ j` (read from a table of accepted pairs) and a sample `ω j` (an accepted root attempt),
+and its program is compiled for the target `X_j`: `X₀ = A₀ / c` for the dyadic root target
+`A₀ = c̃ (1 − ρ₀) M̄` (`Compile/Input.lean`), and `X_{j+1} = 2 (X_j − B_j / c)` for the clean
+block `B_j` of the program of stage `j`. The terminal stage here uses the full residual `X_P`.
+The description of the construction with a cubic amplification step uses `X_P / 2` to obtain a
+sharper error estimate.
 
-* `runX`, `runProg`: the targets and the programmes of the run, as functions of the input and of
+* `runX`, `runProg`: the targets and the programs of the run, as functions of the input and of
   the stage data `(θ, ω)` alone (`runX_eq`: the residuals of `Sec11/Uni/Seq.lean`);
 * `Vrun`: the logical unitary of the circuit of the run, the `k`-fold amplification of the coin
-  selection of the `P + 1` stage programmes; **explicit in the run's data**;
-* **`compile_run`** (Theorem 1.2 for one run): if every stage's clean block passes
+  selection of the `P + 1` stage programs; **explicit in the run's data**;
+* **`compile_run`** (Theorem 2.2 for one run): if every stage's clean block passes
   `‖B_j − c X_j‖ ≤ c/4` (the soundness of the root test) and every word choice is admissible
-  (words read from tables always are), the circuit assembled from the stage programmes implements
+  (words read from tables always are), the circuit assembled from the stage programs implements
   `Vrun` exactly, its worst-record non-Clifford count and width are at most `CrunT · N`, it has a
   description of size at most `CrunD · N⁴`, and its full-output channel is `ε₀`-close to the
   ideal clean output of **every** unitary `U` with `‖M − U‖ ≤ ρ₀`. The constants depend only on
   `ε₀` (not on the input or on the run).
 
-The thresholds `Qrun` collect those of the schedule, of Lemma 11.3, of the exact block
-identification, of the stages with certified sizes and of the admissibility of table words;
+The thresholds `Qrun` collect those of the schedule, of Proposition 7.6, of the exact block
+identification, of the stages with certified sizes, of the admissibility of table words and of
+the two-sided balancing lemma (`Sec3.nBal`);
 `qRun N = max ⌈log₂ N⌉ Qrun` is the number of data qubits.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Filter
@@ -64,10 +69,10 @@ noncomputable def CtG : ℝ := Count.towerCounts_routes.choose_spec.choose
 
 lemma CtG_nonneg : 0 ≤ CtG := Count.towerCounts_routes.choose_spec.choose_spec.1
 
-/-- The threshold of Lemma 11.3 with explicit family circuits (`Root.sampFamilyC`). -/
+/-- The threshold of Proposition 7.6 with explicit family circuits (`Root.sampFamilyC`). -/
 noncomputable def QfC : ℕ := sampFamilyC.choose
 
-/-- The work constant of Lemma 11.3 with explicit family circuits. -/
+/-- The work constant of Proposition 7.6 with explicit family circuits. -/
 noncomputable def CwC : ℝ := sampFamilyC.choose_spec.choose
 
 /-- The threshold of the root analysis for the lazy attempt (`root_words_lazy`). -/
@@ -75,7 +80,8 @@ noncomputable def Qlz : ℕ := (root_words_lazy eStart_ge kStart_ge kStart_spec)
 
 /-- **The threshold of a run.** -/
 noncomputable def Qrun : ℕ :=
-  max (max (max Qok Qfam) (max (max QbE Qst) Qtab)) (max (max QtG QfC) Qlz)
+  max (max (max Qok Qfam) (max (max QbE Qst) Qtab))
+    (max (max QtG QfC) (max Qlz (Sec3.nBal (5 / 8))))
 
 /-- **The number of data qubits of a run** for an `N × N` input. -/
 noncomputable def qRun (N : ℕ) : ℕ := max (Nat.clog 2 N) Qrun
@@ -89,7 +95,7 @@ lemma hSrun (N : ℕ) : (Sq (Fintype.card (Fin (qRun N)))).OK := by
   exact ((eventually_atTop.1 (sched_OK eStart eStart_ge)).choose_spec
     (Fintype.card (Fin (qRun N)) + 1) (by unfold Qrun Qok at h; omega)).1
 
-/-! ### The programmes of a run -/
+/-! ### The programs of a run -/
 
 section RunDefs
 
@@ -98,13 +104,13 @@ variable {q : ℕ} (hS : (Sq (Fintype.card (Fin q))).OK) (τ : ℕ → ℝ)
   (ω : ℕ → Sec5.Samp (Sq (Fintype.card (Fin q))).shape (Sq (Fintype.card (Fin q))).L)
   (X₀ : Op (Fin q))
 
-/-- **The targets of a run**: `X₀`, then the residual of the stage programme. -/
+/-- **The targets of a run**: `X₀`, then the residual of the stage program. -/
 noncomputable def runX : ℕ → Op (Fin q)
   | 0 => X₀
   | j + 1 => (2 : ℂ) • (runX j - ((cC⁻¹ : ℝ) : ℂ) •
       cblk (sampProg (Fin q) hS τ (θ j) (runX j) (ω j)))
 
-/-- **The programme of stage `j` of a run**, compiled for its target `X_j`. -/
+/-- **The program of stage `j` of a run**, compiled for its target `X_j`. -/
 noncomputable def runProg (j : ℕ) : Op (Q q (concWork (Fintype.card (Fin q)))) :=
   sampProg (Fin q) hS τ (θ j) (runX hS τ θ ω X₀ j) (ω j)
 
@@ -118,7 +124,7 @@ lemma runX_eq : runX hS τ θ ω X₀ = residS cC (fun j => cblk (runProg hS τ 
     rfl
 
 /-- **The logical unitary of the circuit of a run**: the `k`-fold amplification of the coin
-selection of the stage programmes (label `j ≤ P` selects stage `j`). -/
+selection of the stage programs (label `j ≤ P` selects stage `j`). -/
 noncomputable def Vrun (ε₀ : ℝ) :
     Op (Fin q ⊕ Anc (PofG kStart ε₀) (concWork (Fintype.card (Fin q)))) :=
   liftOp relabel (Vn (Hc * selectOp (fun s : Bits (Fin (PofG kStart ε₀)) =>
@@ -138,9 +144,9 @@ noncomputable def CrunD (ε₀ : ℝ) : ℝ := CdescG kStart (max Cwork Cfam) Cf
 lemma CrunT_pos {ε₀ : ℝ} (h0 : 0 < ε₀) (h1 : ε₀ ≤ 1 / 2) : 0 < CrunT ε₀ :=
   CfixG_pos _ _ _ h0 h1
 
-/-! ### Theorem 1.2 for one run -/
+/-! ### Theorem 2.2 for one run -/
 
-/-- The number of programmes of a run is at least `2`. -/
+/-- The number of programs of a run is at least `2`. -/
 lemma two_le_PofG (ε₀ : ℝ) : 2 ≤ PofG kStart ε₀ := by
   have := one_le_kStart
   unfold PofG
@@ -148,7 +154,7 @@ lemma two_le_PofG (ε₀ : ℝ) : 2 ≤ PofG kStart ε₀ := by
 
 /-- **The circuit of a run from its family circuits**: the relabelled `k`-fold cubic
 amplification of the combination circuits of the forward and adjoint family circuits `cf`, `ca`
-of the stage programmes (`assemble_fixedC`). -/
+of the stage programs (`assemble_fixedC`). -/
 noncomputable def runCircOf (ε₀ : ℝ) {q t : ℕ}
     (cf ca : Circ ((Fin (LofG kStart ε₀) ⊕ Q q (concWork (Fintype.card (Fin q)))) ⊕ Fin t)) :
     Circ ((Fin q ⊕ Anc (PofG kStart ε₀) (concWork (Fintype.card (Fin q)))) ⊕
@@ -156,8 +162,8 @@ noncomputable def runCircOf (ε₀ : ℝ) {q t : ℕ}
   (ampC (two_le_PofG ε₀) cf ca kStart).1.map (Sum.map relabel id)
 
 set_option maxHeartbeats 1000000 in
-/-- **The circuit of a returned run from any family circuits** of its stage programmes, with
-the counts of Lemma 11.3 (constants `C₀`, `Cd`): the explicit circuit `runCircOf ε₀ cf ca`
+/-- **The circuit of a returned run from any family circuits** of its stage programs, with
+the counts of Proposition 7.6 (constants `C₀`, `Cd`): the explicit circuit `runCircOf ε₀ cf ca`
 implements `Vrun`, with `T, W ≤ CfixG k C₀ Qrun ε₀ · N`, a description of size
 `CdescG k C₀ Cd Qrun ε₀ · N⁴`, and full-output error `ε₀` for every unitary within `ρ₀` of `M`. -/
 theorem compile_runQC {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {N : ℕ} (hN : 2 ≤ N) {q : ℕ}
@@ -205,7 +211,7 @@ theorem compile_runQC {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {
   obtain ⟨U₀, hU₀, hMU₀⟩ := hM
   obtain ⟨hX1', hXU⟩ := X0_facts (q := q) hε0 hε hNq (M := M)
   have hX₀1 : ‖X0 ε₀ q M‖ ≤ 1 := hX1' U₀ hU₀ hMU₀
-  -- the stage programmes and their residuals
+  -- the stage programs and their residuals
   have hB : ∀ j ≤ PofG kStart ε₀, ‖cblk (runProg hS τ θ ω (X0 ε₀ q M) j) - ((cC : ℝ) : ℂ) •
       residS cC (fun j => cblk (runProg hS τ θ ω (X0 ε₀ q M) j)) (X0 ε₀ q M) j‖ ≤ cC / 4 := by
     intro j hj
@@ -233,7 +239,7 @@ theorem compile_runQC {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {
     (fun U hU hMU => hXU U hU hMU) hblock
 
 set_option maxHeartbeats 1000000 in
-/-- **The circuit of a returned run on `q` data qubits** (Theorem 1.2, for any admissible number
+/-- **The circuit of a returned run on `q` data qubits** (Theorem 2.2, for any admissible number
 of data qubits with `N ≤ 2^q ≤ 2N + 2^{Qrun}`). -/
 theorem compile_runQ {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {N : ℕ} (hN : 2 ≤ N) {q : ℕ}
     (hS : (Sq (Fintype.card (Fin q))).OK) (hNq : N ≤ 2 ^ q) (h2q : 2 ^ q ≤ 2 * N + 2 ^ Qrun)
@@ -268,7 +274,7 @@ theorem compile_runQ {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {N
   obtain ⟨U₀, hU₀, hMU₀⟩ := hM
   obtain ⟨hX1', hXU⟩ := X0_facts (q := q) hε0 hε hNq (M := M)
   have hX₀1 : ‖X0 ε₀ q M‖ ≤ 1 := hX1' U₀ hU₀ hMU₀
-  -- the stage programmes and their residuals
+  -- the stage programs and their residuals
   have hB : ∀ j ≤ PofG kStart ε₀, ‖cblk (runProg hS τ θ ω (X0 ε₀ q M) j) - ((cC : ℝ) : ℂ) •
       residS cC (fun j => cblk (runProg hS τ θ ω (X0 ε₀ q M) j)) (X0 ε₀ q M) j‖ ≤ cC / 4 := by
     intro j hj
@@ -319,10 +325,10 @@ theorem compile_runQ {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) {N
       (fun U hU hMU => hXU U hU hMU) hblock
   exact ⟨t, circ, hcirc, hT, hW, hD, hacc⟩
 
-/-- **The circuit of a returned run** (Theorem 1.2). For every `N ≥ 2`, every `N × N` matrix `M`
+/-- **The circuit of a returned run** (Theorem 2.2). For every `N ≥ 2`, every `N × N` matrix `M`
 within the dyadic radius `ρ₀` of a unitary, and all stage data `(θ, ω)` on `qRun N` data qubits
 with admissible word choices whose `P + 1` clean blocks pass `‖B_j − c X_j‖ ≤ c/4`: the circuit
-assembled from the stage programmes implements `Vrun` exactly, has worst-record non-Clifford count
+assembled from the stage programs implements `Vrun` exactly, has worst-record non-Clifford count
 and width at most `CrunT ε₀ · N` and a description of size at most `CrunD ε₀ · N⁴`, and its
 full-output channel is `ε₀`-close to the ideal clean output of every unitary `U` with
 `‖M − U‖ ≤ ρ₀`. -/

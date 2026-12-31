@@ -13,7 +13,7 @@ import GradedSynthesis.Prog.Qt
 * `colP h cA`: the colour test `[enable ∧ coins = 10 ∧ p ⊕ r = cA(a)]` of the branch level as a
   program with `3h + 2` gates on `2h + 4` inputs (`colP_eval_fs`): `h` XORs, `h` comparisons with
   the colour bit selected by the label bit `a`, and an `AND` chain. A local slot therefore costs
-  `O(h)` for its colour test (Section 10: the local instructions of a slot are polynomial in `n`).
+  `O(h)` for its colour test (Section 7.4: the local instructions of a slot are polynomial in `n`).
 -/
 
 set_option linter.unusedSectionVars false
@@ -29,7 +29,7 @@ open Prog
 section BLoad
 
 variable {P I K : Type} [Fintype P] [DecidableEq P] [Fintype I] [DecidableEq I]
-  [Fintype K] [DecidableEq K] {ng : ℕ}
+  [Fintype K] [DecidableEq K] [Enum K] {ng : ℕ}
 
 /-- The wires of a compiled program on `P ⊕ (K ⊕ Fin ng)`. -/
 def φB (inp : I → P) : BW I ng K → P ⊕ (K ⊕ Fin ng)

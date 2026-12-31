@@ -3,27 +3,30 @@ import GradedSynthesis.Sec5.Cost
 import GradedSynthesis.Sec11.Interface
 
 /-!
-# Sections 2–5 together: the accuracy of the compiled block
+# The accuracy of the compiled block
 
-The manuscript's schedule (`Sec4/Concrete.lean`) starts the prefix at a fixed lattice point
-`e₀ ≥ 179` (`u₀ = e₀ ln 2`; the concrete programmes use a sufficiently large `e₀`,
+This module combines the graded map, the balancing lemma, the schedule and the fixed-error
+proposition of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md).
+Its explicit schedule (`Sec4/Concrete.lean`) starts the prefix at a fixed lattice point
+`e₀ ≥ 179` (`u₀ = e₀ ln 2`; the concrete programs use a sufficiently large `e₀`,
 `Count/Start.lean`). Fix `k ≥ 12` with `600 (e₀ + 41) c ≤ 1` for the root amplitude
-`c = cAmp k = 2 sin(π/(2·3^k))`. For all large `n` (`d = 2^{n−1}`), every hypothesis of
-Proposition 5.1 then holds for the schedule (`hyp_eventually`). The constants are chosen in the
-manuscript's order: `K₁, β, K_a`, then `σ_base = 2^{40}`, then `u₀`, then `c` (that is, `k`), then
-`d₀`. Proposition 5.1 then gives the accuracy statement of Proposition 11.1 for the actual block
+`c = cAmp k = 2 sin(π/(2·3^k))`. For all large `n` (`d = 2^{n−1}`), every hypothesis of the
+fixed-error proposition then holds for the schedule (`hyp_eventually`). The constants are chosen
+in the order of the description: `K₁, β, K_a`, then `σ_base = 2^{40}`, then `u₀`, then `c` (that
+is, `k`), then `d₀`. The fixed-error proposition then gives the accuracy clause of the
+fixed-accuracy proposition of that construction (as in Proposition 3.1(i)) for the actual block
 (`compiled_block`).
 
 **Theorem (`compiled_block`).** Let `e₀ ≥ 179`, `k ≥ 12` with `600 (e₀ + 41) cAmp k ≤ 1`, and
 `c = cAmp k`. There is `n₀` such that for every `n ≥ n₀` and every contraction `X` on
-`d = 2^{n−1}` dimensions, some realised programme of positive weight has actual block `C`
-(`Sec5.blk`) with `‖C − cX‖ ≤ c/4`. The actual block is
-the one Section 5 tracks: Section 2's graded map at every node, Lemma 3.1's actual word matrices,
-and the exactly realised rounded leaves. The tower identity identifies it with the clean block of the
+`d = 2^{n−1}` dimensions, some realised program of positive weight has actual block `C`
+(`Sec5.blk`) with `‖C − cX‖ ≤ c/4`. The actual block is the one the fixed-error analysis tracks:
+the graded map of Section 4.2 at every node, the actual word matrices of the balancing lemma, and
+the exactly realised rounded leaves. The tower identity identifies it with the clean block of the
 circuit.
 
 **Theorem (`compiled_block_sampler`).** With the same constants, for `n ≥ n₀` and every
-contraction `X`, the programme law of Section 5 (the sampler with pilots at the late depths only)
+contraction `X`, the program law of the sampler (with pilots at the late depths only)
 satisfies: one draw misses `‖C − cX‖ ≤ c/4` with probability at most `e^{−n²}`; the expected work
 of one draw is at most `4n ∑_h (d/z_h)² cw_h` for every nonnegative work profile `cw` (per trial of
 a node of height `h`); and independent draws, stopped at the first one passing the test, cost at
@@ -34,7 +37,8 @@ Let `accM` be a norm test with the gap `[7c/40, c/4]` on error matrices (`GapTes
 only if `‖Y‖ ≤ c/4` and accepts whenever `‖Y‖ ≤ 7c/40`. An example is the exact trace-power
 comparison `Tr ((ỸᴴỸ)^p) ≤ τ` (`gapTest_tpow`, `root_window`). Applied to the error `Y = C − cX`
 of a sample it is sound (an accepted sample has `‖C − cX‖ ≤ c/4`) and complete at the margin of
-Proposition 5.1 (a sample with `‖C − cX‖ ≤ 7c/40` is accepted). Hence a draw is rejected with
+the fixed-error proposition (a sample with `‖C − cX‖ ≤ 7c/40` is accepted). Hence a draw is
+rejected with
 probability at most `e^{−n²}`, and the retry bounds above hold for this test. The statement holds
 for every choice `σf` of the public data, in particular for every choice of the thresholds of the
 trace-power clipping rule inside the tree.
@@ -125,9 +129,9 @@ lemma rr0_mul_le {e₀ : ℕ} {c : ℝ} (hc : 0 < c) (hck : 600 * ((e₀ : ℝ) 
     mul_le_mul_of_nonneg_right (rr0_sched_le e₀ n) hc.le
   linarith
 
-/-- **All hypotheses of Proposition 5.1 hold for the schedule**, for every admissible word choice
-(for `e₀ ≥ 179` and each `k ≥ 12` with `600 (e₀ + 41) cAmp k ≤ 1`, for all large `n`); and the
-canonical words of Lemma 3.1 are admissible. -/
+/-- **All hypotheses of the fixed-error proposition hold for the schedule**, for every admissible
+word choice (for `e₀ ≥ 179` and each `k ≥ 12` with `600 (e₀ + 41) cAmp k ≤ 1`, for all large `n`);
+and the canonical words of the balancing lemma are admissible. -/
 theorem hypW_eventually {e₀ k : ℕ} (he : 179 ≤ e₀) (hk : 12 ≤ k)
     (hck : 600 * ((e₀ : ℝ) + 41) * cAmp k ≤ 1) :
     ∀ᶠ n : ℕ in atTop,
@@ -180,8 +184,8 @@ theorem hypW_eventually {e₀ k : ℕ} (he : 179 ≤ e₀) (hk : 12 ≤ k)
   exact ⟨fun σf => S.wordsOK_wc0 hS hc ht0 hl,
     fun σf θ hW => S.hypW hS hc (hcs.trans (by norm_num)) ht0 hr0 hJ hW⟩
 
-/-- **All hypotheses of Proposition 5.1 hold for the schedule** with the canonical words (for
-`e₀ ≥ 179` and each `k ≥ 12` with `600 (e₀ + 41) cAmp k ≤ 1`, for all large `n`). -/
+/-- **All hypotheses of the fixed-error proposition hold for the schedule** with the canonical
+words (for `e₀ ≥ 179` and each `k ≥ 12` with `600 (e₀ + 41) cAmp k ≤ 1`, for all large `n`). -/
 theorem hyp_eventually {e₀ k : ℕ} (he : 179 ≤ e₀) (hk : 12 ≤ k)
     (hck : 600 * ((e₀ : ℝ) + 41) * cAmp k ≤ 1) :
     ∀ᶠ n : ℕ in atTop, ∀ σf : (sched e₀ n).SigmaF,
@@ -189,7 +193,8 @@ theorem hyp_eventually {e₀ k : ℕ} (he : 179 ≤ e₀) (hk : 12 ≤ k)
   filter_upwards [hypW_eventually he hk hck] with n hn σf
   exact hn.2 σf _ (hn.1 σf)
 
-/-- **The compiled block is accurate** (Propositions 5.1 and 11.1, block level). -/
+/-- **The compiled block is accurate** (the fixed-error and fixed-accuracy propositions, block
+level). -/
 theorem compiled_block {e₀ k : ℕ} (he : 179 ≤ e₀) (hk : 12 ≤ k)
     (hck : 600 * ((e₀ : ℝ) + 41) * cAmp k ≤ 1) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ σf : (sched e₀ n).SigmaF,
@@ -250,8 +255,8 @@ lemma pilotProd_le (S : Sched) : pilotProd S.shape S.L ≤ (3 * (S.n : ℝ) ^ 2 
               omega
           _ = S.L - S.J - 1 := card_range _
 
-/-- For the manuscript's schedule there are `2 + k` late heights with `(8/3)^k ≤ n`
-(Lemma 9.5): a node chain has at most `4n` expected trials. -/
+/-- For the explicit schedule there are `2 + k` late heights with `(8/3)^k ≤ n`
+(the dimension fit): a node chain has at most `4n` expected trials. -/
 lemma trialProd_sched_le {e₀ n : ℕ}
     (hF : FitSpec n (Pn e₀ n) (xn e₀ n) (kt e₀ n).1 (kt e₀ n).2 8) :
     trialProd (sched e₀ n).shape (sched e₀ n).L ≤ 4 * n := by
@@ -265,15 +270,35 @@ lemma trialProd_sched_le {e₀ n : ℕ}
   have h2 := hF.count_hi
   linarith
 
-/-- **The sampler compiles an accurate block with high probability and few trials**
-(Proposition 5.1 for the schedule, in its algorithmic form). For large `n`, every word choice `θ`
-that is admissible (`WordsOK`: every pair of basis words it assigns to a candidate near an
-admissible target gives admissible child targets; the canonical words `wc0` and every table of
-accepted pairs are admissible, `hypW_eventually`, `Sched.wordsOK_tab`) and every contraction
-`X`: (i) a programme drawn from the law of the root target `cX` misses `‖C − cX‖ ≤ c/4` with
-probability at most `e^{−n²}`; (ii) the expected work of the draw is at most
-`4n ∑_h (d/z_h)² cw_h`; (iii) independent draws stopped at the first one passing the test cost at
-most twice as much in expectation, and `m` draws all fail with probability at most `2^{−m}`. -/
+/-- **The number of trials on every outcome** (the compiler of the description, "Numbers of
+trials"), for the explicit schedule with `k` extension levels: on every sample the work weighted
+by `cw` is at most `(3n² + 1)^{k+2} ∑_h (d/z_h)² cw_h`. With `cw` the indicator of one height this
+bounds the number of trials there. -/
+theorem cost_sched_le {e₀ n : ℕ} {cw : ℕ → ℝ} (hcw : ∀ h, 0 ≤ cw h)
+    (ω : Samp (sched e₀ n).shape (sched e₀ n).L) :
+    cost cw (sched e₀ n).L ω ≤ (3 * (n : ℝ) ^ 2 + 1) ^ ((kt e₀ n).1 + 2) *
+      ∑ h ∈ range ((sched e₀ n).L + 1),
+        (mult (sched e₀ n).shape (sched e₀ n).L h : ℝ) ^ 2 * cw h := by
+  have hL : (sched e₀ n).L - (sched e₀ n).J - 1 = (kt e₀ n).1 + 2 := by
+    show Jn e₀ n + 3 + (kt e₀ n).1 - Jn e₀ n - 1 = _
+    omega
+  have hp : pilotProd (sched e₀ n).shape (sched e₀ n).L ≤
+      (3 * (n : ℝ) ^ 2 + 1) ^ ((kt e₀ n).1 + 2) := by
+    have h := pilotProd_le (sched e₀ n)
+    rwa [hL] at h
+  exact (cost_le hcw _ ω).trans ((wcost_le hcw _).trans
+    (mul_le_mul_of_nonneg_right hp
+      (Finset.sum_nonneg fun h _ => mul_nonneg (sq_nonneg _) (hcw h))))
+
+/-- **The sampler compiles an accurate block with high probability and few trials** (the fixed-error
+proposition for the schedule, in its algorithmic form). For large `n`, every word choice `θ` that is
+admissible (`WordsOK`: every pair of basis words it assigns to a candidate near an admissible target
+gives admissible child targets; the canonical words `wc0` and every table of accepted pairs are
+admissible, `hypW_eventually`, `Sched.wordsOK_tab`) and every contraction `X`: (i) a program drawn
+from the law of the root target `cX` misses `‖C − cX‖ ≤ c/4` with probability at most `e^{−n²}`;
+(ii) the expected work of the draw is at most `4n ∑_h (d/z_h)² cw_h`; (iii) independent draws
+stopped at the first one passing the test cost at most twice as much in expectation, and `m` draws
+all fail with probability at most `2^{−m}`. -/
 theorem compiled_block_sampler {e₀ k : ℕ} (he : 179 ≤ e₀) (hk : 12 ≤ k)
     (hck : 600 * ((e₀ : ℝ) + 41) * cAmp k ≤ 1) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ σf : (sched e₀ n).SigmaF, ∀ θ : (sched e₀ n).WC,

@@ -2,7 +2,7 @@ import GradedSynthesis.Tower.Tower
 import GradedSynthesis.Bank.RouteDraw
 
 /-!
-# The tower for any routing graph with the tested property (Lemma 9.3, Section 12)
+# The tower for any routing graph with the tested property (the routing lemma and the compiler)
 
 The compiler draws the routing graph of every coded level at random and uses it only after its
 tests have passed (`Bank.BatchW.Tests`, the assignments of all occurring lists). Every
@@ -23,6 +23,9 @@ built from **any** graphs that pass them:
   number of draws is at most `70/61 < 2`, and `n` draws all fail with probability at most
   `(9/70)^n ≤ 2^{-n}` (the size condition `SpecW.hdraw : 30 R h ≤ 4^k` is part of every spec).
   The first accepted draw is a tested graph of its level (`SpecW.graphOfDraw`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -169,7 +172,7 @@ namespace SpecW
 variable {Tc wc : ℕ} (S : SpecW Tc wc)
 
 /-- **At every coded level a uniformly random graph passes the tests with probability at least
-`61/70`** (Lemma 9.3 and Section 12; in particular at least `1/2`). -/
+`61/70`** (the routing lemma and the compiler; in particular at least `1/2`). -/
 theorem P_graph_ge :
     61 / 70 ≤ (graphLaw S.R S.rt.k).P {nbr | BatchW.GraphOK S.m S.rt.hh nbr} :=
   BatchW.P_tests_ge S.m S.hm S.hdraw S.rt.hh

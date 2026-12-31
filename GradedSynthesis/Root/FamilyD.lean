@@ -3,7 +3,7 @@ import GradedSynthesis.Count.Routes
 import GradedSynthesis.Tower.TowerD
 
 /-!
-# Lemma 11.3 with explicit family circuits
+# Proposition 7.6 with explicit family circuits
 
 `Root.sampFamily_of_counts` states that family circuits exist. Here they are explicit functions
 of a tower description `Dt` and of the consumption data of its top level (`Tower.towerCons`), so
@@ -13,11 +13,14 @@ that the circuits of a compiler run are built from the routing graphs of `Dt`:
   the data and work wires; `famModeC`: one mode of the family circuit (root grids and the top
   level's consumption circuit, `FamilyG.famCirc`); `famCirc_spec`, `famModeC_spec`: its
   properties (the statement of `family_mode`);
-* `family_of_modes`: the bounds of Lemma 11.3 for the two modes padded to common temporaries,
+* `family_of_modes`: the bounds of Proposition 7.6 for the two modes padded to common temporaries,
   from the tower bounds `TowerBoundD` (the arithmetic of `sampFamily_of_counts`);
-* `famP`: the programmes of the family; `famCF`, `famCA`: the explicit forward and
-  actual-adjoint family circuits; **`sampFamilyC`**: Lemma 11.3 for them, for every tower
+* `famP`: the programs of the family; `famCF`, `famCA`: the explicit forward and
+  actual-adjoint family circuits; **`sampFamilyC`**: Proposition 7.6 for them, for every tower
   description satisfying the tower bounds and every consumption data of its top level.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Filter
@@ -37,7 +40,7 @@ section Modes
 variable {D : Type} [Fintype D] [DecidableEq D] (hS : (Sq (Fintype.card D)).OK) {T w : ℕ}
   (Dt : TDq (Fintype.card D) T w) (L : ℕ) (P : Bits (Fin L) → (towq Dt).Prog) (adj : Bool)
 
-/-- **The top level's consumption datum** for the programmes `P x` at the label values `x`,
+/-- **The top level's consumption datum** for the programs `P x` at the label values `x`,
 relabelled to the label wires `Fin L` and placed on the data and work wires. -/
 noncomputable def topDatum (cons : ConsFam (towq Dt)) :
     LConsD (Fin L) (D ⊕ Fin (concWork (Fintype.card D))) (towq Dt).Ev (towq Dt).width
@@ -142,8 +145,8 @@ noncomputable def famModeDesc (cons : ConsFam (towq Dt)) :
 
 end Modes
 
-/-- **The description bound of Lemma 11.3** for a tower description with the bounds
-`TowerBoundD` (the description part of `family_of_modes`). -/
+/-- **The description bound, additional to Proposition 7.6**, for a tower description with the
+bounds `TowerBoundD` (the description part of `family_of_modes`). -/
 lemma family_desc_le {D : Type} [Fintype D] {T w : ℕ} (Dt : TDq (Fintype.card D) T w) {C : ℝ}
     (hC0 : 0 ≤ C) (hDt : TowerBoundD (Fintype.card D) C Dt) (L : ℕ) :
     prepSz L (towq Dt).width + (towq Dt).scost (L / 2) ((L + 1) / 2) ≤
@@ -163,10 +166,10 @@ lemma family_desc_le {D : Type} [Fintype D] {T w : ℕ} (Dt : TDq (Fintype.card 
   rw [hd] at this
   exact this
 
-/-! ### The bounds of Lemma 11.3 for two modes -/
+/-! ### The bounds of Proposition 7.6 for two modes -/
 
 set_option maxHeartbeats 1000000 in
-/-- **The bounds of Lemma 11.3** for two mode circuits of a tower with the bounds
+/-- **The bounds of Proposition 7.6** for two mode circuits of a tower with the bounds
 `TowerBoundD`, padded to common temporaries (the arithmetic of `sampFamily_of_counts`). -/
 theorem family_of_modes {D : Type} [Fintype D] [DecidableEq D] (hS : (Sq (Fintype.card D)).OK)
     {T w : ℕ} (Dt : TDq (Fintype.card D) T w) {C Cw : ℝ} (hC0 : 0 ≤ C) (hCw0 : 0 < Cw)
@@ -331,7 +334,7 @@ variable {D : Type} [Fintype D] [DecidableEq D] (hS : (Sq (Fintype.card D)).OK) 
   (ω : Bits (Fin L) → Sec5.Samp (Sq (Fintype.card D)).shape (Sq (Fintype.card D)).L)
   (cons : ConsFam (towq Dt))
 
-/-- **The programmes of the family**: at the label value `x`, the tower programme of the sample
+/-- **The programs of the family**: at the label value `x`, the tower program of the sample
 `ω x` of the target `c X'_x` with the words `θ x` (`Tower/Ident.lean`). -/
 noncomputable def famP : Bits (Fin L) → (towq Dt).Prog := fun x =>
   progOf hS τ (θ x) cC (Prog.k2 (Sq (Fintype.card D)).bexp + 10) Dt
@@ -371,11 +374,11 @@ noncomputable def famDescA :
 end Family
 
 set_option maxHeartbeats 1000000 in
-/-- **Lemma 11.3 with explicit family circuits.** For every tower description `Dt` with the tower
-bounds `TowerBoundD` (constant `C`) and every consumption data `cons` of its top level, the
-explicit circuits `famCF`, `famCA` implement the selected programme unitaries
+/-- **Proposition 7.6 with explicit family circuits.** For every tower description `Dt` with the
+tower bounds `TowerBoundD` (constant `C`) and every consumption data `cons` of its top level, the
+explicit circuits `famCF`, `famCA` implement the selected program unitaries
 `sampProg D hS τ (θ x) (tgt x) (ω x)`, forward and actual adjoint, with the counts of
-Lemma 11.3 (constants `100 C + Cw + 100` and `9 C + 32 C²`). -/
+Proposition 7.6 (constants `100 C + Cw + 100` and `9 C + 32 C²`). -/
 theorem sampFamilyC : ∃ (q₀ : ℕ) (Cw : ℝ), 0 < Cw ∧ ∀ (C : ℝ), 0 ≤ C →
     ∀ (D : Type) [Fintype D] [DecidableEq D], q₀ ≤ Fintype.card D →
     ∀ (hS : (Sq (Fintype.card D)).OK) {T w : ℕ} (Dt : TDq (Fintype.card D) T w),
@@ -422,7 +425,7 @@ theorem sampFamilyC : ∃ (q₀ : ℕ) (Cw : ℝ), 0 < Cw ∧ ∀ (C : ℝ), 0 �
       (enc0S (Sq (Fintype.card D))) ((Sq (Fintype.card D)).dataW (σC hS τ) (θ x) cC)
       (Sq (Fintype.card D)).L (((cC : ℝ) : ℂ) • Xt hS (tgt x)) (ω x) := fun x =>
     massK_of_adm hS hc hcs hμ (hP x) _ le_rfl _ _ ((hP x).root_adm _ (hX1 x))
-  -- the programmes of the family
+  -- the programs of the family
   have hPdef : famP hS τ Dt tgt θ ω = fun x => progOf hS τ (θ x) cC
       (Prog.k2 (Sq (Fintype.card D)).bexp + 10) Dt (((cC : ℝ) : ℂ) • Xt hS (tgt x)) (ω x) := rfl
   have hsem : ∀ x, liftOp (wE hS) ((towq Dt).sem (famP hS τ Dt tgt θ ω x)) =

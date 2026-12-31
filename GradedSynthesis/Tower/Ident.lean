@@ -2,26 +2,29 @@ import GradedSynthesis.Tower.Tower
 import GradedSynthesis.Prog.Concrete
 
 /-!
-# The tower implements the programme unitary
+# The tower implements the program unitary
 
 For an admissible schedule `S` (`hS : S.OK`), root amplitude `c`, the public choices
 `σC hS τ` of the circuit (`Prog/Concrete.lean`: the canonical identifications `σCf hS` of the word
-qubits, and arbitrary clip thresholds `τ`, which enter only through Section 5's targets), and an
+qubits, and arbitrary clip thresholds `τ`, which enter only through the sampler's targets), and an
 arbitrary **word choice** `θ : S.WC` (`Sec4/Node.lean`: a pair of words of the public length for
 every height and candidate; for instance the canonical words `S.wc0`, or the words read from a
 table of accepted pairs, `Sec4/Words.lean`):
 
 * `wordsC hS θ k A`: the two basis words of the node at height `k + 1` for the candidate `A`, as
   gate lists on the data wires, of length at most `nbW n` (`length_wordsC`);
-  `listOp_wordsC`: they implement Section 4's basis words for `θ` (`toIx_symm_word`).
-* `progOf D A ω`: the programme of the tower level `D` for the prescribed target `A` and the
-  sample `ω` (child tables from Section 5's targets, microleaf strings `encL` at the large leaf,
+  `listOp_wordsC`: they implement the schedule's basis words for `θ` (`toIx_symm_word`).
+* `progOf D A ω`: the program of the tower level `D` for the prescribed target `A` and the
+  sample `ω` (child tables from the sampler's targets, microleaf strings `encL` at the large leaf,
   the basis words `wordsC`).
-* **`tower_sem_progOf`**: the logical unitary of the tower's programme is exactly the programme
-  unitary `progU` of Section 5's tree, provided the unary length of every leaf of the sample is
-  at most `2^{mK}` (`MassOK (m := mK)`) and the microleaf programme length is
-  `K = 2·2^{2 bexp + 1} + 2^{mK}` (`KOf bexp mK`). The concrete tower uses
-  `mK = k2 bexp + 10`, so that `K = O(b²)` (Eq. (10); `Prog/Concrete.lean`, `massK_of_adm`).
+* **`tower_sem_progOf`**: the logical unitary of the tower's program is exactly the program
+  unitary `progU` of the sampler's tree, provided the unary length of every leaf of the sample is at
+  most `2^{mK}` (`MassOK (m := mK)`) and the microleaf program length is
+  `K = 2·2^{2 bexp + 1} + 2^{mK}` (`KOf bexp mK`). The concrete tower uses `mK = k2 bexp + 10`, so
+  that `K = O(b²)` (Eq. (135) of the paper; `Prog/Concrete.lean`, `massK_of_adm`).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -58,7 +61,7 @@ lemma length_wordsC (k : ℕ) (A : Sec5.Mat S.shape (k + 1)) :
     exact ⟨(θ k A).1.2, (θ k A).2.2⟩
   · simp
 
-/-- **The basis words implement Section 4's words** for the word choice `θ` (through the
+/-- **The basis words implement the schedule's words** for the word choice `θ` (through the
 circuit's encoding). -/
 theorem listOp_wordsC (c : ℝ) (k : ℕ) (A : Sec5.Mat S.shape (k + 1)) :
     Circ.listOp (wordsC hS θ k A).1 =
@@ -74,15 +77,15 @@ theorem listOp_wordsC (c : ℝ) (k : ℕ) (A : Sec5.Mat S.shape (k + 1)) :
   · exact ⟨(toIx_symm_word hS k h _).symm, (toIx_symm_word hS k h _).symm⟩
   · simp [Circ.listOp]
 
-/-! ### The programmes of the tower -/
+/-! ### The programs of the tower -/
 
-/-- The microleaf programme length: room for the unary encoding of every leaf that fits its
+/-- The microleaf program length: room for the unary encoding of every leaf that fits its
 interval (`2 · 2^{k2}` separator bits and at most `2^m` unary bits). -/
 def KOf (bexp m : ℕ) : ℕ := 2 * 2 ^ Prog.k2 bexp + 2 ^ m
 
 variable (c : ℝ) (mK : ℕ)
 
-/-- **The programme of a tower level** for the prescribed target `A` and the sample `ω`. -/
+/-- **The program of a tower level** for the prescribed target `A` and the sample `ω`. -/
 noncomputable def progOf : {H T w : ℕ} → (D : TD (KOf S.bexp mK) S.hc (jcS S) H T w) →
     Sec5.Mat S.shape H → Sec5.Samp S.shape H →
     (tower S.bexp (S.gexp c) (nbW S.n) D).Prog
@@ -111,7 +114,7 @@ lemma length_encList_le {bexp m : ℕ} (nq : LQb bexp → ℤ) (h : tot nq ≤ 2
   unfold KOf
   omega
 
-/-- **The tower implements the programme unitary of Section 5's tree.** -/
+/-- **The tower implements the program unitary of the sampler's tree.** -/
 theorem tower_sem_progOf : ∀ {H T w : ℕ} (D : TD (KOf S.bexp mK) S.hc (jcS S) H T w)
     (A : Sec5.Mat S.shape H) (ω : Sec5.Samp S.shape H),
     MassOK (m := mK) (enc0S S) (S.dataW (σC hS τ) θ c) H A ω →

@@ -2,7 +2,7 @@ import GradedSynthesis.Compile.OneRunG
 import GradedSynthesis.Tower.CheckCost
 
 /-!
-# Theorem 1.2: the routing checks of one run
+# Theorem 2.2: the routing checks of one run
 
 The run of `Compile/OneRunG.lean` accepts at every coded level of its tower description the first
 drawn graph that passes the level's tests (`GraphOK`); a graph passes iff the bank checker
@@ -12,9 +12,12 @@ succeeds on it (`graphOK_iff_check`), and the checker then returns the links
 
 * `towerCheckBits_runD_le`: one check at every coded level of `runD N` costs at most
   `CchkG · N^7` bit operations (`Tower.towerCheckBits_le`: at most `W · Φ(W)` for the width `W`
-  of one invocation, and `W ≤ 2 CtG 2^q ≤ c N` by the bounds of Section 10);
+  of one invocation, and `W ≤ 2 CtG 2^q ≤ c N` by the bounds of Section 7);
 * **`run_checks`**: the expected bit cost of the routing checks of one run (`checkCount`, every
   draw up to the accepted one at every level) is at most `70/61 · CchkG · N^7`.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Filter

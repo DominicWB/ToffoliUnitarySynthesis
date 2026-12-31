@@ -3,7 +3,7 @@ import GradedSynthesis.Bank.HTranspose
 import GradedSynthesis.Bank.BenesD
 
 /-!
-# Coherent scatter from a precomputed list (Lemma 9.3): the routing circuit
+# Coherent scatter from a precomputed list (Lemma 6.2): the routing circuit
 
 A `Router R h` fixes `2^k ≥ h` intermediate positions and three neighbours of every bank position.
 The tested property of a list `ℓ` of `h` destinations (`Router.Asg`, found by bipartite matching)
@@ -71,8 +71,8 @@ lemma src0_injective : Function.Injective rt.src0 := by
   simp only [src0, Equiv.apply_symm_apply, Fin.mk.injEq] at this
   exact Fin.ext this
 
-/-- **The tested property of a list** (Lemma 9.3; what bipartite matching finds): one link per
-destination of `ℓ`, with pairwise distinct neighbours. -/
+/-- **The tested property of a list** (routing of Lemma 6.2; what bipartite matching finds): one
+link per destination of `ℓ`, with pairwise distinct neighbours. -/
 def Asg (ℓ : Fin h → Fin R) : Prop :=
   ∃ lk : Fin h → Fin 3, Function.Injective fun j => rt.nbr (ℓ j) (lk j)
 
@@ -668,8 +668,8 @@ lemma listFn_planes : ∀ (l : List (Fin q)), l.Nodup → ∀ z : Bits (RtW R h 
     | sw s => rfl
     | en r l' => rfl
 
-/-- **Lemma 9.3, the basis map.** On inputs with clean intermediate wires the routing gadget acts
-as `routeFn`. -/
+/-- **The routing of Lemma 6.2, the basis map.** On inputs with clean intermediate wires the routing
+gadget acts as `routeFn`. -/
 theorem actsAs_route : ActsAs (rt.route (q := q)) rt.Clean rt.routeFn := by
   apply ActsAs.of_classical
   · intro g hg
@@ -689,8 +689,8 @@ lemma route_classical : ∀ g ∈ (rt.route : List (Gate (RtW R h q rt.k))), Cir
 
 /-! ### The scatter with the settings of a list -/
 
-/-- **Lemma 9.3 (coherent scatter).** With the settings of the list `ℓ` loaded and clean
-intermediate wires, bank bit `(r, b)` is XORed with `Σ_j [ℓ j = r] src_{j,b}`. -/
+/-- **The routing of Lemma 6.2 (coherent scatter).** With the settings of the list `ℓ` loaded and
+clean intermediate wires, bank bit `(r, b)` is XORed with `Σ_j [ℓ j = r] src_{j,b}`. -/
 theorem routeFn_bank_of_set (z : Bits (RtW R h q rt.k)) (ℓ : Fin h → Fin R)
     (hℓ : Function.Injective ℓ) (hA : rt.Asg ℓ) (hsw : ∀ s, z (RtW.sw s) = rt.swSet ℓ s)
     (hen : ∀ r l, z (RtW.en r l) = rt.enSet ℓ r l) (r : Fin R) (b : Fin q) :

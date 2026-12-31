@@ -3,39 +3,40 @@ import GradedSynthesis.Prob.Hoeffding
 import GradedSynthesis.Prob.Sampler
 
 /-!
-# The random programme tree of Section 5: the sampler, actual blocks and finite laws
+# The random program tree: the sampler, actual blocks and finite laws
 
-This file sets up the objects of Section 5 on a public `Shape`, with the
-node data of Sections 2–4 as parameters (`Data`):
+This file sets up the objects of the fixed-error analysis of the construction with a cubic
+amplification step (docs/CUBIC_CONSTRUCTION.md) on a public `Shape`, with the node data as
+parameters (`Data`):
 
 * **Leaves** (height `0`): stochastic rounding of the `2b²` real coordinates of the leaf target on
-  the common dyadic grid `g` (Section 4, "Rounding each complex entry"). A leaf sample is the
+  the common dyadic grid `g` (Section 5.4). A leaf sample is the
   vector of rounding directions; `rnd g A ω` is the rounded matrix, which is *exactly* the clean
-  block of the leaf circuit (Section 4, "Realising the rounded matrix exactly"). The leaf law
+  block of the leaf circuit (Section 5.4). The leaf law
   `leafLaw g A` is the product of the coordinate Bernoulli laws.
 * **Trials and pilots**: at a node of height `k + 1` with prescribed target `A`, a *trial* at the
-  correction `S` uses the candidate `A' = A + S`, the basis words `D.V k A'`, `D.W k A'` of
-  Lemma 3.1 for the candidate, the child targets `T_c = (V A' Wᴴ)_c / ς` (Eq. (6)) and
-  one independent child sample per ordered cell. Its *local remainder* is
-  `R = Vᴴ (F(B̂) - B̂) W` (`remC`), computed from the children's actual blocks, and clipped by the
-  rule `D.clp` at the radius `δ`. The sampler of `Prob/Sampler.lean` runs trials at this node: a discarded trial (a
+  correction `S` uses the candidate `A' = A + S`, the basis words `D.V k A'`, `D.W k A'` of the
+  balancing lemma for the candidate, the child targets `T_c = (V A' Wᴴ)_c / ς` (as in Eq. (94)) and
+  one independent child sample per ordered cell. Its *local remainder* is `R = Vᴴ (F(B̂) - B̂) W`
+  (`remC`), computed from the children's actual blocks, and clipped by the rule `D.clp` at the
+  radius `δ`. The sampler of `Prob/Sampler.lean` runs trials at this node: a discarded trial (a
   *pilot*) determines the correction of the next one, `S ← -2 clip_δ(R)` (multiplier `1` for the
   last allowed trial); the kept trial is chosen by fair coins, with at most `sh.H k` pilots.
 * **Samples**: `Samp (k+1) = PIx k × (Cell k → Samp k)`: the pilot data `⟨K, pilots⟩` of the kept
   trial (the pilots are complete samples of the children, drawn and then discarded) and one sample
   per ordered cell for the kept trial, drawn *once* (the three appearances of a cell in the
   three-call circuit use the same classical choice).
-* **Actual block**: `blk` follows Eq. (12): on the original data the output block of a node is
-  `Vᴴ F(B̂) W` with `B̂ = ς [C_c]` assembled from the kept children's actual blocks; `D.F k` is the
-  graded polynomial map of Section 2 (Eq. (1)), whose properties enter Section 5 only through
-  the hypotheses collected in `Sec5/Hyp.lean`.
+* **Actual block**: `blk` follows the one-node decomposition (`blk_sub_eq`): on the original data
+  the output block of a node is `Vᴴ F(B̂) W` with `B̂ = ς [C_c]` assembled from the kept children's
+  actual blocks; `D.F k` is the graded polynomial map of Section 4.2 (Eq. (60)), whose properties
+  enter the analysis only through the hypotheses collected in `Sec5/Hyp.lean`.
 * **Laws** (`law`): first the pilot data (`wts`, the law `pilLaw` of the sampler), then the kept
   children, independently, from the laws of their targets (`FinLaw.bind`, `FinLaw.pi`). No
   expectation enters the definition of the law, and no sample is rejected.
 * **Virtual birth** (`vbirth`): the correction of the kept trial plus its clipped remainder (the
   remainder is omitted when the kept trial is the last allowed one). Its mean is exactly zero
   (`E_vbirth`, the cancellation of `Prob/Sampler.lean`), its norm is at most `3δ`
-  (`norm_vbirth_le`), and it equals the birth term `Y_v = (A' - A) + R` of Eq. (12) whenever
+  (`norm_vbirth_le`), and it equals the birth term `Y_v = (A' - A) + R` of `blk_sub_eq` whenever
   the kept trial is not the last allowed one and `‖R‖ ≤ δ` (`vbirth_eq_birth`).
 -/
 
@@ -125,10 +126,10 @@ lemma leafLaw_mean {g : ℝ} (hg : 0 < g) (A : Mat sh 0) : (leafLaw g A).EM (rnd
 
 variable (sh)
 
-/-- The node data of Sections 2–4 used by Section 5: for a node at height `k + 1`, its weight
+/-- The node data used by the fixed-error analysis: for a node at height `k + 1`, its weight
 `ς (k+1) = s/(2D)`, the clipping radius `δ (k+1)`, the graded polynomial map `F k`, the basis
 words `V k A'`, `W k A'` of a candidate `A'`, and the clipping rule `clp k` applied to the local
-remainder of a trial; and the common leaf grid `g`. Section 5 uses only two properties of the
+remainder of a trial; and the common leaf grid `g`. The analysis uses only two properties of the
 clipping rule (`Hyp.clip_le`, `Hyp.clip_eq`): its values have norm at most `δ`, and it is the
 identity on remainders of norm at most `δ/2`. The exact rule (`Graded.clip`) and the trace-power
 rule of the compiler (`Graded.tpClip`) are two instances. -/
@@ -164,7 +165,7 @@ variable {sh} (D : Data sh)
 
 /-! ### One trial -/
 
-/-- The child targets of a candidate `A'`: `T_c = (V A' Wᴴ)_c / ς` (Eq. (6)). -/
+/-- The child targets of a candidate `A'`: `T_c = (V A' Wᴴ)_c / ς` (as in Eq. (94)). -/
 noncomputable def tgtC (k : ℕ) (A' : Mat sh (k + 1)) (c : Cell sh k) : Mat sh k :=
   (((D.ς (k + 1))⁻¹ : ℝ) : ℂ) • blkOf (D.V k A' * A' * (D.W k A')ᴴ) c
 
@@ -191,7 +192,7 @@ noncomputable def shiftW (k : ℕ) (bk : Mat sh k → Samp sh k → Mat sh k) (A
 
 /-! ### The actual blocks -/
 
-/-- **The actual clean block** of the programme `ω` for the prescribed target `A`. -/
+/-- **The actual clean block** of the program `ω` for the prescribed target `A`. -/
 noncomputable def blk : (k : ℕ) → Mat sh k → Samp sh k → Mat sh k
   | 0, A, ω => rnd D.g A ω
   | k + 1, A, ω =>
@@ -211,7 +212,7 @@ noncomputable def cand (k : ℕ) (A : Mat sh (k + 1)) (κ : PIx sh k) : Mat sh (
 noncomputable def bmat (k : ℕ) (A : Mat sh (k + 1)) (κ : PIx sh k) : Mat sh (k + 1) :=
   D.V k (cand D k A κ) * cand D k A κ * (D.W k (cand D k A κ))ᴴ
 
-/-- The child targets `T_c = (V A' Wᴴ)_c / ς` of the kept trial (Eq. (6)). -/
+/-- The child targets `T_c = (V A' Wᴴ)_c / ς` of the kept trial (as in Eq. (94)). -/
 noncomputable def tgt (k : ℕ) (A : Mat sh (k + 1)) (κ : PIx sh k) (c : Cell sh k) :
     Mat sh k :=
   (((D.ς (k + 1))⁻¹ : ℝ) : ℂ) • blkOf (bmat D k A κ) c
@@ -239,7 +240,7 @@ noncomputable def kernW (k : ℕ) (NL : Mat sh k → FinLaw (Samp sh k)) (A S : 
     FinLaw (Cell sh k → Samp sh k) :=
   FinLaw.pi fun c => NL (tgtC D k (A + S) c)
 
-/-- **The law of the programme** for a prescribed target, defined by recursion on the height:
+/-- **The law of the program** for a prescribed target, defined by recursion on the height:
 first the pilot data of the kept trial (the sampler), then its children, independently. -/
 noncomputable def law : (k : ℕ) → Mat sh k → FinLaw (Samp sh k)
   | 0, A => leafLaw D.g A
@@ -267,7 +268,7 @@ noncomputable def inErr (k : ℕ) (A : Mat sh (k + 1)) (κ : PIx sh k)
   ((D.ς (k + 1) : ℝ) : ℂ) • asm (fun c => blk D k (tgt D k A κ c) (ω c) - tgt D k A κ c)
 
 /-- **Birth terms**: at a leaf the rounding error; at a node of height `k + 1` the term
-`Y_v = (A' - A) + Vᴴ (F(B̂) - B̂) W` of Eq. (12). -/
+`Y_v = (A' - A) + Vᴴ (F(B̂) - B̂) W` of `blk_sub_eq`. -/
 noncomputable def birth : (k : ℕ) → Mat sh k → Samp sh k → Mat sh k
   | 0, A, ω => rnd D.g A ω - A
   | k + 1, A, ω =>

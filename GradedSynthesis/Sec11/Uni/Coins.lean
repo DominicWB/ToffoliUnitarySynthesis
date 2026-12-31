@@ -4,7 +4,7 @@ import Mathlib.Algebra.Module.Basic
 import Mathlib.Tactic
 
 /-!
-# The exact first-one selector (Lemma 11.5)
+# The exact first-one selector (Section 9.2)
 
 For a string `s ∈ {0,1}^P`, `firstOne P s` is the position of the first `1` (indexed from `0`),
 or `P` if there is none. Under uniform coins the position `q < P` occurs with probability

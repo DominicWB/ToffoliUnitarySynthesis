@@ -2,9 +2,9 @@ import GradedSynthesis.Parity.Frame
 import GradedSynthesis.Parity.Code
 
 /-!
-# Masked ports and uniform records of feed sequences (Lemma 8.1, enable and sequence clauses)
+# Masked ports and uniform records of feed sequences (Section 6.2, enable and sequence clauses)
 
-* **Coherent enable by the masked port** (Eq. (35)). For a selected module
+* **Coherent enable by the masked port** (Section 6.2). For a selected module
   `D_{F_x}` on `2w` wires with ports `(a', b)` (the block matrix `Parity.blockQ (F x)`), compute
   `a' = e ∧ a` into a clean `w`-wire register with `w` Toffoli gates (`Circ.maskGates`), feed
   `(a', b)` through the ordinary resource with indicator-loaded corrections, and erase `a'` with
@@ -22,7 +22,7 @@ import GradedSynthesis.Parity.Code
   `Parity.RecordsAre.seq_ofList`, which keep the weights), every record of the chain has the
   positive amplitude `2^{-Σ m_e}` (`RecordsAre.feedSeq`; a rule over an abstract chain of states).
 * **A sequence of selected feeds with all resources prepared in advance** (the sequence clause of
-  Lemma 8.1). For a list of feeds `SelFeed` (modules `Q_e` on registers `p_e`, resources on
+  Section 6.2). For a list of feeds `SelFeed` (modules `Q_e` on registers `p_e`, resources on
   `(r_e, o_e)`, resources pairwise disjoint and off every register), all resources prepared
   before the computation (`selResAll`) and consumed in the order of the list
   (`Circ.feedList`), each feed possibly preceded by a fixed measurement-free gate list, the same on
@@ -120,7 +120,7 @@ lemma supp_classical_mul {gs : List (Gate ι)} (h : ∀ g ∈ gs, Circ.Classical
   · exact ⟨z, hyz, by simpa using hz⟩
   · exact absurd rfl hz
 
-/-- **Lemma 8.1, coherent enable by the masked port** (Eq. (35)). The selected
+/-- **Section 6.2, coherent enable by the masked port**. The selected
 module `D_{F_x}` has ports `a' = p ∘ castAdd` and `b = p ∘ natAdd` (`Parity.blockQ`). Computing
 `a' = en ∧ a` into the clean register `a'`, teleporting `p` through the ordinary resource with
 indicator-loaded corrections and erasing `a'` with the same Toffoli gates applies
@@ -292,7 +292,7 @@ theorem RecordsAre.seqFn_uniform {K : Type*} [Fintype K] [DecidableEq K] :
     · intro g hg
       rw [hε'g g hg, Fin.prod_univ_succ, mul_comm]
 
-/-- **Lemma 8.1, positive records of a feed sequence.** If step `i` is a feed of `m i` wires (its
+/-- **Section 6.2, positive records of a feed sequence.** If step `i` is a feed of `m i` wires (its
 `2^{2 m_i}` records all of amplitude `2^{-m_i}`, `teleWeights`), possibly preceded or followed by
 measurement-free gate lists, every record of the whole sequence has the positive amplitude
 `2^{-Σ_i m_i}`, independent of the label and of the input. -/
@@ -309,7 +309,7 @@ theorem RecordsAre.feedSeq {K : Type*} [Fintype K] [DecidableEq K] (n : ℕ) (cs
 
 /-! ### A sequence of selected feeds with all resources prepared in advance -/
 
-/-- One feed of Lemma 8.1: a fixed measurement-free gate list `pre`, the same on every record
+/-- One feed of Section 6.2: a fixed measurement-free gate list `pre`, the same on every record
 (for example accumulator updates; empty for a bare feed; the adaptive corrections are the feed's
 own, `Circ.selCorr`), then the selected module `Σ_x |x⟩⟨x| ⊗ D_{Q_x}` on the
 register `p` of `m` wires, fed through its resource on the registers `(r, o)`. -/
@@ -465,7 +465,7 @@ lemma supp_selResAll (lab : Fin L → ι) {P : Bits ι → Prop} {K : Type*} :
     simp only [selResAll, SelFeed.res, selQ, Matrix.mul_assoc]
     exact Parity.supp_mono_id_mul (Parity.supp_listOp_mul f.frame_prep (h f List.mem_cons_self) ih)
 
-/-- **Lemma 8.1, a sequence of feeds with resources prepared in advance.** Prepare the resources
+/-- **Section 6.2, a sequence of feeds with resources prepared in advance.** Prepare the resources
 of all feeds before the computation (`selResAll`) and consume them in the order of the list
 (`Circ.feedList`), each feed possibly preceded by a fixed measurement-free gate list, the same on every
 record (for example accumulator updates; the adaptive corrections are the feed's own), off the

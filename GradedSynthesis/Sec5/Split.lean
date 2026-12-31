@@ -3,7 +3,8 @@ import GradedSynthesis.Sec5.Tree
 /-!
 # Conditioning on the pilot data above a depth: the depth split of the tree law
 
-Section 5.2 conditions the law of a subtree in two ways.
+The fixed-error analysis of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md) conditions the law of a subtree in two ways.
 
 * for the **leaf** contribution, the pilot data (and hence the candidates) of *all* internal nodes
   of the subtree are fixed; given them, the leaf roundings are independent with the prescribed
@@ -27,7 +28,7 @@ product law `FinLaw.pi` with the conditioning data fixed (`E_kidsLaw_split`, `P_
 leaf conditioning is the case `g = k` (the positions are the leaves, the top part is the pilot data
 of all internal nodes).
 
-This is the conditional independence used in Proposition 5.1. No independence *across* depths is
+This is the conditional independence used in that analysis. No independence *across* depths is
 used anywhere.
 -/
 

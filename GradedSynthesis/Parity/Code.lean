@@ -1,7 +1,7 @@
 import GradedSynthesis.Semantics.Pauli
 
 /-!
-# The square parity code (Section 6, Lemma 6.1: combinatorics)
+# The square parity code (Section 6.3, Eq. (169): combinatorics)
 
 For `q × q` values `g (i, j)` in an abelian group of exponent two, the *encoded values* are the
 members `g (i, j)`, the row sums `R_i = Σ_j g (i, j)` and the column sums

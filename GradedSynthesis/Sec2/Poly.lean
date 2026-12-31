@@ -1,7 +1,7 @@
 import GradedSynthesis.Sec2.Oprod
 
 /-!
-# The polynomial `P(Y) = (I + iY)(I − Y²/2)` (Section 2, Eq. (1))
+# The polynomial `P(Y) = (I + iY)(I − Y²/2)` (Section 4.2, Eq. (58))
 
 * `Pp Y = (I + iY)(I − Y²/2)`;
 * **contraction** (`norm_Pp_le_one`): for Hermitian `Y` with `‖Y‖ ≤ √3`, `‖P(Y)‖ ≤ 1`, from
@@ -18,7 +18,7 @@ namespace Graded.Sec2
 
 variable {α : Type*} [Fintype α]
 
-/-- `P(Y) = (I + iY)(I − Y²/2)` (Eq. (1)). -/
+/-- `P(Y) = (I + iY)(I − Y²/2)` (Eq. (58)). -/
 noncomputable def Pp [DecidableEq α] (Y : Matrix α α ℂ) : Matrix α α ℂ :=
   (1 + Complex.I • Y) * (1 - (1 / 2 : ℂ) • (Y * Y))
 

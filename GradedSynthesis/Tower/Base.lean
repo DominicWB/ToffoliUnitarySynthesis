@@ -13,6 +13,9 @@ import GradedSynthesis.Phys.CallRoute
 * `SpecW Tc wc`: a coded call specification for a child with `Tc` triples of width `wc`
   (`SpecW.toCoded`, `SpecW.ofRoute`).
 * The constant-width triples of the two kinds of levels: `leafTripleW`, `codedTripleW`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -145,7 +148,7 @@ structure SpecW (Tc wc : ℕ) where
   hm : Bank.IsBank m
   rt : Bank.Router R h
   hrt : Bank.BatchW.Tests m rt
-  /-- The size condition of Lemma 9.3 under which a random graph passes the tests with
+  /-- The size condition of the routing lemma under which a random graph passes the tests with
   probability at least `61/70` (`Bank.BatchW.P_tests_ge`). -/
   hdraw : 30 * R * h ≤ 4 ^ rt.k
 

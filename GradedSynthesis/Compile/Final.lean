@@ -2,29 +2,32 @@ import GradedSynthesis.Compile.Endgame
 import GradedSynthesis.Count.Final
 
 /-!
-# Theorem 1.2: every returned circuit is correct
+# Theorem 2.2: every returned circuit is correct
 
-The compiler of Theorem 1.2 returns the circuit of `compile_construction` for the programmes it
-has found: for every target a programme whose sample passed the root test (Proposition 5.1), with
+The compiler of Theorem 2.2 returns the circuit of `compile_construction` for the programs it
+has found: for every target a program whose sample passed the root test (as in Section 8.1), with
 basis words read from tables of accepted pairs. In Lean such a family of choices is a selector
 passing the root test (`Prog.Selector.Passes`); the words read from tables are admissible whatever
 the tables (`Prog.Selector.passes_of_tables`). A run of the compiler only tests the targets that it
 reaches; it is a passing selector after its choices at the other targets are fixed to passing
 ones (which exist by `Sec4.compiled_block`).
 
-* `selCompilerU q₁ sel hsel`: the interface of Section 11 for the programmes of `sel`, with a
+* `selCompilerU q₁ sel hsel`: the interface of Proposition 3.1 for the programs of `sel`, with a
   threshold `q₀` and a constant `C₀` that **do not depend on the selector** (they come from the
   tower counts `Count.towerCounts`, the identification of the actual block `Prog.sampProg_block`
   and the schedule); `Count.selInterface` is the same interface with constants chosen per
   selector.
-* **`compile_fixed_error`** (Theorem 1.2, correctness of the output): for every `ε₀ ∈ (0, 1/2]`
+* **`compile_fixed_error`** (Theorem 2.2, correctness of the output): for every `ε₀ ∈ (0, 1/2]`
   there are `ρ₀ > 0` and `C₀` such that for every selector passing the root test, every `N ≥ 2`
-  and every `N × N` matrix `M` within `ρ₀` of a unitary, the returned circuit has worst-record
+  and every `N × N` matrix `M` within `ρ₀` of a unitary, there is a circuit with worst-record
   non-Clifford count and width at most `C₀ N`, it has a description (`Desc/Lang.lean`: gates and
   correction rules given by binary polynomials of the measurement record) of size at most
   `C₁ N⁴`, and its full-output channel is `ε₀`-close to the ideal clean output of every unitary
   `U` with `‖M − U‖ ≤ ρ₀`. The constants depend only on `ε₀` (and on the fixed threshold `q₁` of
   the root tests), not on the selector or on `M`.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Filter
@@ -44,19 +47,19 @@ noncomputable def Qblk : ℕ := sampProg_block.choose
 /-- The threshold of the schedule properties (`Sec4.sched_OK`). -/
 noncomputable def Qok : ℕ := (eventually_atTop.1 (sched_OK eStart eStart_ge)).choose
 
-/-- The threshold of Lemma 11.3 for arbitrary samples (`Root.sampFamily_of_counts`). -/
+/-- The threshold of Proposition 7.6 for arbitrary samples (`Root.sampFamily_of_counts`). -/
 noncomputable def Qfam : ℕ := (sampFamily_of_counts towerCounts).choose
 
-/-- The constant of Lemma 11.3 for arbitrary samples. -/
+/-- The constant of Proposition 7.6 for arbitrary samples. -/
 noncomputable def Cfam : ℝ := (sampFamily_of_counts towerCounts).choose_spec.choose
 
-/-- The description constant of Lemma 11.3 for arbitrary samples. -/
+/-- The description constant of the circuits of Proposition 7.6, for arbitrary samples. -/
 noncomputable def Cfam1 : ℝ := (sampFamily_of_counts towerCounts).choose_spec.choose_spec.choose
 
 /-- The constant of the persistent work (`Prog.concWork_le`). -/
 noncomputable def Cwork : ℝ := concWork_le.choose
 
-/-- **The interface of Section 11 for a selector, with uniform constants.** -/
+/-- **The interface of Proposition 3.1 for a selector, with uniform constants.** -/
 noncomputable def selCompilerU (q₁ : ℕ) (sel : Selector) (hsel : sel.Passes q₁) :
     FixedAccuracyCompiler where
   k := kStart
@@ -95,7 +98,7 @@ noncomputable def selCompilerU (q₁ : ℕ) (sel : Selector) (hsel : sel.Passes 
     have hC := mul_le_mul_of_nonneg_right (le_max_right Cwork Cfam) hpos
     exact ⟨t, cf, ca, h1, h2, h3.trans hC, h4.trans hC, h5.trans hC⟩
 
-/-- **Lemma 11.3 with descriptions for a selector**, with the uniform constant `Cfam1`. -/
+/-- **Proposition 7.6 with descriptions for a selector**, with the uniform constant `Cfam1`. -/
 lemma selCompilerU_desc (q₁ : ℕ) (sel : Selector) (hsel : sel.Passes q₁) :
     (selCompilerU q₁ sel hsel).FamilyDesc Cfam1 := by
   intro D _ _ hq₀ L tgt htgt
@@ -124,8 +127,8 @@ lemma selCompilerU_k (q₁ : ℕ) (sel : Selector) (hsel : sel.Passes q₁) :
 lemma selCompilerU_prog (q₁ : ℕ) (sel : Selector) (hsel : sel.Passes q₁) :
     (selCompilerU q₁ sel hsel).prog = selProg sel := rfl
 
-/-- **The constant of Theorem 1.2**, explicit in the fixed data (`kStart`, the thresholds and the
-constants of Lemma 11.3) and in `ε₀`. -/
+/-- **The constant of Theorem 2.2**, explicit in the fixed data (`kStart`, the thresholds and the
+constants of Proposition 7.6) and in `ε₀`. -/
 noncomputable def Ccomp (q₁ : ℕ) (ε₀ : ℝ) : ℝ :=
   31 * 3 ^ kStart * max (max Cwork Cfam) 1 * (2 + 2 ^ (max (max q₁ Qblk) (max Qok Qfam))) *
     (2 + 4 * (kStart : ℝ)) * (Real.sqrt (ell (ε₀ / 2)) + ell (ε₀ / 2))
@@ -133,7 +136,7 @@ noncomputable def Ccomp (q₁ : ℕ) (ε₀ : ℝ) : ℝ :=
 lemma Cfix_selCompilerU (q₁ : ℕ) (sel : Selector) (hsel : sel.Passes q₁) (ε₀ : ℝ) :
     Cfix (selCompilerU q₁ sel hsel) ε₀ = Ccomp q₁ ε₀ := rfl
 
-/-- **The description constant of Theorem 1.2** (explicit in the same data and in `ε₀`). -/
+/-- **The description constant of Theorem 2.2** (explicit in the same data and in `ε₀`). -/
 noncomputable def CdescU (q₁ : ℕ) (ε₀ : ℝ) : ℝ :=
   3 ^ kStart * (Cfam1 * (2 + 2 ^ (max (max q₁ Qblk) (max Qok Qfam))) ^ 4 *
       (2 * (⌈ell (ε₀ / 2)⌉₊ + 4 * kStart : ℕ)) +
@@ -152,15 +155,17 @@ lemma Ccomp_pos (q₁ : ℕ) {ε₀ : ℝ} (h0 : 0 < ε₀) (h1 : ε₀ ≤ 1 / 
   have : (1 : ℝ) ≤ max (max Cwork Cfam) 1 := le_max_right _ _
   positivity
 
-/-! ### Theorem 1.2: correctness of every returned circuit -/
+/-! ### Theorem 2.2: correctness of every returned circuit -/
 
-/-- **Theorem 1.2 (correctness and resources of the output).** For every `ε₀ ∈ (0, 1/2]` there are
+/-- **Theorem 2.2 (correctness and resources of the output).** For every `ε₀ ∈ (0, 1/2]` there are
 `ρ₀ > 0` and `C₀`, depending only on `ε₀` and on the threshold `q₁` of the root tests, such that
-for **every** selector of programmes passing the root test, every `N ≥ 2` and every `N × N`
-matrix `M` within `ρ₀` of a unitary, the circuit assembled from `M` and the selected programmes
-is a finite adaptive circuit with worst-record non-Clifford count and width at most `C₀ N` whose
+for **every** selector of programs passing the root test, every `N ≥ 2` and every `N × N`
+matrix `M` within `ρ₀` of a unitary, there is a finite adaptive circuit with worst-record
+non-Clifford count and width at most `C₀ N` whose
 full-output channel is at diamond distance at most `ε₀` from the ideal clean output of **every**
-unitary `U` with `‖M − U‖ ≤ ρ₀`. -/
+unitary `U` with `‖M − U‖ ≤ ρ₀`. The proof takes the circuit assembled from `M` and the selected
+programs; the statement does not record this. For the circuit of a run it is part of the
+statement in `las_vegas` and `lazy_public_circuit`. -/
 theorem compile_fixed_error {ε₀ : ℝ} (hε0 : 0 < ε₀) (hε : ε₀ ≤ 1 / 2) (q₁ : ℕ) :
     ∃ ρ₀ C₀ C₁ : ℝ, 0 < ρ₀ ∧ 0 < C₀ ∧ ∀ (sel : Selector), sel.Passes q₁ →
       ∀ {N : ℕ}, 2 ≤ N → ∀ M : Matrix (Fin N) (Fin N) ℂ,

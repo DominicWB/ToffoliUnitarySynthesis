@@ -1,16 +1,17 @@
 import GradedSynthesis.Phys.Compose
 import GradedSynthesis.Semantics.Control
 import GradedSynthesis.Bank.HTranspose
+import GradedSynthesis.Semantics.Enum
 
 /-!
 # Large-leaf calls I: tables, the linear-map module and block-diagonal operators
 
 * `tableMatF tf`: the table matrix `T` of a table function `tf h β j` (high address `h`, low
   address `β`, bit `j`), zero-padded to a square of width `wd ah al K = max (2^ah) (2^al K)`
-  (Lemma 7.2's `w = max(M/μ, μK)`; `T` in the top-left block, `hiIx`, `loIx`);
+  (Eq. (186)'s `w = max(M/μ, μK)`; `T` in the top-left block, `hiIx`, `loIx`);
   for an address register split by `eAd : Ad ≃ Fin ah ⊕ Fin al`, `tableMatI eAd cs` is the table
   of the codes `cs` of all addresses.
-* `hReg_conj_bil` (**the linear-map module**, Lemma 7.2): Hadamards on the `b`-register conjugate
+* `hReg_conj_bil` (**the linear-map module**, Section 7.1): Hadamards on the `b`-register conjugate
   the quadratic phase `(-1)^{aᵀ F b}` into the classical map `b ↦ b ⊕ Fᵀ a`, i.e.
   `L_F = (I ⊗ H) D_F (I ⊗ H)`, for a selected `F` that does not read the `b`-register, with the
   `b`-register injective and disjoint from the `a`-wires.
@@ -32,14 +33,15 @@ namespace LeafCall
 /-! ### Enumerations -/
 
 /-- Enumeration of the high addresses. -/
-noncomputable def eIdx (ah : ℕ) : Fin (2 ^ ah) ≃ Bits (Fin ah) :=
-  (Fintype.equivFinOfCardEq (by simp)).symm
+def eIdx (ah : ℕ) : Fin (2 ^ ah) ≃ Bits (Fin ah) :=
+  (Rk.eqvOfCard (α := Bits (Fin ah)) rfl).symm
 
-/-- Enumeration of the register bits `(low address, bit)`. -/
-noncomputable def rIdx (al K : ℕ) : Fin (2 ^ al * K) ≃ Bits (Fin al) × Fin K :=
-  (Fintype.equivFinOfCardEq (by simp [Fintype.card_prod])).symm
+/-- Enumeration of the register bits `(low address, bit)`: the explicit ranking, the low address
+in base two (least significant bit first) times `K` plus the bit. -/
+def rIdx (al K : ℕ) : Fin (2 ^ al * K) ≃ Bits (Fin al) × Fin K :=
+  (Rk.eqvOfCard (α := Bits (Fin al) × Fin K) rfl).symm
 
-/-- The table width `max (2^ah) (2^al K)` (Lemma 7.2: `w = max(M/μ, μK)`). -/
+/-- The table width `max (2^ah) (2^al K)` (Eq. (186): `w = max(M/μ, μK)`). -/
 abbrev wd (ah al K : ℕ) : ℕ := max (2 ^ ah) (2 ^ al * K)
 
 /-- The high-indicator indices `Fin (2^ah)` inside the width (the first `2^ah` indices). -/
@@ -680,7 +682,7 @@ theorem exists_splitI_nat_le (n K : ℕ) (hK1 : 1 ≤ K) (hKn : K ≤ 2 ^ n) :
     rw [hwd]
     exact max_le (by linarith) (by linarith)
 
-/-- **Lemma 7.2, the case `1 ≤ K ≤ M`** (`M = 2^|Ad|`): an address split of `Ad` with
+/-- **Eq. (186), the case `1 ≤ K ≤ M`** (`M = 2^|Ad|`): an address split of `Ad` with
 `M/μ ≤ 2 √(MK)` and `μK ≤ √(MK)` (`μ = 2^al` within a factor of two of `√(M/K)`), hence module
 width `wd ah al K ≤ 2 √(MK)`. Both premises are needed: at `K = 0`, `2^ah ≥ 1 > 0`, and for
 `K > M`, `2^al K ≥ K > √(MK)`. -/

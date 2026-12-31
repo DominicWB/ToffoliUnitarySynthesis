@@ -1,13 +1,13 @@
 import GradedSynthesis.Count.Step
 
 /-!
-# Section 10. The facts of the schedule used by the counts
+# The tower counts: the facts of the schedule used by the counts
 
-For the manuscript's schedule `sched e₀ n` (`e₀ ≥ 179`, all large `n`), `sched_ratios` records:
+For the explicit schedule `sched e₀ n` (`e₀ ≥ 179`, all large `n`), `sched_ratios` records:
 
 * every level is at least the prefix start: `e₀ ≤ e_j`;
 * successive ratios: `4 e_j ≤ 3 e_{j+1}` always, `2 e_{j+1} ≤ 3 e_j` up to the transition and
-  `5 e_{j+1} ≤ 14 e_j` after it (Lemma 9.5's ratios `[51/20, 14/5]`), in particular
+  `5 e_{j+1} ≤ 14 e_j` after it (the ratios `[51/20, 14/5]` of the dimension fit), in particular
   `51 e_{L−2} ≤ 20 e_{L−1}` for the final split;
 * the large leaf's ratio `e_{L−1} = zexp n − bexp`.
 
@@ -15,6 +15,9 @@ From these and the colour formulas: the colour bounds `5 f_j ≤ 4 e_j` (`f_le`)
 `20 (f_j + f_{j+1}) ≤ 39 e_j + 1640` (`ff_gap`), `5 f_{j+1} ≤ 7 e_j + 205` (`f_next`), the
 and the dimension of the child `5 e_{L−1−H} ≤ 2 hexp H` (`hexp_ge`). (The indicator sum
 `Σ_{j ≤ L−2} (f_j + 2 e_j + 6) ≤ n − 1` is `Count.Bs_le_hexp`, in `Count/Final.lean`.)
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter

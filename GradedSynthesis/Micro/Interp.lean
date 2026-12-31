@@ -2,9 +2,9 @@ import GradedSynthesis.Micro.Dec
 import GradedSynthesis.Micro.Flag
 
 /-!
-# The exact microleaf interpreter (Section 4, "Realising the rounded matrix exactly")
+# The exact microleaf interpreter (Section 5.4)
 
-One fixed gate list `ipL` on the wires `IWm = programme ⊕ ((address ⊕ flag) ⊕ data) ⊕ scratch`:
+One fixed gate list `ipL` on the wires `IWm = program ⊕ ((address ⊕ flag) ⊕ data) ⊕ scratch`:
 
 1. Hadamards on the `m` address wires;
 2. `decC`: the decoder program (`Micro/Dec.lean`) XORs the found flag, the coordinate index bits
@@ -14,11 +14,11 @@ One fixed gate list `ipL` on the wires `IWm = programme ⊕ ((address ⊕ flag) 
 4. `decC` again (the outputs are erased), and the Hadamards.
 
 On a clean scratch the interpreter acts on `(address ⊕ flag) ⊕ data` as
-`csemL p = H · Σ_a |a⟩⟨a| ⊗ MsL (decL p a) · H` (`listOp_ipL_E0`), the leaf operator of Section 4
-with the lookup state decoded from the programme; for the unary encoding of integer coefficients
+`csemL p = H · Σ_a |a⟩⟨a| ⊗ MsL (decL p a) · H` (`listOp_ipL_E0`), the leaf operator of Section 5.4
+with the lookup state decoded from the program; for the unary encoding of integer coefficients
 this is exactly `Prog.leafU` (`csemL_encL`). For every scratch value the interpreter preserves
-the programme register and the scratch (`listOp_ipL_apply`: it is block diagonal in them), so it
-can be run coherently on a loaded programme, with control and as its exact adjoint.
+the program register and the scratch (`listOp_ipL_apply`: it is block diagonal in them), so it
+can be run coherently on a loaded program, with control and as its exact adjoint.
 -/
 
 open Matrix
@@ -45,14 +45,14 @@ abbrev ScrM := Fin (nD bexp m K) ⊕ (DecO bexp ⊕ Fin (nF bexp))
 /-- The persistent leaf wires: (address ⊕ flag) ⊕ data. -/
 abbrev QL := Prog.LW m ⊕ Fin bexp
 
-/-- The interpreter wires: programme ⊕ (leaf wires ⊕ scratch). -/
+/-- The interpreter wires: program ⊕ (leaf wires ⊕ scratch). -/
 abbrev IWm := Fin K ⊕ (QL bexp m ⊕ ScrM bexp m K)
 
 variable {bexp m K}
 
 /-! ### States and wires -/
 
-/-- A state: programme, leaf wires, scratch. -/
+/-- A state: program, leaf wires, scratch. -/
 def asm (p : Bits (Fin K)) (q : Bits (QL bexp m)) (s : Bits (ScrM bexp m K)) :
     Bits (IWm bexp m K) :=
   Sum.elim p (Sum.elim q s)
@@ -576,7 +576,7 @@ lemma adr_stepQ (y : Bits (DecO bexp)) (q : Bits (QL bexp m)) : adr (stepQ y q) 
   simp only [adr, Function.comp_apply]
   rw [Function.update_of_ne (by simp [flagQ])]
 
-/-- The lookup state of a programme at the address of the leaf wires. -/
+/-- The lookup state of a program at the address of the leaf wires. -/
 def lkQ (p : Bits (Fin K)) (q : Bits (QL bexp m)) : LSt := decL bexp m K p (adr q)
 
 /-- **The middle block on a clean scratch.** -/
@@ -692,13 +692,13 @@ lemma phY_decOut (L : LSt) : phY (decOut bexp L) = τL bexp L := by
     simp only [phY, decOut, obO, osO, Sum.elim_inr, Sum.elim_inl, τL, Prog.phs, Prog.coordOf]
     ring
 
-/-! ### The leaf operator of a programme -/
+/-! ### The leaf operator of a program -/
 
 /-- The selected branch operators of the decoded lookup states. -/
 noncomputable def selL (p : Bits (Fin K)) : Op (Fin m ⊕ (Unit ⊕ Fin bexp)) :=
   selectOp fun a => Prog.MsL (decL bexp m K p a)
 
-/-- **The microleaf semantics of a programme**: `H · Σ_a |a⟩⟨a| ⊗ MsL (decL p a) · H` on
+/-- **The microleaf semantics of a program**: `H · Σ_a |a⟩⟨a| ⊗ MsL (decL p a) · H` on
 `(address ⊕ flag) ⊕ data`. -/
 noncomputable def csemL (bexp m K : ℕ) (p : Bits (Fin K)) : Op (QL bexp m) :=
   liftOp Prog.eL (Logical.HcG m (Unit ⊕ Fin bexp) * selL p * Logical.HcG m (Unit ⊕ Fin bexp))
@@ -708,7 +708,7 @@ lemma csemL_mem_unitaryGroup (p : Bits (Fin K)) :
   liftOp_mem_unitaryGroup Prog.eL.injective (mul_mem (mul_mem Logical.HcG_mem_unitaryGroup
     (selectOp_mem_unitaryGroup' _ fun a => Prog.MsL_mem_unitaryGroup _)) Logical.HcG_mem_unitaryGroup)
 
-/-- **On the unary encoding the microleaf semantics is the leaf circuit of Section 4.** -/
+/-- **On the unary encoding the microleaf semantics is the leaf circuit of Section 5.4.** -/
 theorem csemL_encL (nq : Prog.LQb bexp → ℤ) (h : (encList bexp nq).length ≤ K) :
     csemL bexp m K (encL bexp K nq) = Prog.leafU nq := by
   have e : (fun a => Prog.MsL (decL bexp m K (encL bexp K nq) a)) = Prog.Ms (m := m) nq := by
@@ -765,7 +765,7 @@ lemma liftOp_selL_apply (p : Bits (Fin K)) (q'' q : Bits (QL bexp m)) :
 
 /-! ### The block identity on a clean scratch -/
 
-/-- The embedding of the leaf wires with programme `p` and scratch `s`. -/
+/-- The embedding of the leaf wires with program `p` and scratch `s`. -/
 noncomputable def Emb (p : Bits (Fin K)) (s : Bits (ScrM bexp m K)) :
     Matrix (Bits (IWm bexp m K)) (Bits (QL bexp m)) ℂ :=
   bemb fun q => asm p q s
@@ -855,7 +855,7 @@ lemma listOp_hA :
 noncomputable def ipL (bexp m K : ℕ) : List (Gate (IWm bexp m K)) :=
   hA bexp m K ++ midL bexp m K ++ hA bexp m K
 
-/-- **The interpreter on a clean scratch is the microleaf semantics of its programme.** -/
+/-- **The interpreter on a clean scratch is the microleaf semantics of its program.** -/
 theorem listOp_ipL_Emb (p : Bits (Fin K)) :
     Circ.listOp (ipL bexp m K) * Emb p (scrY fun _ => false) =
       Emb p (scrY fun _ => false) * csemL bexp m K p := by
@@ -867,7 +867,7 @@ theorem listOp_ipL_Emb (p : Bits (Fin K)) :
     Matrix.mul_assoc, ← Matrix.mul_assoc (liftOp qW _), liftOp_qW_Emb]
   simp only [Matrix.mul_assoc]
 
-/-! ### Preservation of the programme register and the scratch -/
+/-! ### Preservation of the program register and the scratch -/
 
 /-- The wires changed by the data operation: the flag and the data. -/
 def DataW (v : IWm bexp m K) : Prop := v = flagW ∨ ∃ b, v = dataW b
@@ -962,9 +962,9 @@ theorem listFn_midL_other (z : Bits (IWm bexp m K)) (v : IWm bexp m K) (hv : ¬ 
       simp only [Function.comp_apply, Bool.xor_assoc, Bool.xor_self, Bool.xor_false]
   · rw [hN _ _ hr, hz2, listFn_dataOp_other z1 v hv, hz1, hN _ _ hr]
 
-/-! ### The interpreter is block diagonal in the programme register and the scratch -/
+/-! ### The interpreter is block diagonal in the program register and the scratch -/
 
-/-- The programme and scratch wires. -/
+/-- The program and scratch wires. -/
 def PS (v : IWm bexp m K) : Prop := ∀ q, v ≠ qW q
 
 /-- Entries vanish unless both states agree on `S`. -/
@@ -1002,7 +1002,7 @@ lemma keepsE_ipL : KeepsE PS (Circ.listOp (ipL bexp m K)) := by
   rw [Circ.listOp_append, Circ.listOp_append]
   exact keepsE_hA.mul (keepsE_midL.mul keepsE_hA)
 
-/-- The interpreter restricted to a programme value and a scratch value. -/
+/-- The interpreter restricted to a program value and a scratch value. -/
 noncomputable def Ym (p : Bits (Fin K)) (s : Bits (ScrM bexp m K)) : Op (QL bexp m) :=
   Matrix.of fun q q' => Circ.listOp (ipL bexp m K) (asm p q s) (asm p q' s)
 
@@ -1010,7 +1010,7 @@ lemma asm_decomp (z : Bits (IWm bexp m K)) :
     z = asm (z ∘ Sum.inl) (z ∘ Sum.inr ∘ Sum.inl) (z ∘ Sum.inr ∘ Sum.inr) := by
   funext v; rcases v with j | q | s <;> rfl
 
-/-- **The interpreter is block diagonal** in the programme register and the scratch. -/
+/-- **The interpreter is block diagonal** in the program register and the scratch. -/
 theorem listOp_ipL_apply (z z' : Bits (IWm bexp m K)) :
     Circ.listOp (ipL bexp m K) z z' =
       if z ∘ Sum.inl = z' ∘ Sum.inl ∧ z ∘ Sum.inr ∘ Sum.inr = z' ∘ Sum.inr ∘ Sum.inr then

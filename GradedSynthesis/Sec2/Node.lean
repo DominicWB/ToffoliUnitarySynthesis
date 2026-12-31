@@ -2,7 +2,7 @@ import GradedSynthesis.Sec2.Graded
 import GradedSynthesis.Sec5.Blocks
 
 /-!
-# The node map on the block arrays of Section 5
+# The node map on the block arrays of Section 4
 
 A node at height `k + 1` has `D = R k` block indices, divided into `s = 2^h` groups of equal size
 `D/s` by `grp`. The colour of cell `(i, j)` is `grp i + grp j` (`nodeCol`). For a colour `t`,

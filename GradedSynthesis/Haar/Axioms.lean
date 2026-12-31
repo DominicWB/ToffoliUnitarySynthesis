@@ -21,22 +21,25 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# Haar measure, unitary designs and the finite gate alphabet (inputs of Lemma 3.1)
+# Haar measure, unitary designs and the finite gate alphabet
+
+These are the published inputs of the balancing lemma of the construction with a cubic
+amplification step (docs/CUBIC_CONSTRUCTION.md).
 
 * `UGrp z`, `IsHaarProb μ`, `haar_exists` and the alphabet `ctWord`/`ctGate`: `Haar/Base.lean`.
 * **Published input (Meckes–Meckes 2013, Theorem 15 and Corollary 17)**:
   `meckes_concentration`.
 * **Published input (Brandão–Harrow–Horodecki, Cor. 7)**: `bhh_design`, local random circuits on a
   line of qubits are relative approximate `t`-designs; relative closeness is stated in the
-  completely positive order through Choi matrices (`RelDesign`). The manuscript cites
-  Definition 2, Lemma 3 and Corollary 7.
+  completely positive order through Choi matrices (`RelDesign`). The description of that
+  construction cites Definition 2, Lemma 3 and Corollary 7.
 * **Density of the two-qubit Clifford+T alphabet** `ct_dense`, for the determinant-normalised
   alphabet `ctGate` of library gates (`ctWord`): a theorem, derived in `Haar/CTUniversal.lean`
   from the **published input** `bmprv_universal` (Boykin–Mor–Pulver–Roychowdhury–Vatan,
   Inf. Process. Lett. 75 (2000)).
 
-Haar measure is used only in the proof of Lemma 3.1. The random tree of Section 5 uses finite
-laws (`FinLaw`).
+In that construction, Haar measure is used only in the proof of the balancing lemma; its random
+tree uses finite laws (`FinLaw`).
 -/
 
 open Matrix MeasureTheory
@@ -138,10 +141,10 @@ noncomputable def rcOp {q' m' L : ℕ} (g : Fin (m' + 1) → Op (Fin 2)) (ω : R
 /-- **Published input (unitary designs from local random circuits).** F. G. S. L. Brandão,
 A. W. Harrow, M. Horodecki, *Local random quantum circuits are approximate polynomial-designs*,
 Comm. Math. Phys. 346 (2016) 397–434, Corollary 7 (with Definition 2 and Lemma 3), for qubits
-(`d = 2`). For a finite inverse-closed set of algebraic gates dense in `SU(4)` under
-multiplication, Section 3 (proof of Lemma 3.1) uses the following polynomial
-consequence of the design theorem. There are constants `C, A` depending only on the
-alphabet such that every length `L ≥ C((q'+2) t (1 + ln(1/ε)))^A` gives a relative
+(`d = 2`). For a finite inverse-closed set of algebraic gates dense in `SU(4)` under multiplication,
+the proof of the balancing lemma of the construction with a cubic amplification step uses the
+following polynomial consequence of the design theorem. There are constants `C, A` depending only on
+the alphabet such that every length `L ≥ C((q'+2) t (1 + ln(1/ε)))^A` gives a relative
 `ε`-approximate `t`-design on `q'+2 ≥ A(log₂(4t) + 1)` qubits. Longer circuits remain designs
 (composition with the Haar twirl is the Haar twirl, and the CP order is preserved under
 composition), so "length at least" is implied by "length equal". The uniform law on an injective,

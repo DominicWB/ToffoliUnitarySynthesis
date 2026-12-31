@@ -2,7 +2,10 @@ import GradedSynthesis.Phys.Word
 import GradedSynthesis.Semantics.SplitLoad
 
 /-!
-# Split multi-loads (Lemma 11.3 at the node's own reads)
+# Split multi-loads at the node's own reads
+
+Split loads are used by the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 
 `smload inp fs`: the input register `inp` of `mz + mh` wires is split into its low part (the
 first `mz` wires) and its high part. Both parts are decoded **separately** (`2^{mz} + 2^{mh}`

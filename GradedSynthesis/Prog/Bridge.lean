@@ -1,21 +1,23 @@
 import GradedSynthesis.Prog.Node
 import GradedSynthesis.Sec2.Node
 import GradedSynthesis.Sec5.Tree
+import GradedSynthesis.Semantics.Enum
 
 /-!
-# From the qubit node programme to the node block of Section 5
+# From the qubit node program to the node block `Vᴴ 𝓕(ς [C]) W`
 
-The data index of Section 5 at height `k` is `Ix sh k = Fin (R (k-1)) × ⋯ × Fin b`. On qubits,
-the data wires are `DW k`: `bexp` leaf wires and, above every level, `hc k` group bits and
-`jc k` intra-group bits of the block index. Given encodings of the leaf index
-(`enc0 : Bits (Fin bexp) ≃ Fin b`) and of each block index
-(`encB k : Bits (FW (hc k) (jc k)) ≃ Fin (R k)`), `encI k : Bits (DW k) ≃ Ix sh k` encodes
-the whole data index, and `toIx k` transports a qubit operator to an `Ix`-indexed matrix.
+The node block is that of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md). The data index of its tree at height `k` is
+`Ix sh k = Fin (R (k-1)) × ⋯ × Fin b`. On qubits, the data wires are `DW k`: `bexp` leaf wires and,
+above every level, `hc k` group bits and `jc k` intra-group bits of the block index. Given encodings
+of the leaf index (`enc0 : Bits (Fin bexp) ≃ Fin b`) and of each block index
+(`encB k : Bits (FW (hc k) (jc k)) ≃ Fin (R k)`), `encI k : Bits (DW k) ≃ Ix sh k` encodes the whole
+data index, and `toIx k` transports a qubit operator to an `Ix`-indexed matrix.
 
-`node_bridge`: if the colouring of Section 5 reads the group bits (`grp (encB p) = grpB p`) and
+`node_bridge`: if the colouring of the tree reads the group bits (`grp (encB p) = grpB p`) and
 the qubit child blocks transport to the cell blocks `C`, then the clean block of the qubit node
-programme transports to `Vᴴ 𝓕(ς [C]) W` with `ς = 2^{-(jc k + 1)}`: exactly the node block
-`nodeBlk` of Section 5 (`Sec5.Tree`), for every family of child programmes.
+program transports to `Vᴴ 𝓕(ς [C]) W` with `ς = 2^{-(jc k + 1)}`: exactly the node block
+`nodeBlk` of the tree (`Sec5.Tree`), for every family of child programs.
 -/
 
 open Matrix
@@ -55,6 +57,20 @@ abbrev DW : ℕ → Type
 
 instance (k : ℕ) : Fintype (DW bexp hc jc k) := DW.instFintype bexp hc jc k
 instance (k : ℕ) : DecidableEq (DW bexp hc jc k) := DW.instDecEq bexp hc jc k
+
+/-- The explicit ranking of the data wires, by recursion on the height. -/
+instance DW.instRk : (k : ℕ) → Rk (DW bexp hc jc k)
+  | 0 => inferInstanceAs (Rk (Fin bexp))
+  | k + 1 =>
+    letI := DW.instRk k
+    inferInstanceAs (Rk (FW (hc k) (jc k) ⊕ DW bexp hc jc k))
+
+/-- The explicit enumeration of the data wires, by recursion on the height. -/
+instance DW.instEnum : (k : ℕ) → Enum (DW bexp hc jc k)
+  | 0 => inferInstanceAs (Enum (Fin bexp))
+  | k + 1 =>
+    letI := DW.instEnum k
+    inferInstanceAs (Enum (FW (hc k) (jc k) ⊕ DW bexp hc jc k))
 
 variable {bexp hc jc} {sh : Sec5.Shape}
 variable (enc0 : Bits (Fin bexp) ≃ Fin sh.b) (encB : ∀ k, Bits (FW (hc k) (jc k)) ≃ Fin (sh.R k))
@@ -213,8 +229,8 @@ lemma reindex_Pp {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [Decidabl
   unfold Sec2.Pp
   simp only [map_mul, map_add, map_sub, map_one, map_smul]
 
-/-- **The node bridge**: the transported clean block of the qubit node programme is the node
-block `Vᴴ 𝓕(ς [C]) W` of Section 5, `ς = 2^{-(jc k + 1)}`. -/
+/-- **The node bridge**: the transported clean block of the qubit node program is the node
+block `Vᴴ 𝓕(ς [C]) W` of the tree, `ς = 2^{-(jc k + 1)}`. -/
 theorem node_bridge (k : ℕ) {U : Bits (FW (hc k) (jc k)) → Bits (FW (hc k) (jc k)) →
       Op (CW ⊕ DW bexp hc jc k)}
     (hU : ∀ p r, U p r ∈ Matrix.unitaryGroup (Bits (CW ⊕ DW bexp hc jc k)) ℂ)

@@ -3,13 +3,16 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# The numbers of Lemma 3.1
+# The numbers of the two-sided balancing lemma
 
 Parameters for `n = 1 + log₂ d`. The vector moment is `m = 100 n²`, with `θ = 1/(3n)` and
 `γ = 1/n`. The design order is `t = 100 n²` and its precision `ε = 2^{−(400 n³ + 16 n)}`. The
 subspace statistic has order `k = 2^{l+1} ∈ [16 n, 32 n]`, and `K = 2 √C_net`. For `z ≤ 2^n` and
 `b ≥ n⁵`, each test fails with probability at most `5 e^{−10n}` (`vec_num`) or `8 e^{−10n}`
 (`sub_num`). There are at most `2 z³` tests, so the union bound is below one (`union_num`).
+
+The balancing lemma here is that of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 -/
 
 open Real

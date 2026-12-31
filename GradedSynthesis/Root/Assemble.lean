@@ -3,25 +3,27 @@ import GradedSynthesis.Tower.Ident
 import GradedSynthesis.Prog.Compiler
 
 /-!
-# Lemma 11.3 for the concrete programmes, from the tower bounds
-
+# Proposition 7.6 for the concrete programs, from the tower bounds
 `TowerBound q C`: a tower of the schedule `Sq q` whose one invocation with a split label of
 `lz + lw` wires costs at most `C · 2^q (2^lz + 2^lw)` non-Clifford gates and temporaries (its
-microleaf programmes have length `K = KOf bexp (k2 bexp + 10) = O(b²)`, Eq. (10)), and whose
-top level has at most `C` events, of total area at most `C · 4^q` (Section 10: Eq. (57),
-Section 10.2, Eq. (60) with split labels). `TowerCounts`: such towers exist for all large
+microleaf programs have length `K = KOf bexp (k2 bexp + 10) = O(b²)`, Eq. (135) of the paper),
+and whose top level has at most `C` events, of total area at most `C · 4^q` (Section 7: Eq. (198),
+Section 7.4, Eqs. (208) and (209) with split labels). `TowerCounts`: such towers exist for all large
 `q`, with one constant.
 
-**`sampFamily_of_counts`** (Lemma 11.3, for arbitrary samples), with the corollaries
+**`sampFamily_of_counts`** (Proposition 7.6, for arbitrary samples), with the corollaries
 `concFamily_of_counts : TowerCounts → ConcFamily` (the samples chosen by existence) and
 `selFamily_of_counts` (the samples of any selector, e.g. those accepted by the sampler). For a family
 `tgt` of contractions indexed by `L` label bits, the label is split into rows (decoded part) and
 columns (undecoded part, `⌊L/2⌋` bits). The top level of the tower consumes, at the label value
-`x`, the programme `progOf` of a good realised sample of `cX'_x` (`Tower/Ident.lean`: its logical
-unitary is the programme unitary `progU`, hence the concrete programme `concProg D (tgt x)`). The
+`x`, the program `progOf` of a good realised sample of `cX'_x` (`Tower/Ident.lean`: its logical
+unitary is the program unitary `progU`, hence the concrete program `concProg D (tgt x)`). The
 root resources are prepared by Bell pairs and one grid per root event (`Root/FamilyG.lean`). The
 forward and actual-adjoint modes use the same construction (`execOp … adj true`); their
 temporaries are padded to a common count. Cost `O(d √m)` (`d = 2^q`, `m = 2^L`).
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Filter
@@ -36,15 +38,15 @@ namespace Root
 
 open Prog Tower Sec4 Sec4.Sched Node FamilyBuild
 
-/-- The tower descriptions of the programmes on `q` data qubits. -/
+/-- The tower descriptions of the programs on `q` data qubits. -/
 abbrev TDq (q T w : ℕ) : Type :=
   TD (KOf (Sq q).bexp (Prog.k2 (Sq q).bexp + 10)) (Sq q).hc (jcS (Sq q)) (Sq q).L T w
 
-/-- The level of a tower description of the programmes on `q` data qubits. -/
+/-- The level of a tower description of the programs on `q` data qubits. -/
 noncomputable abbrev towq {q T w : ℕ} (D : TDq q T w) : LevelImpl :=
   tower (Sq q).bexp ((Sq q).gexp cC) (nbW (Sq q).n) D
 
-/-- **The bounds of a tower** for the programmes on `q` data qubits (constant `C`): one
+/-- **The bounds of a tower** for the programs on `q` data qubits (constant `C`): one
 invocation with a split label of `lz + lw` wires costs `O(d (2^lz + 2^lw))` non-Clifford gates
 and temporaries and has a description of size `O(d⁴ 2^{lz+lw})`, and the top level has `O(1)`
 events of total area `O(d²)` (`d = 2^q`). -/
@@ -55,7 +57,7 @@ def TowerBound (q : ℕ) (C : ℝ) : Prop :=
     ((T * 3 : ℕ) : ℝ) ≤ C ∧ ((T * 3 : ℕ) : ℝ) * (w : ℝ) ^ 2 ≤ C * 4 ^ q ∧
     (∀ lz lw, (towq D).scost lz lw ≤ C * (2 ^ q) ^ 4 * (2 ^ lz * 2 ^ lw))
 
-/-- **Section 10 for the tower**: bounded towers exist for all large `q`, with one constant. -/
+/-- **Section 7 for the tower**: bounded towers exist for all large `q`, with one constant. -/
 def TowerCounts : Prop := ∃ (q₀ : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ q, q₀ ≤ q → (Sq q).OK → TowerBound q C
 
 /-! ### The label split -/
@@ -198,7 +200,7 @@ lemma eLab_comp (L : ℕ) (x : Bits (Fin L)) : (x ∘ eLab L) ∘ (eLab L).symm 
   funext i; simp
 
 /-- **One mode of the family circuit**: root grids and the top level's consumption circuit, for
-the programmes `P x` at the label values `x` (`adj = false`: forward, `true`: actual adjoint). -/
+the programs `P x` at the label values `x` (`adj = false`: forward, `true`: actual adjoint). -/
 theorem family_mode (D : Type) [Fintype D] [DecidableEq D] (hS : (Sq (Fintype.card D)).OK)
     {T w : ℕ} (Dt : TDq (Fintype.card D) T w) (L : ℕ) (P : Bits (Fin L) → (towq Dt).Prog)
     (adj : Bool) :
@@ -358,11 +360,11 @@ lemma desc_bound {Ev : Type} [Fintype Ev] (w : Ev → ℕ) {C d sc : ℝ} (L : �
       8 * C * d ^ 4 * 2 ^ L + 32 * C ^ 2 * d ^ 4 * 2 ^ L + C * d ^ 4 * 2 ^ L := by ring
   linarith only [hp, k1, k2, hsc, e3]
 
-/-- **Lemma 11.3 for arbitrary samples, from the tower bounds.** For every family of targets,
+/-- **Proposition 7.6 for arbitrary samples, from the tower bounds.** For every family of targets,
 every assignment `θ` of admissible word choices (`WordsOK`) and **every** assignment `ω` of
-samples of Section 5's tree to the label values, the selected programme unitaries
+samples of the program sampler's tree to the label values, the selected program unitaries
 `sampProg D hS τ (θ x) (tgt x) (ω x)` are implemented, forward and actual adjoint, with the counts
-of Lemma 11.3, for every choice `τ` of the clip thresholds. No property of the samples is used:
+of Proposition 7.6, for every choice `τ` of the clip thresholds. No property of the samples is used:
 the leaf intervals fit for every sample of an admissible root target. -/
 theorem sampFamily_of_counts (hC : TowerCounts) :
     ∃ (q₀ : ℕ) (C₀ C₁ : ℝ), ∀ (D : Type) [Fintype D] [DecidableEq D], q₀ ≤ Fintype.card D →
@@ -406,7 +408,7 @@ theorem sampFamily_of_counts (hC : TowerCounts) :
       (enc0S (Sq (Fintype.card D))) ((Sq (Fintype.card D)).dataW (σC hS τ) (θ x) cC)
       (Sq (Fintype.card D)).L (((cC : ℝ) : ℂ) • Xt hS (tgt x)) (ω x) := fun x =>
     massK_of_adm hS hc hcs hμ (hP x) _ le_rfl _ _ ((hP x).root_adm _ (hX1 x))
-  -- the programmes of the family
+  -- the programs of the family
   obtain ⟨P, hPdef⟩ : ∃ P : Bits (Fin L) → (towq Dt).Prog,
       P = fun x => progOf hS τ (θ x) cC (Prog.k2 (Sq (Fintype.card D)).bexp + 10) Dt
         (((cC : ℝ) : ℂ) • Xt hS (tgt x)) (ω x) := ⟨_, rfl⟩
@@ -538,7 +540,7 @@ theorem sampFamily_of_counts (hC : TowerCounts) :
     rw [e2] at hf' ha'
     linarith
 
-/-- **Lemma 11.3 for the concrete programmes, from the tower bounds.** -/
+/-- **Proposition 7.6 for the concrete programs, from the tower bounds.** -/
 theorem concFamily_of_counts (hC : TowerCounts) : ConcFamily := by
   obtain ⟨q₀, C₀, _, h⟩ := sampFamily_of_counts hC
   obtain ⟨n₀, hn₀⟩ := compiled_block eStart_ge kStart_ge kStart_spec
@@ -559,7 +561,7 @@ theorem concFamily_of_counts (hC : TowerCounts) : ConcFamily := by
     (fun _ => hq₂ (Fintype.card D) (by omega) (σC hS thr0)) fun x => (hex x).choose
   exact ⟨t, cf, ca, h1, h2, h3, h4, h5⟩
 
-/-- **Lemma 11.3 for the programmes of any selector passing the root test, from the tower
+/-- **Proposition 7.6 for the programs of any selector passing the root test, from the tower
 bounds.** Only the admissibility of the selected word choices is used, not the root test. -/
 theorem selFamily_of_counts (hC : TowerCounts) (sel : Selector) {q₁ : ℕ} (hsel : sel.Passes q₁) :
     SelFamily sel := by
@@ -585,13 +587,13 @@ namespace Graded
 
 namespace Root
 
-/-- **The endpoint from the tower bounds**: Section 10's counts for the tower imply the graded
+/-- **The endpoint from the tower bounds**: Section 7's counts for the tower imply the graded
 uniform synthesis theorem (with the counted circuit as witness). -/
 theorem graded_uniform_of_counts (h : TowerCounts) : GradedUniformStatement :=
   Prog.graded_uniform_of_family (concFamily_of_counts h)
 
-/-- **The endpoint for a selector**: with Section 10's counts, the programmes of any selector
-whose samples pass the root test form an instance of the interface of Section 11, from which
+/-- **The endpoint for a selector**: with Section 7's counts, the programs of any selector
+whose samples pass the root test form an instance of the interface of Proposition 3.1, from which
 `graded_uniform_of_compiler` builds the counted circuit. -/
 theorem graded_uniform_of_selector (h : TowerCounts) (sel : Prog.Selector) {q₁ : ℕ}
     (hsel : sel.Passes q₁) : GradedUniformStatement :=

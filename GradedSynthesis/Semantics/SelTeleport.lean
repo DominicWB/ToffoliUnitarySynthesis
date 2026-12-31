@@ -2,7 +2,7 @@ import GradedSynthesis.Semantics.Module
 import GradedSynthesis.Semantics.Decoder
 
 /-!
-# Teleportation through a coherently selected module resource (Lemma 8.1, selected form)
+# Teleportation through a coherently selected module resource (Section 6.2, selected form)
 
 A preserved label register `lab` selects a binary quadratic module `D_{Q_x}`. With one-hot
 indicators of the label available on wires `e`, every correction bit of the exact correction
@@ -493,7 +493,7 @@ lemma move_selQ (W : SelTeleWires a r o lab e t)
     simp only [Function.comp_apply, id]
     exact moveBack_apply W.ha W.ho W.hao z (z ∘ a) hzo |>.trans (regSet_self W.ha z)
 
-/-- **Lemma 8.1 (selected form).** Teleporting the register `a` through the resource of the
+/-- **Section 6.2 (selected form).** Teleporting the register `a` through the resource of the
 selected module `Σ_x |x⟩⟨x| ⊗ D_{Q_x}`, with indicator-loaded exact corrections, applies the
 selected module to `a`; all `2^{2m}` records have amplitude `2^{-m}`. -/
 theorem RecordsAre.teleportSelected (W : SelTeleWires a r o lab e t)

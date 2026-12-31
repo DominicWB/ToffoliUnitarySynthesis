@@ -7,12 +7,13 @@ import GradedSynthesis.Semantics.Module
 # The correction rules are binary linear and bilinear functions of the record
 
 Every measurement of the construction belongs to a teleportation (`Circ.teleport`), and there are
-four correction rules (manuscript, Sections 6–8):
+four correction rules:
 
-* `Circ.selCorr` (a module selected by one-hot indicators, Lemma 8.1),
-* `Circ.selCorrS` (the same with split loads, Lemma 11.3),
-* `Circ.modCorr` (a fixed module, Lemma 8.1 and equations (23)–(25)),
-* `Circ.bselCorr` (a module bilinear in fed indicators, discussion after Lemma 8.3).
+* `Circ.selCorr` (a module selected by one-hot indicators, Section 6.2),
+* `Circ.selCorrS` (the same with split loads, used by the construction with a cubic amplification
+  step, docs/CUBIC_CONSTRUCTION.md),
+* `Circ.modCorr` (a fixed module, Section 6.2 and Eq. (162)),
+* `Circ.bselCorr` (a module bilinear in fed indicators, at the large leaf of that construction).
 
 For each of them this file gives a list of conditional gates (`cselCorr`, `cselCorrS`,
 `cmodCorr`, `cbselCorr`) whose conditions are binary polynomials of degree at most two in the

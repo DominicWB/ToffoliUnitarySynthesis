@@ -7,7 +7,7 @@ A node executes, in every piece execution, one coherently selected child operato
 `Σ_z |z⟩⟨z| ⊗ execOp (csem (progs x (alt y))) (adj y) (en y)` (caller label `x`, local label `y`),
 consuming the resources of a few events. Internal nodes obtain it from one coded bank call
 (`CallProvider.ofCoded`, one event of width `R·qt`). The large leaf combines selected linear-map
-modules (Lemma 7.2) with a fixed interpreter (Section 4). The node construction is generic
+modules (Section 7.1) with a fixed interpreter (Section 5.4). The node construction is generic
 over a `CallProvider`.
 -/
 

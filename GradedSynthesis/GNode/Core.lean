@@ -4,7 +4,7 @@ import GradedSynthesis.Phys.SLoad
 /-!
 # The graded node consumer
 
-A **graded node programme** (`GProg h j CD CP nb`) consists of the child programmes of all
+A **graded node program** (`GProg h j CD CP nb`) consists of the child programs of all
 ordered cells and the two basis words `V`, `W` (gate lists on the node's data wires, length at
 most `nb`). Its logical unitary is
 
@@ -65,9 +65,9 @@ def dqN : DQ h j CD → NW h j CW CD := Sum.inr ∘ Sum.inr
 lemma dqN_injective : Function.Injective (dqN : DQ h j CD → NW h j CW CD) :=
   Sum.inr_injective.comp Sum.inr_injective
 
-/-! ### Graded node programmes -/
+/-! ### Graded node programs -/
 
-/-- **A graded node programme**: the child programmes of all ordered cells and the two basis
+/-- **A graded node program**: the child programs of all ordered cells and the two basis
 words (length at most `nb`). -/
 structure GProg (h j : ℕ) (CD CP : Type) (nb : ℕ) where
   kids : Bits (FW h j) → Bits (FW h j) → CP
@@ -86,7 +86,7 @@ lemma nodeOpG_colList (U : Bits (FW h j) → Bits (FW h j) → Op (CW ⊕ CD))
     (Vb Wb : Op (FW h j ⊕ CD)) :
     nodeOpG (Sec2.colList h).reverse U Vb Wb = nodeOp U Vb Wb := rfl
 
-/-- The logical unitary of a graded node programme on the node's work ⊕ data. -/
+/-- The logical unitary of a graded node program on the node's work ⊕ data. -/
 noncomputable def gnodeSem {nb : ℕ} (cs : List (Fin h → Bool)) (csem : CP → Op (CW ⊕ CD))
     (p : GProg h j CD CP nb) : Op (XNG h j CW CD) :=
   liftOp eNG (nodeOpG cs (fun a b => csem (p.kids a b)) (Circ.listOp p.vw) (Circ.listOp p.ww))

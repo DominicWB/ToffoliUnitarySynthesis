@@ -2,7 +2,7 @@ import GradedSynthesis.Semantics.Pauli
 import GradedSynthesis.Semantics.Sign
 
 /-!
-# Teleportation through a coefficient-module resource (Lemma 8.1, fixed module)
+# Teleportation through a coefficient-module resource (Section 6.2, fixed module)
 
 The resource for the binary quadratic module `D_Q` on `m` qubits is the Choi state
 `|Ω_Q⟩ = (I ⊗ D_Q)|Φ⟩` on registers `(r, o)`. Teleporting the live register `a` through it, with

@@ -2,12 +2,12 @@ import GradedSynthesis.Exact.Matrix
 import GradedSynthesis.Sec5.Tree
 
 /-!
-# Exactness and sizes in Section 5's tree (Section 12, "Arithmetic" and "Bit lengths")
+# Exactness and sizes in the sampler's tree (the compiler, "Arithmetic" and "Bit lengths")
 
-For node data `D` of Section 5 and an admissibility predicate `Adm`, the hypotheses `SizeHyp`
-give public sizes: actual blocks at height `k` have exponent `Eb k` and width `Wb k` (`MatRE`),
-local remainders of trials at height `k + 1` have `(Er k, Wr k)` whenever the children's blocks
-have the sizes of height `k`; the clipping rule keeps sizes; and the children of a trial at a
+For node data `D` of the fixed-error analysis and an admissibility predicate `Adm`, the hypotheses
+`SizeHyp` give public sizes: actual blocks at height `k` have exponent `Eb k` and width `Wb k`
+(`MatRE`), local remainders of trials at height `k + 1` have `(Er k, Wr k)` whenever the children's
+blocks have the sizes of height `k`; the clipping rule keeps sizes; and the children of a trial at a
 correction of norm at most `2δ` are admissible. Then, for every sample (of any weight):
 
 * **every actual block** of an admissible target has the public sizes of its height (`blk_mem`);
@@ -21,6 +21,9 @@ correction of norm at most `2δ` are admissible. Then, for every sample (of any 
   `tgtE k e` and width `tgtW k e w` (`tgt_mem`), for the kept trial and for every pilot; so all
   targets of the tree, pilots included, have the sizes of any size functions `TE, TW` that
   follow these rules from the root down.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -150,7 +153,7 @@ def tgtW (sh : Shape) (Ev Wv Er Wr q : ℕ → ℕ) (k e w : ℕ) : ℕ :=
 
 variable {Ev Wv p q : ℕ → ℕ}
 
-/-- **One step down**: the child targets of a trial at a correction of the sizes of Section 12. -/
+/-- **One step down**: the child targets of a trial at a correction of the sizes of the compiler. -/
 theorem tgtC_mem (hT : TgtHyp D L Ev Wv p q) {k : ℕ} (hk : k < L) {A S : Mat sh (k + 1)}
     {e w : ℕ} (hA : MatRE e w A) (hS : MatRE (Er k) (Wr k + 1) S) (c : Cell sh k) :
     MatRE (tgtE Ev Er p k e) (tgtW sh Ev Wv Er Wr q k e w) (tgtC D k (A + S) c) := by

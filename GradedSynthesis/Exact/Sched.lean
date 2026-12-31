@@ -3,18 +3,18 @@ import GradedSynthesis.Exact.Sign
 import GradedSynthesis.Sec4.Discharge
 
 /-!
-# Exact arithmetic and bit lengths for the manuscript's schedule (Section 12, "Bit lengths")
+# Exact arithmetic and bit lengths for the description's schedule (the compiler, "Bit lengths")
 
 For a schedule `S` with `S.OK`, a root amplitude `0 < c ≤ 1` and an admissible word choice `θ`
 (`S.WordsOK σf θ c`: the canonical words or the words of a table of accepted pairs, when
-admissible), the quantities of Section 5's tree below lie in `ℤ[ζ, 1/2]` with **public** exponents
+admissible), the quantities of the sampler's tree below lie in `ℤ[ζ, 1/2]` with **public** exponents
 and widths, fixed before the trials (blocks, remainders and corrections at admissible targets;
 targets in the tree of an admissible root target of ring sizes `e₀, w₀`):
 
 * the basis words padded to the public exponent `ℓ = nbW n` (`Ev`, `Wv`; `vwP_mem`);
 * the leaves: exponent `m = gexp c` (the grid `g = 2^{−m}`), width `m + 2` (`rnd_mem`: entries are
   multiples of `g` of modulus at most two, whatever the bit length of the target);
-* the actual blocks by height (`Eb`, `Wb`): the recursion of the manuscript
+* the actual blocks by height (`Eb`, `Wb`): the recursion of the description
   `b_{j} ≤ 3 s_j (b_{j+1} + O(n)) + poly(n)`, from `𝓕` of degree `3s` (`Exact.Fmap_mem`) and the
   two words;
 * the local remainders and corrections (`Er = Eb ∘ succ`, `Wr`; the multiplier `2` adds a bit);
@@ -23,16 +23,19 @@ targets in the tree of an admissible root target of ring sizes `e₀, w₀`):
 
 `sizeHyp`, `tgtHyp` discharge the hypotheses of `Exact/Tree.lean`, so `Exact.blk_mem`,
 `Exact.rem_mem`, `Exact.shift_mem`, `Exact.tgt_tree` hold for the schedule (`blocks_exact`,
-`targets_exact`). The manuscript's bounds are `Wb_step_sharp` (one level of the recursion),
-`Wb_le_BndS` (block sizes at most `(m + 2 + LK) ∏_j 3s_j`, unrolling the weaker
-`Wb_step`), `Gs_sq_sched`, `gexp_sched_le`,
-`leaf_sizes_sched` and `BndS_sched_le` (`m = O(log n)` and `b_0 ≤ √d poly(n)` for the schedule
-of Section 4, for `e₀ ≥ 179`, all large `n` and `2^{−M} ≤ c`) and
-`targets_le_abs` (target sizes: the root sizes with the factor one, as in the
-the manuscript). `bitLengths` collects the block, remainder and target
-bounds; the step and the schedule estimates are separate theorems. With the exact sizes these
-bounds are `blocks_exact_sharp` and `targets_exact_sharp`. They imply (mathematically; Lean proves these separately) the cruder `Wb_le_Bnd`, `Er_le_Bnd`,
-`Wr_le_Bnd` and `targets_le` (`BndS_le_Bnd`), which `Exact/Cost.lean` uses.
+`targets_exact`). The description's bounds are `Wb_step_sharp` (one level of the recursion),
+`Wb_le_BndS` (block sizes at most `(m + 2 + LK) ∏_j 3s_j`, unrolling the weaker `Wb_step`),
+`Gs_sq_sched`, `gexp_sched_le`, `leaf_sizes_sched` and `BndS_sched_le` (`m = O(log n)` and
+`b_0 ≤ √d poly(n)` for the explicit schedule, for `e₀ ≥ 179`, all large `n` and `2^{−M} ≤ c`) and
+`targets_le_abs` (target sizes: the root sizes with the factor one, as in the description).
+`bitLengths` collects the block, remainder and target bounds; the step and the schedule estimates
+are separate theorems. With the exact sizes these bounds are `blocks_exact_sharp` and
+`targets_exact_sharp`. They imply (mathematically; Lean proves these separately) the cruder
+`Wb_le_Bnd`, `Er_le_Bnd`, `Wr_le_Bnd` and `targets_le` (`BndS_le_Bnd`), which `Exact/Cost.lean`
+uses.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Finset
@@ -263,7 +266,7 @@ lemma clp_mem {σf : S.SigmaF} {θ : S.WC} {c : ℝ} (k : ℕ) {e w : ℕ} {R : 
   · exact hR
   · exact MatRE.zero
 
-/-- **The size hypotheses of Section 5's tree hold for the schedule**, for every admissible word
+/-- **The size hypotheses of the sampler's tree hold for the schedule**, for every admissible word
 choice. -/
 theorem sizeHyp (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) {σf : S.SigmaF} {θ : S.WC}
     (hW : S.WordsOK σf θ c) :
@@ -296,9 +299,9 @@ noncomputable def Vbar (S : Sched) : ℕ := nbW S.n * (S.n + 5) + 1
 /-- The additive constant of the block recursion. -/
 noncomputable def Kc (S : Sched) : ℕ := 2 * Vbar S + 5 * S.n + 12
 
-/-- **The bound of all block sizes**: `2^{3n} (m + 2 + n K) = 8 d³ (m + 2 + n K)` with `d = 2^{n−1}`,
-`m = gexp c` and `K = 2ℓ(n + 5) + 5n + 14`; for `S.OK`, polynomial in `d` for fixed `c > 0`
-(`Prog.gexp_le`). -/
+/-- **The bound of all block sizes**: `2^{3n} (m + 2 + n K) = 8 d³ (m + 2 + n K)` with
+`d = 2^{n−1}`, `m = gexp c` and `K = 2ℓ(n + 5) + 5n + 14`; for `S.OK`, polynomial in `d` for fixed
+`c > 0` (`Prog.gexp_le`). -/
 noncomputable def Bnd (S : Sched) (c : ℝ) : ℕ := 2 ^ (3 * S.n) * (S.gexp c + 2 + S.n * Kc S)
 
 lemma e_le (hS : S.OK) {j : ℕ} (hj : j < S.L) : S.e j ≤ S.n - 1 := by
@@ -353,7 +356,7 @@ lemma Wv_le (hS : S.OK) {k : ℕ} (hk : k < S.L) : Wv S k ≤ Vbar S := by
 /-- **One level of the block recursion**, for `S.OK` and `k < L`:
 `W_{k+1} ≤ 3 · 2^{h_k} (W_k + K)` (`b_j ≤ 3 s_j (b_{j+1} +
 O(n)) + poly(n)` in a weaker form: `K` is polynomial in `n` and sits inside the factor; the
-manuscript's form, with `poly(n)` outside the factor, is `Wb_step_sharp`). -/
+description's form, with `poly(n)` outside the factor, is `Wb_step_sharp`). -/
 lemma Wb_step (hS : S.OK) (c : ℝ) {k : ℕ} (hk : k < S.L) :
     Wb S c (k + 1) ≤ 3 * 2 ^ S.hc k * (Wb S c k + Kc S) := by
   rw [Wb_succ]
@@ -542,32 +545,29 @@ lemma targets_le (hS : S.OK) (c : ℝ) (e₀ w₀ : ℕ) {k : ℕ} (hk : k ≤ S
     have : (S.L - k) * dW S c e₀ ≤ S.n * dW S c e₀ := Nat.mul_le_mul_right _ (by omega)
     omega
 
-/-! ### The manuscript's bounds: `b_0 ≤ poly(n) ∏_j 3s_j = √d poly(n)` (Section 12, "Bit lengths")
+/-! ### The description's bounds `b_0 ≤ poly(n) ∏_j 3s_j = √d poly(n)` (the compiler, "Bit lengths")
 
 The block recursion `Wb_step` unrolled (`Wb_unroll`) with the factor `∏_j 3s_j` kept (`Wb_le_BndS`),
-the product bounded
-by `√d` times a power of `n` for the schedule of Section 4 with `e₀ ≥ 179`, for all large `n`
-(`Gs_sq_le`, `Gs_sq_sched`), and the
-target sizes with the root sizes entering with the factor one (`targets_le_abs`). `BndS ≤ Bnd`
-(`BndS_le_Bnd`), so these bounds imply those of `Wb_le_Bnd` and `targets_le` (which Lean proves
-separately). Then one level of
-the recursion in the manuscript's form (`Wb_step_sharp`), the leaf grid exponent
-`m = O(log n)` at fixed `c` (`gexp_le_sharp`, `gexp_sched_le`; the leaves: `leaf_sizes_sched`)
-and the block bound `b_0 ≤ √d poly(n)` itself (`BndS_sched_le`); `gexp_sched_le`,
-`leaf_sizes_sched` and `BndS_sched_le` hold for the schedule of Section 4 with `e₀ ≥ 179`, all
-large `n` and `2^{−M} ≤ c`. -/
+the product bounded by `√d` times a power of `n` for the explicit schedule with `e₀ ≥ 179`, for all
+large `n` (`Gs_sq_le`, `Gs_sq_sched`), and the target sizes with the root sizes entering with the
+factor one (`targets_le_abs`). `BndS ≤ Bnd` (`BndS_le_Bnd`), so these bounds imply those of
+`Wb_le_Bnd` and `targets_le` (which Lean proves separately). Then one level of the recursion in the
+description's form (`Wb_step_sharp`), the leaf grid exponent `m = O(log n)` at fixed `c`
+(`gexp_le_sharp`, `gexp_sched_le`; the leaves: `leaf_sizes_sched`) and the block bound
+`b_0 ≤ √d poly(n)` itself (`BndS_sched_le`); `gexp_sched_le`, `leaf_sizes_sched` and `BndS_sched_le`
+hold for the explicit schedule with `e₀ ≥ 179`, all large `n` and `2^{−M} ≤ c`. -/
 
 /-- **`∏_j 3 s_j`**, with `s_j = 2^{f_j}` the number of colours at depth `j` (`j < L`). -/
 def Gs (S : Sched) : ℕ := 3 ^ S.L * 2 ^ (∑ j ∈ range S.L, S.f j)
 
-/-- **The manuscript's bound of the block sizes**: `(m + 2 + L K) ∏_j 3 s_j`, with `m = gexp c`
+/-- **The description's bound of the block sizes**: `(m + 2 + L K) ∏_j 3 s_j`, with `m = gexp c`
 the leaf grid exponent (`m + 2` the leaf size), `L` the number of levels and `K = Kc S` the
 additive constant of the block recursion (polynomial in `n`). -/
 noncomputable def BndS (S : Sched) (c : ℝ) : ℕ := Gs S * (S.gexp c + 2 + S.L * Kc S)
 
 /-- **All block sizes are at most `(m + 2 + L K) ∏_j 3 s_j`** (the first inequality of
 `b_0 ≤ poly(n) ∏_j 3 s_j = √d poly(n)`), for `S.OK` and every height `k ≤ L`. Unrolled from the
-weaker step `Wb_step` (`Wb_unroll`, `K` inside the factor); unrolling the manuscript's step
+weaker step `Wb_step` (`Wb_unroll`, `K` inside the factor); unrolling the description's step
 `Wb_step_sharp` gives the same form, and Lean does not need it. -/
 theorem Wb_le_BndS (hS : S.OK) (c : ℝ) {k : ℕ} (hk : k ≤ S.L) : Wb S c k ≤ BndS S c := by
   have h1 := Wb_unroll hS c k hk
@@ -666,7 +666,7 @@ theorem Gs_sq_le (hS : S.OK) :
     _ = 2 ^ (S.n - 1) * 2 ^ (86 * S.L) * 2 ^ (∑ j ∈ range (S.J + 1), S.e j) := by
         rw [← pow_add, ← pow_add, ← pow_add]; congr 1; ring
 
-/-- The end of the prefix of the schedule of Section 4: for `e₀ ≥ 179`, `2^{e_J} ≤ n³` for all
+/-- The end of the prefix of the explicit schedule: for `e₀ ≥ 179`, `2^{e_J} ≤ n³` for all
 large `n` (for
 `J ≥ 1`, `2 e_J ≤ 3 e_{J−1}`, `pre_up`, and `2^{e_{J−1}} < n²`, `Jn_min`; for `J = 0`,
 `2^{e₀} ≤ n³` once `n ≥ 2^{e₀}`). -/
@@ -691,7 +691,7 @@ lemma pow_pre_Jn_le {e₀ : ℕ} (he : 179 ≤ e₀) :
     _ = (n ^ 3) ^ 2 := by ring
   exact ((Nat.pow_lt_pow_iff_left two_ne_zero).1 hsq).le
 
-/-- The prefix sum of the schedule of Section 4: for `e₀ ≥ 179`, `2^{e_0 + ⋯ + e_J} ≤ n^{12}` for
+/-- The prefix sum of the explicit schedule: for `e₀ ≥ 179`, `2^{e_0 + ⋯ + e_J} ≤ n^{12}` for
 all large `n`
 (`e_j = pre e₀ j` for `j ≤ J`, `eC_pre`; `∑_{j ≤ J} e_j ≤ 4 e_J`, `pre_sum_le`; `2^{e_J} ≤ n³`,
 `pow_pre_Jn_le`). -/
@@ -709,7 +709,7 @@ lemma pow_prefix_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
     _ ≤ (n ^ 3) ^ 4 := Nat.pow_le_pow_left hn 4
     _ = n ^ 12 := by rw [← pow_mul]
 
-/-- The number of levels of the schedule of Section 4: for `e₀ ≥ 179`, `2^L ≤ n⁵` for all large `n`
+/-- The number of levels of the explicit schedule: for `e₀ ≥ 179`, `2^L ≤ n⁵` for all large `n`
 (`L = J + 3 + k`; `2^J ≤ 2^{e_J} ≤ n³`, `pre_lin`, `pow_pre_Jn_le`; `2^k ≤ (8/3)^k ≤ n`,
 `FitSpec.count_hi` of `sched_OK`; `8 n⁴ ≤ n⁵` for `n ≥ 8`). -/
 lemma pow_L_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
@@ -732,7 +732,7 @@ lemma pow_L_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
     _ ≤ n * n ^ 4 := Nat.mul_le_mul_right _ hn8
     _ = n ^ 5 := by ring
 
-/-- **`∏_j 3 s_j = √d poly(n)` for the schedule of Section 4**: for `e₀ ≥ 179` and all large `n`,
+/-- **`∏_j 3 s_j = √d poly(n)` for the explicit schedule**: for `e₀ ≥ 179` and all large `n`,
 `(∏_j 3 s_j)² ≤ d n^{442}` with `d = 2^{n−1}` (the prefix sum `∑_{j ≤ J} e_j = O(ln n)` and
 `L = O(ln n)`: `2^{∑_{j ≤ J} e_j} ≤ n^{12}`, `2^L ≤ n^5`). -/
 theorem Gs_sq_sched {e₀ : ℕ} (he : 179 ≤ e₀) :
@@ -749,10 +749,10 @@ theorem Gs_sq_sched {e₀ : ℕ} (he : 179 ≤ e₀) :
     _ ≤ 2 ^ (n - 1) * n ^ 430 * n ^ 12 := Nat.mul_le_mul (Nat.mul_le_mul le_rfl h86) hP
     _ = 2 ^ (n - 1) * n ^ 442 := by ring
 
-/-- **`BndS² ≤ d n^{442} (m + 2 + L K)²` for the schedule of Section 4**: for `e₀ ≥ 179`, all
+/-- **`BndS² ≤ d n^{442} (m + 2 + L K)²` for the explicit schedule**: for `e₀ ≥ 179`, all
 large `n` and every `c`, with `d = 2^{n−1}` and the leaf grid exponent `m = gexp c` left free.
 With `m ≤ M + 9 + 214⌈log₂ n⌉` for `2^{−M} ≤ c` (`gexp_sched_le`, so `m = O(log n)` at fixed
-`c > 0`) this gives the manuscript's `b_0 ≤ √d poly(n)`, a polynomial in `n` and `M` for
+`c > 0`) this gives the description's `b_0 ≤ √d poly(n)`, a polynomial in `n` and `M` for
 `2^{−M} ≤ c`: `BndS_sched_le`. -/
 theorem BndS_sq_sched {e₀ : ℕ} (he : 179 ≤ e₀) :
     ∀ᶠ n : ℕ in Filter.atTop, (sched e₀ n).OK ∧ ∀ c : ℝ,
@@ -761,14 +761,14 @@ theorem BndS_sq_sched {e₀ : ℕ} (he : 179 ≤ e₀) :
   filter_upwards [Gs_sq_sched he] with n hn
   exact ⟨hn.1, fun c => by unfold BndS; rw [mul_pow]; exact Nat.mul_le_mul_right _ hn.2⟩
 
-/-! ### Evaluating `E_j` at every level (Section 10.2, Eq. (59))
+/-! ### Evaluating `E_j` at every level (the resource recurrence of the tower counts)
 
-`E_j = ∏_{i<j} 3 s_i` is the product of the manuscript's recursion `E_0 = 1`, `E_{j+1} = 3 s_j E_j`
+`E_j = ∏_{i<j} 3 s_i` is the product of the description's recursion `E_0 = 1`, `E_{j+1} = 3 s_j E_j`
 (`Es_zero`, `Es_succ`; at full depth `Es S S.L = Gs S`, `Es_L`). Its evaluation
 `E_j = 3^j (∏_{i<j} σ_i) √(d/z_j) = √(d/z_j) poly(n)`, with `d = 2^{n−1}` and the level dimension
 `z_j = 2^{hexp (L − j)}` (`dim_eq` at height `L − j`): the identity (`Es_eq`), the squared bound
 for `S.OK` (`Es_sq_le`; the case `j = L` strengthens `Gs_sq_le` by the factor `z_L` on the
-left) and, for the schedule of Section 4 with `e₀ ≥ 179` and all large `n`,
+left) and, for the explicit schedule with `e₀ ≥ 179` and all large `n`,
 `E_j² z_j ≤ d n^{442}` at every level `j ≤ L` (`Es_sq_sched`). These are statements about the
 schedule's numbers: no declaration states that a tower invokes level `j` `E_j` times. -/
 
@@ -823,7 +823,7 @@ lemma prod_σ_eq (j : ℕ) :
     have h2 := S.sqrtD_pos j
     field_simp
 
-/-- **The first equality of Eq. (59)**: for `S.OK` and `j ≤ L`,
+/-- **The first equality of the evaluation of `E_j`**: for `S.OK` and `j ≤ L`,
 `E_j = 3^j (∏_{i<j} σ_i) √(d/z_j)` with `d = 2^{n−1}`, `z_j = 2^{hexp (L − j)}`. -/
 theorem Es_eq (hS : S.OK) {j : ℕ} (hj : j ≤ S.L) :
     (Es S j : ℝ) = 3 ^ j * (∏ i ∈ range j, S.σ i) *
@@ -838,9 +838,9 @@ theorem Es_eq (hS : S.OK) {j : ℕ} (hj : j ≤ S.L) :
   push_cast
   field_simp
 
-/-- **Eq. (59) in squared form, for `S.OK` alone**: for every level `j ≤ L`,
-`E_j² z_j ≤ d · 2^{86 j} · 2^{e_0 + ⋯ + e_J}` with `d = 2^{n−1}` and `z_j = 2^{hexp (L − j)}`
-(at `j = L`, where `z_L = b = 2^{bexp}`, this is `Gs_sq_le` with the extra factor `z_L` on the left). -/
+/-- **The evaluation of `E_j` in squared form, for `S.OK` alone**: for every level `j ≤ L`,
+`E_j² z_j ≤ d · 2^{86 j} · 2^{e_0 + ⋯ + e_J}` with `d = 2^{n−1}` and `z_j = 2^{hexp (L − j)}` (at
+`j = L`, where `z_L = b = 2^{bexp}`, this is `Gs_sq_le` with the extra factor `z_L` on the left). -/
 theorem Es_sq_le (hS : S.OK) {j : ℕ} (hj : j ≤ S.L) :
     Es S j ^ 2 * 2 ^ S.hexp (S.L - j) ≤
       2 ^ (S.n - 1) * 2 ^ (86 * j) * 2 ^ (∑ i ∈ range (S.J + 1), S.e i) := by
@@ -860,9 +860,9 @@ theorem Es_sq_le (hS : S.OK) {j : ℕ} (hj : j ≤ S.L) :
     _ = 2 ^ (S.n - 1) * 2 ^ (86 * j) * 2 ^ (∑ i ∈ range (S.J + 1), S.e i) := by
         rw [← pow_add, ← pow_add, ← pow_add]; congr 1; ring
 
-/-- **Eq. (59) for the schedule of Section 4**: for `e₀ ≥ 179` and all large `n`, at every
-level `j ≤ L`, `E_j² z_j ≤ d n^{442}`, that is `E_j ≤ √(d/z_j) n^{221}`, with `d = 2^{n−1}` and
-`z_j = 2^{hexp (L − j)}`. -/
+/-- **The evaluation of `E_j` for the explicit schedule**: for `e₀ ≥ 179` and all large `n`, at
+every level `j ≤ L`, `E_j² z_j ≤ d n^{442}`, that is `E_j ≤ √(d/z_j) n^{221}`, with `d = 2^{n−1}`
+and `z_j = 2^{hexp (L − j)}`. -/
 theorem Es_sq_sched {e₀ : ℕ} (he : 179 ≤ e₀) :
     ∀ᶠ n : ℕ in Filter.atTop, (sched e₀ n).OK ∧ ∀ j ≤ (sched e₀ n).L,
       Es (sched e₀ n) j ^ 2 * 2 ^ (sched e₀ n).hexp ((sched e₀ n).L - j) ≤
@@ -922,11 +922,11 @@ lemma TWd_le_abs (hS : S.OK) (c : ℝ) (e₀ w₀ : ℕ) :
     unfold tgtW tgtE Ev
     omega
 
-/-- **The target sizes along a path** (Section 12, "Bit lengths"), for `S.OK` and every height
+/-- **The target sizes along a path** (the compiler, "Bit lengths"), for `S.OK` and every height
 `k ≤ L`, with `B = BndS` the block bound: the exponent is at most `max e₀ B` plus `2ℓ + n` per
 level, and the width at most the exponent plus `max w₀ (3B + 2)` plus `2V̄ + 3n + 5` per level
-(`ℓ = nbW n`, `V̄ = Vbar S`). So `TE k ≤ e₀ + B + n poly(n)` and `TW k ≤ e₀ + w₀ + 4B + 2 + n poly(n)`:
-the root sizes enter with the factor one. -/
+(`ℓ = nbW n`, `V̄ = Vbar S`). So `TE k ≤ e₀ + B + n poly(n)` and
+`TW k ≤ e₀ + w₀ + 4B + 2 + n poly(n)`: the root sizes enter with the factor one. -/
 theorem targets_le_abs (hS : S.OK) (c : ℝ) (e₀ w₀ : ℕ) {k : ℕ} (hk : k ≤ S.L) :
     TE S c e₀ k ≤ max e₀ (BndS S c) + (S.L - k) * (2 * nbW S.n + S.n) ∧
     TW S c e₀ w₀ k ≤
@@ -934,7 +934,7 @@ theorem targets_le_abs (hS : S.OK) (c : ℝ) (e₀ w₀ : ℕ) {k : ℕ} (hk : k
   unfold TE TW
   exact ⟨TEd_le_abs hS c e₀ _ (Nat.sub_le _ _), TWd_le_abs hS c e₀ w₀ _ (Nat.sub_le _ _)⟩
 
-/-- **One level of the block recursion in the manuscript's form**:
+/-- **One level of the block recursion in the description's form**:
 `W_{k+1} ≤ 3·2^{h_k}(W_k + 3n + 4) + 2V̄ + 2n + 8`, that is
 `b_j ≤ 3 s_j (b_{j+1} + O(n)) + poly(n)` with `s_j = 2^{h_k}` (`j = L − 1 − k`), `O(n) = 3n + 4`
 inside the factor and `poly(n) = 2V̄ + 2n + 8 = 2ℓ(n + 5) + 2n + 10` outside it (`ℓ = nbW n`),
@@ -997,7 +997,8 @@ lemma prod_σ_sq_le (hS : S.OK) :
 
 /-- **The leaf grid exponent** for `S.OK`: whenever `2^{−M} ≤ c`,
 `2m ≤ 2M + 17 + log₂ b + 82 L + (e_0 + ⋯ + e_J)` with `m = gexp c` (`m` is the least `m ∈ ℕ` with
-`2^{−m} ≤ βλ_L/√b`, so `g = 2^{−m}` is the largest such power of two; `λ_L = c ∏_{j<L} 2/σ_j ≥ c/∏_j σ_j`, `prod_σ_sq_le`; `β = 2^{−8}`). -/
+`2^{−m} ≤ βλ_L/√b`, so `g = 2^{−m}` is the largest such power of two;
+`λ_L = c ∏_{j<L} 2/σ_j ≥ c/∏_j σ_j`, `prod_σ_sq_le`; `β = 2^{−8}`). -/
 theorem gexp_le_sharp (hS : S.OK) {c : ℝ} {M : ℕ} (hM : (1 / 2 : ℝ) ^ M ≤ c) :
     2 * S.gexp c ≤ 2 * M + 17 + S.bexp + 82 * S.L + ∑ j ∈ range (S.J + 1), S.e j := by
   classical
@@ -1066,7 +1067,7 @@ lemma le_mul_clog_of_two_pow_le {a k n : ℕ} (h : 2 ^ a ≤ n ^ k) : a ≤ k * 
     rw [mul_comm, pow_mul]; exact Nat.pow_le_pow_left (Nat.le_pow_clog (by norm_num) n) k
   exact (Nat.pow_le_pow_iff_right (by norm_num)).1 (h.trans h1)
 
-/-- **`m = O(log n)` for the schedule of Section 4**: for `e₀ ≥ 179` and all large `n`, the leaf
+/-- **`m = O(log n)` for the explicit schedule**: for `e₀ ≥ 179` and all large `n`, the leaf
 grid exponent is `m = gexp c ≤ M + 9 + 214 ⌈log₂ n⌉` for every `c` and `M` with `2^{−M} ≤ c`
 (`gexp_le_sharp` with `b ≤ 2n⁵`, `2^L ≤ n⁵` and `2^{e_0 + ⋯ + e_J} ≤ n^{12}`). The threshold in
 `n` depends on `e₀` only. -/
@@ -1088,7 +1089,7 @@ theorem gexp_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
     exact (Nat.pow_le_pow_iff_right (by norm_num)).1 h2
   omega
 
-/-- **The rounded leaves have `b_L = O(log n)`** for the schedule of Section 4: for `e₀ ≥ 179`, all
+/-- **The rounded leaves have `b_L = O(log n)`** for the explicit schedule: for `e₀ ≥ 179`, all
 large `n` and every `c`, `M` with `2^{−M} ≤ c`, the leaf exponent `Eb 0 = m` and width
 `Wb 0 = m + 2` are at most `M + 9 + 214 ⌈log₂ n⌉` and `M + 11 + 214 ⌈log₂ n⌉`. -/
 theorem leaf_sizes_sched {e₀ : ℕ} (he : 179 ≤ e₀) :
@@ -1101,7 +1102,7 @@ theorem leaf_sizes_sched {e₀ : ℕ} (he : 179 ≤ e₀) :
   simp only [Eb, Wb]
   omega
 
-/-- **`b_0 ≤ √d poly(n)` for the schedule of Section 4**: for `e₀ ≥ 179` and all large `n`, every
+/-- **`b_0 ≤ √d poly(n)` for the explicit schedule**: for `e₀ ≥ 179` and all large `n`, every
 `c` and `M` with `2^{−M} ≤ c` and every height `k ≤ L`, `Eb k ≤ Wb k ≤ BndS` and
 `BndS² ≤ d n^{442} (M + 11 + 214 ⌈log₂ n⌉ + 5 ⌈log₂ n⌉ K)²` with `d = 2^{n−1}` and
 `K = 2ℓ(n + 5) + 5n + 14` (`ℓ = nbW n`): the block sizes are at most `√d` times a polynomial in
@@ -1131,19 +1132,18 @@ theorem BndS_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
 
 /-! ### The headline statements -/
 
-/-- **Exact arithmetic in the tree of the schedule** (Section 12, "Arithmetic" and "Bit
-lengths"). For `S.OK`, `0 < c ≤ 1`, every admissible word choice (`S.WordsOK σf θ c`) and every
+/-- **Exact arithmetic in the tree of the schedule** (the compiler, "Arithmetic" and
+"Bit lengths"). For `S.OK`, `0 < c ≤ 1`, every admissible word choice (`S.WordsOK σf θ c`) and every
 sample (of any weight):
 
 * every actual block of an admissible target at height `k` lies in `ℤ[ζ, 1/2]` with the public
   exponent `Eb k` and width `Wb k`;
 * every local remainder of the kept trial and every correction, with `(Er k, Wr k)` (one more bit
   for a correction);
-* `Eb k ≤ Wb k ≤ Bnd = 2^{3n} (m + 2 + nK)` and `Er k ≤ Bnd`, `Wr k ≤ 3 Bnd + 1`: polynomial in
-  `d` for fixed `c`. The same with the manuscript's sharper `BndS = (m + 2 + LK) ∏_j 3s_j` in
-  place of `Bnd`,
-  at most `√d` times a polynomial in `n` and `M` for the schedule of Section 4
-  (`e₀ ≥ 179`, all large `n`, `2^{−M} ≤ c`; `BndS_sched_le`), is `blocks_exact_sharp`. -/
+* `Eb k ≤ Wb k ≤ Bnd = 2^{3n} (m + 2 + nK)` and `Er k ≤ Bnd`, `Wr k ≤ 3 Bnd + 1`: polynomial in `d`
+  for fixed `c`. The same with the description's sharper `BndS = (m + 2 + LK) ∏_j 3s_j` in place of
+  `Bnd`, at most `√d` times a polynomial in `n` and `M` for the explicit schedule (`e₀ ≥ 179`, all
+  large `n`, `2^{−M} ≤ c`; `BndS_sched_le`), is `blocks_exact_sharp`. -/
 theorem blocks_exact (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) {σf : S.SigmaF} {θ : S.WC}
     (hW : S.WordsOK σf θ c) :
     (∀ k, k ≤ S.L → ∀ A, (S.par c).Adm k A → ∀ ω,
@@ -1159,13 +1159,13 @@ theorem blocks_exact (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) {σf : S
     fun k hk => ⟨Eb_le_Wb c k, Wb_le_Bnd hS c hk⟩,
     fun k hk => ⟨Er_le_Bnd hS c hk, Wr_le_Bnd hS c hk⟩⟩
 
-/-- **Exact arithmetic for the targets** (Section 12, "Bit lengths"). For `S.OK`, `0 < c ≤ 1`,
+/-- **Exact arithmetic for the targets** (the compiler, "Bit lengths"). For `S.OK`, `0 < c ≤ 1`,
 admissible words (`S.WordsOK σf θ c`) and an admissible root target (`(S.par c).Adm S.L A`) over
-`ℤ[ζ, 1/2]` with exponent `e₀` and width `w₀`, every target of the tree (kept trials and pilots,
-for every sample) at height `k` has the public exponent `TE k ≤ e₀ + n ΔE` and width
-`TW k ≤ w₀ + n ΔW` (`ΔE = dE`, `ΔW = dW`): for fixed `c` a polynomial in `d` plus `e₀` in the
-exponent and `w₀ + n e₀` in the width (`dW` contains `e₀`). The same with the bounds of the manuscript, the root sizes entering with the factor
-one, is `targets_exact_sharp` (`targets_le_abs`):
+`ℤ[ζ, 1/2]` with exponent `e₀` and width `w₀`, every target of the tree (kept trials and pilots, for
+every sample) at height `k` has the public exponent `TE k ≤ e₀ + n ΔE` and width `TW k ≤ w₀ + n ΔW`
+(`ΔE = dE`, `ΔW = dW`): for fixed `c` a polynomial in `d` plus `e₀` in the exponent and `w₀ + n e₀`
+in the width (`dW` contains `e₀`). The same with the bounds of the description, the root sizes
+entering with the factor one, is `targets_exact_sharp` (`targets_le_abs`):
 `TE k ≤ e₀ + BndS + n poly(n)`, `TW k ≤ e₀ + w₀ + 4 BndS + 2 + n poly(n)`. -/
 theorem targets_exact (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) {σf : S.SigmaF} {θ : S.WC}
     (hW : S.WordsOK σf θ c) (e₀ w₀ : ℕ) :
@@ -1182,12 +1182,11 @@ theorem targets_exact (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) {σf : 
   rw [Nat.sub_self]
   exact hA0
 
-/-- **The bit lengths of Section 12** with the manuscript's bounds, for `S.OK`, every `c` and root
-sizes `e₀, w₀` (the public sizes of `blocks_exact` and `targets_exact`): blocks
+/-- **The bit lengths of the compiler** with the description's bounds, for `S.OK`, every `c` and
+root sizes `e₀, w₀` (the public sizes of `blocks_exact` and `targets_exact`): blocks
 `Eb k ≤ Wb k ≤ BndS = (m + 2 + LK) ∏_j 3 s_j`, remainders `Er k ≤ BndS`, `Wr k ≤ 3 BndS + 1`, and
-targets as in `targets_le_abs`. For the schedule of Section 4 with `e₀ ≥ 179`,
-all large `n` and `2^{−M} ≤ c`, `BndS ≤ √d` times a polynomial in `n` and `M` (`BndS_sched_le`;
-with `m` left free,
+targets as in `targets_le_abs`. For the explicit schedule with `e₀ ≥ 179`, all large `n` and
+`2^{−M} ≤ c`, `BndS ≤ √d` times a polynomial in `n` and `M` (`BndS_sched_le`; with `m` left free,
 `BndS_sq_sched`). The same bounds together with the exact sizes are `blocks_exact_sharp` and
 `targets_exact_sharp`. -/
 theorem bitLengths (hS : S.OK) (c : ℝ) (e₀ w₀ : ℕ) :
@@ -1201,8 +1200,8 @@ theorem bitLengths (hS : S.OK) (c : ℝ) (e₀ w₀ : ℕ) :
     fun _ hk => ⟨Er_le_BndS hS c hk, Wr_le_BndS hS c hk⟩,
     fun _ hk => targets_le_abs hS c e₀ w₀ hk⟩
 
-/-- **Exact arithmetic in the tree with the manuscript's block bound** (Section 12, "Bit
-lengths"): `blocks_exact` with `BndS = (m + 2 + LK) ∏_j 3 s_j` in place of `Bnd`. For `S.OK`,
+/-- **Exact arithmetic in the tree with the description's block bound** (the compiler,
+"Bit lengths"): `blocks_exact` with `BndS = (m + 2 + LK) ∏_j 3 s_j` in place of `Bnd`. For `S.OK`,
 `0 < c ≤ 1`, every admissible word choice and every sample: the actual blocks at height `k` lie in
 `ℤ[ζ, 1/2]` with the public exponent `Eb k` and width `Wb k`, the local remainders with
 `(Er k, Wr k)` and the corrections with `(Er k, Wr k + 1)`, and `Eb k ≤ Wb k ≤ BndS`,
@@ -1221,10 +1220,10 @@ theorem blocks_exact_sharp (hS : S.OK) {c : ℝ} (hc : 0 < c) (hc1 : c ≤ 1) {�
   exact ⟨h1, h2, fun k hk => ⟨Eb_le_Wb c k, Wb_le_BndS hS c hk⟩, fun k hk =>
     ⟨Er_le_BndS hS c hk, Wr_le_BndS hS c hk, by have := Wr_le_BndS hS c hk; omega⟩⟩
 
-/-- **Exact arithmetic for the targets with the manuscript's bounds** (Section 12, "Bit
-lengths"): `targets_exact` with the bounds of `targets_le_abs`. For `S.OK`, `0 < c ≤ 1`,
+/-- **Exact arithmetic for the targets with the description's bounds** (the compiler,
+"Bit lengths"): `targets_exact` with the bounds of `targets_le_abs`. For `S.OK`, `0 < c ≤ 1`,
 admissible words and an admissible root target over `ℤ[ζ, 1/2]` with exponent `e₀` and width `w₀`
-(the manuscript's `e_root`, `w_root`), every target of the tree at height `k` has the public
+(the description's `e_root`, `w_root`), every target of the tree at height `k` has the public
 exponent `TE k ≤ max e₀ BndS + (L − k)(2ℓ + n)` and width
 `TW k ≤ TE k + max w₀ (3 BndS + 2) + (L − k)(2V̄ + 3n + 5)`: the root sizes enter with the factor
 one. -/

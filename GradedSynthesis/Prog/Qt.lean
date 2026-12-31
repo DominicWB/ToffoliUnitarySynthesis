@@ -2,7 +2,7 @@ import GradedSynthesis.Prog.Piece
 import GradedSynthesis.Semantics.RegGates
 
 /-!
-# The direction-selected child `Q_t` (Section 2, "One direction-selected child per cell")
+# The direction-selected child `Q_t` (Section 4.1)
 
 Wires of the selected-child space `XQ = (FW ⊕ CW) ⊕ (Unit ⊕ (FW ⊕ CD))`:
 * signal: the second address register `r` (`FW = Fin h ⊕ Fin j`: `h` group bits and `j`

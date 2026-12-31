@@ -2,7 +2,7 @@ import GradedSynthesis.Semantics.Decoder
 import Mathlib.Tactic.DeriveFintype
 
 /-!
-# Grid selection of a binary coefficient module (Lemma 11.2)
+# Grid selection of a binary coefficient module (Eq. (219))
 
 For a label `x = (r, c)` with `L₁` row bits and `L₂` column bits and matrices
 `F r c ∈ 𝔽₂^{w×w}`, the gadget implements the selected module
@@ -303,7 +303,7 @@ theorem grid_phase (F : Bits (Fin L₁) → Bits (Fin L₂) → Matrix (Fin w) (
   · intro i _ hi; simp [hi]
   · simp
 
-/-- **Lemma 11.2 (grid selection).** On inputs with clean temporaries the grid implements the
+/-- **Eq. (219) (grid selection).** On inputs with clean temporaries the grid implements the
 selected module exactly. -/
 theorem listOp_grid_mul {K : Type*}
     (F : Bits (Fin L₁) → Bits (Fin L₂) → Matrix (Fin w) (Fin w) (ZMod 2))

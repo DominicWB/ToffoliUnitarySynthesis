@@ -19,9 +19,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 /-!
 # Haar measure on `U(z)` and the two-qubit Clifford+T alphabet (definitions)
 
-These definitions are shared by the published inputs to Lemma 3.1 in
-`Haar/Axioms.lean`, the Haar moment estimates in `Haar/Moment.lean`, and the proof of
-density of the Clifford+T alphabet in `Haar/CTUniversal.lean`. Nothing here is an axiom.
+These definitions are shared by the published inputs to the balancing lemma of the construction with
+a cubic amplification step (docs/CUBIC_CONSTRUCTION.md) in `Haar/Axioms.lean`, the Haar moment
+estimates in `Haar/Moment.lean`, and the proof of density of the Clifford+T alphabet in
+`Haar/CTUniversal.lean`. Nothing here is an axiom.
 
 * `UGrp z`: the unitary group as a type, with the Borel σ-algebra of its subspace topology; it is
   compact (`isCompact_unitaryGroup`). `IsHaarProb μ`: a probability measure invariant under left

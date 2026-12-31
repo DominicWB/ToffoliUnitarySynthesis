@@ -10,10 +10,10 @@ multiples and negation; a centred variable with `|X| ≤ M` is sub-Gaussian with
 (Hoeffding's lemma, `SubG.of_bdd`), and a sub-Gaussian variable has the tail
 `ℙ{|Y| ≥ t} ≤ 2e^{-t²/(2v)}` (`SubG.abs_tail`).
 
-This is the scalar concentration estimate used for the leaf roundings in Section 5
-(Eq. (17)). The manuscript uses the sharper form of Hoeffding's lemma for a variable in an
-interval of length `g` (variance proxy `g²/4`); we use `|X| ≤ g` (variance proxy `g²`), which only
-changes the absolute constants `C₅, c₅`.
+This is the scalar concentration estimate used for the leaf roundings in Section 5.5
+(Lemma 5.5, Eq. (B11)). The manuscript uses the sharper form of Hoeffding's lemma for a variable
+in an interval of length `g` (variance proxy `g²/4`); we use `|X| ≤ g` (variance proxy `g²`),
+which only changes the absolute constants `C₅, c₅`.
 
 The Bernoulli law is `bern`, and `DAux.E_exp_le` bounds its exponential moment.
 -/

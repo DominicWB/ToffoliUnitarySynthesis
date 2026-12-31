@@ -6,9 +6,9 @@ import GradedSynthesis.Phys.OpAlg
 # Fed large-leaf calls IV: the controlled microleaf interpreter
 
 * `isBlk_interp`: the microleaf interpreter `Micro.ipL` (`Micro/Interp.lean`), placed on the
-  programme register and the scratch (temporaries) and the microleaf wires (persistent), is
+  program register and the scratch (temporaries) and the microleaf wires (persistent), is
   block diagonal in all other wires and acts on the microleaf wires by `Micro.Ym p s` (`p` the
-  programme register, `s` the scratch); on a clean scratch this is the microleaf semantics
+  program register, `s` the scratch); on a clean scratch this is the microleaf semantics
   `Micro.csemL p` (`Micro.Ym_clean`).
 * `gCF`, `gCB`: the interpreter and its exact adjoint (reversed list of inverse gates),
   degenerate gates normalised (`S1.normL`), controlled by the flags `fw`, `bw` with the clean
@@ -16,7 +16,7 @@ import GradedSynthesis.Phys.OpAlg
 * `listOp_gM_s₂` (**the middle block**): copy, controlled interpreter forward and backward,
   uncopy, applied to the loaded state `s₂`, act as the logical call operator `V`: on the
   selector value `ℓ` (caller label `y`, cell label `(k, g, p, r)`) the microleaf semantics of the
-  programme `tabB y (p, r_intra)`, forward on grade one, as its adjoint on grade zero, enabled
+  program `tabB y (p, r_intra)`, forward on grade one, as its adjoint on grade zero, enabled
   by `k`.
 -/
 
@@ -90,12 +90,12 @@ noncomputable def gCB : List (Gate G.Wire) := ctrlList G.bwW G.cqW G.gsB
 noncomputable def gM : List (Gate G.Wire) := G.gCp ++ G.gCF ++ G.gCB ++ G.gCp.reverse
 
 /-- **The logical operator of one call**: on the selector value `ℓ`, the microleaf semantics of
-the selected programme, forward on grade one and as its adjoint on grade zero, enabled by `k`. -/
+the selected program, forward on grade one and as its adjoint on grade zero, enabled by `k`. -/
 noncomputable def V : Op G.Pers :=
   selOpG fun ℓ : Bits G.Sel =>
     execOp (Micro.csemL G.bexp G.m G.K (G.pcode ℓ)) (!G.grV ℓ) (G.enV ℓ)
 
-/-- The interpreter at a value of the temporaries (programme register and scratch). -/
+/-- The interpreter at a value of the temporaries (program register and scratch). -/
 noncomputable abbrev Yi (t : Bits G.Tmp) : Op G.Q :=
   Micro.Ym (bexp := G.bexp) (m := G.m) (t ∘ LTB.prog) (t ∘ LTB.scr)
 
@@ -138,7 +138,7 @@ lemma agreeOff_ιI_iff (z z' : Bits G.Wire) :
     · rw [G.ιI_inl, G.ιI_inl, h1]
     · rw [G.ιI_inrr, G.ιI_inrr, h1]
 
-/-- **The interpreter is block diagonal**, acting by `Ym` of the programme register and the
+/-- **The interpreter is block diagonal**, acting by `Ym` of the program register and the
 scratch. -/
 theorem isBlk_interp : IsBlk (liftOp G.ιI (Circ.listOp G.ip)) G.Yi := by
   intro z z'
@@ -229,7 +229,7 @@ theorem listOp_gCB_s₃ :
       exact S1.nodup_normL _ g hg) hcq, Matrix.mul_assoc, G.proj_cq_s₃, G.listOp_gsB]
   exact (G.isBlk_interp.conjTranspose.ctrlOp LTB.bw).mul_bemb G.τ₃
 
-/-- On the copied state the interpreter acts by the microleaf semantics of the programme. -/
+/-- On the copied state the interpreter acts by the microleaf semantics of the program. -/
 lemma Yi_τ₃ (ℓ : Bits G.Sel) : G.Yi (G.τ₃ ℓ) = Micro.csemL G.bexp G.m G.K (G.pcode ℓ) := by
   show Micro.Ym (G.τ₃ ℓ ∘ LTB.prog) (G.τ₃ ℓ ∘ LTB.scr) = _
   rw [G.τ₃_prog, G.τ₃_scr, Micro.Ym_clean]

@@ -2,7 +2,10 @@ import GradedSynthesis.Sec5.LeafTail
 import GradedSynthesis.Prob.Tropp
 
 /-!
-# Errors born at one late depth: Tropp's matrix Hoeffding given the pilot data above (Eq. (20))
+# Errors born at one late depth: Tropp's matrix Hoeffding given the pilot data above
+
+This is the late-depth tail of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 
 For terms born at a common internal height `h = k - g` below a node of height `k + 1`, condition
 only on the pilot data **strictly above** that height (the top part at gap `g`). Then all
@@ -192,7 +195,7 @@ lemma late_numeric {n : ℕ} (hn : 2 ≤ n) {z : ℝ} (hz : z ≤ 2 ^ n) :
     _ ≤ 1 * Real.exp (-(3 * (n : ℝ) ^ 2)) := by gcongr
     _ = Real.exp (-(3 * (n : ℝ) ^ 2)) := one_mul _
 
-/-- **The late-depth tail** (Eq. (20)), proved from Tropp's matrix Hoeffding inequality after
+/-- **The late-depth tail**, proved from Tropp's matrix Hoeffding inequality after
 conditioning on the pilot data strictly above the birth depth. -/
 theorem late_tail (hP : Hyp D P) {g k : ℕ} (hgk : g < k) (hk : k < P.L)
     (T : Cell sh k → Mat sh k) :

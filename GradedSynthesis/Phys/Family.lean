@@ -3,11 +3,11 @@ import GradedSynthesis.Sec11.Uni.Layout
 import Mathlib.Algebra.Order.Chebyshev
 
 /-!
-# The selected family from a structured template (Lemma 11.3, root part)
+# The selected family from a structured template (Section 7.5)
 
-The coherently selected root resources are prepared by Bell pairs and one grid (Lemma 11.2) per
+The coherently selected root resources are prepared by Bell pairs and one grid (Eq. (219)) per
 root event, acting on the
-output halves; the consumption circuit then executes the selected programme. With
+output halves; the consumption circuit then executes the selected program. With
 `Σ_e w_e ≤ √H (Σ_e w_e²)^{1/2} = O(d)`, the cost is `O(d √m + m)`.
 -/
 

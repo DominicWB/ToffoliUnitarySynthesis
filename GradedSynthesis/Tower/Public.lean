@@ -8,7 +8,7 @@ number `k` of intermediate positions), a routing graph `rt` that passes the bank
 two are separated:
 
 * `LayoutW`: **the public layout** of a coded level — everything of a spec but the graph, with
-  the size condition `30 R h ≤ 4^k` of Lemma 9.3;
+  the size condition `30 R h ≤ 4^k` of the routing lemma;
 * `LayoutW.passes g`: **the routing checker** (bipartite matching, `Router.check`) on both lists
   of every alternative of the bank, a Boolean; `passes_iff`: it decides the tests;
 * **`LayoutW.attach g hg`**: the spec obtained by attaching a graph that passes the checker;
@@ -22,6 +22,9 @@ two are separated:
   graphs. Every statement proved for the rerouted towers (`tower_costs_reroute`, the compiler's
   circuits for `routeOf … = some ρ`) therefore holds for the layout with **any** graphs that pass
   the checker; no particular graph (in particular not the one stored in `runD`) is used.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

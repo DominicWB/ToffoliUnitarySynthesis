@@ -2,6 +2,7 @@ import GradedSynthesis.Phys.LevelImpl
 import GradedSynthesis.Bank.Batch
 import GradedSynthesis.Parity.TripleDecoder
 import GradedSynthesis.Phys.Family
+import GradedSynthesis.Semantics.MaskedPort
 
 /-!
 # Child-call gadgets: generic tools
@@ -95,18 +96,6 @@ end Frames
 section Classical
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-/-- A diagonal operator commutes with a classical gate list whose basis map does not change
-the value of the diagonal. -/
-lemma mono_id_comm_classical {gs : List (Gate ι)} (h : ∀ g ∈ gs, Circ.Classical g)
-    {θ : Bits ι → ℂ} (hθ : ∀ z, θ (Circ.listFn gs z) = θ z) :
-    mono id θ * Circ.listOp gs = Circ.listOp gs * mono id θ := by
-  rw [Circ.listOp_classical gs h, mono_mul_mono, mono_mul_mono]
-  apply mono_congr
-  · intro z
-    simp only [hθ, mul_one, one_mul]
-  · intro z _
-    rfl
 
 /-- A classical gate list applied to a basis embedding. -/
 lemma listOp_classical_mul_bemb {α : Type*} {gs : List (Gate ι)}

@@ -3,7 +3,10 @@ import GradedSynthesis.Sec11.Uni.Coins
 import Mathlib.Tactic
 
 /-!
-# The label computation (Lemma 11.5, reversible part)
+# The label computation of the first-one selector (reversible part)
+
+This gadget belongs to the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md); (docs/CUBIC_CONSTRUCTION.md); Section 9.2 obtains the same weights with two reused coins.
 
 On the wires `W = (label ⊕ (coins ⊕ Q)) ⊕ scratch` the gate list `gadget` computes the
 first-one position `q(s)` of the coin string `s` and XORs its binary representation into the
@@ -16,8 +19,8 @@ label register, returning the scratch register exactly to `0`:
   these flags is `1`, namely `j = q(s)`;
 * the ladder is reversed.
 
-The non-Clifford cost is `O(P)`: the copy layer is Clifford (Lemma 11.5: "no `P log P` Toffoli
-charge is needed to write a binary label").
+The non-Clifford cost is `O(P)`: the copy layer is Clifford, so writing the binary label needs no
+`P log P` Toffoli charge.
 -/
 
 open Matrix

@@ -2,9 +2,10 @@ import GradedSynthesis.Prob.Accept
 import GradedSynthesis.Prob.SamplerCoins
 
 /-!
-# Fair-bit draws of a design-walk step (Section 12, "Bit lengths")
+# Fair-bit draws of a design-walk step (the compiler, "Bit lengths")
 
-Section 12 (paragraph "Bit lengths") says: "A uniformly random walk step chooses an
+The compiler of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md)
+says, in its paragraph "Bit lengths": "A uniformly random walk step chooses an
 adjacent pair and a letter from finite lists: drawing enough fair bits to cover the length of a
 list and rejecting an out-of-range index takes fewer than two draws in expectation (a singleton
 needs none)."
@@ -58,17 +59,17 @@ open Finset
 namespace Graded.Exact
 
 /-- The index read from `k` fair bits `b`, least significant bit first:
-`bitsIndex b = ∑_{i<k} b_i 2^i` (Section 12, "Bit lengths": "drawing enough fair
-bits to cover the length of a list"; the manuscript fixes no encoding, and any bijective one gives
+`bitsIndex b = ∑_{i<k} b_i 2^i` (the compiler, "Bit lengths": "drawing enough fair
+bits to cover the length of a list"; the description fixes no encoding, and any bijective one gives
 the same laws). No premise. -/
 def bitsIndex {k : ℕ} (b : Fin k → Bool) : ℕ := ∑ i, if b i then 2 ^ (i : ℕ) else 0
 
 /-- The acceptance event of one draw of a design-walk step from a list of length `L`
-(Section 12, "Bit lengths"): the `Nat.clog 2 L` fair bits `b` are accepted iff
+(the compiler, "Bit lengths"): the `Nat.clog 2 L` fair bits `b` are accepted iff
 their index `bitsIndex b` is in range, `bitsIndex b < L`. No premise. -/
 def walkAcc (L : ℕ) (b : Fin (Nat.clog 2 L) → Bool) : Prop := bitsIndex b < L
 
-/-- Acceptance of a design-walk draw (Section 12, "Bit lengths") is decidable: it
+/-- Acceptance of a design-walk draw (the compiler, "Bit lengths") is decidable: it
 is the comparison `bitsIndex b < L`. No premise. -/
 instance (L : ℕ) : DecidablePred (walkAcc L) := fun b => Nat.decLt (bitsIndex b) L
 
@@ -122,7 +123,7 @@ private lemma retryCost_const {Ω : Type} [Fintype Ω] (c : ℝ) (acc : Ω → P
     rw [retryCost_const c acc m x.2]
     split_ifs <;> ring
 
-/-- **The acceptance probability of one walk-step draw** (Section 12,
+/-- **The acceptance probability of one walk-step draw** (the compiler,
 "Bit lengths"). For every list length `L` (no premise), `k = Nat.clog 2 L` independent fair bits
 (`coinLaw k`) give an index `< L` with probability `L / 2^k`. -/
 theorem walkAcc_prob (L : ℕ) :
@@ -142,7 +143,7 @@ private lemma walkAcc_prob_pos {L : ℕ} (hL : 0 < L) :
   have : (0 : ℝ) < L := by exact_mod_cast hL
   positivity
 
-/-- **The expected number of walk-step draws, for every cap** (Section 12,
+/-- **The expected number of walk-step draws, for every cap** (the compiler,
 "Bit lengths": "rejecting an out-of-range index takes fewer than two draws in expectation").
 Premise: the list length is positive, `0 < L`. With `k = Nat.clog 2 L` fair bits per draw and
 `p = L / 2^k`, for every cap `m` the expected number of draws among at most `m` independent draws,
@@ -152,7 +153,7 @@ theorem walkDraw_E_draws_eq (L : ℕ) (hL : 0 < L) (m : ℕ) :
       (1 - (1 - (L : ℝ) / 2 ^ Nat.clog 2 L) ^ m) / ((L : ℝ) / 2 ^ Nat.clog 2 L) := by
   rw [E_attempts_eq _ _ (walkAcc_prob_pos hL), walkAcc_prob]
 
-/-- **Fewer than two walk-step draws in expectation, for every cap** (Section 12,
+/-- **Fewer than two walk-step draws in expectation, for every cap** (the compiler,
 "Bit lengths": "drawing enough fair bits to cover the length of a list and rejecting an
 out-of-range index takes fewer than two draws in expectation"). Premise: the list length is
 positive, `0 < L`. With `Nat.clog 2 L` fair bits per draw, for every cap `m` the expected number of
@@ -163,7 +164,7 @@ theorem walkDraw_E_draws_lt_two (L : ℕ) (hL : 0 < L) (m : ℕ) :
   rw [walkAcc_prob, one_div_div]
   exact pow_clog_div_lt_two hL
 
-/-- **The mean number of walk-step draws** (Section 12, "Bit lengths"). Premise:
+/-- **The mean number of walk-step draws** (the compiler, "Bit lengths"). Premise:
 the list length is positive, `0 < L`. With `k = Nat.clog 2 L` fair bits per draw, let `D` be the
 draw number of the first accepted draw (`D = j + 1` when `firstAcc` returns the index `j`); the
 series `∑_{j ≥ 0} (j + 1) · P(D = j + 1)`, the mean of `D`, has the sum `2^k / L`. -/
@@ -175,7 +176,7 @@ theorem walkDraw_hasSum_draws (L : ℕ) (hL : 0 < L) :
   have h := hasSum_draws _ _ (walkAcc_prob_pos hL)
   rwa [walkAcc_prob, one_div_div] at h
 
-/-- **The mean number of walk-step draws is below two** (Section 12,
+/-- **The mean number of walk-step draws is below two** (the compiler,
 "Bit lengths": "fewer than two draws in expectation"). Premise: the list length is positive,
 `0 < L`. The mean `2^k / L` of `walkDraw_hasSum_draws`, `k = Nat.clog 2 L`, is `< 2`. -/
 theorem walkDraw_mean_lt_two (L : ℕ) (hL : 0 < L) :
@@ -183,7 +184,7 @@ theorem walkDraw_mean_lt_two (L : ℕ) (hL : 0 < L) :
   exact pow_clog_div_lt_two hL
 
 /-- **The expected number of fair bits of a walk step is `k` times the expected number of draws**
-(Section 12, "Bit lengths"). No premise: for every list length `L` and every cap `m`,
+(the compiler, "Bit lengths"). No premise: for every list length `L` and every cap `m`,
 charging each draw its `k = Nat.clog 2 L` fair bits, the expected number of fair bits among at most
 `m` independent draws, stopped earlier at the first accepted one, is `k` times the expected
 number of draws. -/
@@ -194,7 +195,7 @@ theorem walkDraw_E_bits_eq (L m : ℕ) :
         (attLaw (coinLaw (Nat.clog 2 L)) m).E (retryCost (fun _ => 1) (walkAcc L) m) := by
   rw [funext (retryCost_const _ (walkAcc L) m), FinLaw.E_const_mul]
 
-/-- **Fewer than `2k` fair bits per walk step in expectation, for every cap** (Section 12,
+/-- **Fewer than `2k` fair bits per walk step in expectation, for every cap** (the compiler,
 "Bit lengths"). Premise: the list has at least two entries, `2 ≤ L`. With
 `k = Nat.clog 2 L` fair bits per draw, for every cap `m` the expected number of fair bits among at
 most `m` independent draws, stopped earlier at the first accepted one, is `< 2k`. -/
@@ -207,7 +208,7 @@ theorem walkDraw_E_bits_lt (L : ℕ) (hL : 2 ≤ L) (m : ℕ) :
   rw [mul_comm 2]
   exact mul_lt_mul_of_pos_left (walkDraw_E_draws_lt_two L (by omega) m) hk
 
-/-- **A singleton needs no fair bits** (Section 12, "Bit lengths": "a singleton
+/-- **A singleton needs no fair bits** (the compiler, "Bit lengths": "a singleton
 needs none"). No premise beyond `L = 1`: then `Nat.clog 2 1 = 0` fair bits are drawn per draw, so
 for every cap `m` the expected number of fair bits among at most `m` draws, stopped earlier at the
 first accepted one, is `0`. The loop itself still makes one draw of zero fair bits for a
@@ -223,7 +224,7 @@ theorem walkDraw_E_bits_one (m : ℕ) :
 
 /-! ### The law of the returned index -/
 
-/-- Helper for Section 12 ("Bit lengths"): premise `i < 2^k`; then exactly one
+/-- Helper for the compiler ("Bit lengths"): premise `i < 2^k`; then exactly one
 string `b` of `k` bits has the index `bitsIndex b = i`. -/
 private lemma card_bitsIndex_eq {k i : ℕ} (h : i < 2 ^ k) :
     (univ.filter fun b : Fin k → Bool => bitsIndex b = i).card = 1 := by
@@ -233,7 +234,7 @@ private lemma card_bitsIndex_eq {k i : ℕ} (h : i < 2 ^ k) :
   simp only [mem_filter, mem_univ, true_and, mem_singleton, bitsIndex_eq_bitsEquiv,
     Equiv.eq_symm_apply, Fin.ext_iff]
 
-/-- Helper for Section 12 ("Bit lengths"): no premise. For a finite law `ν`, a map
+/-- Helper for the compiler ("Bit lengths"): no premise. For a finite law `ν`, a map
 `f` into `Option β` and a finite set `T`, the event that `f x = some p` for some `p ∈ T` has the
 probability `∑_{p ∈ T} P(f x = some p)` (the events are disjoint). -/
 private lemma P_exists_some {X β : Type*} [Fintype X] [DecidableEq β] (ν : FinLaw X)
@@ -260,7 +261,7 @@ private lemma P_exists_some {X β : Type*} [Fintype X] [DecidableEq β] (ν : Fi
     rw [if_neg]
     exact fun h => hT ⟨q, hq, h⟩
 
-/-- Helper for Section 12 ("Bit lengths"): premise `firstAcc acc m x = some (j, a)`.
+/-- Helper for the compiler ("Bit lengths"): premise `firstAcc acc m x = some (j, a)`.
 Then the first accepted attempt is among the `m` attempts (`j < m`), its value is accepted
 (`acc a`), and the loop makes `j + 1` attempts (`retryCost (fun _ => 1) acc m x = j + 1`). -/
 private lemma firstAcc_some {Ω : Type} [Fintype Ω] (acc : Ω → Prop) [DecidablePred acc] :
@@ -283,7 +284,7 @@ private lemma firstAcc_some {Ω : Type} [Fintype Ω] (acc : Ω → Prop) [Decida
       push_cast
       ring
 
-/-- **An accepted walk-step draw is uniform on the accepted strings** (Section 12,
+/-- **An accepted walk-step draw is uniform on the accepted strings** (the compiler,
 "Bit lengths": "A uniformly random walk step chooses an adjacent pair and a letter from finite
 lists: drawing enough fair bits to cover the length of a list and rejecting an out-of-range
 index"). Premise: the list length is positive, `0 < L`. Conditioned on acceptance
@@ -301,7 +302,7 @@ theorem walkAcc_condLaw_w (L : ℕ) (hL : 0 < L) (b : Fin (Nat.clog 2 L) → Boo
     norm_num
   · simp
 
-/-- **The accepted index is uniform on `{0, …, L−1}`** (Section 12, "Bit lengths":
+/-- **The accepted index is uniform on `{0, …, L−1}`** (the compiler, "Bit lengths":
 "A uniformly random walk step chooses ... from finite lists"). Premises: the list length is
 positive, `0 < L`, and `i < L`. Conditioned on acceptance, the index `bitsIndex b` of the
 `Nat.clog 2 L` fair bits equals `i` with probability `1/L`. -/
@@ -324,7 +325,7 @@ theorem walkAcc_condLaw_index (L : ℕ) (hL : 0 < L) {i : ℕ} (hi : i < L) :
     card_bitsIndex_eq (hi.trans_le (Nat.le_pow_clog one_lt_two L))]
   simp
 
-/-- Helper for Section 12 ("Bit lengths"): premises `0 < L` and `i < L`. The
+/-- Helper for the compiler ("Bit lengths"): premises `0 < L` and `i < L`. The
 accepted-draw law (`FinLaw.condLaw`) gives the strings of `Nat.clog 2 L` bits of index `i` the
 total weight `1/L`. -/
 private lemma sum_condLaw_index (L : ℕ) (hL : 0 < L) {i : ℕ} (hi : i < L) :
@@ -335,7 +336,7 @@ private lemma sum_condLaw_index (L : ℕ) (hL : 0 < L) {i : ℕ} (hi : i < L) :
   simp only [Set.mem_setOf_eq]
 
 /-- **The first accepted draw has a uniform index, whatever the number of rejected draws**
-(Section 12, "Bit lengths": "A uniformly random walk step chooses ... from finite
+(the compiler, "Bit lengths": "A uniformly random walk step chooses ... from finite
 lists: drawing enough fair bits ... and rejecting an out-of-range index"). Premises: the list
 length is positive, `0 < L`; `j < m`; `i < L`. With `k = Nat.clog 2 L` fair bits per draw and
 `p = L/2^k`, among at most `m` independent draws the first accepted draw is the `(j+1)`-th and
@@ -366,7 +367,7 @@ theorem walkDraw_firstAcc_index (L : ℕ) (hL : 0 < L) {m j : ℕ} (hj : j < m) 
 
 /-! ### The walk-step selector: a singleton needs no draw -/
 
-/-- **The walk-step selector** (Section 12, "Bit lengths": "A uniformly random walk
+/-- **The walk-step selector** (the compiler, "Bit lengths": "A uniformly random walk
 step chooses an adjacent pair and a letter from finite lists: drawing enough fair bits to cover
 the length of a list and rejecting an out-of-range index takes fewer than two draws in
 expectation (a singleton needs none)"). No premise. For a list of length `L`, a cap `m` and `m`
@@ -380,14 +381,14 @@ noncomputable def walkStep (L m : ℕ) (x : Att (Fin (Nat.clog 2 L) → Bool) m)
   else ((firstAcc (walkAcc L) m x).map fun p => bitsIndex p.2,
     retryCost (fun _ => 1) (walkAcc L) m x)
 
-/-- **A singleton needs no draw** (Section 12, "Bit lengths": "a singleton needs
+/-- **A singleton needs no draw** (the compiler, "Bit lengths": "a singleton needs
 none"). No premise beyond `L = 1`: for every cap `m` and every outcome `x` of the draws, the
 selector returns index `0` and makes zero draws, so zero fair bits, whatever the cap. -/
 theorem walkStep_one (m : ℕ) (x : Att (Fin (Nat.clog 2 1) → Bool) m) :
     walkStep 1 m x = (some 0, 0) := by
   simp [walkStep]
 
-/-- **A singleton makes zero draws in expectation, for every cap** (Section 12,
+/-- **A singleton makes zero draws in expectation, for every cap** (the compiler,
 "Bit lengths": "a singleton needs none"). No premise beyond `L = 1`: for every cap `m` the
 expected number of draws of the selector is `0`. -/
 theorem walkStep_E_draws_one (m : ℕ) :
@@ -395,7 +396,7 @@ theorem walkStep_E_draws_one (m : ℕ) :
   simp only [walkStep_one]
   exact FinLaw.E_const _ 0
 
-/-- **A singleton reads zero fair bits in expectation, for every cap** (Section 12,
+/-- **A singleton reads zero fair bits in expectation, for every cap** (the compiler,
 "Bit lengths": "a singleton needs none"). No premise beyond `L = 1`: charging each draw its
 `Nat.clog 2 1` fair bits, for every cap `m` the expected number of fair bits of the selector
 is `0`. -/
@@ -405,7 +406,7 @@ theorem walkStep_E_bits_one (m : ℕ) :
   simp only [walkStep_one, mul_zero]
   exact FinLaw.E_const _ 0
 
-/-- **For two or more entries the selector is the rejection loop** (Section 12,
+/-- **For two or more entries the selector is the rejection loop** (the compiler,
 "Bit lengths": "drawing enough fair bits to cover the length of a list and rejecting an
 out-of-range index"). Premise: the list has at least two entries, `2 ≤ L`. For every cap `m` and
 every outcome `x`, the selector returns the index of the first accepted draw (`firstAcc`) and
@@ -416,7 +417,7 @@ theorem walkStep_eq_loop (L : ℕ) (hL : 2 ≤ L) (m : ℕ) (x : Att (Fin (Nat.c
   unfold walkStep
   rw [if_neg (by omega)]
 
-/-- **The expected number of draws of the selector, for every cap** (Section 12,
+/-- **The expected number of draws of the selector, for every cap** (the compiler,
 "Bit lengths": "takes fewer than two draws in expectation (a singleton needs none)"). Premise:
 the list length is positive, `0 < L`. With `k = Nat.clog 2 L` and `p = L/2^k`, for every cap `m`
 the expected number of draws is `0` for a singleton and `(1 − (1 − p)^m)/p` otherwise. -/
@@ -432,7 +433,7 @@ theorem walkStep_E_draws_eq (L : ℕ) (hL : 0 < L) (m : ℕ) :
     simp only [walkStep_eq_loop L (by omega) m]
     exact walkDraw_E_draws_eq L hL m
 
-/-- **The selector takes fewer than two draws in expectation, for every cap** (Section 12,
+/-- **The selector takes fewer than two draws in expectation, for every cap** (the compiler,
 "Bit lengths": "takes fewer than two draws in expectation (a singleton needs
 none)"). Premise: the list length is positive, `0 < L`. For every cap `m` the expected number of
 draws of the selector is `< 2`. -/
@@ -445,7 +446,7 @@ theorem walkStep_E_draws_lt_two (L : ℕ) (hL : 0 < L) (m : ℕ) :
   · simp only [walkStep_eq_loop L (by omega) m]
     exact walkDraw_E_draws_lt_two L hL m
 
-/-- **Fewer than `2k` fair bits per selector step in expectation, for every cap** (Section 12,
+/-- **Fewer than `2k` fair bits per selector step in expectation, for every cap** (the compiler,
 "Bit lengths"). Premise: the list has at least two entries, `2 ≤ L`. Charging each
 draw its `k = Nat.clog 2 L` fair bits, for every cap `m` the expected number of fair bits of the
 selector is `< 2k`. -/
@@ -458,7 +459,7 @@ theorem walkStep_E_bits_lt (L : ℕ) (hL : 2 ≤ L) (m : ℕ) :
   rw [mul_comm 2]
   exact mul_lt_mul_of_pos_left (walkDraw_E_draws_lt_two L (by omega) m) hk
 
-/-- **The mean number of draws of the selector, without a cap** (Section 12,
+/-- **The mean number of draws of the selector, without a cap** (the compiler,
 "Bit lengths": "fewer than two draws in expectation (a singleton needs none)"). Premise: the list
 length is positive, `0 < L`. Let `D` be the number of draws after which the selector returns an
 index (`D = 0` for a singleton). The event `D = j + 1` depends on the first `j + 1` draws only;
@@ -516,7 +517,7 @@ theorem walkStep_hasSum_draws (L : ℕ) (hL : 0 < L) :
     simp_rw [key]
     exact walkDraw_hasSum_draws L hL
 
-/-- **The mean number of fair bits of the selector, without a cap** (Section 12,
+/-- **The mean number of fair bits of the selector, without a cap** (the compiler,
 "Bit lengths": "a singleton needs none"). Premise: the list length is positive, `0 < L`. With `D`
 as in `walkStep_hasSum_draws` and `k = Nat.clog 2 L` fair bits per draw, the series
 `∑_{j ≥ 0} k (j + 1) · P(D = j + 1)`, the mean of `k D`, has the sum `0` for a singleton and
@@ -535,7 +536,7 @@ theorem walkStep_hasSum_bits (L : ℕ) (hL : 0 < L) :
   rw [e] at h
   simpa only [mul_assoc] using h
 
-/-- **The mean number of draws of the selector is below two** (Section 12,
+/-- **The mean number of draws of the selector is below two** (the compiler,
 "Bit lengths": "fewer than two draws in expectation"). Premise: the list length is positive,
 `0 < L`. The mean of `walkStep_hasSum_draws`, `0` for a singleton and `2^k / L` otherwise,
 `k = Nat.clog 2 L`, is `< 2`. -/
@@ -545,7 +546,7 @@ theorem walkStep_mean_lt_two (L : ℕ) (hL : 0 < L) :
   · norm_num
   · exact pow_clog_div_lt_two hL
 
-/-- **A returned index is in range** (Section 12, "Bit lengths": "chooses ... from
+/-- **A returned index is in range** (the compiler, "Bit lengths": "chooses ... from
 finite lists"). Premise: the selector returns the index `i`, `(walkStep L m x).1 = some i`; for
 every list length `L`, cap `m` and outcome `x`, then `i < L`. -/
 theorem walkStep_index_lt (L m : ℕ) (x : Att (Fin (Nat.clog 2 L) → Bool) m) {i : ℕ}
@@ -560,7 +561,7 @@ theorem walkStep_index_lt (L m : ℕ) (x : Att (Fin (Nat.clog 2 L) → Bool) m) 
     simp only at he
     omega
 
-/-- **The probability that the selector returns an index** (Section 12,
+/-- **The probability that the selector returns an index** (the compiler,
 "Bit lengths"). Premise: the list length is positive, `0 < L`. With `p = L/2^k` and
 `k = Nat.clog 2 L`, for every cap `m` an index is returned with probability `1` for a singleton
 and `1 − (1 − p)^m` otherwise. -/
@@ -582,7 +583,7 @@ theorem walkStep_P_isSome (L : ℕ) (hL : 0 < L) (m : ℕ) :
     rw [hs, FinLaw.P_compl_eq _ (fun x => firstAcc (walkAcc L) m x = none), P_firstAcc_none,
       FinLaw.P_compl_eq, walkAcc_prob]
 
-/-- **The walk step is uniform on the list** (Section 12, "Bit lengths": "A
+/-- **The walk step is uniform on the list** (the compiler, "Bit lengths": "A
 uniformly random walk step chooses an adjacent pair and a letter from finite lists"). Premises:
 the list length is positive, `0 < L`, and `i < L`. For every cap `m`, the selector returns the
 index `i` with probability `1/L` times the probability that it returns an index

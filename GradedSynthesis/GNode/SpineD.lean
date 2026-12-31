@@ -5,7 +5,7 @@ import GradedSynthesis.Phys.ConsD
 # The graded node level with its consumption circuit as data
 
 The consumption circuit of a graded node level (`nodeConsumeG`, the `consume` field of
-`gnodeLevel`) is built from the circuits of its child calls by the steps of Sections 8 and 11
+`gnodeLevel`) is built from the circuits of its child calls by the steps of Sections 7.2 and 7.5
 (`GNode/SCore.lean` to `GNode/Core.lean`). Here the same steps act on **data**
 (`Phys/ConsD.lean`): given the child calls of a provider as data (`CallsD`), the node's
 consumption circuit is an explicit function of them.

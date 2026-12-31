@@ -3,7 +3,8 @@ import GradedSynthesis.Endpoint
 /-!
 # Parameter arithmetic for the uniform-precision construction
 
-`k = ⌈log₂ N⌉` data qubits, `P = ⌈ℓ⌉ + 5` coins and `L = ⌈log₂ (P + 1)⌉` label bits.
+`q = max ⌈log₂ N⌉ q₀` data qubits, `P = ⌈ℓ⌉ + 4k` coins (`k` amplification rounds) and
+`L = ⌈log₂ (P + 1)⌉` label bits.
 -/
 
 namespace Graded

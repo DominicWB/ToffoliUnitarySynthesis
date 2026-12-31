@@ -8,8 +8,8 @@ On the branch-level wires `XBG = (enable ⊕ coins) ⊕ (flag ⊕ XQ)` the step
 
 `qCtlG U t = condOp [enable ∧ coins = 10] (Q_t)`,  `Q_t = prepTᴴ · selT U t · prepT`,
 
-is implemented (`qLevelG`) as in Proposition 8.2 ("in an operation `PREP† SELECT PREP` enable
-the selection only"):
+is implemented (`qLevelG`) as in Appendix D (in a preparation followed by a controlled action and
+its inverse preparation, enable just the action):
 
 1. the neighbour preparation `prepT t` (`LFree.prepTG`: CNOTs, the colour-selected `X` layer,
    Hadamards, the Fredkin swap of the registers on grade one);
@@ -17,7 +17,7 @@ the selection only"):
    the Boolean program `colP` of `GNode/ColTest.lean` with `O(h)` gates);
 3. the selection core (`sCoreG`: one child call, direction `¬grade`, enable `k`) and then the
    grade flip `X_g` controlled by `k` (`flipTm`); the grade is preserved during the call and is
-   flipped only afterwards, as in Section 2;
+   flipped only afterwards, as in Section 4.1;
 4. the inverse preparation.
 
 `condOp_kQG` identifies steps 2–3 with `condOp [enable ∧ coins = 10] (selT U t)`: the colour test

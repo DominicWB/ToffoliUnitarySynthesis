@@ -3,13 +3,13 @@ import GradedSynthesis.Prog.Compiler
 import GradedSynthesis.Exact.Matrix
 
 /-!
-# Theorem 1.2: the dyadic input of the compiler
+# Theorem 2.2: the dyadic input of the compiler
 
-Section 12, "The programmes of the circuit". The input is a matrix `M` with dyadic coordinates
+Section 9.1, Eq. (261). The input is a matrix `M` with dyadic coordinates
 (`MatRE eM wM M`: exponent `eM`, width `wM`). The compiler pads it by the identity (`padU`),
 scales it by `1 − ρ₀` with a **dyadic** radius `ρ₀`, and takes the root target
 `A₀ = c̃ (1 − ρ₀) M̄` with a **dyadic** amplitude `c̃ ∈ [(1 − ρ₀) c, c]`. So `A₀` lies in
-`ℛ = ℤ[ζ, 1/2]` although `c = 2 sin(π/(2·3^k))` does not; the first target of the programmes is
+`ℛ = ℤ[ζ, 1/2]` although `c = 2 sin(π/(2·3^k))` does not; the first target of the programs is
 `X₀ = A₀ / c`.
 
 * `rhoD ε₀ = 2^{−r} ≤ ε₀ 16^{−k}/8` (`rhoD_le`), `ctil ε₀ = ⌊c 2^e⌋ / 2^e` with
@@ -19,6 +19,9 @@ scales it by `1 − ρ₀` with a **dyadic** radius `ρ₀`, and takes the root 
   padded unitary within `ρ₀` of `M`;
 * **`X0_root`**, **`X0_exact`**: `c X0 = c̃ (1 − ρ₀) M̄` has exponent `sExp + eM` and width
   `sExp + wM + eM + 2⌈log₂ N⌉ + 9` (`padU_exact`: padding adds `eM + 2⌈log₂ N⌉ + 7` bits).
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

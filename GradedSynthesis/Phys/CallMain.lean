@@ -5,10 +5,10 @@ import GradedSynthesis.Phys.CallSize
 
 * `tcount_circ` bounds the cost of a coded call by the cost of the child's consumption circuit
   plus bank preparation and unpreparation, split loads for the bank corrections, the selected
-  triple decoder of Lemma 6.1 including its split loads, and computation and erasure of three
+  triple decoder of Eq. (170) including its split loads, and computation and erasure of three
   sets of one-hot indicators. These indicators decode the wires `Lx ⊕ Ly`, the wires `Lz` and
   the copied slot label `ycp` separately. Each split load contributes a factor `2 · 2^nZ`.
-* `codedCall` packages the parent-side gadget for every coded spec, label and programme
+* `codedCall` packages the parent-side gadget for every coded spec, label and program
   family with the record identity, cost bound and width bound.
 * `Phys/CallRoute.lean` gives the routing data and the bound `ng ≤ 8R`.
 -/

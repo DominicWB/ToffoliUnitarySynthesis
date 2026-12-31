@@ -2,16 +2,16 @@ import GradedSynthesis.Prog.Bridge
 import GradedSynthesis.Micro.FSM
 
 /-!
-# The exact leaf circuit (Section 4, "Realising the rounded matrix exactly")
+# The exact leaf circuit (Section 5.4)
 
 A rounded leaf matrix has entries `g (n_{ik} + i n'_{ik})` with integer coefficients `n_q`
-(`q = (i, k, part)`). With `g = 2^{-m}` and `∑_q |n_q| ≤ 2^m` (Eq. (10) divided by `g`):
+(`q = (i, k, part)`). With `g = 2^{-m}` and `∑_q |n_q| ≤ 2^m` (Eq. (135) divided by `g`):
 
 * `m` address qubits are prepared uniformly (`HcG`);
 * in the public order of the coordinates `q` (index `p` with the binary digits of row, column and
   part, `coordOf`), consecutive address intervals of lengths `|n_q|` are allocated; `asg a`
   decodes an address into the lookup state `found p s` (coordinate index and sign) or `rem r`
-  ("unused"). This is the lookup `Micro.lk` of the decoder scan of the unary programme
+  ("unused"). This is the lookup `Micro.lk` of the decoder scan of the unary program
   (`Micro/FSM.lean`), so the circuit computes exactly this state;
 * on a used address with coordinate `(i, k, part)` and sign, the phase
   `ω = ±1` or `±i` and the permutation `|x, t⟩ ↦ |x ⊕ i ⊕ k, t ⊕ [x ≠ k]⟩` act on the data `x` and
@@ -396,7 +396,7 @@ theorem leafOp_block (htot : tot nq ≤ 2 ^ m) :
     rw [if_neg (fun h => hy h.1.symm), mul_zero, mul_zero]
   · simp
 
-/-! ### The leaf in the programme layout -/
+/-! ### The leaf in the program layout -/
 
 /-- Leaf work wires: address, then flag. -/
 abbrev LW (m : ℕ) := Fin m ⊕ Unit
@@ -420,13 +420,13 @@ lemma eL_Jl : bemb (zeroExt (eL (m := m) (bexp := bexp))) * Jl = Jw (LW m) (Fin 
   · show zeroExt Sum.inr _ (Sum.inr (Sum.inr b)) = x b
     rw [zeroExt_apply_image Sum.inr_injective, zeroExt_apply_image Sum.inr_injective]
 
-/-- **The leaf programme** on work ⊕ data. -/
+/-- **The leaf program** on work ⊕ data. -/
 noncomputable def leafU : Op (LW m ⊕ Fin bexp) := liftOp eL (leafOp nq)
 
 lemma leafU_mem_unitaryGroup : leafU (m := m) nq ∈ Matrix.unitaryGroup _ ℂ :=
   liftOp_mem_unitaryGroup eL.injective (leafOp_mem_unitaryGroup nq)
 
-/-- **The clean block of the leaf programme is the rounded matrix** (when the intervals fit). -/
+/-- **The clean block of the leaf program is the rounded matrix** (when the intervals fit). -/
 theorem leafU_block (htot : tot nq ≤ 2 ^ m) :
     (Jw (LW m) (Fin bexp))ᴴ * leafU nq * Jw (LW m) (Fin bexp) = roundMat nq m := by
   unfold leafU

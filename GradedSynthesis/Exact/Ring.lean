@@ -4,7 +4,7 @@ import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Algebra.BigOperators.Field
 
 /-!
-# The ring `ℤ[ζ, 1/2]` and sizes of its elements (Section 12, "Arithmetic")
+# The ring `ℤ[ζ, 1/2]` and sizes of its elements (the compiler, "Arithmetic")
 
 `ζ₈ = e^{iπ/4}` is the phase of the `T` gate (`omega8`). An element of `ℛ = ℤ[ζ, 1/2]` is
 represented by four integer coordinates and a denominator exponent (`RQ`):
@@ -24,6 +24,9 @@ represented by four integer coordinates and a denominator exponent (`RQ`):
   (`InRE.add`, `InRE.sum_univ`: `+ ⌈log₂ N⌉` for `N` terms), products (`InRE.mul`: exponents add,
   widths add `+ 2`), conjugation, alignment (`InRE.lift`), dyadic scaling (`InRE.div_two_pow`,
   `InRE.mul_two_pow`), and the constants (`1`, `i`, `ζ`, `1/√2`, `2^{−t}`, Gaussian integers).
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Complex

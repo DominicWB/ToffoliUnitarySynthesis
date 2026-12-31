@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Algebra.Order.Chebyshev
 
 /-!
-# Exact tiling (Lemma 9.2)
+# Exact tiling (construction with a cubic amplification step, docs/CUBIC_CONSTRUCTION.md)
 
 Rows and columns of a binary `w × w` matrix are split into `⌈w/q⌉` consecutive blocks of length
 `q`, the last one padded with zeros (`blockBits`, `tileMat`).
@@ -12,12 +12,12 @@ Rows and columns of a binary `w × w` matrix are split into `⌈w/q⌉` consecut
 * **Bounds** (`tiling_bounds`): for widths `w_e ≥ 1` (`H ≥ 1` events), area `A = Σ w_e²`,
   `0 < η`, `q = max 1 ⌊η √(A/H)⌋` and `h = Σ_e ⌈w_e/q⌉²`:
   `q² h ≤ (1+η)² A`, `h ≤ 4(1+η)² H / η²`, and `Σ_e w_e ≤ q h`.
-* **Slack `u⁻²`** (`tile_slack`; Eqs. (53) and (54)): on the template
+* **Slack `u⁻²`** (`tile_slack`): on the template
   `tileCopies k w` of `k ≥ 1` copies of each of `T ≥ 1` events of widths `w_e ≥ 1`, with
   `h' = k Σ_e ⌈w_e/q_t⌉²`
   (`tileCount_tileCopies`), `q_t² h' ≤ (1+u⁻²)² k Σ_e w_e²` and
-  `h' ≤ 4(1+u⁻²)² u⁴ k T ≤ 16 u⁴ k T` for `u ≥ 1`. Taking `u = ℓ_j = log₂ D_j` gives the bounds
-  in Eqs. (53) and (54). The tower in `Count.exists_levelSpec` uses `q = e_j` and
+  `h' ≤ 4(1+u⁻²)² u⁴ k T ≤ 16 u⁴ k T` for `u ≥ 1`. Taking `u = u_j = ln D_j` gives the slack
+  bounds of that construction. The tower in `Count.exists_levelSpec` uses `q = e_j` and
   `q_t = ⌈w/e_j⌉` and does not require this estimate.
 -/
 
@@ -158,7 +158,7 @@ lemma sum_le_mul_tileCount {H : ℕ} (w : Fin H → ℕ) {q : ℕ} (hq : 0 < q) 
       gcongr
       exact Nat.le_self_pow two_ne_zero _
 
-/-- **Lemma 9.2 (tiling loss), bounds.** -/
+/-- **The tiling loss, bounds.** -/
 theorem tiling_bounds {H : ℕ} (hH : 1 ≤ H) (w : Fin H → ℕ) (hw : ∀ e, 1 ≤ w e) {η : ℝ}
     (hη : 0 < η) :
     ((tileQ η (tileArea w) H : ℕ) : ℝ) ^ 2 * tileCount w (tileQ η (tileArea w) H) ≤
@@ -276,7 +276,7 @@ theorem tiling_bounds {H : ℕ} (hH : 1 ≤ H) (w : Fin H → ℕ) (hw : ∀ e, 
         _ = 4 * (1 + η) ^ 2 * H * A := by ring
     exact le_of_mul_le_mul_right key hAr
 
-/-! ### The grouped template at slack `u⁻²` (Eqs. (53) and (54)) -/
+/-! ### The grouped template at slack `u⁻²` -/
 
 /-- The template of `k` copies of each event of `w`: event `i` of `Fin (k * T)` is the copy
 `(finProdFinEquiv.symm i).1` of event `(finProdFinEquiv.symm i).2`. -/
@@ -299,9 +299,9 @@ lemma tileCount_tileCopies (k : ℕ) {T : ℕ} (w : Fin T → ℕ) (q : ℕ) :
   unfold tileCount
   rw [sum_tileCopies k w (fun x => nblk x q ^ 2), smul_eq_mul]
 
-/-- **Eqs. (53) and (54)**: Lemma 9.2 at slack `η = u⁻²` on the grouped
-template of `k ≥ 1` copies of each of `T ≥ 1` events of widths `w_e ≥ 1`, for `u ≥ 1` (in the
-text `k = q² + 2q`).
+/-- **The slack bounds**: the tiling bounds at slack `η = u⁻²` on the grouped
+template of `k ≥ 1` copies of each of `T ≥ 1` events of widths `w_e ≥ 1`, for `u ≥ 1` (as in
+Eq. (188), `k = q² + 2q`).
 With `A = k Σ_e w_e²`, `H = k T`, `q_t = max 1 ⌊u⁻² √(A/H)⌋` and
 `h' = k Σ_e ⌈w_e/q_t⌉²` (`tileCount_tileCopies`):
 `q_t² h' ≤ (1 + u⁻²)² k Σ_e w_e²` and `h' ≤ 4 (1 + u⁻²)² u⁴ k T ≤ 16 u⁴ k T`.

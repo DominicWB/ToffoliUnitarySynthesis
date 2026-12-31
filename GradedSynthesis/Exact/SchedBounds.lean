@@ -1,11 +1,12 @@
 import GradedSynthesis.Exact.Scales
 
 /-!
-# Additional schedule bounds for Section 4
+# Additional bounds for the explicit schedule
 
-For the schedule of Section 4 (`sched e₀ n`, the lattice point `u₀ = e₀ ln 2`), the paragraph
-“Choosing the dimensions and summing the errors” gives the following bounds. Each inequality holds for all large `n`,
-each `O(·)` holds as `n → ∞`, and each holds under the premise on `e₀` (and `c`) given with it:
+For the explicit schedule (`sched e₀ n`, the lattice point `u₀ = e₀ ln 2`), the paragraph “Choosing
+the dimensions and summing the errors” of the description gives the following bounds. Each
+inequality holds for all large `n`, each `O(·)` holds as `n → ∞`, and each holds under the premise
+on `e₀` (and `c`) given with it:
 
 * "The prefix has `J = O(ln ln n)` and `2 ln n ≤ u_J < 3 ln n`" (`J_sched_isBigO`, for every
   `e₀ : ℕ`; `uJ_sched_bounds`, for `e₀ ≥ 2`; the strict `2^{e_J} < n³` in integer powers is
@@ -18,7 +19,7 @@ each `O(·)` holds as `n → ∞`, and each holds under the premise on `e₀` (a
 * "`min_j λ_j ≥ n^{−C_3}` for a fixed `C_3`" (`Exact.lam_sched_ge_fixed`, `C_3 = 212`, for
   `e₀ ≥ 179` and each fixed `c > 0`);
 * "These bounds hold for each fixed positive `c`": `sched_bounds` collects the four bounds in the
-  manuscript's form, for `e₀ ≥ 179` and each fixed `c > 0`.
+  description's form, for `e₀ ≥ 179` and each fixed `c > 0`.
 
 Here `u_j = e_j ln 2`, `J` is the first index with `u_J ≥ 2 ln n` when one exists and `0`
 otherwise (`Sec4.Jn`; `e₀ ≥ 2` guarantees existence, and for `e₀ ≤ 1`, `n ≥ 2` there is none),
@@ -26,7 +27,10 @@ otherwise (`Sec4.Jn`; `e₀ ≥ 2` guarantees existence, and for `e₀ ≤ 1`, `
 `Sec4.Sched.amp c j` and
 `Sec4.Sched.lam c j` for the root amplitude `c`, and the minimum runs over `j ≤ L`.
 
-The proof of Theorem 1.1 does not depend on this file.
+The proof of Theorem 1.1 of the cubic notes does not depend on this file.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter Asymptotics
@@ -72,9 +76,9 @@ private lemma pre_growth {e₀ : ℕ} (he : 2 ≤ e₀) : ∀ j, 2 * 4 ^ j ≤ 3
       _ ≤ 3 ^ j * (3 * pre e₀ (j + 1)) := Nat.mul_le_mul_left _ h4
       _ = 3 ^ (j + 1) * pre e₀ (j + 1) := by ring
 
-/-- **`2^{e_J} < n³`**, the strict upper end `u_J < 3 ln n` of the prefix in Section 4, in
-integer powers: for every `e₀ : ℕ` (no premise) and all large `n`, the exponent `e_J = pre e₀ J` at
-the end `J = Jn e₀ n` of the prefix satisfies `2^{e_J} < n³`. (For `J ≥ 1`, which for `n ≥ 2`
+/-- **`2^{e_J} < n³`**, the strict upper end `u_J < 3 ln n` of the prefix of the explicit schedule,
+in integer powers: for every `e₀ : ℕ` (no premise) and all large `n`, the exponent `e_J = pre e₀ J`
+at the end `J = Jn e₀ n` of the prefix satisfies `2^{e_J} < n³`. (For `J ≥ 1`, which for `n ≥ 2`
 forces `e₀ ≥ 2`, `2 e_J ≤ 3 e_{J−1}` and `2^{e_{J−1}} < n²`; for `J = 0`, `2^{e₀} < n³` once
 `n > 2^{e₀}`.) -/
 lemma pow_pre_Jn_lt (e₀ : ℕ) : ∀ᶠ n : ℕ in atTop, 2 ^ pre e₀ (Jn e₀ n) < n ^ 3 := by
@@ -94,8 +98,8 @@ lemma pow_pre_Jn_lt (e₀ : ℕ) : ∀ᶠ n : ℕ in atTop, 2 ^ pre e₀ (Jn e�
       _ = (n ^ 3) ^ 2 := by ring
     exact (Nat.pow_lt_pow_iff_left two_ne_zero).1 hsq
 
-/-- **`2 ln n ≤ u_J < 3 ln n`** of Section 4 ("The prefix has `J = O(ln ln n)` and
-`2 ln n ≤ u_J < 3 ln n`"), with `u_J = e_J ln 2`: for the schedule of Section 4 with `e₀ ≥ 2`
+/-- **`2 ln n ≤ u_J < 3 ln n`** of the description ("The prefix has `J = O(ln ln n)` and
+`2 ln n ≤ u_J < 3 ln n`"), with `u_J = e_J ln 2`: for the explicit schedule with `e₀ ≥ 2`
 (premise `he : 2 ≤ e₀`, which makes the prefix reach `2 ln n`) and all large `n`, the exponent
 `e_J = (sched e₀ n).e (sched e₀ n).J` at the end `J` of the prefix satisfies
 `2 ln n ≤ e_J ln 2` and `e_J ln 2 < 3 ln n`. -/
@@ -120,8 +124,8 @@ theorem uJ_sched_bounds {e₀ : ℕ} (he : 2 ≤ e₀) :
     push_cast at this
     linarith
 
-/-- **`J = O(ln ln n)`** of Section 4 ("The prefix has `J = O(ln ln n)`"): for every
-`e₀ : ℕ` (no premise), the end `J = (sched e₀ n).J` of the prefix of the schedule of Section 4
+/-- **`J = O(ln ln n)`** of the description ("The prefix has `J = O(ln ln n)`"): for every
+`e₀ : ℕ` (no premise), the end `J = (sched e₀ n).J` of the prefix of the explicit schedule
 satisfies `J = O(ln ln n)` as `n → ∞`. (For `J = 0` there is nothing to show, and for `n ≥ 2`,
 `J ≥ 1` forces `e₀ ≥ 2`; then `2 (4/3)^{J−1} ≤ e_{J−1}` and `2^{e_{J−1}} < n²` give
 `(4/3)^{J−1} < log₂ n`.) -/
@@ -176,8 +180,8 @@ theorem J_sched_isBigO (e₀ : ℕ) :
     push_cast
     linarith
 
-/-- **`∑_j ln σ_j ≤ 211 ln n`**, the bound `∑_j ln σ_j = O(ln n)` of Section 4 with an
-explicit constant: for the schedule of Section 4 with `e₀ ≥ 179` (premise `he : 179 ≤ e₀`, the
+/-- **`∑_j ln σ_j ≤ 211 ln n`**, the bound `∑_j ln σ_j = O(ln n)` of the description with
+an explicit constant: for the explicit schedule with `e₀ ≥ 179` (premise `he : 179 ≤ e₀`, the
 schedule's `u₀ ≥ 179 ln 2`) and all large `n`, the multipliers `σ_j = s_j/√D_j` of the `L` levels
 `j < L` satisfy `∑_{j<L} ln σ_j ≤ 211 ln n`. (From `∏_j σ_j² ≤ 2^{82L} 2^{e_0 + ⋯ + e_J}`,
 `prod_σ_sq_le`, for a schedule with `Sched.OK`, which `Sec4.sched_OK` gives here for `e₀ ≥ 179`
@@ -209,8 +213,8 @@ theorem sum_log_σ_sched_le {e₀ : ℕ} (he : 179 ≤ e₀) :
   push_cast at h3
   linarith
 
-/-- **`∑_j ln σ_j = O(ln n)`** of Section 4 ("In the other direction
-`∑_j ln σ_j = O(ln n)`"): for the schedule of Section 4 with `e₀ ≥ 179` (premise
+/-- **`∑_j ln σ_j = O(ln n)`** of the description ("In the other direction
+`∑_j ln σ_j = O(ln n)`"): for the explicit schedule with `e₀ ≥ 179` (premise
 `he : 179 ≤ e₀`), the sum over the `L` levels `j < L` of `ln σ_j`, `σ_j = s_j/√D_j`, is
 `O(ln n)` as `n → ∞` (from `sum_log_σ_sched_le` and `σ_j ≥ 2^{40} > 1`). -/
 theorem sum_log_σ_sched_isBigO {e₀ : ℕ} (he : 179 ≤ e₀) :
@@ -227,8 +231,8 @@ theorem sum_log_σ_sched_isBigO {e₀ : ℕ} (he : 179 ≤ e₀) :
   rw [Real.norm_of_nonneg hs0, Real.norm_of_nonneg (Real.log_nonneg hn1)]
   exact h
 
-/-- **The four schedule bounds of Section 4** in the manuscript's form ("These bounds hold
-for each fixed positive `c`"): for the schedule of Section 4 with `e₀ ≥ 179` (premise
+/-- **The four schedule bounds of the description**, in its form ("These bounds hold
+for each fixed positive `c`"): for the explicit schedule with `e₀ ≥ 179` (premise
 `he : 179 ≤ e₀`) and each fixed root amplitude `c > 0` (premise `hc : 0 < c`),
 * `J = O(ln ln n)` (`J_sched_isBigO`);
 * `a_L ≤ n^{−10}` for all large `n` (`amp_sched_le_fixed`);

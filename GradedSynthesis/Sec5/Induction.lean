@@ -1,27 +1,31 @@
 import GradedSynthesis.Sec5.Assemble
 
 /-!
-# Proposition 5.1: the sampler's programme distributions and one accurate circuit
+# The fixed-error proposition: the sampler's program distributions and one accurate circuit
 
-The height induction of Section 5. For every height `k < L`, every
+The height induction of the fixed-error analysis. For every height `k < L`, every
 admissible prescribed target at height `k + 1` and **each fixed** pilot data `κ` of the kept trial
 (hence each fixed candidate), the input `B̂` of the node is good (`‖B̂ - B‖ ≤ 41βλ`) except with
 probability at most `p(k+1)` (`fail_step`).
 
 The failure bound expands the input error over all proper descendants (`errK_expand`) and bounds:
 * the **leaf** contribution with *all internal pilot data fixed* (`leaf_tail`);
-* the terms born at a **prefix** height deterministically (`norm_sum_tr_le`, Eq. (19)), on the
-  good events of the individual subtrees;
-* the terms born at a **late** height `h`, conditioning only on the pilot data *strictly above*
-  `h` (`late_tail`, via Tropp's matrix Hoeffding inequality): on the good events, and when no
-  late internal node at that height keeps its last allowed trial, the births are the sampler's virtual births
-  (`late_eq`), which are exactly centred given the prescribed targets and bounded by `3δ`. No
+* the terms born at a **prefix** height deterministically (`norm_sum_tr_le`, the prefix bound), on
+  the good events of the individual subtrees;
+* the terms born at a **late** height `h`, conditioning only on the pilot data *strictly above* `h`
+  (`late_tail`, via Tropp's matrix Hoeffding inequality): on the good events, and when no late
+  internal node at that height keeps its last allowed trial, the births are the sampler's virtual
+  births (`late_eq`), which are exactly centred given the prescribed targets and bounded by `3δ`. No
   truncated mean is discarded, and no mean of a clean block is ever computed.
 A union bound over depths finishes; independence across depths is never used.
 
-Finally (`centred_tree`): for every `‖X‖ ≤ 1`, a programme drawn from the law of the root target
-`cX` satisfies `‖C_root - cX‖ ≤ 7c/40` as in Eq. (21), with failure probability at most
-`e^{-n²}`. In particular, some realised programme meets the circuit's tolerance `c/4`.
+Finally (`centred_tree`): for every `‖X‖ ≤ 1`, a program drawn from the law of the root target
+`cX` satisfies `‖C_root - cX‖ ≤ 7c/40`, as the fixed-error proposition states, with failure
+probability at most `e^{-n²}`. In particular, some realised program meets the circuit's tolerance
+`c/4`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -44,7 +48,7 @@ def GdAt (D : Data sh) (P : Par sh) (g k : ℕ) (T : Cell sh k → Mat sh k)
     (ω : Cell sh k → Samp sh k) : Prop :=
   ∀ p : Pos sh g k, GoodS D P (bh g k) (inp D g k T (topOf g k ω) p) (botOf g k ω p)
 
-/-- **Prefix depths** (Eq. (19)): deterministic bound on the good event. -/
+/-- **Prefix depths** (the prefix bound): deterministic bound on the good event. -/
 lemma early_bound (hP : Hyp D P) {g k : ℕ} (hgk : g < k) (hk : k < P.L)
     (T : Cell sh k → Mat sh k) (hT : ∀ c, P.Adm k (T c)) {ω : Cell sh k → Samp sh k}
     (hG : GdAt D P g k T ω) :

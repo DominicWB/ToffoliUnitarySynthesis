@@ -2,20 +2,20 @@ import GradedSynthesis.Prob.RandMat
 import Mathlib.Algebra.Order.Chebyshev
 
 /-!
-# Block structure of the recursion tree (Section 5)
+# Block structure of the recursion tree
 
 The public dimensions of the tree are encoded by a `Shape`: a leaf dimension `b`, splitting
 ratios `R k` and the pilot allowances `H k` of the sampler (`Sec5/Tree.lean`). A node at height `k + 1` has `R k × R k` ordered cells, each holding a matrix of the
-dimension of height `k`. Heights count from the leaves: height `0` is the leaf level (the
-manuscript's depth `L`), and a node at depth `j` has height `L - j`.
+dimension of height `k`. Heights count from the leaves: height `0` is the leaf level (depth
+`L`), and a node at depth `j` has height `L - j`.
 
 * `Ix sh k`: the data index at height `k`, `Ix 0 = Fin b`, `Ix (k+1) = Fin (R k) × Ix k`;
   `Mat sh k` its square complex matrices, `Cell sh k = Fin (R k) × Fin (R k)`.
 * `blkOf M c`: the block of cell `c`; `asm C`: the array assembled from the cell matrices `C c`
-  (the manuscript's `[C_{il}]`).
+  (the array `[C_{ij}]` of Section 4).
 * `emb i`: the coordinate isometry onto block row `i`; `asm C = ∑_c emb c.1 · C c · (emb c.2)ᴴ`.
 * `norm_asm_le`: a `D × D` array of blocks of norm at most `x` has norm at most `Dx` (the block-row
-  Cauchy–Schwarz bound of Eq. (19)).
+  Cauchy–Schwarz bound of Section 5.2).
 -/
 
 open Matrix
@@ -25,7 +25,8 @@ namespace Graded.Sec5
 
 /-- The public shape of a tree: leaf dimension `b`, the splitting ratio `R k` of a node at
 height `k + 1`, and the number `H k` of pilot trials allowed at a node of height `k + 1` in the
-classical sampler of Section 5 (`H k = 0`: no pilots at that height). -/
+classical sampler of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md;
+`H k = 0`: no pilots at that height). -/
 structure Shape where
   b : ℕ
   R : ℕ → ℕ
@@ -91,7 +92,7 @@ variable {sh}
 def blkOf {k : ℕ} (M : Mat sh (k + 1)) (c : Cell sh k) : Mat sh k :=
   Matrix.of fun x y => M (c.1, x) (c.2, y)
 
-/-- The array assembled from cell matrices (the manuscript's `[C_{il}]`). -/
+/-- The array assembled from cell matrices (the array `[C_{ij}]` of Section 4). -/
 def asm {k : ℕ} (C : Cell sh k → Mat sh k) : Mat sh (k + 1) :=
   Matrix.of fun p q => C (p.1, q.1) p.2 q.2
 

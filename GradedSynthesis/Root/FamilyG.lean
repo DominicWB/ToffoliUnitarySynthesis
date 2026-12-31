@@ -2,14 +2,17 @@ import GradedSynthesis.Phys.Family
 import GradedSynthesis.Phys.CallCore
 
 /-!
-# The selected family for an arbitrary event type (Lemma 11.3, root part)
+# The selected family for an arbitrary event type (Proposition 7.6, root part)
 
-The construction of `Phys/Family.lean` for a resource layout `ResLayoutG T Ev w` over an
-arbitrary finite event type (the root level of the tower has events `Fin |cs| × (Fin 3 × Ev')`):
-Bell pairs and one grid (Lemma 11.2) per root event, acting on the output halves, prepare the
-coherently selected root resources (`prep_spec`); the consumption circuit then executes the
-selected programme (`famCirc_implements`). Cost: `Σ_e 2 (2^{⌈L/2⌉} + 2^{⌊L/2⌋}) (1 + w_e)` for the
-grids (`tcount_famCirc`), and their temporaries (`card_GT`).
+The construction of `Phys/Family.lean` for a resource layout `ResLayoutG T Ev w` over an arbitrary
+finite event type (the root level of the tower has events `Fin |cs| × (Fin 3 × Ev')`): Bell pairs
+and one grid (Eq. (219) of the paper) per root event, acting on the output halves, prepare the
+coherently selected root resources (`prep_spec`); the consumption circuit then executes the selected
+program (`famCirc_implements`). Cost: `Σ_e 2 (2^{⌈L/2⌉} + 2^{⌊L/2⌋}) (1 + w_e)` for the grids
+(`tcount_famCirc`), and their temporaries (`card_GT`).
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -301,7 +304,7 @@ noncomputable def famCirc (lay : ResLayoutG T Ev w)
   ((Circ.ofList (prep (D := D) (wk := wk) lay F)).seq (c.map (emb D L wk T w))).map
     (relab D L wk T w)
 
-/-- **The family circuit implements the selected programme.** -/
+/-- **The family circuit implements the selected program.** -/
 theorem famCirc_implements (lay : ResLayoutG T Ev w)
     (F : Bits (Fin L) → ∀ e, Matrix (Fin (w e)) (Fin (w e)) (ZMod 2))
     {c : Circ (Pers D L wk ⊕ T)} {V : Op (Pers D L wk)}

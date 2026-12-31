@@ -2,7 +2,7 @@ import GradedSynthesis.Sec3.Spectral
 import GradedSynthesis.Sec5.Blocks
 
 /-!
-# The two choices of Lemma 3.1 and their deterministic consequences
+# The two choices of Lemma 5.2 and their deterministic consequences
 
 The data index is `X = Fin D × Y` (block index and inner index, `|Y| = b`, `z = Db`). Block row (or
 column) `i` is the coordinate set `bset i`, and the cell `(i, l)` of `M` is `cell M i l`.
@@ -12,8 +12,8 @@ column) `i` is the coordinate set `bset i`, and the cell `(i, l)` of `M` is `cel
   every eigenvector of `A_l A_lᴴ` and every row block. In addition, the subspace test
   `‖P_i V Π_l‖ ≤ K √(b/z)` on the range projection `Π_l` of `A_l A_lᴴ` (rank at most `b`).
 * `block_bounds`: the tests imply, for every cell of `B = V A Wᴴ`,
-  `‖B_{il}‖ ≤ K √(b/z) ‖A‖` and `‖B_{il}‖_F² ≤ (1+γ)² (b/z)² ‖A‖_F²`. This is Eq. (3), since
-  `b/z = 1/D`.
+  `‖B_{il}‖ ≤ K √(b/z) ‖A‖` and `‖B_{il}‖_F² ≤ (1+γ)² (b/z)² ‖A‖_F²`. These are Eqs. (91) and
+  (92), since `b/z = 1/D`.
 -/
 
 open Matrix
@@ -167,7 +167,7 @@ lemma trace_mul_conjT_self_re (A : Matrix (Fin D × Y) (Fin D × Y) ℂ) :
   rw [Matrix.conjTranspose_conjTranspose, fnorm_conjTranspose] at h
   exact h.symm
 
-/-- **The block bounds** (Eq. (3)). -/
+/-- **The block bounds** (Eqs. (91) and (92)). -/
 theorem block_bounds {γ K : ℝ} (hγ : 0 ≤ γ) (hW : WTests A W γ) (hV : VTests A W V γ K)
     (hWu : W ∈ Matrix.unitaryGroup (Fin D × Y) ℂ) (i l : Fin D) :
     ‖cell (V * A * Wᴴ) i l‖ ≤ K * Real.sqrt (Fintype.card Y / (D * Fintype.card Y)) * ‖A‖ ∧

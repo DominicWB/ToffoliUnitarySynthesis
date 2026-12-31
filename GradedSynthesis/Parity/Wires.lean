@@ -5,7 +5,7 @@ import GradedSynthesis.Parity.Code
 /-!
 # Wires, registers and gate lists of the selected triple decoder
 
-The decoder of Lemma 6.1 is stated for a *triple template*: `H` triples `c` with widths `w c`;
+The decoder of Eq. (170) is stated for a *triple template*: `H` triples `c` with widths `w c`;
 for each `c` and each member `(i, j)` of a square group (`i, j : Fin q`) a matrix
 `F x (i, j) c ∈ 𝔽₂^{w_c × w_c}` that may depend on an outer preserved label `x`.
 
@@ -14,8 +14,9 @@ The gadget acts on an arbitrary wire type `ι` through an injective layout map
 follows from the injectivity of `f`. Wires:
 
 * `lx`, `ez`, `ex`, `sc` — outer label (`Lz + Lh` bits: low part, then high part), the one-hot
-  indicators of its low and high parts, and the scratch wire of the split loads (Lemma 11.3:
-  the low part is never decoded jointly with the high part);
+  indicators of its low and high parts, and the scratch wire of the split loads (construction
+  with a cubic amplification step, docs/CUBIC_CONSTRUCTION.md: the low part is never decoded
+  jointly with the high part);
 * `ls`, `es` — selection label (`Ls` bits) and its one-hot indicators;
 * `dr c d`, `dout c d` — the three destination pairs of triple `c` (`d : Fin 3`), reference and
   output halves, each `w c + w c` wires (ports `a = castAdd`, `b = natAdd`);

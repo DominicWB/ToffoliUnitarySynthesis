@@ -3,23 +3,24 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
-# The public schedule of Section 4
+# The public schedule
 
 A schedule `S` has `L` internal levels (depths `0, …, L−1`) and leaves at depth `L`. Level `j`
 splits with ratio `D_j = 2^{e_j}` into `s_j = 2^{f_j}` colours. `J` is the end of the prefix,
 `b = 2^{bexp}` is the leaf dimension, and `d = 2^{n−1}` is the root dimension. `Sched.OK`
-collects the properties of the manuscript's schedule used in Sections 4 and 5. The schedule is
-built in `Sec4/Concrete.lean`.
+collects the properties of the schedule of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md) used in its envelope and fixed-error analyses. The schedule is built
+in `Sec4/Concrete.lean`.
 
 * Colours: `s_j = 2^{pσ + ⌈(77/100) e_j⌉}` in the prefix (`j ≤ J`). This is
   `2^{⌈log₂(√D_j σ_base e^{κu_j})⌉}` with `σ_base = 2^{pσ}` and `κ = 27/100`. Thereafter
   `s_j = 2^{pσ + ⌈e_j/2⌉}`.
-* Amplitudes (Eqs. (4) and (5)): `σ_j = s_j/√D_j`, `a_{j+1} = (K_a/σ_j) a_j`,
+* Amplitudes (the amplitude and scale steps): `σ_j = s_j/√D_j`, `a_{j+1} = (K_a/σ_j) a_j`,
   `λ_{j+1} = (2/σ_j) λ_j`, `a_0 = λ_0 = c`, `δ_j = K₁ r_j² a_j³`, `t_j = δ_j/λ_j`, `r_j = 1 + f_j`,
-  `ς_j = s_j/(2D_j)`, and `μ_{j+1} = (1 + 1/n)(μ_j + 4t_j)`, `μ_0 = 1` (Eq. (7)).
+  `ς_j = s_j/(2D_j)`, and `μ_{j+1} = (1 + 1/n)(μ_j + 4t_j)`, `μ_0 = 1` (the envelope recursion).
 
-The constants: `K_a = 8·10⁶ = 4 C_op` (Lemma 3.1), `K₁ = 108` (Lemma 2.1 in node form),
-`σ_base = 2^{40}`, `β = 1/256`.
+The constants: `K_a = 8·10⁶ = 4 C_op` (the balancing lemma), `K₁ = 108` (the cubic remainder bound
+for `𝓕` in node form), `σ_base = 2^{40}`, `β = 1/256`.
 -/
 
 open Finset
@@ -57,7 +58,7 @@ structure Sched where
   e : ℕ → ℕ
   f : ℕ → ℕ
 
-/-- The properties of the manuscript's schedule. -/
+/-- The properties of the schedule. -/
 structure Sched.OK (S : Sched) : Prop where
   n_ge : 2 ≤ S.n
   JL : S.J + 1 < S.L
@@ -211,7 +212,7 @@ lemma tt_succ {c : ℝ} (hc : 0 < c) (j : ℕ) :
   rw [tt, tt, del, del, amp_succ, lam_succ, ρ]
   field_simp
 
-/-- `ς_j √D_j λ_{j+1} = λ_j` (the last identity of Eq. (4)). -/
+/-- `ς_j √D_j λ_{j+1} = λ_j` (the scale identity). -/
 lemma ςd_lam (c : ℝ) (j : ℕ) :
     S.ςd j * Real.sqrt ((2 : ℝ) ^ S.e j) * S.lam c (j + 1) = S.lam c j := by
   have hs := S.sqrtD_pos j

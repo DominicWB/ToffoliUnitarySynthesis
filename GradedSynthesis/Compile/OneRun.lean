@@ -1,12 +1,12 @@
 import GradedSynthesis.Compile.Run
 
 /-!
-# Theorem 1.2: one run of the compiler
+# Theorem 2.2: one run of the compiler
 
-One run of the compiler of Theorem 1.2 (Section 12) on a dyadic input `M` is modelled by one
+One run of the compiler of Theorem 2.2 (Sections 8 and 9) on a dyadic input `M` is modelled by one
 finite law: the `P + 1` dependent stages of `Compile.compiler_stages`, started at the target
 `Y₀ = Xt (X₀)` of the dyadic root target `A₀ = c̃ (1 − ρ₀) M̄`, each with at most `m` independent
-root attempts (a table of accepted word pairs and a programme sample) stopped at the first
+root attempts (a table of accepted word pairs and a program sample) stopped at the first
 accepted one, the next target being the residual of the accepted actual block. From an outcome
 `h` of this law, the accepted attempt of every stage gives the stage data `runθ h`, `runω h`
 (the words read from the accepted table and the accepted sample).
@@ -14,10 +14,10 @@ accepted one, the next target being the residual of the accepted actual block. F
 * `stageAt`, `outAt`: the state before stage `j` and the outcome of stage `j`;
   `stageAt_succ`, `stageAt_mem`, `not_fail_at`;
 * **`run_identify`**: on every returned outcome (no stage exhausts its attempts), the targets of
-  the circuit's programmes are the targets visited by the run (`Xt (runX j) = Y_j`), every stage
-  programme uses the words and the sample of the accepted attempt of its stage, and its clean
+  the circuit's programs are the targets visited by the run (`Xt (runX j) = Y_j`), every stage
+  program uses the words and the sample of the accepted attempt of its stage, and its clean
   block passes `‖B_j − c X_j‖ ≤ c/4`;
-* **`one_run`** (Theorem 1.2 for one run): for every `N ≥ 2`, every dyadic `M` (exponent `eM`,
+* **`one_run`** (Theorem 2.2 for one run): for every `N ≥ 2`, every dyadic `M` (exponent `eM`,
   width `wM`) within `ρ₀` of a unitary, all public data and every gap root test, the **same**
   law satisfies
   - the run fails to return with probability at most `(P + 1) 2^{−m}`;
@@ -25,7 +25,7 @@ accepted one, the next target being the residual of the accepted actual block. F
     `(P + 1) · 8n (n + 1) 4^n BitsMax (runE, runW)`, polynomial in `2^n = 2d` and the input sizes;
   - every visited root target `c Y` has exponent `runE` and width at most `runW` (so the operand
     sizes of the bit profile are those of the run's own residuals, `compiler_stages_exact`);
-  - on **every** returned outcome `h`, the circuit assembled from the stage programmes of `h`
+  - on **every** returned outcome `h`, the circuit assembled from the stage programs of `h`
     implements `Vrun (runθ h) (runω h)` exactly, has `T, W ≤ CrunT ε₀ · N` and a description of
     size at most `CrunD ε₀ · N⁴`, and is `ε₀`-close to the ideal clean output of every unitary
     within `ρ₀` of `M`.
@@ -35,6 +35,9 @@ accepted one, the next target being the residual of the accepted actual block. F
 stated size but its writing is not costed, and the routing graphs are drawn separately
 (`Compile.RoutingGraphs`): the circuit is a witness of an existential statement, and only its
 logical unitary is pinned to the run.
+
+Section, lemma and equation numbers in this module refer to the paper; the construction with a
+cubic amplification step is described in docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix Filter
@@ -192,7 +195,7 @@ noncomputable def runθ
     (Sq (Fintype.card (Fin q))).WC :=
   (Sq (Fintype.card (Fin q))).tabWC wt (σC hS τ) K (runPair hS τ wt K accM m Y₀ P h j).1
 
-/-- **The sample of stage `j`**: the accepted programme sample. -/
+/-- **The sample of stage `j`**: the accepted program sample. -/
 noncomputable def runω
     (h : Att (Att ((Sq (Fintype.card (Fin q))).Tab K ×
       Sec5.Samp (Sq (Fintype.card (Fin q))).shape (Sq (Fintype.card (Fin q))).L) m) P) (j : ℕ) :
@@ -201,7 +204,7 @@ noncomputable def runω
 
 end RunData
 
-/-! ### The circuit's programmes are the run's programmes -/
+/-! ### The circuit's programs are the run's programs -/
 
 /-- The next target after an accepted attempt. -/
 lemma nextTgt_of_firstAcc {e₀ k n : ℕ}
@@ -217,10 +220,10 @@ lemma nextTgt_of_firstAcc {e₀ k n : ℕ}
   rw [hp]
 
 set_option maxHeartbeats 1000000 in
-/-- **The identification of a returned outcome with the circuit's programmes.** On every outcome
+/-- **The identification of a returned outcome with the circuit's programs.** On every outcome
 of `P` stages in which no stage exhausts its attempts, for every stage `j < P`: the target of
-the circuit's programme `j` is the target visited by the run (`Xt (runX j) = Y_j`), the stage's
-attempt is accepted with the table and the sample that the programme uses, and the programme's
+the circuit's program `j` is the target visited by the run (`Xt (runX j) = Y_j`), the stage's
+attempt is accepted with the table and the sample that the program uses, and the program's
 clean block passes `‖B_j − c X_j‖ ≤ c/4`. -/
 theorem run_identify {q : ℕ} (hS : (Sq (Fintype.card (Fin q))).OK)
     (hqb : QbE ≤ Fintype.card (Fin q)) (τ : ℕ → ℝ)
@@ -269,7 +272,7 @@ theorem run_identify {q : ℕ} (hS : (Sq (Fintype.card (Fin q))).OK)
     unfold runPair
     rw [hp]
     rfl
-  -- the clean block of the stage programme is the accepted actual block
+  -- the clean block of the stage program is the accepted actual block
   have hblk : ∀ j < P,
       Xt hS (runX hS τ (runθ hS τ wt K accM m (Xt hS X₀) P h)
           (runω hS τ wt K accM m (Xt hS X₀) P h) X₀ j) =
@@ -343,7 +346,7 @@ variable (ε₀ : ℝ) {N : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (τ : ℕ → 
   (accM : Mat (Sq (Fintype.card (Fin (qRun N)))).shape (Sq (Fintype.card (Fin (qRun N)))).L → Prop)
   [DecidablePred accM] (m : ℕ)
 
-/-- **The first target of a run** on the data index of Section 5. -/
+/-- **The first target of a run** on the data index of the program sampler. -/
 noncomputable def runY0 : Mat (Sq (Fintype.card (Fin (qRun N)))).shape
     (Sq (Fintype.card (Fin (qRun N)))).L :=
   Xt (hSrun N) (X0 ε₀ (qRun N) M)
@@ -391,7 +394,7 @@ noncomputable def runCost (eM wM : ℕ) (h : Att (Att ((Sq (Fintype.card (Fin (q
 end OneRun
 
 set_option maxHeartbeats 2000000 in
-/-- **Theorem 1.2 for one run of the compiler.** For every `ε₀ ∈ (0, 1/2]`, every `N ≥ 2`, every
+/-- **Theorem 2.2 for one run of the compiler.** For every `ε₀ ∈ (0, 1/2]`, every `N ≥ 2`, every
 `N × N` matrix `M` with dyadic coordinates of exponent `eM` and width `wM` within the dyadic
 radius `ρ₀` of a unitary, all public data (clip thresholds `τ`, word tests `wt`, keys `K`), every
 root test with the gap `[7c/40, c/4]` and every cap `m` on the attempts per stage, the law
@@ -403,8 +406,8 @@ root test with the gap `[7c/40, c/4]` and every cap `m` on the attempts per stag
 3. on every outcome, every visited target `Y` is a contraction whose root target `c Y` has
    exponent `runE` and width at most `runW` (the sizes of the cost model);
 4. on every returned outcome `h`, for every stage `j ≤ P` the attempt `runPair h j` is the
-   first accepted attempt of stage `j` and the target of the circuit's programme `j` is the
-   target `Y_j` visited by the run; and the circuit assembled from the stage programmes of `h`
+   first accepted attempt of stage `j` and the target of the circuit's program `j` is the
+   target `Y_j` visited by the run; and the circuit assembled from the stage programs of `h`
    (the words of its accepted tables and its accepted samples, `runθ h`, `runω h`) implements
    `Vrun (runθ h) (runω h)` exactly, has worst-record non-Clifford count and width at most
    `CrunT ε₀ · N` and a description of size at most `CrunD ε₀ · N⁴`, and is `ε₀`-close to the

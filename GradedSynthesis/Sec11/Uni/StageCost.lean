@@ -2,18 +2,21 @@ import GradedSynthesis.Sec11.Uni.Assembly
 import GradedSynthesis.Sec11.Uni.Params
 
 /-!
-# Cost of the combination unitary before amplification (Section 11.2)
+# Cost of the combination unitary before amplification
 
 `Layout.cV_cost` states the cost clause `T, W = O(d √P + P)` of the combination unitary
-`𝒱₀ = Hc · (∑_s |s⟩⟨s| ⊗ prog(X_{q(s)})) · Hc` with explicit constants: for `q ≥ q₀`
-(`d = 2^q`), `P ≥ 1` coins and `L = ⌈log₂ (P + 1)⌉` label bits, the forward and actual-adjoint
-circuits each have non-Clifford count at most `12 P + 4 + C₀ d √(2P)`, on a wire set `G` of size
-at most `C₀ d (√(2P) + 1) + 3P` (this wire set also holds the reflection ancillas of the
-amplification rounds). It composes Lemma 11.3 (`FixedAccuracyCompiler.family`), the label
-gadget (`tcount_cV`), `2^L ≤ 2P` (`Params.label_facts`) and the wire count `card_G`.
+`𝒱₀ = Hc · (∑_s |s⟩⟨s| ⊗ prog(X_{q(s)})) · Hc` with explicit constants: for `q ≥ q₀` (`d = 2^q`),
+`P ≥ 1` coins and `L = ⌈log₂ (P + 1)⌉` label bits, the forward and actual-adjoint circuits each have
+non-Clifford count at most `12 P + 4 + C₀ d √(2P)`, on a wire set `G` of size at most
+`C₀ d (√(2P) + 1) + 3P` (this wire set also holds the reflection ancillas of the amplification
+rounds). It composes the coherent selection of the interface (`FixedAccuracyCompiler.family`), the
+label gadget (`tcount_cV`), `2^L ≤ 2P` (`Params.label_facts`) and the wire count `card_G`.
 
 The final count of `uniform_construction` composes the same pieces inline; this statement is
 not on its proof path.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -23,7 +26,7 @@ namespace Graded
 
 namespace Layout
 
-/-- **Cost of the combination unitary** (Section 11, `T, W = O(d √P + P)` for `𝒱₀`), with
+/-- **Cost of the combination unitary** (`T, W = O(d √P + P)` for `𝒱₀`), with
 explicit constants: for every family of contraction targets indexed by the labels, there are
 forward and actual-adjoint circuits on `G` implementing
 `𝒱₀ = Hc · (∑_s |s⟩⟨s| ⊗ prog(tgt (q(s)))) · Hc` and its adjoint, each with non-Clifford count

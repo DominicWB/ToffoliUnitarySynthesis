@@ -5,9 +5,9 @@ import GradedSynthesis.Semantics.Control
 
 * `Circ.decoder k x e` computes the one-hot indicators `e a ← [x = a]` of a `k`-bit address
   register `x` into `2^k` clean wires, with `2^k − 1` Toffoli gates (binary prefix tree,
-  proof of Lemma 8.3). Its reverse erases them.
+  Section 6.1). Its reverse erases them.
 * `Circ.parityLoad e f t` XORs a table bit `f(x)` into a wire `t` by CNOTs from the indicators
-  (Clifford), equation (40).
+  (Clifford), Section 6.2.
 -/
 
 open Matrix

@@ -6,18 +6,18 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
-# Lemma 9.5 (fitting the internal levels and the final split)
+# The dimension fit (fitting the internal levels and the final split)
 
 Let `d = 2^{n−1}`. A dyadic prefix with logarithmic ratios `u_0, …, u_{J+1}` (here in units of
 `ln 2`) has sum `P = O(ln n)` and last level `x = u_{J+1} = Θ(ln n)`. The lemma extends it by
 `k = Θ(ln n)` internal levels. The extension ends at `z = 2^{⌈(5/8) log₂ d⌉}`, so the internal
 total is `Tint n = (n − 1) − ⌈5(n−1)/8⌉`.
 
-**Construction** (the manuscript's). Put `S_k(t) = ∑_{i=1}^k t^i`. For `k ≥ 33`,
+**Construction** (that of the description). Put `S_k(t) = ∑_{i=1}^k t^i`. For `k ≥ 33`,
 `S_k(11/4) ≥ S_{k+1}(8/3)` (`S_overlap`). The intervals `[S_k(8/3), S_k(11/4)]` therefore cover
 `[S_33(8/3), ∞)`. The new levels are the differences of the floors of the partial sums
 `x S_i(t)` (`extL`), for a count `k ≥ 33` and a ratio `t ∈ [8/3, 11/4]` in the window
-`Tint n − P ≤ x S_k(t) < Tint n − P + 1` (Eq. (51)). Their sum is then exactly
+`Tint n − P ≤ x S_k(t) < Tint n − P + 1`. Their sum is then exactly
 `Tint n − P`, and level `i` is within `1` of `x t^{i+1}`.
 
 An exact root of `x S_k(t) = Tint n − P` is not used. The schedule takes the **canonical
@@ -33,6 +33,9 @@ are recorded in `FitSpec`. All successive ratios of the late levels lie
 in `[51/20, 14/5]`, a fixed compact subinterval of `(5/2, 29/10)`. This includes the step from
 `x` and the final split `log₂(z/b_f)` for any leaf exponent `log₂ b_f = O(ln n)`. The count `k`
 satisfies `(8/3)^k ≤ n` and `(5/3)(Tint n − P) ≤ x (11/4)^{k+1}`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Finset Filter
@@ -317,9 +320,9 @@ lemma Tint_lo (n : ℕ) (hn : 1 ≤ n) : 3 * n ≤ 8 * Tint n + 10 := by unfold 
 lemma Tint_hi (n : ℕ) (hn : 1 ≤ n) : 8 * Tint n + 3 ≤ 3 * n := by unfold Tint zexp; omega
 lemma zexp_add_Tint (n : ℕ) (hn : 1 ≤ n) : zexp n + Tint n = n - 1 := by unfold Tint zexp; omega
 
-/-! ### Lemma 9.5 -/
+/-! ### The dimension fit -/
 
-/-- The conclusions of Lemma 9.5 for prefix sum `P`, last prefix level `x`, and the choice
+/-- The conclusions of the dimension fit for prefix sum `P`, last prefix level `x`, and the choice
 `k, t`. -/
 structure FitSpec (n P x k : ℕ) (t Cb : ℝ) : Prop where
   ht1 : 8 / 3 ≤ t
@@ -337,9 +340,9 @@ structure FitSpec (n P x k : ℕ) (t Cb : ℝ) : Prop where
   count_hi : (8 / 3 : ℝ) ^ k ≤ n
   count_lo : 5 / 3 * ((Tint n - P : ℕ) : ℝ) ≤ x * (11 / 4) ^ (k + 1)
 
-/-- **Lemma 9.5**, in the form used by a compiler: the conclusions hold
+/-- **The dimension fit**, in the form used by a compiler: the conclusions hold
 for **every** `k ≥ 33` and **every** `t ∈ [8/3, 11/4]` in the window
-`Tint n − P ≤ x S_k(t) < Tint n − P + 1` (Eq. (51); in units of `ln 2`). An exact root
+`Tint n − P ≤ x S_k(t) < Tint n − P + 1` (in units of `ln 2`). An exact root
 of `x S_k(t) = Tint n − P` is not needed. For a rational `t` every floor in `extL` is the
 integer part of a rational number. The first three conclusions are the inputs of the canonical
 choice (`kFit_spec`). -/
@@ -461,7 +464,7 @@ theorem dimension_fit_window (Cp cx Cx Cb : ℝ) (hcx : 0 < cx) :
     have := mul_le_mul_of_nonneg_left h4 hx0.le
     linarith
 
-/-- **Lemma 9.5 for the canonical choice**: the count `kFit` and the
+/-- **The dimension fit for the canonical choice**: the count `kFit` and the
 ratio `tFit` on the grid of step `2^{-N}/12`, `N = ⌈5 log₂ n⌉`, satisfy all conclusions. -/
 theorem dimension_fit_canon (Cp cx Cx Cb : ℝ) (hcx : 0 < cx) :
     ∀ᶠ n : ℕ in atTop, ∀ P x : ℕ, (P : ℝ) ≤ Cp * Real.log n → cx * Real.log n ≤ x →
@@ -509,7 +512,7 @@ theorem dimension_fit_canon (Cp cx Cx Cb : ℝ) (hcx : 0 < cx) :
   obtain ⟨ht1, ht2, hw1, hw2⟩ := tFit_spec hlo hhi hN
   exact h _ _ hk33 ht1 ht2 hw1 hw2
 
-/-- **Lemma 9.5**: existence of a choice `k, t`. -/
+/-- **The dimension fit**: existence of a choice `k, t`. -/
 theorem dimension_fit (Cp cx Cx Cb : ℝ) (hcx : 0 < cx) :
     ∀ᶠ n : ℕ in atTop, ∀ P x : ℕ, (P : ℝ) ≤ Cp * Real.log n → cx * Real.log n ≤ x →
       (x : ℝ) ≤ Cx * Real.log n → ∃ k t, FitSpec n P x k t Cb := by

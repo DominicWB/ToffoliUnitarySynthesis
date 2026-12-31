@@ -212,7 +212,8 @@ open CTUniv in
 /-- **Density of the two-qubit Clifford+T alphabet** (derived from
 the published `bmprv_universal`). The determinant-normalised two-qubit Clifford+T gates `ctGate`
 generate a dense subgroup of `SU(4)`: the closure of their products is `SU(4)` (the density
-hypothesis of `bhh_design`; Section 3, proof of Lemma 3.1). -/
+hypothesis of `bhh_design`, in the proof of the balancing lemma of the construction with a cubic
+amplification step). -/
 theorem ct_dense : closure {U : Op (Fin 2) | ∃ w : List (Fin 11), U = (w.map ctGate).prod} =
     (Matrix.specialUnitaryGroup (Bits (Fin 2)) ℂ : Set (Op (Fin 2))) := by
   refine Set.Subset.antisymm closure_subset_su fun V hV => ?_

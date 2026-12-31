@@ -1,7 +1,7 @@
 import GradedSynthesis.Parity.Step
 
 /-!
-# Lemma 6.1 (selected triple decoder), for a triple template
+# Eq. (170) (selected triple decoder), for a triple template
 
 Data (`TData`): `H` triples with widths `w c`, and for each triple `c`, each member `(i, j)` of a
 `q × q` group and each outer label `x` a matrix `F x (i, j) c ∈ 𝔽₂^{w_c × w_c}`. The selection
@@ -389,7 +389,7 @@ lemma destSum_resList (F : TData (Lz + Lh) q H w) (sel : Bits (Fin Ls) → Fin q
   simp only [encF, zbil_encVal]
   exact recover zmod2_add_self _ _ d
 
-/-- **Lemma 6.1 (selected triple decoder), record form.** Let `E₀` be supported on clean inputs
+/-- **Eq. (170) (selected triple decoder), record form.** Let `E₀` be supported on clean inputs
 (good one-hot indicators of both labels, all other gadget wires zero). Starting from the
 encoded resources and identity destination pairs, every complete measurement record of the
 decoder maps the input to the same nonnegative multiple of the decoded resources; the
@@ -421,7 +421,7 @@ theorem tripleDecoder_records (hf : Function.Injective f) (F : TData (Lz + Lh) q
   rw [hin]
   exact R.congr_out (by rw [hout])
 
-/-- **Lemma 6.1, weighted form**: the decoder transfers the encoded resources to the decoded
+/-- **Eq. (170), weighted form**: the decoder transfers the encoded resources to the decoded
 resources with total weight one (`TransfersW … 1`). -/
 theorem tripleDecoder_transfers (hf : Function.Injective f) (F : TData (Lz + Lh) q H w)
     (sel : Bits (Fin Ls) → Fin q × Fin q) {K : Type*} [Fintype K] [DecidableEq K]

@@ -2,17 +2,18 @@ import GradedSynthesis.Haar.Net
 import GradedSynthesis.Sec4.Discharge
 
 /-!
-# Rounding the input of Theorem 1.2
+# Rounding the input of Theorem 2.2
 
-The manuscript remarks after Theorem 1.2 that its input condition `‖M − U‖ ≤ ρ₀` is met by
-rounding each real coordinate of `U` to within `ρ₀/(2N)`. `norm_sub_le_of_coords` proves the norm
-implication behind that remark: for `ρ ≥ 0`, if every real and imaginary part of `M − U` is at
-most `ρ/(2N)` in absolute value, then `‖M − U‖ ≤ ρ` in operator norm (each entry has modulus at most `ρ/N`, the
-Frobenius norm is at most `N · ρ/N = ρ`, and the operator norm is at most the Frobenius norm).
-`exists_dyadic_input` proves the dyadic form of the remark: for `U` with entries of modulus at most
-`1` (every unitary `U`) and `ρ > 0`, rounding to the grid `2⁻ᵇ` with
-`b = ⌈log₂ N⌉ + ⌈log₂ ⌈1/ρ⌉⌉` gives an `M` whose real coordinates are `k/2ᵇ` with integers
-`|k| ≤ 2ᵇ`, each within `ρ/(2N)` of those of `U`, and `‖M − U‖ ≤ ρ`.
+As explained after Theorem 2.2, rounding each real and imaginary part of `U` to within
+`ρ/(2N)` suffices to meet the input condition `‖M − U‖ ≤ ρ` in Eq. (9), where `M` denotes
+the dyadic input matrix.
+`norm_sub_le_of_coords` proves the norm implication behind that remark: for `ρ ≥ 0`, if every real
+and imaginary part of `M − U` is at most `ρ/(2N)` in absolute value, then `‖M − U‖ ≤ ρ` in operator
+norm (each entry has modulus at most `ρ/N`, the Frobenius norm is at most `N · ρ/N = ρ`, and the
+operator norm is at most the Frobenius norm). `exists_dyadic_input` proves the dyadic form of the
+remark: for `U` with entries of modulus at most `1` (every unitary `U`) and `ρ > 0`, rounding to the
+grid `2⁻ᵇ` with `b = ⌈log₂ N⌉ + ⌈log₂ ⌈1/ρ⌉⌉` gives an `M` whose real coordinates are `k/2ᵇ` with
+integers `|k| ≤ 2ᵇ`, each within `ρ/(2N)` of those of `U`, and `‖M − U‖ ≤ ρ`.
 
 This file treats only the rounding step. For the approximate input, the compiler stages and
 the emitted description, see `Compile/Input.lean`, `Compile/Theorem.lean` and
@@ -25,8 +26,9 @@ open scoped Matrix.Norms.L2Operator
 
 namespace Graded.Exact
 
-/-- **The rounding remark after Theorem 1.2.** For `N`-by-`N` complex `M`, `U` and `ρ ≥ 0`: if
-every real coordinate of `M − U` (real and imaginary part of every entry) is at most `ρ/(2N)` in absolute value, then `‖M − U‖ ≤ ρ` in operator norm. -/
+/-- **The rounding remark after Theorem 2.2.** For `N`-by-`N` complex `M`, `U` and `ρ ≥ 0`: if every
+real coordinate of `M − U` (real and imaginary part of every entry) is at most `ρ/(2N)` in absolute
+value, then `‖M − U‖ ≤ ρ` in operator norm. -/
 theorem norm_sub_le_of_coords {N : ℕ} (M U : Matrix (Fin N) (Fin N) ℂ) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hre : ∀ i j, |(M i j).re - (U i j).re| ≤ ρ / (2 * N))
     (him : ∀ i j, |(M i j).im - (U i j).im| ≤ ρ / (2 * N)) : ‖M - U‖ ≤ ρ := by
@@ -90,7 +92,7 @@ private theorem dyadic_grid_le {N : ℕ} (hN : 0 < N) {ρ : ℝ} (hρ : 0 < ρ) 
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith
 
-/-- **The dyadic input of Theorem 1.2.** For `N`-by-`N` complex `U` whose entries have modulus at
+/-- **The dyadic input of Theorem 2.2.** For `N`-by-`N` complex `U` whose entries have modulus at
 most `1` (every unitary `U`) and `ρ > 0`, put `b = ⌈log₂ N⌉ + ⌈log₂ ⌈1/ρ⌉⌉` (`Nat.clog`). Rounding
 each real coordinate of `U` to the nearest multiple of `2⁻ᵇ` gives an `M` whose real and imaginary
 parts are `k/2ᵇ` with integers `|k| ≤ 2ᵇ`, each within `ρ/(2N)` of that of `U`, so that

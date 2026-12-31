@@ -2,27 +2,31 @@ import GradedSynthesis.Sec5.Cost
 import GradedSynthesis.Exec.LazyR
 
 /-!
-# The sampler of Section 5 as a random reader of the basis words
+# The sampler as a random reader of the basis words
 
-Section 5 takes the basis words as a fixed function of the candidate (`Data.V`, `Data.W`). Here
-the words are left open: `WData` is the node data with, at every height, a type `Wd k` of words
-and the matrices `vw k p` of the words `p`; a choice of words is a table on the keys
-`WKey = Σ k, Mat (k + 1)` (a height and a candidate), and `toData θ` is the node data of
-Section 5 for the table `θ`.
+The fixed-error analysis takes the basis words as a fixed function of the candidate (`Data.V`,
+`Data.W`). Here the words are left open: `WData` is the node data with, at every height, a type
+`Wd k` of words and the matrices `vw k p` of the words `p`; a choice of words is a table on the keys
+`WKey = Σ k, Mat (k + 1)` (a height and a candidate), and `toData θ` is the node data of the
+fixed-error analysis for the table `θ`.
 
-**`lawR k A`** is the sampler of Section 5 as a random reader (`Exec/LazyR.lean`): at a node of
+**`lawR k A`** is the sampler as a random reader (`Exec/LazyR.lean`): at a node of
 height `k + 1` it draws the index of the kept trial (`geoLaw`), runs the pilots and the kept trial
 in order, each trial asking **once** for the words at its candidate `A + S` and then running the
 children (`kidsR`, in a fixed order of the cells); at a leaf it draws the rounding directions.
 The reader returns the sample and the actual block, which it computes from the words it has read
 and the blocks returned by the children (each block is computed once).
 
-* **`evalE_lawR`**: for every table `θ`, the reader has the law of Section 5 for the words of `θ`:
+* **`evalE_lawR`**: for every table `θ`, the reader has the law of the sampler for the words of
+  `θ`:
   `evalE (lawR k A) θ G = 𝔼_{ω ∼ law (toData θ) k A} G (ω, blk ω) (nTr k ω)`, where
   `nTr k ω` is the number of trials of `ω` — so the reader asks exactly once per trial, and the
-  expected number of queries is the expected number of trials of Section 5
+  expected number of queries is the expected number of trials of the sampler
   (`nTr_eq_cost`: `nTr = cost` with one unit per trial).
 * `eall_lawR`: on every eager outcome of positive weight the returned block is the actual block.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix
@@ -106,7 +110,7 @@ noncomputable def chainR (k : ℕ) (rec : Mat sh k → Q.R (Samp sh k × Mat sh 
       ret ((πS.1, fun c => (pτ.2 c).1),
         -(((gr (sh.H k) t : ℝ) : ℂ) • Q.remQ k pτ.1 (fun c => (pτ.2 c).2)))
 
-/-- **The sampler of Section 5 as a random reader of the words**: it returns the sample and the
+/-- **The sampler as a random reader of the words**: it returns the sample and the
 actual block. -/
 noncomputable def lawR : (k : ℕ) → Mat sh k → Q.R (Samp sh k × Mat sh k)
   | 0, A => rand (leafLaw Q.g A) fun ω => ret (ω, rnd Q.g A ω)
@@ -199,8 +203,8 @@ theorem evalE_trialR (k : ℕ) (rec : Mat sh k → Q.R (Samp sh k × Mat sh k))
   simp only [evalE_ret, Nat.add_zero]
   exact Q.evalE_kidsR θ k rec hrec _ _
 
-/-- The pilots have the law of the histories of `Prob/Sampler.lean`, with the corrections of
-Section 5. -/
+/-- The pilots have the law of the histories of `Prob/Sampler.lean`, with the corrections of the
+sampler. -/
 theorem evalE_chainR (k : ℕ) (rec : Mat sh k → Q.R (Samp sh k × Mat sh k))
     (hrec : ∀ (A' : Mat sh k) (H : Samp sh k × Mat sh k → ℕ → ℝ), evalE (rec A') θ H =
       (law (Q.toData θ) k A').E (fun ω => H (ω, blk (Q.toData θ) k A' ω) (nTr k ω)))
@@ -227,7 +231,7 @@ theorem evalE_chainR (k : ℕ) (rec : Mat sh k → Q.R (Samp sh k × Mat sh k))
 lemma E_geoLaw (H : ℕ) (F : Fin (H + 1) → ℝ) :
     (geoLaw H).E F = ∑ K : Fin (H + 1), gw H K * F K := rfl
 
-/-- **The reader has the law of Section 5** for the words of the table `θ`; it returns the actual
+/-- **The reader has the law of the sampler** for the words of the table `θ`; it returns the actual
 block, and it asks exactly once per trial. -/
 theorem evalE_lawR : ∀ (k : ℕ) (A : Mat sh k) (G : Samp sh k × Mat sh k → ℕ → ℝ),
     evalE (Q.lawR k A) θ G =

@@ -1,7 +1,7 @@
 import GradedSynthesis.Tower.Reroute
 
 /-!
-# The routing-graph draws of a tower description (Lemma 9.3, Section 12)
+# The routing-graph draws of a tower description (the routing lemma and the compiler)
 
 The compiler draws the routing graph of every coded level of the tower uniformly at random, at
 most `n` times per level, and keeps the first draw that passes the level's tests:
@@ -18,6 +18,9 @@ most `n` times per level, and keeps the first draw that passes the level's tests
 
 The marginals of independent products: `FinLaw.E_prod_fst`, `E_prod_snd`, `P_prod_fst`,
 `P_prod_snd`.
+
+This module belongs to the construction with a cubic amplification step, described in
+docs/CUBIC_CONSTRUCTION.md.
 -/
 
 open Matrix

@@ -7,7 +7,7 @@ import Mathlib.Analysis.Normed.Algebra.Spectrum
 # Unitary dilations of contractions and compression of actual blocks
 
 Every contraction `X` is the upper-left block of a unitary on twice the dimension.
-Section 11 combines actual blocks directly, without a separate unitary dilation of
+Section 3 combines actual blocks directly, without a separate unitary dilation of
 each residual. The dilation result here is an auxiliary matrix fact.
 
 Set `H = [[0, X], [Xᴴ, 0]]` and `G = (I - H²)^{1/2}`. Then `H + iG` is unitary and

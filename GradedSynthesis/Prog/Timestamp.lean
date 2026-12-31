@@ -1,7 +1,7 @@
 import GradedSynthesis.Prog.Select
 
 /-!
-# Multiplication using a timestamp (Lemma 2.3)
+# Multiplication using a timestamp (Section 4.4)
 
 Full-space operators `B_1, …, B_s` act on a system `W ⊕ D` (signal work `W`, data `D`) with clean
 compressions `A_k = Jᴴ B_k J`, `J` the embedding with clean work. A timestamp register of `t`
@@ -367,7 +367,7 @@ lemma embAt_conjTranspose_mul_of_supp {K' : Type*} {S : Set (Bits (Fin t))} (v :
     rw [this, mul_zero]
   · rw [if_neg hz, star_zero, zero_mul]
 
-/-- **Lemma 2.3.** The all-clean block of the timestamped product is the ordered product of the
+/-- **Section 4.4.** The all-clean block of the timestamped product is the ordered product of the
 clean compressions. -/
 theorem tsProd_block (l : List (Bits (Fin t) × Op (W ⊕ D)))
     (hnz : ∀ p ∈ l, p.1 ≠ zb) (hnd : (l.map Prod.fst).Nodup) :

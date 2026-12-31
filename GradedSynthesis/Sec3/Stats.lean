@@ -2,7 +2,10 @@ import GradedSynthesis.Sec3.Haar
 import Mathlib.Algebra.Order.Chebyshev
 
 /-!
-# The test statistics of Lemma 3.1 as balanced polynomials
+# The test statistics of the balancing lemma as balanced polynomials
+
+The balancing lemma here is that of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 
 * `isBP_vstat`: `q = ‖P_S V x‖²` is balanced of degree one with coefficient sum
   `|S| (∑ |x_j|)²`, so `q^m` is balanced of degree `m` (`isBP_vstat_pow`).
@@ -11,7 +14,7 @@ import Mathlib.Algebra.Order.Chebyshev
   (`isBP_sstat`), and
   `‖Y‖^{2^{l+2}} ≤ Φ ≤ |S| ‖Y‖^{2^{l+2}}` (`sstat_ge`, `sstat_le`).
   This is the `C*` iteration `‖Z^{2^l}‖ = ‖Z‖^{2^l}` for Hermitian `Z`. It replaces the trace
-  moment `Tr(P V T Vᴴ P)^k` of the manuscript by a statistic with the same two-sided comparison.
+  moment `Tr(P V T Vᴴ P)^k` of its description by a statistic with the same two-sided comparison.
 -/
 
 open Matrix MeasureTheory

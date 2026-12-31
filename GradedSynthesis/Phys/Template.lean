@@ -3,10 +3,10 @@ import GradedSynthesis.Programs.Grid
 import GradedSynthesis.Semantics.SelTeleport
 
 /-!
-# Root resource layouts (Proposition 11.1, Eq. (62); Lemma 11.3)
+# Root resource layouts (Section 7.5)
 
 A *public template* for data dimension `d = 2^k` fixes `H` root coefficient events with widths
-`w e`. Event `e` of the programme for the target `V` applies the dense binary module
+`w e`. Event `e` of the program for the target `V` applies the dense binary module
 `D_{F_{V,e}} : |a, b⟩ ↦ (-1)^{aᵀ F b} |a, b⟩`. Its *resource* is the Choi state
 `(I ⊗ D_F)|Φ⟩`: Bell pairs between a reference register `R_e` and an output register
 `O_e = (a, b)`, with `D_F` applied to `O_e`.

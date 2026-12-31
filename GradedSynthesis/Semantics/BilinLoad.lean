@@ -1,12 +1,13 @@
 import GradedSynthesis.Semantics.SelTeleport
 
 /-!
-# Corrections bilinear in fed indicators (large leaf, discussion after Lemma 8.3)
+# Corrections bilinear in fed indicators (large leaf)
 
-At the large leaf the caller-label indicators are computed once per node invocation and *fed* to
-the calls on two families of wires: `zi c` (the column part of the external label, never decoded
-jointly with anything) and `g a` (the decoded part), together with one mode wire `wa` read
-directly. A selected module of the call has the matrix
+At the large leaf of the construction with a cubic amplification step (docs/CUBIC_CONSTRUCTION.md)
+the caller-label indicators are computed once per node invocation and *fed* to the calls on two
+families of wires: `zi c` (the column part of the external label, never decoded jointly with
+anything) and `g a` (the decoded part), together with one mode wire `wa` read directly. A selected
+module of the call has the matrix
 
   `Q(z) = Σ_{c,a} z(zi c) z(g a) · Q_{c,a}(z wa)`,
 
@@ -675,7 +676,7 @@ lemma move_selQB (W : BTeleWires a r o B)
     simp only [Function.comp_apply, id]
     exact moveBack_apply W.ha W.ho W.hao z (z ∘ a) hzo |>.trans (regSet_self W.ha z)
 
-/-- **Teleportation through a bilinearly selected module** (Lemma 8.1, fed form). Teleporting
+/-- **Teleportation through a bilinearly selected module** (Section 6.2, fed form). Teleporting
 the register `a` through the resource of the selected module `D_{Q(z)}`, with bilinearly loaded
 exact corrections, applies the selected module to `a`; all `2^{2m}` records have amplitude
 `2^{-m}`, for every value of the indicator and mode wires. -/

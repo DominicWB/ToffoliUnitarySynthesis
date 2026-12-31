@@ -2,7 +2,10 @@ import GradedSynthesis.Haar.Axioms
 import Mathlib.Analysis.Matrix.PosDef
 
 /-!
-# Balanced polynomials and the design transfer (Lemma 3.1)
+# Balanced polynomials and the design transfer
+
+These serve the balancing lemma of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md).
 
 A *balanced polynomial* in the entries of a matrix `V` is a finite combination of monomials
 `∏ V e.1 e.2 · conj (∏ V e'.1 e'.2)` with as many plain as conjugated factors. `IsBP t B f` says

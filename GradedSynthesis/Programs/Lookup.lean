@@ -2,7 +2,7 @@ import GradedSynthesis.Programs.Grid
 import GradedSynthesis.Semantics.SelTeleport
 
 /-!
-# Exact table lookup (Lemma 7.1)
+# Exact table lookup (Sections 6.1 and 7.1)
 
 A fixed table `f : (high, low address) → K bits`. The lookup
 `|x⟩|b⟩|0⟩ ↦ |x⟩|b ⊕ f(x)⟩|0⟩` is implemented by
@@ -212,8 +212,8 @@ lemma lookupFwd_apply (f : Bits (Fin ah) → Bits (Fin al) → Bits (Fin K))
     simp
   · rw [hfwd, l2 _ (fun b' k h => by cases h), d2a, hxl]
 
-/-- **Lemma 7.1 (exact table lookup).** On clean temporaries the lookup XORs the table value into
-the output register and restores every other wire. -/
+/-- **The exact table lookup (Sections 6.1 and 7.1).** On clean temporaries the lookup XORs the
+table value into the output register and restores every other wire. -/
 theorem listFn_lookup (f : Bits (Fin ah) → Bits (Fin al) → Bits (Fin K))
     (z : Bits (LookupW ah al K)) (hz : LookupW.Clean z) :
     listFn (lookup f) z = lookupOut f z := by

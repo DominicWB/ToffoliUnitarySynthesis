@@ -3,25 +3,25 @@ import Mathlib.Data.Matrix.Block
 import Mathlib.Algebra.Order.Field.GeomSum
 
 /-!
-# The graded local map `𝓕` and Lemma 2.1 (Section 2, Eqs. (1) and (2))
+# The graded local map `𝓕` and its cubic remainder bound (Section 4.2, Eq. (60))
 
 The doubled space `β ⊕ β` carries the grade (`inl`: grade zero, `inr`: grade one). Both grades use
 the same colour labels (`gcol`), so `H(B)_t = H(B_t)` (`cpart_gcol_Hd`).
 
 * `Hd B = [[0, B], [Bᴴ, 0]]` is the Hermitian matrix `H(B)`. Each occurrence changes the grade.
-* `Fmap γ B = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (1)). Here `[·]₀₁` is the map from grade
+* `Fmap γ B = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (60)). Here `[·]₀₁` is the map from grade
   one to grade zero (`blk01`).
 
-**Lemma 2.1** (`norm_Fmap_sub_le`). With `r = 1 + h = 1 + log₂ s` and `r‖B‖ < 1`,
+**The cubic remainder bound** (`norm_Fmap_sub_le`). With `r = 1 + h = 1 + log₂ s` and `r‖B‖ < 1`,
 `‖𝓕(B) − B‖ ≤ r²‖B‖³ / (1 − r‖B‖)`. Proof: by `oProd_eq_sum` the product is the sum of its
 degree-`p` parts. Conjugating by the grade sign `diag(1, −1)` maps `H(B)` to `−H(B)`, so the
 degree-`p` part acquires `(−1)^p`. The `01` block of the product is therefore that of its odd
 parts (the even parts preserve the grade, `odd_blk01`). The degree-one part is `iH(B)` and gives
-`B`. The degree-`p` part has norm at most `r^{p−1}‖B‖^p` (`ML_norm`), and `geom_tail_le` sums
-the bounds for `p ≥ 3`.
+`B`. The degree-`p` part has norm at most `r^{p−1}‖B‖^p` (`ML_norm`; this is the degree bound in
+the proof of Lemma 4.1), and `geom_tail_le` sums the bounds for `p ≥ 3`.
 
 **Contraction** (`norm_Fmap_le_one`). If every colour part of `B` has norm at most one, every
-factor `P(H(B)_t)` is a contraction (`norm_Pp_le_one`), and hence so is `𝓕(B)`. Section 2
+factor `P(H(B)_t)` is a contraction (`norm_Pp_le_one`), and hence so is `𝓕(B)`. Section 4.1
 applies this with `‖B̂_t‖ ≤ 1/2`: the clean block of `Q_t` is `2H(B̂)_t`.
 -/
 
@@ -44,7 +44,7 @@ def gcol {h : ℕ} (γ : β → Col h) : β ⊕ β → Col h := Sum.elim γ γ
 /-- `[M]₀₁`: the map from grade one to grade zero. -/
 def blk01 (M : Matrix (β ⊕ β) (β ⊕ β) ℂ) : Matrix β β ℂ := M.toBlocks₁₂
 
-/-- **The graded polynomial map** `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (1)). -/
+/-- **The graded polynomial map** `𝓕(B) = −i [P(H(B)_{s−1}) ⋯ P(H(B)_0)]₀₁` (Eq. (60)). -/
 noncomputable def Fmap {h : ℕ} (γ : β → Col h) (B : Matrix β β ℂ) : Matrix β β ℂ :=
   (-Complex.I) • blk01 (oProd h (gcol γ) (Hd B))
 
@@ -120,7 +120,7 @@ lemma cpart_gcol_Hd {h : ℕ} (γ : β → Col h) (t : Col h) (B : Matrix β β 
     simp [Hd, gcol, cpart_apply, cxor_comm (γ a) (γ b)]
   split_ifs <;> simp
 
-/-! ### Lemma 2.1 -/
+/-! ### The cubic remainder bound -/
 
 /-- The `01` block of the product is that of its odd degree parts. -/
 lemma odd_blk01 {h : ℕ} (γ : β → Col h) (B : Matrix β β ℂ) :
@@ -169,7 +169,7 @@ lemma geom_tail_le {r x : ℝ} (hr : 1 ≤ r) (hx : 0 ≤ x) (hrx : r * x < 1) (
         have : (1 - r * x) ≠ 0 := by linarith
         field_simp
 
-/-- **Lemma 2.1** (Eq. (2)): `‖𝓕(B) − B‖ ≤ r²‖B‖³/(1 − r‖B‖)` for `r‖B‖ < 1`,
+/-- **The cubic remainder bound**: `‖𝓕(B) − B‖ ≤ r²‖B‖³/(1 − r‖B‖)` for `r‖B‖ < 1`,
 `r = 1 + log₂ s`. -/
 theorem norm_Fmap_sub_le {h : ℕ} (γ : β → Col h) (B : Matrix β β ℂ)
     (hr : ((h : ℝ) + 1) * ‖B‖ < 1) :
@@ -247,8 +247,9 @@ theorem norm_Fmap_le_one {h : ℕ} (γ : β → Col h) (B : Matrix β β ℂ)
   rw [norm_smul, norm_neg, Complex.norm_I, one_mul]
   exact (norm_blk01_le _).trans (hprod _)
 
-/-- **The node bound used by Section 5** (`F_rem`, with `K₁ = 108`): if `‖B‖ ≤ 3a` and
-`3ra ≤ 1/2`, then `‖𝓕(B) − B‖ ≤ 54 r² a³ = (108 r² a³)/2`. -/
+/-- **The node bound used by the construction with a cubic amplification step**
+(docs/CUBIC_CONSTRUCTION.md; `F_rem`, with `K₁ = 108`): if `‖B‖ ≤ 3a` and `3ra ≤ 1/2`, then
+`‖𝓕(B) − B‖ ≤ 54 r² a³ = (108 r² a³)/2`. -/
 theorem norm_Fmap_sub_le_of {h : ℕ} (γ : β → Col h) (B : Matrix β β ℂ) {a : ℝ} (ha : 0 ≤ a)
     (hB : ‖B‖ ≤ 3 * a) (hra : 3 * ((h : ℝ) + 1) * a ≤ 1 / 2) :
     ‖Fmap γ B - B‖ ≤ 54 * ((h : ℝ) + 1) ^ 2 * a ^ 3 := by

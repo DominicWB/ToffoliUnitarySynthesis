@@ -2,33 +2,39 @@ import GradedSynthesis.Sec3.Numeric
 import GradedSynthesis.Prob.Accept
 
 /-!
-# Lemma 3.1 (two-sided block balancing)
+# The two-sided block balancing lemma
+
+This is the balancing lemma of the construction with a cubic amplification step
+(docs/CUBIC_CONSTRUCTION.md), for Clifford+T words; the balancing lemma of the paper, for
+Walsh–Hadamard words, is Lemma 5.2.
 
 **Statement** (`two_sided_balancing`). There are absolute constants `C_op` (operator-norm constant)
 and `C_w` (word length). For every `c₁ > 0` there is `n₀` with the following property. Let
 `n ≥ n₀`, and let the data index be `Fin D × Y` with `|Y| = b ≥ n⁵`. Identify it with the basis
-of `q'+2` qubits, where `c₁ (n − 1) ≤ q'+2 ≤ n` (with `n = 1 + log₂ d` this is the manuscript's `d^{c₁} ≤ z ≤ 2d`).
-Then every complex matrix `A` has physical Clifford+T words `V, W` of length at most
-`C_w (n+1)^{C_w}` whose actual matrices satisfy, for every cell of `B = V A Wᴴ`,
+of `q'+2` qubits, where `c₁ (n − 1) ≤ q'+2 ≤ n` (with `n = 1 + log₂ d` this is
+`d^{c₁} ≤ z ≤ 2d`). Then every complex matrix `A` has physical Clifford+T words `V, W` of length
+at most `C_w (n+1)^{C_w}` whose actual matrices satisfy, for every cell of `B = V A Wᴴ`, the
+**balancing bounds**
 
-`‖B_{il}‖ ≤ C_op ‖A‖ / √D` and `τ_b(B_{il}) ≤ (1 + 1/n) τ_z(A) / √D` (Eq. (3)).
+`‖B_{il}‖ ≤ C_op ‖A‖ / √D` and `τ_b(B_{il}) ≤ (1 + 1/n) τ_z(A) / √D`.
 
 **Proof.** The random circuits of the published input `bhh_design` (through `ct_design`, with
 the alphabet density from `bmprv_universal`) form a relative design of order `t = 100 n²` and
 precision `2^{−(400 n³ + 16 n)}`. Their length `walkLen n` is polynomial in `n`. Each test fails
 with probability at most `8 e^{−10 n}` (`vec_fail_le`, `sub_fail_le`, `vec_num`, `sub_num`). The
 union bound over at most `2 z³` tests bounds the failure of the tests for `W` (`P_not_WTests`),
-and, for every fixed `W`, of the tests for `V` (`P_not_VTests`). The words' matrices differ from the random-circuit unitaries by
-unimodular scalars (`rcOp_eq_listOp`), which the tests do not see. `block_bounds` then gives
-Eq. (3). The phases of `V, W` are those of the actual words, as in the manuscript.
+and, for every fixed `W`, of the tests for `V` (`P_not_VTests`). The words' matrices differ from
+the random-circuit unitaries by unimodular scalars (`rcOp_eq_listOp`), which the tests do not
+see. `block_bounds` then gives the balancing bounds. The phases of `V, W` are those of the actual
+words, as in the statement of the lemma.
 
-**Probability form** (`two_sided_balancing_prob`). Two *independent* words from the walk (`pairLaw`) violate Eq. (3) for a fixed
-candidate with probability at most `2 · 2 z³ · 8 e^{−10n} ≤ 1/2` (`P_not_tests_pair`: the bound
-for `W`, plus the bound for `V` averaged over the first draw). In the manuscript's form
-(`two_sided_balancing_prob_d`) this is at most `C_bal z³ d^{−9}` with `C_bal = 1/16` and
-`d = 2^{n−1}` (`Cbal`, `pair_num_d`). The existence statements
-(`two_sided_balancing_words`, `two_sided_balancing_explicit`, `two_sided_balancing`) are proved from
-the same bounds.
+**Probability form** (`two_sided_balancing_prob`). Two *independent* words from the walk
+(`pairLaw`) violate the balancing bounds for a fixed candidate with probability at most
+`2 · 2 z³ · 8 e^{−10n} ≤ 1/2` (`P_not_tests_pair`: the bound for `W`, plus the bound for `V`
+averaged over the first draw). In the form of the lemma (`two_sided_balancing_prob_d`) this is at
+most `C_bal z³ d^{−9}` with `C_bal = 1/16` and `d = 2^{n−1}` (`Cbal`, `pair_num_d`). The
+existence statements (`two_sided_balancing_words`, `two_sided_balancing_explicit`,
+`two_sided_balancing`) are proved from the same bounds.
 -/
 
 open Matrix MeasureTheory
@@ -140,7 +146,7 @@ section Choice
 
 variable {J : Type} [Fintype J] [DecidableEq J] [Nonempty J] {Ω : Type} [Fintype Ω]
 
-/-- The design parameters of Lemma 3.1. -/
+/-- The design parameters of the balancing lemma. -/
 noncomputable def tdeg (n : ℕ) : ℕ := 100 * n ^ 2
 
 noncomputable def eps (n : ℕ) : ℝ := (1 / 2 : ℝ) ^ (400 * n ^ 3 + 16 * n)
@@ -491,7 +497,7 @@ lemma range_le {A c₁ : ℝ} (hA : 1 ≤ A) (hc : 0 < c₁) {n : ℕ} (hn : 400
 /-- The circuit length used for order `t = 100 n²` and precision `2^{−(400 n³ + 16 n)}`. -/
 noncomputable def dlen (C A : ℝ) (n : ℕ) : ℕ := ⌈C⌉₊ * 41700 ^ ⌈A⌉₊ * (n + 1) ^ (6 * ⌈A⌉₊)
 
-/-- The word-length constant of Lemma 3.1. -/
+/-- The word-length constant of the balancing lemma. -/
 noncomputable def wconst (C A : ℝ) : ℕ := ⌈C⌉₊ * 41700 ^ ⌈A⌉₊ + 6 * ⌈A⌉₊
 
 lemma dlen_le (C A : ℝ) (n : ℕ) : dlen C A n ≤ wconst C A * (n + 1) ^ wconst C A := by
@@ -553,9 +559,9 @@ lemma length_le {C A : ℝ} (hA : 1 ≤ A) {n q' : ℕ} (hn : 1 ≤ n) (hq : q' 
     _ = (⌈C⌉₊ : ℝ) * 41700 ^ ⌈A⌉₊ * ((n : ℝ) + 1) ^ (6 * ⌈A⌉₊) := by
         rw [mul_pow, ← pow_mul]; ring
 
-/-! ### Lemma 3.1 -/
+/-! ### The balancing lemma -/
 
-/-- **The bounds in Eq. (3) of Lemma 3.1** for the words `wV, wW` and the identification `σ`:
+/-- **The balancing bounds** for the words `wV, wW` and the identification `σ`:
 every cell of `B = V A Wᴴ` has `‖B_{il}‖ ≤ C_op ‖A‖/√D` and `τ_b(B_{il}) ≤ (1 + 1/n) τ_z(A)/√D`. -/
 def Flat (n : ℕ) {q' D : ℕ} {Y : Type} [Fintype Y] [DecidableEq Y]
     (σ : Bits (Fin (q' + 2)) ≃ Fin D × Y) (A : Matrix (Fin D × Y) (Fin D × Y) ℂ)
@@ -581,10 +587,11 @@ lemma ct_spec : 0 < ctC ∧ 1 ≤ ctA ∧ ∀ (q' t L : ℕ) (ε : ℝ), 1 ≤ t
       RelDesign (rcLaw q' 10 L) (rcOp ctGate) μH t ε :=
   Classical.choose_spec (Classical.choose_spec ct_design)
 
-/-- **The length of the design walk** of Lemma 3.1 (`dlen`, polynomial in `n`). -/
+/-- **The length of the design walk** of the balancing lemma (`dlen`, polynomial in `n`). -/
 noncomputable def walkLen (n : ℕ) : ℕ := dlen ctC ctA n
 
-/-- **The word-length constant** of Lemma 3.1: words have length at most `C_w (n + 1)^{C_w}`. -/
+/-- **The word-length constant** of the balancing lemma: words have length at most
+`C_w (n + 1)^{C_w}`. -/
 noncomputable def CwW : ℕ := wconst ctC ctA
 
 lemma walkLen_le (n : ℕ) : walkLen n ≤ CwW * (n + 1) ^ CwW := dlen_le ctC ctA n
@@ -594,11 +601,12 @@ first gives `W`, the second `V`). -/
 noncomputable def pairLaw (q' L : ℕ) : FinLaw (RCSamp q' 10 L × RCSamp q' 10 L) :=
   FinLaw.bind (rcLaw q' 10 L) (fun _ => rcLaw q' 10 L)
 
-/-- The threshold of Lemma 3.1. -/
+/-- The threshold of the balancing lemma. -/
 noncomputable def nBal (c₁ : ℝ) : ℕ := max 307200 ⌈(26 * ctA / c₁) ^ 2⌉₊
 
 /-- For `0 < c₁`, `n ≥ nBal c₁`, `c₁ (n − 1) ≤ q' + 2 ≤ n` and `n⁵ ≤ |Y|`, the design walk is a
-relative design of the order and precision of Lemma 3.1, and the numerical hypotheses hold. -/
+relative design of the order and precision of the balancing lemma, and the numerical hypotheses
+hold. -/
 lemma design_setup {c₁ : ℝ} (hc₁ : 0 < c₁) {n : ℕ} (hn : nBal c₁ ≤ n) {q' D : ℕ} {Y : Type}
     [Fintype Y] [DecidableEq Y] (σ : Bits (Fin (q' + 2)) ≃ Fin D × Y)
     (hlo : c₁ * ((n : ℝ) - 1) ≤ (q' : ℝ) + 2) (hhi : q' + 2 ≤ n)
@@ -628,8 +636,8 @@ lemma design_setup {c₁ : ℝ} (hc₁ : 0 < c₁) {n : ℕ} (hn : nBal c₁ ≤
 
 /-- **Passing words are flat.** For `1 ≤ n` and `n⁵ ≤ |Y|`: if the tests on `W` hold for the
 random circuit `ω_W` and the tests on `V` hold for `ω_V` (taken with the actual word matrix of
-`ω_W`), the actual words satisfy Eq. (3). The tests do not see the unimodular scalars of the
-random circuits. -/
+`ω_W`), the actual words satisfy the balancing bounds. The tests do not see the unimodular
+scalars of the random circuits. -/
 lemma flat_of_tests {n q' D L : ℕ} {Y : Type} [Fintype Y] [DecidableEq Y]
     (σ : Bits (Fin (q' + 2)) ≃ Fin D × Y) (hn : 1 ≤ n) (hb : (n : ℝ) ^ 5 ≤ Fintype.card Y)
     (A : Matrix (Fin D × Y) (Fin D × Y) ℂ) (ωW ωV : RCSamp q' 10 L)
@@ -677,9 +685,9 @@ lemma flat_of_tests {n q' D L : ℕ} {Y : Type} [Fintype Y] [DecidableEq Y]
           field_simp
           try ring
 
-/-- **Lemma 3.1 with explicit constants**. For `0 < c₁`, `n ≥ nBal c₁`,
+/-- **The balancing lemma with explicit constants**. For `0 < c₁`, `n ≥ nBal c₁`,
 `c₁ (n − 1) ≤ q' + 2 ≤ n` and `n⁵ ≤ |Y|`, every complex matrix `A` has physical Clifford+T words
-`wV, wW` of length at most `C_w (n+1)^{C_w}` satisfying Eq. (3). -/
+`wV, wW` of length at most `C_w (n+1)^{C_w}` satisfying the balancing bounds. -/
 theorem two_sided_balancing_words : ∀ c₁ : ℝ, 0 < c₁ →
     ∀ n ≥ nBal c₁, ∀ (q' D : ℕ) (Y : Type) [Fintype Y] [DecidableEq Y]
       (σ : Bits (Fin (q' + 2)) ≃ Fin D × Y),
@@ -696,12 +704,12 @@ theorem two_sided_balancing_words : ∀ c₁ : ℝ, 0 < c₁ →
     (rcWord_length_le ωW).trans (walkLen_le n),
     flat_of_tests σ (by have := hN.hn; omega) hb A ωW ωV hWt hVt⟩
 
-/-- **Lemma 3.1 (two-sided block balancing).** There are absolute constants `C_op`
+/-- **The two-sided block balancing lemma.** There are absolute constants `C_op`
 and `C_w`. For every `c₁ > 0` there is `n₀` such that, for `n ≥ n₀`, `b = |Y| ≥ n⁵`, a data index
 `Fin D × Y` identified with `q' + 2` qubits (`z = D b = 2^{q'+2}`) and `c₁ (n − 1) ≤ q' + 2 ≤ n`
-(the manuscript's `d^{c₁} ≤ z ≤ 2d` with `n = 1 + log₂ d`), every complex `z`-by-`z` matrix `A` has
+(that is, `d^{c₁} ≤ z ≤ 2d` with `n = 1 + log₂ d`), every complex `z`-by-`z` matrix `A` has
 physical Clifford+T words `wV, wW` of length at most `C_w (n+1)^{C_w}` whose actual matrices
-`V, W` satisfy Eq. (3) for every cell of `B = V A W†`:
+`V, W` satisfy the balancing bounds for every cell of `B = V A W†`:
 `‖B_{il}‖ ≤ C_op ‖A‖/√D` and `τ_b(B_{il}) ≤ (1 + 1/n) τ_z(A)/√D`, with `τ_k(M) = ‖M‖_F/√k`. -/
 theorem two_sided_balancing_explicit : ∃ Cw : ℕ, ∀ c₁ : ℝ, 0 < c₁ →
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ (q' D : ℕ) (Y : Type) [Fintype Y] [DecidableEq Y]
@@ -750,10 +758,10 @@ lemma pair_num {n : ℕ} (hn : 2 ≤ n) {z : ℝ} (hz0 : 0 ≤ z) (hz : z ≤ 2 
       _ ≤ 1 / 256 := h4.trans h5
   nlinarith
 
-/-- **The constant `C_bal` of Lemma 3.1, made explicit**: `C_bal = 1/16`. The manuscript leaves
-it unspecified (Lemma 3.1: failure probability at most `C_bal z³ d^{−9}`); with this value the
+/-- **The constant `C_bal` of the balancing lemma, made explicit**: `C_bal = 1/16`. The lemma
+leaves it unspecified (failure probability at most `C_bal z³ d^{−9}`); with this value the
 failure bound `2·(2z³·8e^{−10n})` of `two_sided_balancing_prob` is at most `C_bal z³ d^{−9}`,
-`d = 2^{n−1}` (`pair_num_d`), which is Lemma 3.1's failure bound in the manuscript's form
+`d = 2^{n−1}` (`pair_num_d`), which is the failure bound of the lemma in its stated form
 (`two_sided_balancing_prob_d`). -/
 noncomputable def Cbal : ℝ := 1 / 16
 
@@ -786,11 +794,11 @@ lemma pair_num_d {n : ℕ} (hn : 1 ≤ n) {z : ℝ} (hz0 : 0 ≤ z) :
   have hz3 : 0 ≤ z ^ 3 := by positivity
   linarith [mul_le_mul_of_nonneg_left h4 hz3]
 
-/-- **Lemma 3.1 as a probability statement.** For `0 < c₁`, `n ≥ nBal c₁`,
+/-- **The balancing lemma as a probability statement.** For `0 < c₁`, `n ≥ nBal c₁`,
 `c₁ (n − 1) ≤ q' + 2 ≤ n`, `n⁵ ≤ |Y|` and every candidate `A`, two independent words from the
 design walk of length `walkLen n` (`pairLaw`; the first gives `W`, the second `V`) violate
-Eq. (3) with probability at most `2 · 2 z³ · 8 e^{−10n}` (`z = 2^{q'+2}`), which is at most
-`1/2`. -/
+the balancing bounds with probability at most `2 · 2 z³ · 8 e^{−10n}` (`z = 2^{q'+2}`), which is
+at most `1/2`. -/
 theorem two_sided_balancing_prob : ∀ c₁ : ℝ, 0 < c₁ →
     ∀ n ≥ nBal c₁, ∀ (q' D : ℕ) (Y : Type) [Fintype Y] [DecidableEq Y]
       (σ : Bits (Fin (q' + 2)) ≃ Fin D × Y),
@@ -820,9 +828,10 @@ theorem two_sided_balancing_prob : ∀ c₁ : ℝ, 0 < c₁ →
   · have hz : (2 : ℝ) ^ (q' + 2) ≤ 2 ^ n := pow_le_pow_right₀ (by norm_num) hhi
     exact pair_num (by have := hN.hn; omega) (by positivity) hz
 
-/-- **Lemma 3.1 in probability form.** Under the premises of `two_sided_balancing_prob`,
-for each fixed candidate, two independent words from the design walk violate Eq. (3) with
-probability at most `C_bal z³ d^{−9}`, with `C_bal = Cbal = 1/16`, `z = 2^{q'+2}` and
+/-- **The balancing lemma in probability form.** Under the premises of
+`two_sided_balancing_prob`, for each fixed candidate, two independent words from the design walk
+violate the balancing bounds with probability at most `C_bal z³ d^{−9}`, with
+`C_bal = Cbal = 1/16`, `z = 2^{q'+2}` and
 `d = 2^{n−1}`, i.e. `n = 1 + log₂ d` (the bound `2·(2z³·8e^{−10n})` of
 `two_sided_balancing_prob`, then `pair_num_d`). -/
 theorem two_sided_balancing_prob_d : ∀ c₁ : ℝ, 0 < c₁ →
@@ -844,8 +853,8 @@ lemma two_sqrt_Cnet : 2 * Real.sqrt Net.Cnet = 2 * 10 ^ 6 := by
   unfold Net.Cnet
   rw [show (10 : ℝ) ^ 12 = (10 ^ 6) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
-/-- **Lemma 3.1**, existence form: some absolute `C_op` works (the manuscript's probability form
-is `two_sided_balancing_prob_d`). -/
+/-- **The balancing lemma**, existence form: some absolute `C_op` works (the probability form of
+the lemma is `two_sided_balancing_prob_d`). -/
 theorem two_sided_balancing : ∃ (Cop : ℝ) (Cw : ℕ), 0 < Cop ∧ ∀ c₁ : ℝ, 0 < c₁ →
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ (q' D : ℕ) (Y : Type) [Fintype Y] [DecidableEq Y]
       (σ : Bits (Fin (q' + 2)) ≃ Fin D × Y),

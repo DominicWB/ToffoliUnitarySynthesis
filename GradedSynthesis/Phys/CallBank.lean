@@ -2,12 +2,12 @@ import GradedSynthesis.Phys.CallCore
 import GradedSynthesis.Semantics.SplitLoad
 
 /-!
-# The parent bank event of a child call (Lemma 9.4 with Lemma 8.1)
+# The parent bank event of a child call (Sections 6.2 and 6.4)
 
 One bank event of the parent prepares the module phases of all coefficient events of one
 selected child alternative:
 
-1. the preparation `pre` of Lemma 9.4 (copies of the event ports into tile ports, endpoint loads
+1. the preparation `pre` of Section 6.4 (copies of the event ports into tile ports, endpoint loads
    from one-hot alternative indicators, scatter into the two banks);
 2. teleportation of the two banks, as the live register of a module of width `R q`, through the
    parent's resource `D_{F̂_x}` (selected by the parent label `x`, exact corrections loaded by
@@ -79,9 +79,9 @@ lemma bankReg_natAdd {ι : Type*} (f : BatchW H w M R q h K ng → ι) (z : Bits
 
 /-! ### The bank event with label-dependent data -/
 
-/-- **Lemma 9.4 with label-dependent data.** If the bank data `Fz z` does not read the gadget
-wires (it depends on a preserved label), the prepared dense module applies the selected template
-phase of the data at that label. -/
+/-- **The selected phase of Section 6.4 with label-dependent data.** If the bank data `Fz z` does
+not read the gadget wires (it depends on a preserved label), the prepared dense module applies the
+selected template phase of the data at that label. -/
 theorem bank_event_dep {ι : Type*} [Fintype ι] [DecidableEq ι]
     (τ : Fin h ≃ TileIdx w q) (m : Fin M → Fin h → Fin R × Fin R)
     (rt : Router R h) {f : BatchW H w M R q h K (ancN rt.k R) → ι} (hf : Function.Injective f)
